@@ -14,15 +14,29 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.apache.commons.lang3.math.NumberUtils;
 
 public class StoredListGeocacheFilter extends BaseGeocacheFilter {
+
+    public static StoredListGeocacheFilter create(final Collection<StoredList> storedLists) {
+        storedLists.forEach(value -> Objects.requireNonNull(value, "filter value must not be null"));
+        final StoredListGeocacheFilter storedListFilter = GeocacheFilterType.STORED_LISTS.create();
+        storedListFilter.setFilterLists(CollectionStream.of(storedLists).toSet());
+        return storedListFilter;
+    }
+
+    public static StoredListGeocacheFilter create(final StoredList... storedLists) {
+        // Arrays.asList instead of List.of: List.of would throw on null before create(Collection) can reject it with a clear message
+        return create(Arrays.asList(storedLists));
+    }
 
     private final Set<Integer> filterListIds = new HashSet<>();
 

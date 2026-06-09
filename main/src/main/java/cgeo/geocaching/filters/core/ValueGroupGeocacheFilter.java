@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -34,6 +35,13 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
  *            the case that each group (of class G) has exactly one (=the same) element of class T
  */
 public abstract class ValueGroupGeocacheFilter<G, T> extends BaseGeocacheFilter {
+
+    protected static <G, F extends ValueGroupGeocacheFilter> F create(final GeocacheFilterType type, final Collection<G> values) {
+        values.forEach(value -> Objects.requireNonNull(value, "filter value must not be null"));
+        final F groupFilter = type.create();
+        groupFilter.setValues(values);
+        return groupFilter;
+    }
 
     private final Set<G> values = new HashSet<>();
     private final Map<G, Set<T>> displayToValueMap = new HashMap<>();

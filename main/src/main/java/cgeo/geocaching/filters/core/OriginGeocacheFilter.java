@@ -5,8 +5,19 @@ import cgeo.geocaching.connector.IConnector;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.storage.SqlBuilder;
 
+import java.util.Arrays;
+import java.util.Collection;
+
 public class OriginGeocacheFilter extends ValueGroupGeocacheFilter<IConnector, IConnector> {
 
+    public static OriginGeocacheFilter create(final Collection<IConnector> connectors) {
+        return ValueGroupGeocacheFilter.create(GeocacheFilterType.ORIGIN, connectors);
+    }
+
+    public static OriginGeocacheFilter create(final IConnector... connectors) {
+        // Arrays.asList instead of List.of: List.of would throw on null before create(Collection) can reject it with a clear message
+        return create(Arrays.asList(connectors));
+    }
 
     @Override
     public IConnector getRawCacheValue(final Geocache cache) {

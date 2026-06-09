@@ -3,9 +3,22 @@ package cgeo.geocaching.filters.core;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.storage.SqlBuilder;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 
 public class OrGeocacheFilter extends LogicalGeocacheFilter {
+
+    public static OrGeocacheFilter create(final Collection<? extends IGeocacheFilter> children) {
+        final OrGeocacheFilter orFilter = new OrGeocacheFilter();
+        orFilter.addChildren(children);
+        return orFilter;
+    }
+
+    public static OrGeocacheFilter create(final IGeocacheFilter... children) {
+        // Arrays.asList instead of List.of: List.of would throw on null before addChildren() can reject it with a clear message
+        return OrGeocacheFilter.create(Arrays.asList(children));
+    }
 
     @Override
     public String getId() {
