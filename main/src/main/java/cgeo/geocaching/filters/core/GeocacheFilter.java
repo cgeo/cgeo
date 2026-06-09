@@ -4,6 +4,7 @@ import cgeo.geocaching.R;
 import cgeo.geocaching.connector.IConnector;
 import cgeo.geocaching.filters.NamedFilter;
 import cgeo.geocaching.models.Geocache;
+import cgeo.geocaching.utils.CollectionStream;
 import cgeo.geocaching.utils.JsonUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.config.JsonConfigurationUtils;
@@ -179,12 +180,7 @@ public class GeocacheFilter implements Cloneable {
             return this;
         }
 
-        final AndGeocacheFilter andFilter = new AndGeocacheFilter();
-        for (IGeocacheFilter f : filters) {
-            if (f != null) {
-                andFilter.addChild(f);
-            }
-        }
+        final AndGeocacheFilter andFilter = AndGeocacheFilter.create(CollectionStream.of(filters).filter(f -> f != null).toList());
         if (andFilter.getChildren().isEmpty()) {
             return this;
         }
@@ -276,9 +272,12 @@ public class GeocacheFilter implements Cloneable {
         if (treeNode != null) {
             tree = JsonConfigurationUtils.fromJsonConfig(treeNode, id -> {
                 switch (id) {
-                    case "AND": return new AndGeocacheFilter();
-                    case "OR": return new OrGeocacheFilter();
-                    case "NOT": return new NotGeocacheFilter();
+                    case "AND":
+                        return AndGeocacheFilter.create();
+                    case "OR":
+                        return OrGeocacheFilter.create();
+                    case "NOT":
+                        return NotGeocacheFilter.create();
                     default:
                         break;
                 }

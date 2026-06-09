@@ -25,8 +25,6 @@ public class FinderGeocacheListLoader extends LiveFilterGeocacheListLoader {
 
     @Override
     public IGeocacheFilter getAdditionalFilterParameter() {
-        final LogEntryGeocacheFilter foundByFilter = GeocacheFilterType.LOG_ENTRY.create();
-        foundByFilter.setFoundByUser(username);
-        return foundByFilter;
+        return LogEntryGeocacheFilter.create(null, username);
     }
 }
