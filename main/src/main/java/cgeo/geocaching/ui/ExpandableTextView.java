@@ -40,6 +40,9 @@ public class ExpandableTextView extends androidx.appcompat.widget.AppCompatTextV
 
     @Override
     protected void onTextChanged(final CharSequence text, final int start, final int lengthBefore, final int lengthAfter) {
+        // apply the final line limit before the first measure, so the item height does not change after layout
+        final int initialLimit = Settings.getLogLineLimit();
+        setMaxLines(!wasExpanded && initialLimit > 0 ? initialLimit : Integer.MAX_VALUE);
         post(() -> {
             final int lineLimit = Settings.getLogLineLimit();
             final int lineCount = getLineCount();
