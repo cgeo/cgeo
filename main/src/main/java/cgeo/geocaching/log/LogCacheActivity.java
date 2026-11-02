@@ -57,6 +57,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.loader.app.LoaderManager;
 import androidx.loader.content.AsyncTaskLoader;
 import androidx.loader.content.Loader;
@@ -205,6 +206,11 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
             }
         }
 
+        if (StringUtils.isBlank(geocode)) {
+            finishWithError(R.string.err_log_load_data);
+            return;
+        }
+
         //handle inventory
         trackableActionsChangeAll.setTextView(binding.changebutton);
         inventoryAdapter = new InventoryLogAdapter(this, binding.inventory, trackableActionsChangeAll,
@@ -213,8 +219,7 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
 
         cache = DataStore.loadCache(geocode, LoadFlags.LOAD_CACHE_OR_DB);
         if (cache == null) {
-            showToast(getString(R.string.err_detail_cache_find_some));
-            finish();
+            finishWithError(R.string.err_detail_cache_find_some);
             return;
         }
         invalidateOptionsMenuCompatible();
@@ -266,6 +271,11 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
 
         requestKeyboardForLogging();
 
+    }
+
+    private void finishWithError(@StringRes final int messageId) {
+        showToast(getString(messageId));
+        finish();
     }
 
     @Override
