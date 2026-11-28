@@ -307,6 +307,7 @@
     <string name="stored_caches_button">Αποθηκευμένα</string>
     <string name="any_button">Πήγαινε σε</string>
     <string name="unknown_scan">Δεν βρήκα οποιονδήποτε γεωκωδικό κατά την σάρωση.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">Καμία κρύπτη εδώ</string>
     <string name="caches_more_caches">Φόρτωση περισσότερων κρυπτών</string>
@@ -316,7 +317,6 @@
     <string name="caches_store_offline_map">Αποθήκευση κρυπτών εκτός σύνδεσης</string>
     <string name="caches_store_selected">Αποθήκευση επιλεγμένων</string>
     <string name="caches_store_background_title">Λήψη κρυπτών</string>
-    <string name="caches_store_background_already_stored">Κάποιες κρύπτες είναι ήδη αποθηκευμένες. Τι πρέπει να συμβεί με αυτές;</string>
     <string name="caches_store_background_option_nothing">Καμία ενέργεια</string>
     <string name="caches_store_background_option_add_to_list">Προσθήκη σε λίστα</string>
     <string name="caches_store_background_result_failed" tools:ignore="PluralsCandidate">Η λήψη απέτυχε, λήφθηκαν %1$d/%2$d κρύπτες</string>
@@ -357,7 +357,6 @@
     <string name="caches_upload_modifiedcoords_warning">Θέλετε να ανεβάσετε τροποποιημένες συντεταγμένες για όλες τις (επιλεγμένες) κρύπτες και να αντικαταστήσετε τις υπάρχουσες συντεταγμένες στον server; Αυτό δεν μπορεί να αναιρεθεί.</string>
     <string name="caches_upload_allcoords">Μεταφόρτωση συντεταγμένων για όλες τις κρύπτες</string>
     <string name="caches_upload_allcoords_dialogtitle">ΠΡΟΣΟΧΗ - Ανεβαίνουν όλες οι συντεταγμένες</string>
-    <string name="caches_upload_allcoords_warning">Αυτό θα αντικαταστήσει τις υπάρχουσες συντεταγμένες στον server σε όλες τις (επιλεγμένες) κρύπτες της λίστας σας με τις παρούσες στην περιγραφή συντεταγμένες στο c:geo! Αυτό πρέπει να γίνεται μόνο σε εξαιρετικές περιπτώσεις, π.χ. όταν εισάγετε ένα αρχείο GPX που περιέχει διορθωμένες συντεταγμένες ως συντεταγμένες της περιγραφής. Αυτό δεν μπορεί να αναιρεθεί και πρέπει να το κάνετε μόνο όταν είστε απόλυτα σίγουροι. Συνήθως είναι καλύτερα να προτιμήσετε τη λειτουργία \"Μεταφόρτωση τροποποιημένων συντεταγμένων\" στο ίδιο μενού.</string>
     <string name="caches_refresh_selected">Ανανέωση επιλεγμένων</string>
     <string name="caches_refresh_all">Ανανέωση όλων</string>
     <string name="caches_move_selected">Μετακίνηση επιλεγμένων</string>
@@ -466,7 +465,6 @@
     <string name="cache_filter_storage_select_title">Επιλογή φίλτρου</string>
     <string name="cache_filter_stringfilter_matchcase">Ταίριασμα Πεζών/ Κεφαλαίων</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Αναζήτηση κειμένου</string>
-    <string name="cache_filter_stringfilter_info">Με την επιλογή \'Μοτίβο\', χρησιμοποιήστε τα μπαλαντέρ * και ?. Το * αντιπροσωπεύει κανέναν, έναν ή πολλούς χαρακτήρες, το ? αντιπροσωπεύει έναν μόνο χαρακτήρα. Για παράδειγμα, το μοτίβο \'H?mburg*\' θα ταιριάξει π.χ. \'Homburg\' ή \'Hamburg at Night\' αλλά όχι \'A day in Hamburg\' ή \'Hahmburg\'</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Δεν Είναι Παρόν</string>
     <string name="cache_filter_stringfilter_type_is_present">Είναι Παρόν</string>
     <string name="cache_filter_stringfilter_type_contains">Περιέχει</string>
@@ -574,7 +572,6 @@
     <string name="contribution_projectleader">επικεφαλής έργου ανοικτού κώδικα</string>
     <string name="contribution_graphics">γραφικά</string>
     <string name="debug_user_error_report_title">Αναφορά προβλήματος</string>
-    <string name="debug_user_error_errortext">Ένα αναπάντεχο σφάλμα συνέβη, το οποίο θα θέλαμε να μας το γνωστοποιήσετε:</string>
     <string name="debug_user_error_explain_options">Βοηθήστε να διορθώσουμε τα προβλήματα του c:geo αναφέροντας τα μέσω email, συμπεριλαμβάνοντας τις πληροφορίες συστήματος και το αρχείο καταγραφής του c:geo.\nΤο μήνυμα σας να συμπεριλαμβάνει πάντοτε και μια λεπτομερή περιγραφή του σφάλματος!\n\nΠριν από την αποστολή μηνύματος, ελέγξτε τις Συχνές Ερωτήσεις ή/και την παρουσία μας στα μέσα κοινωνικής δικτύωσης για γνωστά προβλήματα.\nΆλλες επιλογές επικοινωνίας μπορούν να βρεθούν στο \'Σχετικά με το c:geo\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Τρέχουσες λήψεις</string>
@@ -674,7 +671,6 @@
     <string name="err_vote_send_rating">Σφάλμα κατά την αποστολή της βαθμολογίας.</string>
     <string name="init_login_popup">Σύνδεση</string>
     <string name="init_login_popup_working">Συνδέεται με…</string>
-    <string name="init_login_popup_ok">Επιτυχής σύνδεση</string>
     <string name="init_login_popup_failed">Αποτυχία σύνδεσης</string>
     <string name="init_login_popup_failed_reason">Η σύνδεση απέτυχε: %s</string>
     <string name="init_login_popup_not_authorized">Μη εξουσιοδοτημένο</string>
@@ -722,7 +718,6 @@
     <string name="init_select_language">Επιλέξτε γλώσσα</string>
     <string name="init_use_default_language">Χρήση προεπιλεγμένης Γλώσσας</string>
     <string name="init_showwaypoints">Εμφάνιση σημείων διαδρομής</string>
-    <string name="init_showwaypoint_description">Αν εμφανίζονται στον χάρτη λιγότερες από τις δεδομένες κρύπτες, εμφανίζονται επιπλέον και τα σημεία τους.</string>
     <string name="init_zoomincludingwaypoints">Το επίπεδο εστίασης περιλαμβάνει τα waypoints</string>
     <string name="init_zoomincludingwaypoints_description">Εάν προβάλλεται μια κρύπτη: Να γίνει ρύθμιση του επιπέδου μεγέθυνσης ώστε να περιλαμβάνονται όλα τα πρόσθετα σημεία;</string>
     <string name="init_brouterThreshold">Υπολογισμός διαδρομής</string>
@@ -741,7 +736,6 @@
     <string name="init_bigSmileysOnMap">Μεγάλα εικονίδια</string>
     <string name="init_summary_bigSmileysOnMap">Αν ενεργοποιηθεί, σύμβολα όπως το smiley \'Βρέθηκε \' ή το smiley \'Διορθωμένες συντεταγμένες\' θα εμφανιστούν μεγαλύτερα στο χάρτη αντί του εικονιδίου τύπου κρύπτης (απαιτείται επανεκκίνηση).</string>
     <string name="init_dtMarkerOnCacheIcon">Δ/Ε στο εικονίδιο κρύπτης</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Εμφάνιση ενός δείκτη για τις βαθμολογίες Δυσκολίας (αριστερά) και Εδάφους (δεξιά) σε δείκτες κρυπτών στην επάνω δεξιά γωνία ενώ ο δείκτης \"Αποθηκευμένη\" μετακινείται στη μέση.</string>
     <string name="init_global_wp_extraction_disable">Απενεργοποίηση εξαγωγής των σημείων ενδιαφέροντος</string>
     <string name="init_summary_global_wp_extraction_disable">Απενεργοποιήστε παντού την εξαγωγή σημείου διαδρομής από προσωπικές σημειώσεις κρυπτών. Μπορεί όμως να ενεργοποιηθεί για μεμονωμένες κρύπτες απενεργοποιώντας το πλαίσιο ελέγχου κάτω από την προσωπική σημείωση της κρύπτης.</string>
     <string name="init_prevent_cache_note_merge">Αντικατάσταση Προσωπικής Σημείωσης Κρύπτης</string>
@@ -1257,7 +1251,6 @@
     <string name="internal_cache_default_description">Αυτή είναι μια user-defined κρύπτη</string>
     <string name="internal_cache_default_owner">Εσείς</string>
     <string name="internal_goto_targets_title">\'Πήγαινε σε\' σημεία</string>
-    <string name="internal_goto_targets_description">Αυτή η κρύπτη αποθηκεύει τα πρόσφατα σας \"Πήγαινε σε\" σημεία. Δημιουργείται αυτόματα μόλις χρησιμοποιήσετε την δυνατότητα \"Πήγαινε σε\" στο κύριο μενού. Οι συντεταγμένες που εισάγονται εδώ θα αποθηκευτούν στα waypoints της παρούσας κρύπτης. Εάν πλέον δςν χρειάζεστε αυτές τις συντεταγμένες, μπορείτε να διαγράψετε αυτή την κρύπτη ή οποιοδήποτε από τα waypoints της. Επίσης μπορείτε να μεταφέρετε αυτήν την κρύπτη σε οποιαδήποτε λίστα της επιλογής σας.</string>
     <string name="init_longtap_map">Πιέστε παρατεταμένα στον χάρτη</string>
     <string name="init_summary_longtap_map">Ενεργοποίηση παρατεταμένου πατήματος στο εικονίδιο του χάρτη (δημιουργία ανεξάρτητης διαδρομής) ή στην επιφάνεια του χάρτη (δημιουργία προσωπικής κρύπτης/σημείου)</string>
     <string name="goto_targets_list">Κρύπτες ορισμένες από τον χρήστη</string>
@@ -1346,7 +1339,6 @@
     <string name="variables_deleteall_confirm_text">Θέλετε πραγματικά να διαγράψετε όλες τις μεταβλητές για αυτήν την κρύπτη;</string>
     <string name="variables_info">Βοήθεια</string>
     <string name="variables_varname_dialog_title">Όνομα Μεταβλητής</string>
-    <string name="variables_varname_dialog_message">Εισάγετε όνομα μεταβλητής (μπορεί να μείνει κενό)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Λειτουργία οδηγού</string>
     <string name="calccoord_guided_edit">Πατήστε ένα ψηφίο για επεξεργασία</string>
@@ -2079,14 +2071,12 @@
     <string name="wizard_permissions_title">Ορισμός δικαιωμάτων εφαρμογών</string>
     <string name="wizard_permissions_intro">Το c:geo χρειάζεται συγκεκριμένα δικαιώματα στην συσκευή σας για να λειτουργήσει ορθά.\nΘα σας εξηγήσω περισσότερες λεπτομέρειες στα επόμενα βήματα.</string>
     <string name="wizard_permissions_folder_title">Ορισμός φακέλου: %s</string>
-    <string name="wizard_basefolder_request_explanation">Το c:geo χρειάζεται έναν τοπικό φάκελο για την αποθήκευση δεδομένων όπως αρχεία GPX, αντίγραφα ασφαλείας, σημειώσεις πεδίου και αρχεία καταγραφής. Σύμφωνα με προεπιλογή, αυτά τα αρχεία αποθηκεύονται σε φακέλους κάτω από έναν αποκαλούμενο \"βασικό φάκελο\". Επιλέξτε ή δημιουργήστε ένα τέτοιο φάκελο στο επόμενο βήμα.\n\nΕάν αναβαθμίσατε το c:geo από μια προηγούμενη έκδοση, επιλέξτε τον υπάρχοντα φάκελο \"cgeo\" στο ριζικό επίπεδο του χώρου αποθήκευσης της συσκευής σας.\nΥπόδειξη: Ίσως χρειαστεί να αποκρύψετε πρώτα τον εσωτερικό αποθηκευτικό χώρο της συσκευής σας στον επιλογέα αρχείων που θα εμφανιστεί στη συνέχεια.</string>
     <string name="wizard_mapfolder_request_explanation">Το c:geo χρειάζεται έναν τοπικό φάκελο για την αποθήκευση αρχείων χάρτη εκτός σύνδεσης.</string>
     <string name="wizard_mapthemesfolder_request_explanation">Το c:geo χρειάζεται έναν τοπικό φάκελο για την αποθήκευση αρχείων θεμάτων για χάρτες εκτός σύνδεσης.</string>
     <string name="wizard_gpxfolder_request_explanation">Το c:geo χρειάζεται έναν τοπικό φάκελο για την αποθήκευση αρχείων GPX (π.χ. για εισαγωγή / εξαγωγή κρυπτών ή διαδρομών).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Για να χρησιμοποιήσετε την αυτόματη λήψη δεδομένων και το χαρακτηριστικό ενημέρωσης δρομολόγησης θα πρέπει να ορίσετε ένα φάκελο δεδομένων.</string>
     <string name="wizard_select_or_create">Επιλέξτε ένα τέτοιο φάκελο στο επόμενο βήμα.</string>
     <string name="wizard_platforms_title">Ρύθμιση υπηρεσιών</string>
-    <string name="wizard_platforms_intro">Για να βρείτε κρύπτες με το c:geo χρειάζεστε ένα λογαριασμό για μια υπηρεσία geocaching που υποστηρίζεται από το c:geo.\nΕπιλέξτε την επιθυμητή υπηρεσία παρακάτω για να συνδεθείτε με τον υπάρχοντα λογαριασμό σας ή να δημιουργήσετε ένα νέο λογαριασμό.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; άλλα</string>
     <string name="wizard_advanced_restore_label">Επαναφορά</string>

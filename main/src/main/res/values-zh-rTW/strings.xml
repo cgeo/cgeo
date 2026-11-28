@@ -214,7 +214,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">确定</string>
     <string name="err_parse">解析登入頁失敗</string>
-    <string name="err_captcha">該服務需要驗證碼。請在瀏覽器中打開 geocaching.com 並輸入登入時顯示的驗證碼，然後在 c:geo 裡重新登入一次。</string>
     <string name="err_server_general">無法連線到Geocaching的伺服器，此網站或者你的網際網路連線可能有問題。</string>
     <string name="err_server_gc">無法連線到Geocaching.com，此網站或者你的網際網路連線可能有問題。</string>
     <string name="err_server_ec">無法連線到Extremcaching.com。此網站或者您的網際網路連線可能有問題</string>
@@ -356,6 +355,7 @@
     <string name="stored_caches_button">已儲存:</string>
     <string name="any_button">前往</string>
     <string name="unknown_scan">無法找到任何地理藏寶</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">此处无文件</string>
     <string name="caches_more_caches">載入更多cache</string>
@@ -399,8 +399,6 @@
     <string name="caches_upload_modifiedcoords_warning">是否要上傳更新的座標，並且覆蓋原本在系統上的座標？這是無法復原的。</string>
     <string name="caches_upload_allcoords">上傳所有的藏寶座標</string>
     <string name="caches_upload_allcoords_dialogtitle">警告。正上傳所有的座標。</string>
-    <string name="caches_upload_allcoords_warning">這將把你的列表中所有（選定）緩存座標改成c：geo當前的坐標！ 這僅在特殊情況下使用，例如： g. 當您導入包含當前坐標作為列表坐標的GPX文件時。 這個功能一旦執行將無法回復原狀
-希望您確切的了解它。 在正常情況下，您可能會希望使用同一列表上的“上傳修改的坐標”功能。</string>
     <string name="caches_refresh_selected">重新整理選擇的藏寶</string>
     <string name="caches_refresh_all">全部重新整理</string>
     <string name="caches_move_selected">移動所選取</string>
@@ -555,7 +553,6 @@
     <string name="contribution_projectleader">開放原始碼專案領導人</string>
     <string name="contribution_graphics">圖像</string>
     <string name="debug_user_error_report_title">回報問題</string>
-    <string name="debug_user_error_errortext">未預期的錯誤發生，請回報這個錯誤給我們。</string>
     <!-- download manager -->
     <!-- Android system download manager status messages -->
     <!-- settings -->
@@ -618,7 +615,6 @@
     <string name="err_vote_send_rating">發送評價時出現錯誤</string>
     <string name="init_login_popup">登入</string>
     <string name="init_login_popup_working">登入中…</string>
-    <string name="init_login_popup_ok">登入成功</string>
     <string name="init_login_popup_failed">登入失敗</string>
     <string name="init_login_popup_failed_reason">登录失败。%s</string>
     <string name="init_login_popup_not_authorized">尚未授權</string>
@@ -653,7 +649,6 @@
     <string name="init_summary_address">在主屏幕上顯示地址而不是坐標</string>
     <string name="init_select_language">選擇語言</string>
     <string name="init_use_default_language">使用預設語言</string>
-    <string name="init_showwaypoint_description">如果在地圖上顯示的cache少於給定的數量，則會另外顯示其它cache的waypoints。</string>
     <string name="init_zoomincludingwaypoints">放大(包含航點)</string>
     <string name="init_zoomincludingwaypoints_description">當在地圖顯示單一個cache時，需要校準地圖大小來顯示其他航點嗎?</string>
     <string name="init_brouterThreshold">計算路線</string>

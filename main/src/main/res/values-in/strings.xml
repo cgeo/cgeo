@@ -214,6 +214,7 @@
     <string name="stored_caches_button">Disimpan</string>
     <string name="any_button">Pergi ke</string>
     <string name="unknown_scan">Tidak menemukan geocode apapun dalam hasil pemindaian.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">Tidak ada cache di sini</string>
     <string name="caches_more_caches">Memuat lebih banyak cache</string>
@@ -333,7 +334,6 @@
     <string name="init_oc_uk_description">Otorisasi c:geo dengan opencache.uk untuk mencari cache dan akses/filter cache yang anda temukan.</string>
     <string name="init_summary_su">Muat cache dari Geocaching.su</string>
     <string name="init_login_popup_working">Sedang masuk&#8230;</string>
-    <string name="init_login_popup_ok">Masuk Ok</string>
     <string name="init_login_popup_failed">Gagal masuk</string>
     <string name="init_login_popup_failed_reason">Gagal masuk: %s</string>
     <string name="init_login_popup_not_authorized">Tidak diizinkan</string>
@@ -358,7 +358,6 @@
     <string name="init_summary_openlastdetailspage">Buka rincian dengan halaman terakhir yang di gunakan</string>
     <string name="init_address">Tampilkan Alamat</string>
     <string name="init_summary_address">Tampilkan alamat alternatif dari koordinat pada layar utama</string>
-    <string name="init_showwaypoint_description">Jika kurang dari jumlah cache yang diberikan ditampilkan di peta, titik arah mereka ditunjukkan juga.</string>
     <string name="init_units">Gunakan Unit Imperial</string>
     <string name="init_summary_units">Gunakan satuan Imperial, bukan satuan Metrik</string>
     <string name="init_log_offline">Login Offline</string>

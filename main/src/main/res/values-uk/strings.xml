@@ -257,6 +257,7 @@
     <string name="stored_caches_button">Збережений</string>
     <string name="any_button">Перейти До</string>
     <string name="unknown_scan">Не знайдено жодного геокоду в результаті сканування.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">Тут немає кешів</string>
     <string name="caches_more_caches">Завантажити більше кешу</string>
@@ -288,7 +289,6 @@
     <string name="caches_upload_modifiedcoords_warning">Ви хочете, щоб завантажити модифіковані координати для всіх (вибраних) кеш і перезаписати наявні координати на сервері? Це не можна скасувати.</string>
     <string name="caches_upload_allcoords">Завантажити координати для всіх схованок</string>
     <string name="caches_upload_allcoords_dialogtitle">ПОПЕРЕДЖЕННЯ — Вивантаження всіх координат</string>
-    <string name="caches_upload_allcoords_warning">Це перезапише існуючі координати на сервері для всіх (вибраних) схованок вашого списку з поточними координатами списку в c:geo! Вона використовується тільки в спеціальних випадках. якщо ви імпортуєте файл GPX, який містить виправлені координати як список координат. Це не може бути скасовано і ви повинні використовувати його тільки якщо ви знаєте, що ви робите. У звичайних випадках ви можете краще використовувати функцію \"Завантажити модифіковані координати\" в тому ж меню.</string>
     <string name="caches_refresh_selected">Оновити вибрані</string>
     <string name="caches_refresh_all">Оновити всі</string>
     <string name="caches_move_selected">Перемістити вибране</string>
@@ -410,7 +410,6 @@
     <string name="err_vote_send_rating">Помилка надсилання повідомлення.</string>
     <string name="init_login_popup">логін</string>
     <string name="init_login_popup_working">вхід в систему…</string>
-    <string name="init_login_popup_ok">Логін добре</string>
     <string name="init_login_popup_failed">помилка логіну</string>
     <string name="init_login_popup_failed_reason">помилка логіну%s</string>
     <string name="init_login_popup_not_authorized">Не авторизовано</string>
@@ -442,7 +441,6 @@
     <string name="init_summary_address">Відображати адресу замість координат на головному екрані</string>
     <string name="init_select_language">Виберіть мову</string>
     <string name="init_use_default_language">Мова за замовчуванням</string>
-    <string name="init_showwaypoint_description">Якщо на карті відображається менше заданої кількості схованок, то додатково відображаються їхні шляхові точки.</string>
     <string name="init_zoomincludingwaypoints">Масштабування містить маршрутні точки</string>
     <string name="init_zoomincludingwaypoints_description">Якщо натискання на один кеш: чи слід коригувати масштабування, щоб включити всі його шляхові точки?</string>
     <string name="init_brouterThreshold">Розрахувати маршрут</string>
@@ -771,7 +769,6 @@
     <string name="internal_cache_default_description">Це користувацький кеш</string>
     <string name="internal_cache_default_owner">Ви</string>
     <string name="internal_goto_targets_title">перейти до мети</string>
-    <string name="internal_goto_targets_description">Цей кеш зберігає ваші останні цілі \"Перейти до\". Він буде автоматично створений, коли ви використаєте функцію \"Перейти до\" в головному меню. Указані координати будуть зберігатися у шляхових точках цього кешу. Якщо вам більше не потрібні ці координати, ви можете безпечно видалити цей кеш або будь-який його шляху. Також ви можете перемістити кеш до будь-якого іншого списку за вашим вибором.</string>
     <string name="init_longtap_map">Довге натискання на карті</string>
     <string name="goto_targets_list">Визначений користувачем кеш</string>
     <string name="clear_goto_history_title">Очистити історію Goto</string>

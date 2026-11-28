@@ -244,7 +244,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">OK</string>
     <string name="err_parse">Nieudany odczyt strony logowania.</string>
-    <string name="err_captcha">Usługa wymaga Captcha. Proszę otworzyć stronę geocaching.com w przeglądarce i rozwiązać Captcha, który wyświetla się podczas logowania. Następnie spróbuj ponownie zalogować się za pomocą c:geo.</string>
     <string name="err_server_general">Nieudane połączenie z serwerem geocaching. Strona albo Twoje połączenie internetowe nie działa.</string>
     <string name="err_server_gc">Nieudane połączenie z geocaching.com. Strona albo Twoje połączenie internetowe nie działa.</string>
     <string name="err_server_ec">Nieudane połączenie z Extremcaching.com. Strona albo Twoje połączenie internetowe nie działa.</string>
@@ -421,6 +420,12 @@
     <string name="stored_caches_button">Zapisane</string>
     <string name="any_button">Idź do</string>
     <string name="unknown_scan">c:geo nie znalazł żadnego GC-kodu w wynikach skanowania.</string>
+    <!-- Store waypoints -->
+    <string name="cache_menu_personal_note_artefacts">Zapisz punkty orientacji w notatce osobistej</string>
+    <string name="caches_personal_note_store_artefacts_all">Zapisz punkty nawigacji w notatkach osobistych dla wszystkich skrytek</string>
+    <string name="caches_personal_note_store_artefacts_selected">Zapisz punkty nawigacji w notatkach osobistych dla wybranych skrytek</string>
+    <string name="command_personal_note_store_artefact_progress">Zapisywanie punktów nawigacji w notatkach osobistych…</string>
+    <string name="command_personal_note_store_artefact_result">Zaktualizowano notatki osobiste: %1$d </string>
     <!-- caches -->
     <string name="caches_no_cache">Brak skrytek</string>
     <string name="caches_more_caches">Więcej skrytek</string>
@@ -437,7 +442,6 @@
     <string name="caches_store_offline_map">Zapisz skrytki lokalnie</string>
     <string name="caches_store_selected">Zapisz wybrane</string>
     <string name="caches_store_background_title">Pobierz skrytki</string>
-    <string name="caches_store_background_already_stored">Niektóre skrytki są już zapisane. Co powinno się z nimi stać?</string>
     <string name="caches_store_background_option_nothing">Nic nie rób</string>
     <string name="caches_store_background_option_add_to_list">Dodaj do listy</string>
     <string name="caches_store_background_option_refresh_and_add">Odśwież i dodaj do listy</string>
@@ -499,11 +503,28 @@
     <string name="caches_watch_selected">Dodaj wybrane do listy obserwowanych</string>
     <string name="caches_unwatch_selected">Usuń wybrane z listy obserwowanych</string>
     <string name="watchlist_background_started">Aktualizacja listy obserwowanych rozpoczęta w tle</string>
+    <string name="watchlist_add_background_title">Dodawanie do listy obserwowanych</string>
+    <string name="watchlist_add_background_canceled" tools:ignore="PluralsCandidate">Anulowano dodawanie do listy obserwowanych: %1$d/%2$d wykonano</string>
+    <string name="watchlist_add_background_failed" tools:ignore="PluralsCandidate">Nieudane dodawanie do listy obserwowanych: %1$d/%2$d wykonano</string>
+    <plurals name="watchlist_add_background_result">
+        <item quantity="one">%d skrytka dodana do listy obserwowanych</item>
+        <item quantity="few">%d skrytki dodane do listy obserwowanych</item>
+        <item quantity="many">%d skrytek dodanych do listy obserwowanych</item>
+        <item quantity="other">%d skrytek dodanych do listy obserwowanych</item>
+    </plurals>
+    <string name="watchlist_remove_background_title">Usuwanie z listy obserwowanych</string>
+    <string name="watchlist_remove_background_canceled" tools:ignore="PluralsCandidate">Anulowano usuwanie z listy obserwowanych: %1$d/%2$d wykonano</string>
+    <string name="watchlist_remove_background_failed" tools:ignore="PluralsCandidate">Nieudane usuwanie z listy obserwowanych: %1$d/%2$d wykonano</string>
+    <plurals name="watchlist_remove_background_result">
+        <item quantity="one">%d skrytka usunięta z listy obserwowanych</item>
+        <item quantity="few">%d skrytki usunięte z listy obserwowanych</item>
+        <item quantity="many">%d skrytek usuniętych z listy obserwowanych</item>
+        <item quantity="other">%d skrytek usuniętych z listy obserwowanych</item>
+    </plurals>
     <string name="caches_upload_modifiedcoords">Prześlij zmodyfikowane współrzędne</string>
     <string name="caches_upload_modifiedcoords_warning">Czy chcesz przesłać zmodyfikowane współrzędne dla wszystkich (zaznaczonych) skrytek i nadpisać istniejące współrzędne na serwerze? Ta operacja nie może zostać cofnięta.</string>
     <string name="caches_upload_allcoords">Prześlij współrzędne dla wszystkich skrytek</string>
     <string name="caches_upload_allcoords_dialogtitle">UWAGA - Przesyłanie wszystkich współrzędnych</string>
-    <string name="caches_upload_allcoords_warning">Spowoduje to nadpisanie istniejących współrzędnych na serwerze dla wszystkich (zaznaczonych) skrytek na Twojej liście bieżącymi współrzędnymi zapisanymi w c:geo! Tę operację można zastosować tylko w szczególnych przypadkach, np. gdy zaimportowałeś plik GPX, który zawiera skorygowane współrzędne. Nie można cofnąć tej operacji i powinieneś ją używać tylko wtedy, gdy wiesz, co robisz. W normalnych przypadkach możesz raczej chcieć użyć funkcji „Wyślij zmodyfikowane współrzędne” w tym samym menu.</string>
     <string name="caches_share_geocodes">Udostępnij listę geokodów</string>
     <string name="caches_refresh_selected">Odśwież wybrane</string>
     <string name="caches_refresh_all">Odśwież wszystkie</string>
@@ -530,16 +551,19 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">To działanie usunie wszystkie skrytki (%d) z twojego urządzenia.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Usuń inne</string>
-    <string name="caches_warning_remove_caches_from_single_list">%1$d/%2$d skrytek jest tylko na tej liście. Usunięcie tych skrytek z listy usunie je z twojego urządzenia.</string>
     <string name="caches_show_attributes_all">Pokaż przegląd atrybutów dla wszystkich skrytek</string>
     <string name="caches_show_attributes_selected">Pokaż przegląd atrybutów dla wybranych skrytek</string>
     <string name="caches_set_cache_icon">Ustaw ikonę skrytki</string>
     <string name="caches_set_cache_icon_all">Ustaw ikonę skrytki dla wszystkich skrytek</string>
     <string name="caches_set_cache_icon_selected">Ustaw ikonę skrytki dla wybranych skrytek</string>
+    <string name="caches_set_final_wp_as_corrected_coords_all">Ustaw finały jako współrzędne</string>
+    <string name="caches_set_final_wp_as_corrected_coords_selected">Ustaw finał jako współrzędne (wybrane)</string>
+    <string name="caches_set_final_wp_as_corrected_coords_none_found">Nie znaleziono skrytek z finałowym punktem nawigacji.</string>
     <string name="caches_reset_cache_icons_title">Zresetuj ikonę skrytki</string>
     <string name="caches_make_list_unique">Uczyń listę unikalną</string>
     <string name="caches_set_listmarker">Ustaw znacznik listy</string>
-    <string name="caches_recalculate_health_score">Przelicz stan zdrowia skrytki</string>
+    <string name="caches_recalculate_health_score_all">Przelicz wyniki zdrowia dla wszystkich skrytek</string>
+    <string name="caches_recalculate_health_score_selected">Przelicz wyniki zdrowia dla wybranych skrytek</string>
     <string name="caches_askdeletion">Zapytaj o usunięcie jeśli puste</string>
     <string name="select_icon">Wybierz ikonę</string>
     <string name="onetime_missing_unicode_info">Twoja wersja Androida nie obsługuje automatycznego wykrywania obsługiwanych ikon - może brakować niektórych znaków</string>
@@ -658,7 +682,6 @@
     <string name="cache_filter_storage_select_title">Wybierz filtr</string>
     <string name="cache_filter_stringfilter_matchcase">Dopasuj wielkość liter</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Wyszukaj tekst</string>
-    <string name="cache_filter_stringfilter_info">Z opcją \'Wzorzec\', użyj wieloznacznika * i ?. * reprezentuje brak, jeden lub wiele znaków, ? reprezentuje pojedynczy znak. Przykładowo: wzorzec \'H?mburg*\' będzie pasował do np. \'Homburg\' lub \'Hamburg w nocy\', ale nie \'Dzień w Hamburg\' lub \'Hahmburg\'</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Nie jest obecny</string>
     <string name="cache_filter_stringfilter_type_is_present">Jest obecny</string>
     <string name="cache_filter_stringfilter_type_contains">Zawiera</string>
@@ -675,6 +698,7 @@
     <string name="cache_filter_checkboxlist_add_items">Dodaj więcej elementów</string>
     <string name="cache_filter_checkboxlist_add_all_items">Dodaj wszystkie elementy</string>
     <string name="cache_filter_checkboxlist_add_items_dialog_title">Dodaj elementy</string>
+    <string name="cache_filter_cache_icon">Własna ikona skrytki</string>
     <string name="cache_filter_favorites_absolute">Bezwzględne</string>
     <string name="cache_filter_favorites_percentage">Procent</string>
     <string name="cache_filter_distance_coordinates">Współrzędne</string>
@@ -835,7 +859,6 @@
     <string name="contribution_projectleader">lider projektu open source</string>
     <string name="contribution_graphics">grafika</string>
     <string name="debug_user_error_report_title">Zgłoś problem</string>
-    <string name="debug_user_error_errortext">Wystąpił nieoczekiwany problem, prosimy o przesłanie zgłoszenia:</string>
     <string name="debug_user_error_explain_options">Pomóż nam naprawiać problemy z c:geo, zgłaszając je poprzez wiadomość e-mail z załączonymi informacjami systemowymi i plikiem dziennika c:geo.\nProsimy, aby w wiadomości zawsze znajdował się szczegółowy opis błędu!\n\nProsimy również o sprawdzenie naszej sekcji FAQ i/lub mediów społecznościowych pod kątem znanych problemów, zanim wyślesz wiadomość.\nInne możliwości kontaktu można znaleźć w sekcji „O c:geo”</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Bieżące pobierania</string>
@@ -849,7 +872,6 @@
     <string name="downloader_retry_download_details">Czy chcesz ponowić pobieranie następującego pliku?</string>
     <string name="downloader_delete_all_pending">Usuń wszystkie</string>
     <string name="downloader_delete_all_confirmation">Usunąć wszystkie oczekujące pobierania?</string>
-    <string name="downloader_delete_all_message">Spowoduje to anulowanie wszystkich oczekujących pobrań %d i usunięcie pobranych części. Tej akcji nie można cofnąć.</string>
     <string name="downloader_deleted_all">Usunięto wszystkie oczekujące pobierania</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">Pobieranie nie powiodło się (i nie zostanie ponowione)</string>
@@ -917,7 +939,6 @@
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">Nazwa</string>
     <string name="settings_tileUrl_uri">Uri</string>
-    <string name="settings_tileUrl_invalid">Wprowadź http(s) Uri zawierający {X}, {Y} i {Z}</string>
     <string name="settings_tileUrl_test">Testuj</string>
     <string name="settings_tileUrl_testing">Sprawdzanie\u2026</string>
     <string name="settings_tileUrl_testok">Otrzymano kafelek</string>
@@ -975,7 +996,6 @@
     <string name="err_vote_send_rating">Błąd podczas wysyłania oceny.</string>
     <string name="init_login_popup">Nazwa użytkownika</string>
     <string name="init_login_popup_working">Logowanie…</string>
-    <string name="init_login_popup_ok">Nazwa użytkownika OK</string>
     <string name="init_login_popup_failed">Logowanie nie powiodło się</string>
     <string name="init_login_popup_failed_reason">Logowanie nieudane: %s</string>
     <string name="init_login_popup_not_authorized">Brak autoryzacji</string>
@@ -1038,7 +1058,6 @@
     <string name="init_translator_external_description">Zewnętrzna aplikacja tłumacza</string>
     <string name="system_default">Domyślne systemowe</string>
     <string name="init_showwaypoints">Pokaż punkty nawigacji</string>
-    <string name="init_showwaypoint_description">Jeśli mniej niż podana liczba skrytek wyświetlana jest na mapie, ich punkty nawigacji są dodatkowo wyświetlane.</string>
     <string name="init_zoomincludingwaypoints">Powiększenie obejmuje punkty nawigacji</string>
     <string name="init_zoomincludingwaypoints_description">Podczas wyświetlania na mapie pojedynczej skrytki: czy powiększenie powinno uwzględniać wszystkie jej punkty nawigacji?</string>
     <string name="init_visitedWaypointsSemiTransparent">Odwiedzone punkty nawigacji półprzezroczyste</string>
@@ -1062,7 +1081,6 @@
     <string name="init_bigSmileysOnMap">Duże ikony</string>
     <string name="init_summary_bigSmileysOnMap">Jeśli włączone, symbole takie jak \'uśmiechnięta buźka znalezienia\' lub \'poprawione współrzędne\' będą wyświetlane na mapie w wersji powiększonej zamiast ikony typu skrytki.</string>
     <string name="init_dtMarkerOnCacheIcon">Ocena D/T na ikonach skrytek</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Pokaż znaczniki dla trudności (po lewej) i terenu (po prawej) w znacznikach skrytki w prawym górnym rogu (znacznik „zapisania” jest przeniesiony na środek).</string>
     <string name="init_showElevation">Pokaż wysokość</string>
     <string name="init_summary_showElevation">Pokaż informacje o wysokości dla bieżącej pozycji, pobrane z danych trasy lub GNSS (jeśli są dostępne)</string>
     <string name="init_elevation_notAvailable">"Brak dostępnych danych o wysokości"</string>
@@ -1666,7 +1684,6 @@
     <string name="cache_log_menu_popup_title">Dziennik – %s</string>
     <string name="cache_log_delete_reason_default">Wpis został usunięty za pomocą c:geo</string>
     <string name="ignore_confirm_title">Ostrożnie</string>
-    <string name="ignore_confirm_message">Ignorowanie skrytki oznacza, że nie pojawi się ona ponownie podczas ładowania danych z geocaching.com. Aby ponownie wyświetlić tę skrytkę, musisz najpierw cofnąć jej ignorowanie na stronie internetowej. Zostaną również usunięte wszystkie Twoje lokalne dane związane z tą skrytką.</string>
     <string name="ignore_confirm_toast">Skrytka %s będzie od teraz ignorowana.</string>
     <string name="cache_status">Status</string>
     <string name="cache_status_offline_log">Zapamiętany wpis</string>
@@ -1770,7 +1787,6 @@
     <string name="internal_cache_default_description">To jest skrytka zdefiniowana przez użytkownika</string>
     <string name="internal_cache_default_owner">Ty</string>
     <string name="internal_goto_targets_title">Cele „Idź do”</string>
-    <string name="internal_goto_targets_description">Ta skrytka przechowuje Twoje ostatnie cele „Idź do”. Jest ona automatycznie tworzona po użyciu funkcji „Idź do” w głównym menu. Wprowadzone współrzędne będą przechowywane w punktach nawigacji tej skrytki. Jeśli nie potrzebujesz już tych współrzędnych, możesz bezpiecznie usunąć tę skrytkę lub dowolny punkt nawigacji. Możesz również przenieść skrytkę do dowolnej wybranej przez siebie listy.</string>
     <string name="goto_targets_deprecation_title">Informacja o wycofaniu</string>
     <string name="goto_targets_deprecation_notice">Funkcja „Idź do” jest przestarzała i zostanie usunięta w przyszłej wersji. Użyj skrytek zdefiniowanych przez użytkownika dla nowych celów.</string>
     <string name="init_longtap_map">Długie dotknięcie na mapie</string>
@@ -1780,6 +1796,8 @@
     <string name="init_ActionbarAutohide">Ukryj pasek narzędzi po dotknięciu</string>
     <string name="init_summary_ActionbarAutohide">Dotknij wolne miejsce na mapie, aby ukryć/pokazać pasek narzędzi</string>
     <string name="init_autozoom_consider_lastcenter">Przywróć pozycję mapy na mapowaniu listy</string>
+    <string name="init_mapOnLockScreen">Ekran blokady</string>
+    <string name="init_summary_mapOnLockScreen">Pokaż mapę na ekranie blokady urządzenia. Aby odblokować urządzenie podczas wyświetlania mapy, użyj przycisku/gestu wstecz.</string>
     <string name="init_summary_autozoom_consider_lastcenter_on">Gdy lista skrytek jest mapowana i mapa została poprzednio pozostawiona na liście, granice mapy zostaną przywrócone, w przeciwnym razie należy zmienić powiększenie, aby zmieścić wszystkie skrytki.</string>
     <string name="init_summary_autozoom_consider_lastcenter_off">Gdy lista skrytek jest mapowana ustaw powiększenie i granice mapy, aby zmieścić wszystkie skrytki.</string>
     <string name="goto_targets_list">Skrytki zdefiniowane przez użytkownika</string>
@@ -1883,8 +1901,8 @@
     <string name="projection_type_bearing_hint_distance">Odległość</string>
     <string name="projection_type_offset">Przesunięcie</string>
     <string name="projection_type_offset_info">Przesunięcie szer. %1$s mm, dł. %2$s mm</string>
-    <string name="projection_type_offset_hint_latitude">Przesunięcie szerokości geograficznej w mikrominutach</string>
-    <string name="projection_type_offset_hint_longitude">Przesunięcie długości geograficznej w mikrominutach</string>
+    <string name="projection_type_offset_hint_latitude">Przesunięcie szerokości geograficznej w miliminutach</string>
+    <string name="projection_type_offset_hint_longitude">Przesunięcie długości geograficznej w miliminutach</string>
     <!-- Variables -->
     <string name="variables_titletext">Użyj tej strony, aby zanotować wartości i wykonać obliczenia niezbędne dla tej skrytki.</string>
     <string name="variables_titletext_short">Wartości i obliczenia</string>
@@ -1898,7 +1916,6 @@
     <string name="variables_deleteall_confirm_text">Czy na pewno chcesz usunąć wszystkie zmienne dla tej skrytki?</string>
     <string name="variables_info">Pomoc</string>
     <string name="variables_varname_dialog_title">Nazwa zmiennej</string>
-    <string name="variables_varname_dialog_message">Wprowadź nazwę zmiennej (może pozostać pusta)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Tryb z przewodnikiem</string>
     <string name="calccoord_guided_edit">Dotknij cyfry, aby edytować</string>
@@ -2005,7 +2022,6 @@
     <string name="map_routing_activate_title">Włącz wyznaczanie trasy</string>
     <string name="map_routing_activate">Niektóre tryby wyznaczania trasy są obecnie niedostępne, ponieważ silnik wyznaczania trasy nie jest aktywny.\n\nCzy chcesz aktywować wewnętrzny silnik wyznaczania trasy c:geo i pobierać dane nawigowania?</string>
     <string name="map_autorotation">Automatyczne obracanie mapy</string>
-    <string name="map_autorotation_disable">Wyłączyć automatyczne obracanie mapy?\n\nMożesz włączyć ją ponownie za pomocą menu Obrót mapy</string>
     <string name="quick_settings">Szybkie ustawienia</string>
     <string name="quick_settings_info">Niektóre ustawienia mapy (ustawienia mapy, ukrywanie, nawigacja) zostały przeniesione do nowego okienka „Szybkie ustawienia”.\nMożesz otworzyć to okienko używając ikony w dolnym środku mapy.</string>
     <string name="zoom_in">Powiększ</string>
@@ -2157,6 +2173,8 @@
     <string name="export_confirm_message">Ścieżka: %1$s\nNazwa pliku: %2$s</string>
     <string name="export_persnotes">Prześlij osobiste notatki</string>
     <string name="export_persnotes_uploading">Wysyłam notatkę osobistą %1$d</string>
+    <string name="export_persnotes_background_canceled" tools:ignore="PluralsCandidate">Przesyłanie anulowane: %1$d/%2$d przesłanych notatek</string>
+    <string name="export_persnotes_background_failed" tools:ignore="PluralsCandidate">Przesyłanie nie powiodło się: %1$d/%2$d przesłanych notatek</string>
     <plurals name="export_persnotes_upload_success">
         <item quantity="one">Wysłano pomyślnie notatkę</item>
         <item quantity="few">Wysłano pomyślnie %1$d notatki</item>
@@ -2168,6 +2186,14 @@
     <string name="export_modifiedcoords_success">Przesyłanie zakończone</string>
     <string name="export_modifiedcoords_result" tools:ignore="PluralsCandidate">Przesyłanie zakończone: %1$d nieudane / %2$d ok</string>
     <string name="export_modifiedcoords_error">Przesyłanie nie powiodło się</string>
+    <string name="export_modifiedcoords_background_canceled" tools:ignore="PluralsCandidate">Przesyłanie anulowane: %1$d/%2$d wykonano</string>
+    <string name="export_modifiedcoords_background_failed" tools:ignore="PluralsCandidate">Przesyłanie nie powiodło się: %1$d/%2$d wykonano</string>
+    <plurals name="export_modifiedcoords_background_result">
+        <item quantity="one">%d przesłane współrzędne</item>
+        <item quantity="few">%d przesłane współrzędne</item>
+        <item quantity="many">%d przesłanych współrzędnych</item>
+        <item quantity="other">%d przesłanych współrzędnych</item>
+    </plurals>
     <string name="filename_without_extension">Nazwa pliku (bez rozszerzenia)</string>
     <!-- GC attributes -->
     <string name="attribute_dogs_yes">Psy dozwolone</string>
@@ -2393,6 +2419,9 @@
     <string name="attribute_historic_no">Brak opuszczonej budowli / Brak ruin</string>
     <string name="attribute_blind_people_yes">Odpowiedni dla osób niewidomych</string>
     <string name="attribute_blind_people_no">Nieodpowiedni dla osób niewidomych</string>
+    <string name="attribute_architecture_detail">Szczegóły architektoniczne</string>
+    <string name="attribute_natural_monument">Pomnik przyrody</string>
+    <string name="attribute_street_art">Sztuka uliczna</string>
     <string name="attribute_unknown">Nieznany atrybut</string>
     <!-- cache attribute categories -->
     <string name="cat_status">Status skrytki</string>
@@ -2545,6 +2574,7 @@
     <string name="live_map_status_http429">Zwolnij, zbyt wiele żądań do %s</string>
     <string name="live_map_status_error">Błąd ładowania danych mapy: %s</string>
     <string name="live_map_status_partial">Częściowe wyniki (przybliż, aby zmniejszyć liczbę skrytek do wczytania): %s</string>
+    <string name="live_map_status_map_limit">Niektóre skrytki z listy zostały pominięte, ponieważ osiągnięto skonfigurowany limit skrytek na mapie.</string>
     <string name="live_map_status_normal">Wczytywanie danych bez problemów: %s</string>
     <string name="list_list_headline">Lista:</string>
     <string name="filters_list_headline">Filtry:</string>
@@ -2814,14 +2844,12 @@
     <string name="wizard_permissions_title">Ustaw uprawnienia aplikacji</string>
     <string name="wizard_permissions_intro">c:geo do prawidłowego działania wymaga pewnych uprawnień na urządzeniu.\nW dalszych krokach wyjaśnię więcej szczegółów.</string>
     <string name="wizard_permissions_folder_title">Ustaw folder: %s</string>
-    <string name="wizard_basefolder_request_explanation">c:geo potrzebuje lokalnego folderu do przechowywania danych takich jak pliki GPX, kopie zapasowe, notatki polowe i pliki dziennika. Domyślnie te pliki są przechowywane w podfolderach tak zwanego „folderu podstawowego”. Wybierz lub utwórz taki folder w następnym kroku.\n\nJeśli zaktualizowałeś c:geo z poprzedniej wersji, wybierz istniejący folder „cgeo” na głównym poziomie pamięci urządzenia.\nWskazówka: Być może musisz najpierw odkryć pamięć wewnętrzną urządzenia w kolejnym selektorze plików.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo potrzebuje lokalnego folderu do przechowywania plików z mapami offline.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo potrzebuje lokalnego folderu do przechowywania motywów dla map offline.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo potrzebuje lokalnego folderu do przechowywania plików GPX (np. do importowania / eksportowania skrytek lub śladów).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Aby skorzystać ze zintegrowanej funkcji automatycznego pobierania i aktualizacji kafelków z danymi nawigowania, należy ustawić folder danych dla kafelków.</string>
     <string name="wizard_select_or_create">Wybierz lub utwórz taki folder w następnym kroku.</string>
     <string name="wizard_platforms_title">Konfigurowanie usług</string>
-    <string name="wizard_platforms_intro">Aby znaleźć skrytki z c:geo, potrzebujesz konta w usłudze geocaching obsługiwanej przez c:geo. \nWybierz żądaną usługę poniżej, aby zalogować się na istniejące konto lub utworzyć nowe.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; inne</string>
     <string name="wizard_advanced_restore_label">Przywróć</string>

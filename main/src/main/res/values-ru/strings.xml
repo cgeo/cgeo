@@ -244,7 +244,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">OK</string>
     <string name="err_parse">Не удалось разобрать страницу входа</string>
-    <string name="err_captcha">Сервис требует капчу. Пожалуйста, откройте в браузере сайт geocaching.com и пройдите капчу, показанную при входе в систему. Затем попробуйте снова войти с помощью c:geo.</string>
     <string name="err_server_general">Не удалось подключиться к серверу геокэшинга. Возможно, веб-сайт недоступен или ваше подключение к Интернет не работает.</string>
     <string name="err_server_gc">Не удалось установить соединение с Geocaching.com. Возможно, веб-сайт недоступен или ваше подключение к Интернет не работает.</string>
     <string name="err_server_ec">Не удалось соединиться с Extremcaching.com , возможно сайт не работает, или у вас отключено интернет соединение.</string>
@@ -421,6 +420,7 @@
     <string name="stored_caches_button">Сохранено</string>
     <string name="any_button">Навигация</string>
     <string name="unknown_scan">Не найдено геокодов в процессе сканирования.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">Здесь тайников нет</string>
     <string name="caches_more_caches">Загрузить больше тайников</string>
@@ -437,7 +437,6 @@
     <string name="caches_store_offline_map">Сохранить тайники офлайн</string>
     <string name="caches_store_selected">Сохранить выбранное</string>
     <string name="caches_store_background_title">Загрузить тайники</string>
-    <string name="caches_store_background_already_stored">Некоторые тайники уже сохранены. Что с ними должно случиться?</string>
     <string name="caches_store_background_option_nothing">Ничего не делать</string>
     <string name="caches_store_background_option_add_to_list">Добавить в список</string>
     <string name="caches_store_background_option_refresh_and_add">Обновить и добавить в список</string>
@@ -503,7 +502,6 @@
     <string name="caches_upload_modifiedcoords_warning">Вы точно хотите загрузить измененные координаты для всех выбранных тайников и перезаписать существующие координаты на сервисе. Это действие не может быть отменено.</string>
     <string name="caches_upload_allcoords">Загрузить координаты для всех тайников</string>
     <string name="caches_upload_allcoords_dialogtitle">ПРЕДУПРЕЖДЕНИЕ - Загрузка всех координат</string>
-    <string name="caches_upload_allcoords_warning">Это перезапишет существующие координаты на сервере для всех (выбранных) тайников из вашего списка на текущие координаты в c:geo! Это может быть использовано только в особых случаях, например, когда вы импортировали файл GPX, который содержит исправленные координаты. Это действие не может быть отменено и вы должны использовать это только в том случае, если вы знаете, что вы делаете. В обычных случаях вы можете использовать функцию \"Загрузить измененные координаты\" в том же меню.</string>
     <string name="caches_share_geocodes">Поделиться списком геокодов</string>
     <string name="caches_refresh_selected">Обновить выбранные</string>
     <string name="caches_refresh_all">Обновить все</string>
@@ -530,7 +528,6 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Это действие приведет к удалению всех тайников (%d) с вашего устройства.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Убрать другие</string>
-    <string name="caches_warning_remove_caches_from_single_list">Тайники %1$d/%2$d доступны только в этом списке. Удаление этих тайников из списка приведет к их удалению с вашего устройства.</string>
     <string name="caches_show_attributes_all">Показать обзор атрибутов для всех тайников</string>
     <string name="caches_show_attributes_selected">Показать обзор атрибутов для выбранных тайников</string>
     <string name="caches_set_cache_icon">Установить иконку тайника</string>
@@ -539,7 +536,6 @@
     <string name="caches_reset_cache_icons_title">Сбросить иконку тайника</string>
     <string name="caches_make_list_unique">Удалить эти тайники из других списков</string>
     <string name="caches_set_listmarker">Установить маркер списка</string>
-    <string name="caches_recalculate_health_score">Пересчитать оценку состояния тайника</string>
     <string name="caches_askdeletion">Спросить про удаление, если пусто</string>
     <string name="select_icon">Выбрать иконку</string>
     <string name="onetime_missing_unicode_info">Ваша версия Android не поддерживает автоматическое определение иконок - некоторые символы могут отсутствовать</string>
@@ -658,7 +654,6 @@
     <string name="cache_filter_storage_select_title">Выберите фильтр</string>
     <string name="cache_filter_stringfilter_matchcase">С учётом регистра</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Искомый текст</string>
-    <string name="cache_filter_stringfilter_info">В шаблоне можно использовать подстановочные знаки * и ?. Знак * означает, что в этом месте может быть любое количество любых символов или не быть ничего. Знак ? означает, что здесь должен быть один любой символ. Например, шаблону «Красно??р*» соответствуют «Краснодар» и «Краснотуранск», но не подходит «Красноярск»</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Отсутствует</string>
     <string name="cache_filter_stringfilter_type_is_present">Имеется</string>
     <string name="cache_filter_stringfilter_type_contains">Содержит</string>
@@ -794,7 +789,6 @@
     <string name="dialog_parent">Исходный элемент</string>
     <string name="dialog_parent_select">Выбрать исходный элемент</string>
     <string name="dialog_parent_new">Создать новый исходный элемент</string>
-    <string name="dialog_name">Название</string>
     <!-- about -->
     <string name="about_version">Версия</string>
     <string name="about_changelog">Изменения</string>
@@ -835,7 +829,6 @@
     <string name="contribution_projectleader">лидер проекта</string>
     <string name="contribution_graphics">графика</string>
     <string name="debug_user_error_report_title">Сообщить о проблеме</string>
-    <string name="debug_user_error_errortext">Произошла непредвиденная проблема, о которой мы попросим вас сообщить нам:</string>
     <string name="debug_user_error_explain_options">Помогите нам исправить проблемы c:geo, сообщив об этом по электронной почте (не забудьте добавить системную информацию и логи c:geo).\nПожалуйста, также укажите подробное описание ошибки в вашем сообщении!\n\nПеред отправкой письма, пожалуйста, также проверьте раздел часто задаваемых вопросов (FAQ) и/или социальные сети на предмет описания уже обнаруженных проблем.\nДругие варианты контактов можно найти в разделе \"О c:geo\"</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Текущие загрузки</string>
@@ -849,7 +842,6 @@
     <string name="downloader_retry_download_details">Вы хотите повторить загрузку файла?</string>
     <string name="downloader_delete_all_pending">Удалить все</string>
     <string name="downloader_delete_all_confirmation">Удалить все незавершенные загрузки?</string>
-    <string name="downloader_delete_all_message">Это отменит все %d незавершенные загрузки и удалит загруженные части. Это действие невозможно отменить.</string>
     <string name="downloader_deleted_all">Удалить все незавершенные загрузки</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">Ошибка загрузки (попыток больше не будет)</string>
@@ -956,7 +948,6 @@
     <string name="err_vote_send_rating">При отправке оценки произошла ошибка.</string>
     <string name="init_login_popup">Вход</string>
     <string name="init_login_popup_working">Выполняется вход</string>
-    <string name="init_login_popup_ok">Вход ОК</string>
     <string name="init_login_popup_failed">Ошибка входа</string>
     <string name="init_login_popup_failed_reason">Ошибка входа: %s</string>
     <string name="init_login_popup_not_authorized">Не авторизован</string>
@@ -1019,7 +1010,6 @@
     <string name="init_translator_external_description">Приложение для внешнего переводчика</string>
     <string name="system_default">По умолчанию</string>
     <string name="init_showwaypoints">Показать точки</string>
-    <string name="init_showwaypoint_description">Если на карте меньше заданного числа тайников, то их этапы будут показаны автоматически.</string>
     <string name="init_zoomincludingwaypoints">Увеличение вместе с точками</string>
     <string name="init_zoomincludingwaypoints_description">При показе одиночного тайника масштаб будет таким, чтобы вместить все точки тайника</string>
     <string name="init_visitedWaypointsSemiTransparent">Посещенные путевые точки полупрозрачны</string>
@@ -1044,7 +1034,6 @@
     <string name="init_bigSmileysOnMap">Большие иконки</string>
     <string name="init_summary_bigSmileysOnMap">Если включено, на карте вместо иконки, обозначающей тип тайника, будут символы типа смайлика «Найден» или метки «Координаты исправлены».</string>
     <string name="init_dtMarkerOnCacheIcon">Рейтинг сложность/местность на значке тайника</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Показывать рейтинг Сложность (слева) и Местность (справа) в правом верхнем углу иконки тайника. Метка «Сохранено» смещена в середину.</string>
     <string name="init_showElevation">Показать высоту</string>
     <string name="init_summary_showElevation">Показывать информацию о высоте для текущего местоположения взятую из данных маршрутизации или со спутниковой системы навигации (если доступно)</string>
     <string name="init_elevation_notAvailable">"Данные о высотах отсутствуют"</string>
@@ -1746,7 +1735,6 @@
     <string name="internal_cache_default_description">Это пользовательский тайник</string>
     <string name="internal_cache_default_owner">Вы</string>
     <string name="internal_goto_targets_title">\"Перейти к\" целям</string>
-    <string name="internal_goto_targets_description">Этот тайник сохраняет ваши последние цели «Перейти к». Он автоматически создается после использования функции «Перейти к» в главном меню. Введенные координаты будут сохранены в путевых точках этого тайника. Если Вам больше не нужны эти координаты, Вы можете удалить этот тайник или любую из его путевых точек. Также Вы можете переместить тайник в любой другой список по Вашему выбору.</string>
     <string name="goto_targets_deprecation_title">Уведомление о неактуальности</string>
     <string name="goto_targets_deprecation_notice">Функция \"Перейти к\" устарела и будет удалена в будущей версии. Пожалуйста, используйте вместо неё пользовательские тайники для новых целей.</string>
     <string name="init_longtap_map">Долгое нажатие на карте</string>
@@ -1859,8 +1847,6 @@
     <string name="projection_type_bearing_hint_distance">Расстояние</string>
     <string name="projection_type_offset">Смещение</string>
     <string name="projection_type_offset_info">Смещение. широта %1$s микроминут (mm), долгота %2$s микроминут</string>
-    <string name="projection_type_offset_hint_latitude">Смещение широты в микроминутах</string>
-    <string name="projection_type_offset_hint_longitude">Смещение долготы в микроминутах</string>
     <!-- Variables -->
     <string name="variables_titletext">Здесь можно сохранить значения и выполнить вычисления, связанные с этим тайником</string>
     <string name="variables_titletext_short">Значения и расчеты</string>
@@ -1874,7 +1860,6 @@
     <string name="variables_deleteall_confirm_text">Вы действительно хотите удалить все переменные для этого тайника?</string>
     <string name="variables_info">Помощь</string>
     <string name="variables_varname_dialog_title">Имя переменной</string>
-    <string name="variables_varname_dialog_message">Введите имя переменной (может быть пустым)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Помощник</string>
     <string name="calccoord_guided_edit">Нажмите на цифру, чтобы изменить</string>
@@ -1981,7 +1966,6 @@
     <string name="map_routing_activate_title">Включить маршрутизацию</string>
     <string name="map_routing_activate">Некоторые режимы маршрутизации в настоящее время недоступны, так как не выбран механизм маршрутизации.\n\nВы хотите активировать внутренний механизм маршрутизации c:geo и загрузить данные маршрутизации?</string>
     <string name="map_autorotation">Автоповорот карты</string>
-    <string name="map_autorotation_disable">Отключить автоматическое вращение карты?\n\nВы можете включить его снова, используя меню Поворота карты</string>
     <string name="quick_settings">Быстрые настройки</string>
     <string name="quick_settings_info">Некоторые настройки карты (настройки карты, скрытие, навигация) были перемещены в новое окно \"Быстрые настройки\"\nВы можете открыть это окно, используя иконку по центру внизу карты.</string>
     <string name="zoom_in">Приблизить</string>
@@ -2789,14 +2773,12 @@
     <string name="wizard_permissions_title">Установить разрешения для приложения</string>
     <string name="wizard_permissions_intro">c:geo для корректной работы на вашем устройстве нужны определенные разрешения.\nДалее я дам дополнительные пояснения.</string>
     <string name="wizard_permissions_folder_title">Выбрать папку: %s</string>
-    <string name="wizard_basefolder_request_explanation">c:geo необходима локальная папка для сохранения таких данных как GPX файлы, резервные копии, заметки и логи. По умолчанию эти файлы сохраняются в подпапках так называемой \"основной\" папки. Сейчас вам нужно выбрать или создать такую папку.\n\nЕсли вы обновились с прошлой версии, выберите существующую папку \"cgeo\" в корне устройства.\nПодсказка: возможно, вам понадобится выбрать внутренний носитель на следующем диалоге.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo нужна папка для хранения автономных карт.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo нужна папка для хранения файлов темы офлайн-карт.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo нужна папка для хранения GPX-файлов (например, для импорта/экспорта тайников или треков).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Для того, чтобы использовать встроенную функцию автоматической загрузки и обновления фрагментов данных маршрутизации, необходимо установить папку для хранения этих данных.</string>
     <string name="wizard_select_or_create">Выберите или создайте такую папку на следующем шаге.</string>
     <string name="wizard_platforms_title">Настроить сервисы</string>
-    <string name="wizard_platforms_intro">Для поиска тайников с c:geo необходимо иметь аккаунт хотя бы на одном из сервисов геокэшинга, поддерживаемых c:geo.\nВыберите нужный сервис ниже, чтобы войти с существующей учётной записью или создать новую учётную запись.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching и др.</string>
     <string name="wizard_advanced_restore_label">Восстановить</string>
