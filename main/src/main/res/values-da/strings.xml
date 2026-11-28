@@ -395,7 +395,6 @@
     <string name="caches_upload_modifiedcoords_warning">Vil du uploade ændrede positioner for alle valgte geocacher og overskrive de eksisterende positioner på serveren? Denne handling kan ikke fortydes.</string>
     <string name="caches_upload_allcoords">Upload positioner for alle cacher</string>
     <string name="caches_upload_allcoords_dialogtitle">ADVARSEL - uploader alle positioner</string>
-    <string name="caches_upload_allcoords_warning">Dette vil overskrive de nuværende positioner for alle (valgte) cacher på serveren med positionerne fra cacherne på din liste i c:geo. Denne funktion bør kun bruges i særlige tilfælde, som f.eks. hvis du har importeret en GPX-fil med opdaterede positioner. Denne handling kan ikke fortrydes og du bør kun bruge den, hvis du forstår konsekvenserne. Under normale omstændigheder vil funktionen \"Upload ændrede positioner\" i sammen menu kunne bruges.</string>
     <string name="caches_share_geocodes">Del liste med geocodes</string>
     <string name="caches_refresh_selected">Genindlæs valgte</string>
     <string name="caches_refresh_all">Genindlæs alle</string>
@@ -499,7 +498,6 @@
     <string name="cache_filter_storage_clear_button">Ryd</string>
     <string name="cache_filter_stringfilter_matchcase">Respektér store/små bogstaver</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Søg Tekst</string>
-    <string name="cache_filter_stringfilter_info">Med indstillingen \'Mønster\' kan du bruge jokertegn * og ?. * repræsenterer nul eller flere tegn, ? repræsenterer et enkelt tegn. Eksempelvis vil mønsteret \'H?mburg*\' matche f.eks. \'Homburg\' eller \'Hamburg om natten\', men ikke \'A day in Hamburg\' eller \'Hahmburg\'</string>
     <string name="cache_filter_stringfilter_type_contains">Indeholder</string>
     <string name="cache_filter_stringfilter_type_does_not_contain">Indeholder ikke</string>
     <string name="cache_filter_stringfilter_type_starts_with">Begynder med</string>
@@ -563,7 +561,6 @@
     <string name="contribution_projectleader">open source projektleder</string>
     <string name="contribution_graphics">grafik</string>
     <string name="debug_user_error_report_title">Rapportér et problem</string>
-    <string name="debug_user_error_errortext">Der er opstået et uventet problem, som vi vil bede dig om at rapportere til os:</string>
     <string name="debug_user_error_explain_options">Hjælp os med at løse fejl i c:geo ved at indberette dem. Send en e-mail med system-informationer og logfilen fra c:geo.\nSkriv også en detaljeret fejlbeskrivelse i mailen.\n\nFør du indberetter en fejl beder vi dig om at checke vores FAQ og/eller vores profil på de sociale medier.\nAndre kontakt-måder findes under \'Om c:geo\'</string>
     <!-- download manager -->
     <string name="downloader_pending_downloads">Ventende downloads</string>
@@ -630,7 +627,6 @@
     <string name="err_vote_send_rating">Fejl under afsendelse af bedømmelse.</string>
     <string name="init_login_popup">Login</string>
     <string name="init_login_popup_working">Logger ind…</string>
-    <string name="init_login_popup_ok">Login OK</string>
     <string name="init_login_popup_failed">Login fejlede</string>
     <string name="init_login_popup_failed_reason">Login fejlede: %s</string>
     <string name="init_login_popup_not_authorized">Ikke godkendt</string>
@@ -672,7 +668,6 @@
     <string name="init_summary_address">Vis adresse på hovedskærm</string>
     <string name="init_select_language">Vælg sprog</string>
     <string name="init_use_default_language">Brug standardsprog</string>
-    <string name="init_showwaypoint_description">Hvis der vises færre end dette antal cacher på kortet, vil de tilhørende rutepunkter også blive vist.</string>
     <string name="init_zoomincludingwaypoints">Medtag alle rutepunkter i zoom</string>
     <string name="init_zoomincludingwaypoints_description">Når kortet viser én cache: Skal kortudsnittet justeres så alle rutepunkter er synlige?</string>
     <string name="init_brouterThreshold">Beregn rute</string>
@@ -682,7 +677,6 @@
     <string name="init_brouterProfileCar">\"Bil\" profil</string>
     <string name="brouter_recalculating">Genberegner ruten i baggrunden…</string>
     <string name="init_summary_brouterShowBothDistances">Hvis navigation er aktiv, vises afstand i lige linje sammen men beregnet rutelængde.</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Vis en markering for Sværhedsgrad (til venstre) og Terræn (til højre) på cachemarkører i øverste højre hjørne (\"gemt\" markør flyttes til midten).</string>
     <string name="elevation_selected">Højde (moh) på den valgte position</string>
     <string name="selected_position">Valgt position</string>
     <string name="init_global_wp_extraction_disable">Deaktivér waypoint-udtræk</string>
@@ -1066,7 +1060,6 @@
     <string name="internal_cache_default_description">Dette er en brugerdefineret cache</string>
     <string name="internal_cache_default_owner">Dig</string>
     <string name="internal_goto_targets_title">\'Gå til\' mål</string>
-    <string name="internal_goto_targets_description">Denne cache gemmer dine seneste \"Gå til\" mål. Den oprettes automatisk, når du har brugt funktionen \"Gå til\" i hovedmenuen. Den indtastede position vil blive gemt i rutepunkter for denne cache. Hvis du ikke længere har brug for disse positioner, kan du sikkert slette denne cache eller nogen af dens rutepunkter. Du kan også flytte cachen til enhver anden liste efter eget valg.</string>
     <string name="goto_targets_deprecation_title">Meddelelse om udfasning</string>
     <string name="goto_targets_deprecation_notice">Funktionen \'Gå til\' er forældet og vil blive fjernet i en fremtidig version. Brug venligst brugerdefinerede caches i stedet for nye mål.</string>
     <string name="init_longtap_map">Tryk-og-hold på kortet</string>
@@ -1702,7 +1695,6 @@
     <string name="wizard_permissions_title">Sæt APP tilladelser</string>
     <string name="wizard_permissions_intro">c:geo har brug for visse APP tilladelser på din enhed for at fungere korrekt.\nJeg vil forklare flere detaljer i de næste trin.</string>
     <string name="wizard_platforms_title">Konfigurér tjenester</string>
-    <string name="wizard_platforms_intro">For at finde geocaches med c:geo har du brug for en konto til en geocaching service understøttet af c:geo.\nVælg den ønskede tjeneste nedenfor, for enten at logge ind med din eksisterende konto eller oprette en ny konto.</string>
     <string name="wizard_platforms_gc">Geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; andre</string>
     <string name="wizard_advanced_restore_label">Genskab</string>
