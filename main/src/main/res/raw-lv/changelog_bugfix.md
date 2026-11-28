@@ -74,3 +74,11 @@
 - Fix: "Resource not found" crash (#18916)
 - Fix: Progress notification in route optimization (#18920)
 - Fix: Long tap on bottom navigation adds to activity stack (#17179)
+
+##
+- Fix: Memory leaks (#18934) (#18937) (#18940)
+- Fix: Crashes while downloading caches (#18931)
+- Fix: Coordinate box highlighted on opening (#16030)
+- Fix: Crash in Wherigo (#18984)
+- Fix: Crash in search (#18925)
+- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
