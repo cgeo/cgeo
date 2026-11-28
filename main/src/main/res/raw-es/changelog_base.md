@@ -5,6 +5,7 @@
 - Nuevo: Mostrar mapa opcionalmente en la pantalla de bloqueo (#18383)
 - Nuevo: Advertencia si no todos los cachés de una lista pueden mostrarse en el mapa (#18506)
 - Cambio: Cargar solo pistas habilitadas, GeoJSON, etc. en el mapa (#18236)
+- New: Route optimizer keeps stage order for linear lab adventures (#18908)
 
 ### Detalles del caché
 - Nuevo: Alterna la fecha almacenada en el dispositivo entre relativa y exacta (#18393)
@@ -14,7 +15,6 @@
 - Nuevo: Nuevos atributos para Opencaching (#18584)
 - Corregido: Marcador de registro sin conexión no actualizaba correctamente (#15398)
 - Nuevo: Opción para mostrar notas personales / waypoint de usuario en fuente de espacio fijo (#18895)
-- Corregido: El parseo de coordenadas fallaba cuando el redondeo llevaba a un valor de 60 minutos (#18928)
 
 ### Ejecutador de Wherigos
 -
