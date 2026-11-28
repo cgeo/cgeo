@@ -244,7 +244,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">Ok</string>
     <string name="err_parse">Misslyckades att analysera inloggningssidan</string>
-    <string name="err_captcha">Tjänsten kräver en Captcha. Vänligen öppna websidan geocaching.com med din webbläsare och lös den Captcha som visas medan du loggar in där. Försök sedan igen för att logga in med c:geo.</string>
     <string name="err_server_general">Det går inte att kontakta geocaching-servern. Webbplatsen kan vara nere eller så fungerar inte din internetanslutning.</string>
     <string name="err_server_gc">Det gick inte att kontakta Geocaching.com. Webbplatsen kan vara nere eller så fungerar inte din internetanslutning.</string>
     <string name="err_server_ec">Det gick inte att kontakta Extremcaching.com. Webbplatsen kan ha problem eller så fungerar inte din internet-anslutning.</string>
@@ -436,7 +435,6 @@
     <string name="caches_store_offline_map">Spara cacher offline</string>
     <string name="caches_store_selected">Spara valda</string>
     <string name="caches_store_background_title">Ladda ned cacher</string>
-    <string name="caches_store_background_already_stored">Vissa cacher är redan lagrade. Vad ska göras med dessa?</string>
     <string name="caches_store_background_option_nothing">Gör ingenting</string>
     <string name="caches_store_background_option_add_to_list">Lägg till i lista</string>
     <string name="caches_store_background_option_refresh_and_add">Uppdatera och lägg till i listan</string>
@@ -500,7 +498,6 @@
     <string name="caches_upload_modifiedcoords_warning">Vill du ladda upp modifierade koordinater för alla (markerade) cacher och skriva över befintliga koordinater på servern? Detta kan inte ångras.</string>
     <string name="caches_upload_allcoords">Ladda upp koordinater för alla cacher</string>
     <string name="caches_upload_allcoords_dialogtitle">VARNING - Laddar upp alla koordinater</string>
-    <string name="caches_upload_allcoords_warning">Detta kommer att skriva över befintliga koordinater på servern för alla (valda) cacher i din lista med nuvarande listkoordinater i c:geo! Detta ska endast användas i särskilda fall, t.ex. när du importerade en GPX-fil som innehåller korrigerade koordinater som listningskoordinater. Detta kan inte ångras och du bör bara använda det om du vet vad du gör. I normala fall kanske du hellre vill använda funktionen \"Ladda upp modifierade koordinater\" ifrån samma meny.</string>
     <string name="caches_share_geocodes">Dela lista med geocoder</string>
     <string name="caches_refresh_selected">Uppdatera valda</string>
     <string name="caches_refresh_all">Uppdatera alla</string>
@@ -525,7 +522,6 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Denna åtgärd kommer att ta bort alla cacher (%d) från din enhet.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Ta bort andra</string>
-    <string name="caches_warning_remove_caches_from_single_list">%1$d/%2$d cacher finns bara på denna lista. Borttagning av dessa cacher från listan kommer att ta bort dem från din enhet.</string>
     <string name="caches_show_attributes_all">Visa attributöversikt för alla cacher</string>
     <string name="caches_show_attributes_selected">Visa attributöversikt för valda cacher</string>
     <string name="caches_set_cache_icon">Ange cache-ikon</string>
@@ -644,7 +640,6 @@
     <string name="cache_filter_storage_select_title">Välj filter</string>
     <string name="cache_filter_stringfilter_matchcase">Matcha skiftläge</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Söktext</string>
-    <string name="cache_filter_stringfilter_info">Med alternativet \"Pattern\", använd jokertecken * och ?. * representerar noll, ett eller flera tecken, ? representerar ett enda tecken. Till exempel matchar mönstret \"H?mburg*\" t.ex. \"Homburg\" eller \"Hamburg på natten\" men inte \"En dag i Hamburg\" eller \"Hahmburg\"</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Är inte närvarande</string>
     <string name="cache_filter_stringfilter_type_is_present">Förekommer</string>
     <string name="cache_filter_stringfilter_type_contains">Innehåller</string>
@@ -822,7 +817,6 @@
     <string name="contribution_projectleader">open source projektledare</string>
     <string name="contribution_graphics">grafik</string>
     <string name="debug_user_error_report_title">Rapportera ett problem</string>
-    <string name="debug_user_error_errortext">Ett oväntat problem har uppstått som vi ber er att rapportera till oss:</string>
     <string name="debug_user_error_explain_options">Hjälp oss att fixa c:geo-problem genom att rapportera dem via e-post med systeminformation och c:geo-loggfil inkluderad.\nVänligen inkludera alltid en detaljerad felbeskrivning med din e-post!\n\nInnan du skickar ett mail vänligen kontrollera också vår FAQ och/eller sociala medier närvaro för kända problem.\nAndra kontaktalternativ hittar du på \'Om c:geo\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Aktuella nedladdningar</string>
@@ -836,7 +830,6 @@
     <string name="downloader_retry_download_details">Vill du försöka ladda ner följande fil igen?</string>
     <string name="downloader_delete_all_pending">Radera alla</string>
     <string name="downloader_delete_all_confirmation">Ta bort alla väntande nedladdningar?</string>
-    <string name="downloader_delete_all_message">Detta kommer att avbryta alla %d väntande nedladdningar och ta bort de nedladdade delarna. Denna åtgärd kan inte ångras.</string>
     <string name="downloader_deleted_all">Tog bort alla väntande nedladdningar</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">Nedladdningen misslyckades (och kommer inte att återupptas)</string>
@@ -904,7 +897,6 @@
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">Namn</string>
     <string name="settings_tileUrl_uri">Uri</string>
-    <string name="settings_tileUrl_invalid">Ange en http(s) Uri som innehåller {X}, {Y} och {Z}</string>
     <string name="settings_tileUrl_test">Testa</string>
     <string name="settings_tileUrl_testing">Kontrollerar\u2026</string>
     <string name="settings_tileUrl_testok">En bricka togs emot</string>
@@ -962,7 +954,6 @@
     <string name="err_vote_send_rating">Fel uppstod när betyget skickades.</string>
     <string name="init_login_popup">Inloggning</string>
     <string name="init_login_popup_working">Loggar in…</string>
-    <string name="init_login_popup_ok">Inloggning OK</string>
     <string name="init_login_popup_failed">Inloggning misslyckades</string>
     <string name="init_login_popup_failed_reason">Inloggning misslyckades: %s</string>
     <string name="init_login_popup_not_authorized">Ej godkänd</string>
@@ -1025,7 +1016,6 @@
     <string name="init_translator_external_description">Extern översättarapp att använda</string>
     <string name="system_default">Systemstandard</string>
     <string name="init_showwaypoints">Visa vägpunkter</string>
-    <string name="init_showwaypoint_description">Gräns för antal cacher där extra punkter (parkering eller tillagd lösning) börjar visas i kartan.</string>
     <string name="init_zoomincludingwaypoints">Zooma inkluderar vägpunkter</string>
     <string name="init_zoomincludingwaypoints_description">Om kartläggning av en enda cache: Bör zoom justeras för att inkludera alla dess vägpunkter?</string>
     <string name="init_visitedWaypointsSemiTransparent">Besökta vägpunkter semi-transparent</string>
@@ -1049,7 +1039,6 @@
     <string name="init_bigSmileysOnMap">Stora ikoner</string>
     <string name="init_summary_bigSmileysOnMap">Om aktiverad, kommer symboler som \'funna smiley\' eller \'korrigerade koordinater\' markören visas förstorade på kartan istället för ikonen för cachetypen.</string>
     <string name="init_dtMarkerOnCacheIcon">D/T-gradering på cache-ikoner</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Visa en markör för svårighet- (vänster) och terränggradering (höger) på cache-markörer i övre högra hörnet (markören för \"sparade\" flyttas till mitten).</string>
     <string name="init_showElevation">Visa höjd</string>
     <string name="init_summary_showElevation">Visa höjdinformation för aktuell position, hämtad från routing-data eller GNSS (om tillgängligt)</string>
     <string name="init_elevation_notAvailable">"Inga höjddata tillgänglig"</string>
@@ -1635,7 +1624,6 @@
     <string name="cache_log_menu_popup_title">Logg av %s</string>
     <string name="cache_log_delete_reason_default">Loggen har tagits bort med c:geo</string>
     <string name="ignore_confirm_title">Var försiktig</string>
-    <string name="ignore_confirm_message">Genom att ignorera en cache så kommer den aldrig mer visas när data laddas ned från geocaching.com. Det enda sätt att visa den igen är genom att ändra inställningar på cachens webbsida. Även alla dina lokala data relaterade till denna cache kommer att tas bort.</string>
     <string name="ignore_confirm_toast">Cache %s kommer att ignoreras från och med nu.</string>
     <string name="cache_status">Status</string>
     <string name="cache_status_offline_log">Sparad logg</string>
@@ -1739,7 +1727,6 @@
     <string name="internal_cache_default_description">Detta är en egen-definierad cache</string>
     <string name="internal_cache_default_owner">Du</string>
     <string name="internal_goto_targets_title">\'Gå till\' mål</string>
-    <string name="internal_goto_targets_description">Denna cache lagrar dina senaste \"Gå till\" mål. Den skapas automatiskt när du har använt funktionen \"Gå till\" i huvudmenyn. Koordinaterna som anges där kommer att lagras i vägpunkter för denna cache. Om du inte längre behöver dessa koordinater kan du ta bort cachen eller någon av dess vägpunkter på ett säkert sätt. Du kan också flytta cachen till någon annan lista som du väljer.</string>
     <string name="goto_targets_deprecation_title">Föråldrad-notis</string>
     <string name="goto_targets_deprecation_notice">Funktionen \"Gå till\" är föråldrad och kommer att tas bort i en framtida version. Använd användardefinierade cacher istället för nya mål.</string>
     <string name="init_longtap_map">Långtryck på kartan</string>
@@ -1865,7 +1852,6 @@
     <string name="variables_deleteall_confirm_text">Vill du verkligen ta bort alla variabler för denna cache?</string>
     <string name="variables_info">Hjälp</string>
     <string name="variables_varname_dialog_title">Variabelnamn</string>
-    <string name="variables_varname_dialog_message">Ange variabelnamn (kan lämnas tomt)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Guide-läge</string>
     <string name="calccoord_guided_edit">Tryck på en siffra för att redigera</string>
@@ -1972,7 +1958,6 @@
     <string name="map_routing_activate_title">Aktivera navigering</string>
     <string name="map_routing_activate">Vissa navigeringslägen är för närvarande inte tillgängliga, detta eftersom ingen navigeringsapp är aktiv.\n\nVill du aktivera c:geo\'s interna navigering och nerladdning av navigeringsdata?</string>
     <string name="map_autorotation">Autorotera kartan</string>
-    <string name="map_autorotation_disable">Inaktivera automatisk kartrotation?\n\nDu kan aktivera den igen med hjälp av kartrotationsmenyn</string>
     <string name="quick_settings">Snabbinställningar</string>
     <string name="quick_settings_info">Vissa kartinställningar (mappinställningar, gömma, routing) har flyttats till popup-fönstret \"Snabbinställningar\".\nDu kan öppna denna popup med hjälp av ikonen i mitten längst ner på kartan.</string>
     <string name="zoom_in">Zooma in</string>
@@ -2752,14 +2737,12 @@
     <string name="wizard_permissions_title">Appens behörigheter</string>
     <string name="wizard_permissions_intro">c:geo behöver vissa behörigheter på din enhet för att fungera korrekt.\nJag kommer att förklara mer detaljer i nästa steg.</string>
     <string name="wizard_permissions_folder_title">Ange mapp: %s</string>
-    <string name="wizard_basefolder_request_explanation">c:geo behöver en lokal mapp för att lagra data som GPX-filer, säkerhetskopior, fältanteckningar och loggfiler. Som standard lagras dessa filer i mappar under en så kallad \"basmapp\". Välj eller skapa en sådan mapp i nästa steg.\n\nOm du uppgraderade c:geo från en tidigare version, välj den befintliga mappen \"cgeo\" på rotnivån på din enhets lagring.\nTips: Du kan behöva visa enhetens interna lagring först i filväljaren som visas härnäst.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo behöver en lokal mapp för att lagra offline-kartfiler.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo behöver en lokal mapp för att lagra temafiler för offline-kartor.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo behöver en lokal mapp för att lagra GPX-filer (t.ex. för att importera / exportera cacher eller spår).</string>
     <string name="wizard_broutertilesfolder_request_explanation">För att använda den integrerade funktionen för automatisk nedladdning och uppdatering av ruttdata måste du ställa in en mapp för ruttdata.</string>
     <string name="wizard_select_or_create">Välj eller skapa en sådan mapp i nästa steg.</string>
     <string name="wizard_platforms_title">Konfigurera tjänster</string>
-    <string name="wizard_platforms_intro">För att hitta geocacher med c:geo behöver du ett konto för en geocachingtjänst som stöds av c:geo.\nVälj önskad tjänst nedan för att antingen logga in med ditt befintliga konto eller skapa ett nytt konto.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; andra</string>
     <string name="wizard_advanced_restore_label">Återställ</string>
