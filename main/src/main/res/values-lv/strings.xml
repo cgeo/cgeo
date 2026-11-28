@@ -289,8 +289,6 @@
     <string name="caches_upload_modifiedcoords_warning">Vai Jūs vēlaties ielādēt izmainītās koordinātes visiem (izvēlētajiem) slēpņiem un pārrakstīt esošās koordinātes serverī? To nevarēs atsaukt.</string>
     <string name="caches_upload_allcoords">Augšupielādē koordinātas visiem slēpņiem</string>
     <string name="caches_upload_allcoords_dialogtitle">UZMANĪBU - Augšupielādē visas koordinātas</string>
-    <string name="caches_upload_allcoords_warning">Šī darbība pārrakstīs uz servera esošās koordinātas visiem tavā sarakstā (atlasītajiem) slēpņiem ar pašreiz saglabātajām slēpņa koordinātām no c:geo!
-Šī darbība ir veicama tikai īpašos gadījumos, piemēram, importējot GPX failu, kurš ietver labotas koordinātas. Šī darbība nevar tikt atsaukta, un var tikt izpildīta tikai tad, ja Jūs zināt, ko Jūs darāt. Parastos gadījumos, Jūs varat lietot darbību \"Augšupielādēt labotas koordinātas\" tajā pasā izvēlnē.</string>
     <string name="caches_refresh_selected">Atjaunot atlasīto</string>
     <string name="caches_refresh_all">Atjaunot visu</string>
     <string name="caches_move_selected">Pārvietot atlasīto</string>
@@ -359,7 +357,6 @@
     <string name="contribution_projectleader">\"atvērtā pirmkoda\" (open source) projekta līderis</string>
     <string name="contribution_graphics">grafika</string>
     <string name="debug_user_error_report_title">Ziņot par problēmu</string>
-    <string name="debug_user_error_errortext">Notikusi neparedzēta kļūda, par kuru mēs vēlamies, lai Tu ziņotu:</string>
     <!-- download manager -->
     <!-- Android system download manager status messages -->
     <!-- settings -->
@@ -413,7 +410,6 @@
     <string name="err_vote_send_rating">Ir notikusi kļūme sūtot vērtējumu.</string>
     <string name="init_login_popup">Pieteikšanās</string>
     <string name="init_login_popup_working">Piesakās sistēmā…</string>
-    <string name="init_login_popup_ok">Pieteikšanās izpildīta veiksmīgi</string>
     <string name="init_login_popup_failed">Pieteikšanās neizdevās</string>
     <string name="init_login_popup_failed_reason">Ieiešana neizdevās: %s</string>
     <string name="init_login_popup_not_authorized">Nav autorizēts</string>
@@ -445,7 +441,6 @@
     <string name="init_summary_address">Rādīt adresi, nevis koordinātes galvenajā ekrānā</string>
     <string name="init_select_language">Izvēlieties valodu</string>
     <string name="init_use_default_language">Lietot noklusējuma valodu</string>
-    <string name="init_showwaypoint_description">Ja skaits ir mazāks nekā norādītais attēlojamo slēpņu skaits, tad papildus kartē tiek parādīti arī to Starpposmi.</string>
     <string name="init_zoomincludingwaypoints">Tālummaiņa iekļauj ceļa punktus</string>
     <string name="init_zoomincludingwaypoints_description">Ja kartējat vienu slēpni: vai pietuvinājumu pielāgot tā, lai iekļautu visus starpposmus?</string>
     <string name="init_brouterThreshold">Maršrutēšana</string>
