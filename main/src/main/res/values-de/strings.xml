@@ -244,6 +244,7 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">OK</string>
     <string name="err_parse">Verarbeiten der Anmeldeseite fehlgeschlagen</string>
+    <string name="err_captcha">Der Dienst benötigt ein Captcha. Bitte öffne die geocaching.com-Webseite mit deinem Browser und löse das Captcha, welches dort beim Anmelden angezeigt wird. Dann versuche erneut die Anmeldung in c:geo.</string>
     <string name="err_server_general">Verbindung zum Geocaching-Server konnte nicht hergestellt werden. Server nicht verfügbar oder Internetverbindung unterbrochen.</string>
     <string name="err_server_gc">Verbindung zu geocaching.com konnte nicht hergestellt werden. Dienst nicht verfügbar oder Internetverbindung unterbrochen.</string>
     <string name="err_server_ec">Verbindung zu Extremcaching.com konnte nicht hergestellt werden. Dienst nicht verfügbar oder Internetverbindung unterbrochen.</string>
@@ -527,6 +528,8 @@
     <string name="caches_set_cache_icon">Cache-Symbol wählen</string>
     <string name="caches_set_cache_icon_all">Cache-Symbol für alle Caches festlegen</string>
     <string name="caches_set_cache_icon_selected">Cache-Symbol für ausgewählte Caches festlegen</string>
+    <string name="caches_set_final_wp_as_corrected_coords_all">Finale als Koordinaten festlegen</string>
+    <string name="caches_set_final_wp_as_corrected_coords_selected">Finale als Koordinaten festlegen (ausgewählt)</string>
     <string name="caches_reset_cache_icons_title">Cache-Symbol zurücksetzen</string>
     <string name="caches_make_list_unique">Caches nur auf diese Liste</string>
     <string name="caches_set_listmarker">Listenmarkierung setzen</string>
@@ -640,6 +643,7 @@
     <string name="cache_filter_storage_select_title">Filter auswählen</string>
     <string name="cache_filter_stringfilter_matchcase">Groß-/Kleinschreibung beachten</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Suchtext</string>
+    <string name="cache_filter_stringfilter_info">Bei Option \'Muster\' können die Platzhalter * und ? verwendet werden. * steht für 0, 1 oder mehrere Zeichen, ? steht für ein einzelnes Zeichen. Das Muster \"H?mburg*\" würde zum Beispiel \"Homburg\" oder \"Hamburg bei Nacht\" entsprechen, aber nicht \"Ein Tag in Hamburg\" oder \"Hahmburg\"</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Nicht vorhanden</string>
     <string name="cache_filter_stringfilter_type_is_present">Vorhanden</string>
     <string name="cache_filter_stringfilter_type_contains">Enthält</string>
@@ -656,6 +660,7 @@
     <string name="cache_filter_checkboxlist_add_items">Weitere Elemente hinzufügen</string>
     <string name="cache_filter_checkboxlist_add_all_items">Alle Elemente hinzufügen</string>
     <string name="cache_filter_checkboxlist_add_items_dialog_title">Elemente hinzufügen</string>
+    <string name="cache_filter_cache_icon">Benutzerdefiniertes Cache-Icon</string>
     <string name="cache_filter_favorites_absolute">Absolut</string>
     <string name="cache_filter_favorites_percentage">Prozentual</string>
     <string name="cache_filter_distance_coordinates">Koordinaten</string>
@@ -816,6 +821,7 @@
     <string name="contribution_projectleader">Open Source Projektleiter</string>
     <string name="contribution_graphics">Grafiken</string>
     <string name="debug_user_error_report_title">Problem melden</string>
+    <string name="debug_user_error_errortext">Ein unerwartetes Problem ist aufgetreten, bitte melde es uns:</string>
     <string name="debug_user_error_explain_options">Hilf uns dabei Probleme in c:geo zu beheben, indem du diese per E-Mail zusammen deinen Systeminformationen und einer c:geo Logdatei meldest.\nBitte füge der E-Mail auch immer eine detaillierte Fehlerbeschreibung hinzu!\n\nBevor du eine Mail schickst, prüfe bitte auch unsere FAQ und/oder die sozialen Netzwerke nach bereits bekannten Problemen.\nAndere Kontaktmöglichkeiten findest du in \'Über c:geo\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Aktuelle Downloads</string>
@@ -829,6 +835,10 @@
     <string name="downloader_retry_download_details">Download der folgenden Datei erneut versuchen?</string>
     <string name="downloader_delete_all_pending">Alle löschen</string>
     <string name="downloader_delete_all_confirmation">Alle ausstehenden Downloads löschen?</string>
+    <plurals name="downloader_delete_all_message">
+        <item quantity="one">Dies wird alle %d ausstehenden Downloads abbrechen und die heruntergeladenen Teile entfernen. Diese Aktion kann nicht rückgängig gemacht werden.</item>
+        <item quantity="other">Dies wird alle %d ausstehenden Downloads abbrechen und die heruntergeladenen Teile entfernen. Diese Aktion kann nicht rückgängig gemacht werden.</item>
+    </plurals>
     <string name="downloader_deleted_all">Alle ausstehenden Downloads gelöscht</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">Download fehlgeschlagen (wird nicht wiederholt)</string>
@@ -896,6 +906,7 @@
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">Name</string>
     <string name="settings_tileUrl_uri">URI</string>
+    <string name="settings_tileUrl_invalid">Bitte gib eine http(s) URI mit {X}, {Y} und {Z} ein</string>
     <string name="settings_tileUrl_test">Test</string>
     <string name="settings_tileUrl_testing">Überprüfe\u2026</string>
     <string name="settings_tileUrl_testok">Eine Kachel wurde empfangen</string>
@@ -953,6 +964,7 @@
     <string name="err_vote_send_rating">Fehler beim Versenden der Bewertung.</string>
     <string name="init_login_popup">Anmeldung</string>
     <string name="init_login_popup_working">Anmeldung…</string>
+    <string name="init_login_popup_ok">Anmeldung Ok</string>
     <string name="init_login_popup_failed">Anmeldung fehlgeschlagen</string>
     <string name="init_login_popup_failed_reason">Anmeldung fehlgeschlagen: %s</string>
     <string name="init_login_popup_not_authorized">Nicht autorisiert</string>
@@ -973,6 +985,7 @@
     <string name="init_template_text">Vorlagentext</string>
     <string name="init_log_template">Log-Vorlage</string>
     <string name="init_log_template_addnew">Neue Vorlage hinzufügen</string>
+    <string name="init_log_templates_none">Keine Logvorlagen definiert</string>
     <string name="init_log_template_remove_confirm">Willst Du die Vorlage wirklich entfernen?</string>
     <string name="init_log_templates">Log-Vorlagen</string>
     <string name="init_log_template_prefix">Vorlage:\u0020</string>
@@ -1015,6 +1028,7 @@
     <string name="init_translator_external_description">Zu verwendende externe Übersetzer-App</string>
     <string name="system_default">Systemstandard</string>
     <string name="init_showwaypoints">Wegpunkte anzeigen</string>
+    <string name="init_showwaypoint_description">Wenn weniger als die angegebene Anzahl an Caches auf der Karte sichtbar sind, werden zusätzlich deren Wegpunkte angezeigt.</string>
     <string name="init_zoomincludingwaypoints">Zoom beinhaltet Wegpunkte</string>
     <string name="init_zoomincludingwaypoints_description">Wenn eine Karte für einen einzelnen Cache geöffnet wird: Soll der Zoom so eingestellt werden, dass alle Wegpunkte dargestellt werden?</string>
     <string name="init_visitedWaypointsSemiTransparent">Besuchte Wegpunkte halbtransparent</string>
@@ -1038,6 +1052,7 @@
     <string name="init_bigSmileysOnMap">Große Symbole</string>
     <string name="init_summary_bigSmileysOnMap">Wenn aktiviert, werden Symbole wie \'Gefunden\' oder \'Korrigierte Koordination\' auf der Karte vergrößert anstelle des Cache-Typ-Symbols angezeigt.</string>
     <string name="init_dtMarkerOnCacheIcon">D/T-Bewertung in Cache-Symbolen</string>
+    <string name="init_summary_dtMarkerOnCacheIcon">Zeige eine Markierung für die Schwierigkeitswertung (links) und die Geländewertung (rechts) von Caches in der oberen rechten Ecke (\"Gespeichert\"-Markierung wird in die Mitte verschoben).</string>
     <string name="init_showElevation">Höhe anzeigen</string>
     <string name="init_summary_showElevation">Höhe für aktuelle Position anzeigen (falls verfügbar, aus Routing-Daten oder GNSS-Daten)</string>
     <string name="init_elevation_notAvailable">"Keine Höhendaten verfügbar"</string>
@@ -1838,6 +1853,8 @@
     <string name="projection_type_bearing_hint_distance">Entfernung</string>
     <string name="projection_type_offset">Verschiebung</string>
     <string name="projection_type_offset_info">Verschiebung Breite %1$s mm, Länge %2$s mm</string>
+    <string name="projection_type_offset_hint_latitude">Breitengrad-Offset in Milli-Minuten</string>
+    <string name="projection_type_offset_hint_longitude">Längengrad-Offset in Milli-Minuten</string>
     <!-- Variables -->
     <string name="variables_titletext">Nutze diese Seite, um Variablen zu notieren und Berechnungen durchzuführen, die für diesen Cache notwendig sind.</string>
     <string name="variables_titletext_short">Werte und Berechnungen</string>
@@ -1851,6 +1868,7 @@
     <string name="variables_deleteall_confirm_text">Möchtest du wirklich alle Variablen für diesen Cache löschen?</string>
     <string name="variables_info">Hilfe</string>
     <string name="variables_varname_dialog_title">Variablenname</string>
+    <string name="variables_varname_dialog_message">Variablenname eingeben (oder leer lassen)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Geführter Modus</string>
     <string name="calccoord_guided_edit">Zum Bearbeiten auf eine Ziffer tippen</string>
@@ -1957,6 +1975,7 @@
     <string name="map_routing_activate_title">Routing aktivieren</string>
     <string name="map_routing_activate">Einige Routing-Modi sind derzeit nicht verfügbar, da keine Routing-Engine aktiv ist.\n\nMöchtest du die interne Routing-Engine von c:geo und das Herunterladen von Routing-Daten aktivieren?</string>
     <string name="map_autorotation">Automatische Kartendrehung</string>
+    <string name="map_autorotation_disable">Automatische Kartendrehung deaktivieren?\n\nDu kannst dies im Kartendrehungs-Menü erneut einschalten</string>
     <string name="quick_settings">Schnelleinstellungen</string>
     <string name="quick_settings_info">Einige Einstellungen (Karteneinstellungen, Verbergen, Routing) wurden verschoben in das \"Schnelleinstellungen\"-Popup.\nZum Öffnen verwende das Icon unten mittig in der Karte.</string>
     <string name="zoom_in">heranzoomen</string>
@@ -2108,6 +2127,7 @@
     <string name="export_confirm_message">Pfad: %1$s\nDateiname: %2$s</string>
     <string name="export_persnotes">Persönliche Notizen hochladen</string>
     <string name="export_persnotes_uploading">Persönliche Notiz %1$d wird gesendet</string>
+    <string name="export_persnotes_background_canceled" tools:ignore="PluralsCandidate">Upload abgebrochen: %1$d/%2$d Notizen hochgeladen</string>
     <plurals name="export_persnotes_upload_success">
         <item quantity="one">%1$d Notiz erfolgreich hochgeladen</item>
         <item quantity="other">%1$d Notizen erfolgreich hochgeladen</item>
@@ -2733,12 +2753,14 @@
     <string name="wizard_permissions_title">App-Berechtigungen</string>
     <string name="wizard_permissions_intro">c:geo benötigt bestimmte Berechtigungen auf deinem Gerät, um korrekt zu funktionieren.\nIch werde weitere Details in den nächsten Schritten erklären.</string>
     <string name="wizard_permissions_folder_title">Ordner festlegen: %s</string>
+    <string name="wizard_basefolder_request_explanation">c:geo benötigt einen lokalen Ordner, um Daten wie GPX-Dateien, Backups, Feldnotizen und Logdateien zu speichern. Standardmäßig werden diese Dateien in Ordnern unterhalb eines sog. \"Basisordners\" gespeichert. Wähle oder erstelle einen solchen Ordner im nächsten Schritt.\n\nWenn du c:geo von einer früheren Version aktualisiert hast, wähle den existierenden Ordner \"cgeo\" auf der Grundebene deines Gerätespeichers aus.\nHinweis: Möglicherweise musst du die Anzeige des internen Speichers deines Gerätes zuerst in der Dateiauswahl, die gleich angezeigt wird, aktivieren.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo benötigt einen lokalen Ordner, um Offline-Kartendateien zu speichern.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo benötigt einen lokalen Ordner, um Designs für Offline-Karten zu speichern.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo benötigt einen lokalen Ordner, um GPX-Dateien zu speichern (z.B. zum Importieren / Exportieren von Caches oder Tracks).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Um das automatische Herunterladen von Routingdaten zu ermöglichen, muss der Ordner für Routing-Dateien gesetzt werden.</string>
     <string name="wizard_select_or_create">Wähle oder erstelle einen solchen Ordner im nächsten Schritt.</string>
     <string name="wizard_platforms_title">Dienste konfigurieren</string>
+    <string name="wizard_platforms_intro">Um Geocaches mit c:geo zu finden, benötigst du ein Konto für einen Geocaching-Dienst, der von c:geo unterstützt wird.\nWähle unten den gewünschten Dienst aus, um dich entweder mit deinem bestehenden Konto anzumelden oder ein neues Konto zu erstellen.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; Andere</string>
     <string name="wizard_advanced_restore_label">Wiederherstellen</string>
@@ -2898,6 +2920,7 @@
     <string name="dbi_select_table">Tabelle auswählen</string>
     <string name="dbi_pageNumOfNum">%1$d / %2$d</string>
     <string name="dbi_read_only">%1$s in #%2$d ist schreibgeschützt</string>
+    <string name="dbi_edit_title">Bearbeite \"%1$s\" in #%2$d</string>
     <string name="dbi_delete_row_title">Zeile löschen</string>
     <string name="dbi_delete_row_question">Zeile #%1$d (%2$s) endgültig löschen?</string>
     <string name="dbi_delete_success">Zeile gelöscht: %1$s</string>
