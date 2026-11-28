@@ -76,4 +76,9 @@
 - Korrektur: Langes Tippen auf untere Navigation fügt Aktivität dem Stack hinzu (#17179)
 
 ##
-- Fix: Memory leaks (#18937)
+- Fix: Memory leaks (#18934) (#18937) (#18940)
+- Fix: Crashes while downloading caches (#18931)
+- Fix: Coordinate box highlighted on opening (#16030)
+- Fix: Crash in Wherigo (#18984)
+- Fix: Crash in search (#18925)
+- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
