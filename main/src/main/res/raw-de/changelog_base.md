@@ -5,7 +5,7 @@
 - Neu: Karte optional auf dem Sperrbildschirm anzeigen (#18383)
 - Neu: Warnung, wenn nicht alle Caches einer Liste auf der Karte angezeigt werden können (#18506)
 - Änderung: Nur aktivierte Tracks, GeoJSON usw. auf Karte laden (#18236)
-- New: Route optimizer keeps stage order for linear lab adventures (#18908)
+- Neu: Routenoptimierung bewahrt Reihenfolge von Stationen linearer Lab Adventures (#18908)
 
 ### Cache-Details
 - Neu: Datum "gespeichert vor" umschaltbar zwischen relativ und absolut (#18393)
@@ -29,4 +29,4 @@
 - Neu: Batchoperation für "Speichere Wegpunkte & Variablen in persönlicher Notiz" (#18783)
 - Neu: Unterstütze Trackable Code aus der Zwischenablage in der Trackable Suche (#17101)
 - Änderung: Begrenze Datumsauswahl für "Versteckt-Datum" auf "2000-nächstes Jahr" (#18790)
-- New: Make log templates sortable via drag & drop (#15880)
+- Neu: Log-Vorlagen sortierbar per drag & drop (#15880)
