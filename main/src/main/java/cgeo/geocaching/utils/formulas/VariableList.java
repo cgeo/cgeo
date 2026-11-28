@@ -59,9 +59,9 @@ public class VariableList {
     /** Returns true if the given 'newValue' for the given variable 'var' can/should be added without overriding existing info in list */
     public boolean isWorthAddingWithoutLoss(final String var, final String newValue, @Nullable final String oldValue) {
         final VariableMap.VariableState state = getState(var);
-        //if new value is blank, it is not worth adding
+        //if new value is blank, it is only worth adding as a new (empty) variable, so it can be filled in later
         if (StringUtils.isBlank(newValue)) {
-            return false;
+            return !contains(var);
         }
         //if there's a new value but not an old value, then it IS worth adding
         if (state == null || StringUtils.isBlank(state.getFormulaString())) {
