@@ -221,6 +221,7 @@
     <string name="stored_caches_button">تم التخزين</string>
     <string name="any_button">اذهب إلى</string>
     <string name="unknown_scan">لم تجد أي كود للمخبآت في نتائج المسح.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">لا يوجد مخبآت هنا</string>
     <string name="caches_more_caches">تحميل المزيد من المخبآت</string>
@@ -341,7 +342,6 @@
     <string name="init_summary_su">تحميل المخبآت من opencaching.su</string>
     <string name="init_login_popup">تسجيل الدخول</string>
     <string name="init_login_popup_working">جاري تسجيل الدخول&#8230;</string>
-    <string name="init_login_popup_ok">تم تسجيل الدخول</string>
     <string name="init_login_popup_failed">فشل تسجيل الدخول</string>
     <string name="init_login_popup_failed_reason">فشل تسجيل الدخول: %s</string>
     <string name="init_login_popup_not_authorized">غير مسموح به</string>
@@ -366,7 +366,6 @@
     <string name="init_summary_openlastdetailspage">افتح التفاصيل باستخدام آخر صفحة مستخدمة</string>
     <string name="init_address">عرض العنوان</string>
     <string name="init_summary_address">عرض العنوان بدلاً من الإحدثيات على الشاشة الرئسية</string>
-    <string name="init_showwaypoint_description">إذا تم عرض كمية أقل من المخبآت على الخريطة، يتم عرض إحدثيات الطريق الخاصة بهم إضافة إلى ذلك.</string>
     <string name="init_units">استخدم وحدات القياس الإمبراطورية</string>
     <string name="init_summary_units">استخدام وحدات القياس الإمبراطورية بدلاً من الوحدات المترية</string>
     <string name="init_log_offline">تسجيل الزيارات في وضع عدم الاتصال</string>
