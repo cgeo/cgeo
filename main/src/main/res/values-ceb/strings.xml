@@ -324,7 +324,6 @@
     <string name="init_summary_su">I-load ang mga cache gikan sa Geocaching.su</string>
     <string name="init_login_popup">Pasulod</string>
     <string name="init_login_popup_working">Pagpasulod…</string>
-    <string name="init_login_popup_ok">Okay ang pagpasulod</string>
     <string name="init_login_popup_failed">Napakyas ang pagpasulod</string>
     <string name="init_login_popup_failed_reason">Pakyas na pagsulod: %s</string>
     <string name="init_login_popup_not_authorized">Dili awtorisado</string>
@@ -347,7 +346,6 @@
     <string name="init_summary_openlastdetailspage">Ablihi ang mga detalye sa katapusang gigamit nga panid</string>
     <string name="init_address">Pagpakita sa Address</string>
     <string name="init_summary_address">Ipakita ang address imbis nga coordinate sa main nga screen</string>
-    <string name="init_showwaypoint_description">Kung mas ubos kay sa gihatag nga kantidad sa mga caches nga gipakita sa mapa, ang ilang mga waypoint gipakita usab.</string>
     <string name="init_units">Gamita ang Imperial nga mga Unit</string>
     <string name="init_summary_units">Gamita ang mga Imperial Units imbes Metric nga Units</string>
     <string name="init_summary_log_offline">Pag-enable sa Offline Logging (Dili mapakita ang online log screen sa dihang mag log, dili mag-upload sa mga log)</string>
