@@ -5,6 +5,7 @@
 - Nyhet: Visa karta på låsskärmen som tillval (#18383)
 - New: Warning if not all caches of a list can be displayed on the map (#18506)
 - Förändring: Ladda endast aktiverade spår, GeoJSON etc. på kartan (#18236)
+- New: Route optimizer keeps stage order for linear lab adventures (#18908)
 
 ### Cachedetaljer
 - Nytt: Växla lagrad-på-enhetens-datum mellan relativ och exakt (#18393)
@@ -14,7 +15,6 @@
 - Nytt: Nya attribut för Opencaching (#18584)
 - Fix: Offline log marker not updated correctly (#15398)
 - New: Option to show personal note / waypoint user notes in monospace font (#18895)
-- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
 
 ### Wherigo-spelare
 -
