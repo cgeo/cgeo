@@ -240,7 +240,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">Ok</string>
     <string name="err_parse">Login pagina verwerken mislukt</string>
-    <string name="err_captcha">Deze service vereist een Captcha. Open de geocaching.com website met je browser en los de captcha op die getoond wordt tijdens het inloggen. Probeer daarna opnieuw in te loggen met c:geo.</string>
     <string name="err_server_general">De geocaching server kan niet bereikt worden. De website kan offline zijn of je internetverbinding werkt niet.</string>
     <string name="err_server_gc">Verbinding met Geocaching.com mislukt. De website kan offline zijn of je internetverbinding werkt niet.</string>
     <string name="err_server_ec">Verbinding maken met Extremcaching.com is mislukt (geen verbinding of server niet bereikbaar).</string>
@@ -426,7 +425,6 @@
     <string name="caches_store_offline_map">Caches offline opslaan</string>
     <string name="caches_store_selected">Geselecteerden opslaan</string>
     <string name="caches_store_background_title">Caches downloaden</string>
-    <string name="caches_store_background_already_stored">Sommige caches zijn al opgeslagen. Wat moet er met deze gebeuren?</string>
     <string name="caches_store_background_option_nothing">Niets doen</string>
     <string name="caches_store_background_option_add_to_list">Toevoegen aan lijst</string>
     <string name="caches_store_background_option_refresh_and_add">Vernieuw en voeg toe aan de lijst</string>
@@ -489,7 +487,6 @@
     <string name="caches_upload_modifiedcoords_warning">Wil je aangepaste coördinaten uploaden voor alle (geselecteerde) caches en de bestaande coördinaten op de server overschrijven? Dit kan niet ongedaan worden gemaakt.</string>
     <string name="caches_upload_allcoords">Upload coördinaten voor alle caches</string>
     <string name="caches_upload_allcoords_dialogtitle">WAARSCHUWING: Alle coördinaten worden geüpload</string>
-    <string name="caches_upload_allcoords_warning">Dit zal de bestaande coördinaten op de server overschrijven voor alle (geselecteerde) caches van je lijst met de huidige coördinaten in c:geo! Dit dient alleen in speciale gevallen te worden gebruikt bijvoorbeeld wanneer je een GPX-bestand importeerde dat gecorrigeerde coördinaten bevat als lijstcoördinaten. Dit kan niet ongedaan worden gemaakt en je dient het alleen te gebruiken als je weet wat je aan het doen bent. In normale gevallen wil je liever de functie \"Upload aangepaste coördinaten\" gebruiken in hetzelfde menu.</string>
     <string name="caches_share_geocodes">Deel lijst met geocodes</string>
     <string name="caches_refresh_selected">Ververs geselecteerden</string>
     <string name="caches_refresh_all">Ververs alle</string>
@@ -618,7 +615,6 @@
     <string name="cache_filter_storage_select_title">Filter selecteren</string>
     <string name="cache_filter_stringfilter_matchcase">Hoofdlettergevoelig</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Zoektekst</string>
-    <string name="cache_filter_stringfilter_info">Met de optie \'Patroon\', gebruik joker-tekens * en ?. * vertegenwoordigt nul, één of meerdere tekens, ? vertegenwoordigt één enkel teken. Bijvoorbeeld, het patroon \'H?mburg*\' zal overeenkomen met bijvoorbeeld \'Homburg\' of \'Hamburg \'s nachts\' maar niet met \'A day in Hamburg\' of \'Hahmburg\'</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Is niet aanwezig</string>
     <string name="cache_filter_stringfilter_type_is_present">is aanwezig</string>
     <string name="cache_filter_stringfilter_type_contains">Bevat</string>
@@ -772,7 +768,6 @@
     <string name="contribution_projectleader">open source projectleider</string>
     <string name="contribution_graphics">graphics</string>
     <string name="debug_user_error_report_title">Probleem melden</string>
-    <string name="debug_user_error_errortext">Er is een onverwacht probleem opgetreden, gelieve deze aan ons te rapporteren:</string>
     <string name="debug_user_error_explain_options">Help ons c:geo problemen op te lossen door ze via e-mail te melden met systeeminformatie en het c:geo logbestand.\nGelieve altijd een gedetailleerde foutbeschrijving toe te voegen aan je mail!\n\nLees onze FAQ en/of sociale media voor bekende problemen voordat je een e-mail verstuurt.\nAndere contactopties zijn te vinden onder \'Over c:geo\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Huidige downloads</string>
@@ -885,7 +880,6 @@
     <string name="err_vote_send_rating">Fout bij verzenden beoordeling.</string>
     <string name="init_login_popup">Inloggen</string>
     <string name="init_login_popup_working">Inloggen op Geocaching.com…</string>
-    <string name="init_login_popup_ok">Ingelogd</string>
     <string name="init_login_popup_failed">Inloggen mislukt.</string>
     <string name="init_login_popup_failed_reason">Inloggen mislukt: %s</string>
     <string name="init_login_popup_not_authorized">Niet geautoriseerd</string>
@@ -946,7 +940,6 @@
     <string name="init_translator_external_description">Te gebruiken externe vertaalapp</string>
     <string name="system_default">Systeemstandaard</string>
     <string name="init_showwaypoints">Waypoints tonen</string>
-    <string name="init_showwaypoint_description">Level vanaf wanneer waypoints weergegeven worden in de map.</string>
     <string name="init_zoomincludingwaypoints">Zoom bevat waypoints</string>
     <string name="init_zoomincludingwaypoints_description">Wanneer een enkele cache wordt getoond: Moet zoom worden aangepast om alle waypoints te bevatten?</string>
     <string name="init_visitedWaypointsSemiTransparent">Bezochte waypoints semi-transparant</string>
@@ -970,7 +963,6 @@
     <string name="init_bigSmileysOnMap">Grote pictogrammen</string>
     <string name="init_summary_bigSmileysOnMap">Indien ingeschakeld, worden symbolen zoals \'gevonden smiley\' of de \'gecorrigeerde coördinaten\'-marker vergroot weergegeven op de kaart in plaats van het pictogram van het cachetype.</string>
     <string name="init_dtMarkerOnCacheIcon">D/T beoordeling op cache pictogrammen</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Toon een marker voor de moeilijkheidsgraad (links) en het terrein (rechts) waarderingen op de cache markers in de rechter bovenhoek (\"opgeslagen\" marker wordt verplaatst naar het midden).</string>
     <string name="init_showElevation">Toon steiging</string>
     <string name="init_summary_showElevation">Toon steigingsinformatie voor huidige positie, van routing data of GNSS (indien beschikbaar)</string>
     <string name="init_elevation_notAvailable">"Geen hoogtegegevens beschikbaar"</string>
@@ -1641,7 +1633,6 @@
     <string name="internal_cache_default_description">Dit is een gebruiker gedefinieerde cache</string>
     <string name="internal_cache_default_owner">Jij</string>
     <string name="internal_goto_targets_title">\'Ga naar\' doelen</string>
-    <string name="internal_goto_targets_description">Deze cache slaat je recente \"Ga naar\" doelen op. Deze wordt automatisch aangemaakt zodra je de \"ga naar\" functie in het hoofdmenu hebt gebruikt. De ingevoerde coördinaten zullen worden opgeslagen als waypoints van deze cache. Als je deze coördinaten niet meer nodig hebt, kan je deze cache of eventuele waypoints veilig verwijderen. Je kunt ook de cache verplaatsen naar elke andere lijst van jouw keuze.</string>
     <string name="goto_targets_deprecation_title">Kennisgeving van beëindiging</string>
     <string name="goto_targets_deprecation_notice">De \'Ga naar\' functionaliteit is verouderd en zal verwijderd worden in een toekomstige versie. Gebruik voortaan gebruikers-gedefinieerde caches hiervoor in de plaats.</string>
     <string name="init_longtap_map">Lang drukken op kaart</string>
@@ -1762,7 +1753,6 @@
     <string name="variables_deleteall_confirm_text">Weet je zeker dat je alle variabelen voor deze cache wilt verwijderen?</string>
     <string name="variables_info">Help</string>
     <string name="variables_varname_dialog_title">Variabele naam</string>
-    <string name="variables_varname_dialog_message">Voer variabelenaam in (mag leeg gelaten worden)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Begeleide modus</string>
     <string name="calccoord_guided_edit">Tik op een cijfer om te bewerken</string>
@@ -1858,7 +1848,6 @@
     <string name="map_routing_activate_title">Routering inschakelen</string>
     <string name="map_routing_activate">Sommige routingingsmodes zijn momenteel niet beschikbaar, omdat er geen routplanner actief is.\n\nWil je c:geo\'s interne routeplanner activeren en data downloaden?</string>
     <string name="map_autorotation">Automatische kaartrotatie</string>
-    <string name="map_autorotation_disable">Automatische kaartrotatie uitschakelen?\n\nJe kunt het weer inschakelen met behulp van het Kaartrotatiemenu</string>
     <string name="quick_settings">Snelle instellingen</string>
     <string name="quick_settings_info">Enkele kaartinstellingen (kaartinstellingen, verbergen, routing) zijn verplaatst naar de nieuwe \"Snelle instellingen\" popup.\nJe kunt deze pop-up openen met behulp van het icoon in het midden onderin de kaart.</string>
     <string name="zoom_in">Inzoomen</string>
@@ -2619,14 +2608,12 @@
     <string name="wizard_permissions_title">App-machtigingen instellen</string>
     <string name="wizard_permissions_intro">c:geo heeft bepaalde machtigingen nodig op je apparaat om correct te werken.\nIk zal meer details uitleggen in de volgende stappen.</string>
     <string name="wizard_permissions_folder_title">Map instellen: %s</string>
-    <string name="wizard_basefolder_request_explanation">c:geo heeft een lokale map nodig om gegevens zoals GPX bestanden, back-ups, Field Notes en logbestanden op te slaan. Standaard worden deze bestanden opgeslagen in mappen onder de zogenaamde \"basismap\". Selecteer of creëer een dergelijke map in de volgende stap.\n\nAls je c:geo van een vorige versie bijwerkt, selecteer dan de bestaande map \"cgeo\" op hoofdniveau van je apparaatopslag.\nTip: Je kunt de interne opslag van je apparaat eerst zichtbaar maken in de bestandsselectie die hierna wordt weergegeven.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo heeft een lokale map nodig om offline kaartbestanden op te slaan.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo heeft een lokale map nodig om themabestanden op te slaan voor offline kaarten.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo heeft een lokale map nodig om GPX bestanden op te slaan (bijvoorbeeld voor het importeren/exporteren van caches of sporen).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Voor het gebruik van de geïntegreerde routing tegel data download en -update functie dien je een tegelmap in te stellen.</string>
     <string name="wizard_select_or_create">Selecteer of creëer een dergelijke map in de volgende stap.</string>
     <string name="wizard_platforms_title">Services configureren</string>
-    <string name="wizard_platforms_intro">Om geocaches met c:geo te vinden heb je een account nodig voor een geocaching service ondersteund door c:geo.\nSelecteer de gewenste service hieronder om in te loggen met je bestaande account of maak een nieuw account aan.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; anderen</string>
     <string name="wizard_advanced_restore_label">Terugzetten</string>
