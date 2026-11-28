@@ -74,3 +74,11 @@
 - Korrektur: "Ressource nicht gefunden" Absturz (#18916)
 - Korrektur: Fortschrittsbenachrichtigung bei Routenoptimierung (#18920)
 - Korrektur: Langes Tippen auf untere Navigation fügt Aktivität dem Stack hinzu (#17179)
+
+##
+- Korrektur: Speicherlecks (#18934) (#18937) (#18940)
+- Korrektur: Abstürze beim Herunterladen von Caches (#18931)
+- Korrektur: Koordinatenbox beim Öffnen des Dialogs hervorgehoben (#16030)
+- Korrektur: Absturz in Wherigo (#18984)
+- Korrektur: Absturz bei der Suche (#18925)
+- Korrektur: Parsen von Koordinaten schlägt fehl, wenn Runden zu 60 Minuten führt (#18928)
