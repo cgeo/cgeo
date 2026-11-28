@@ -305,7 +305,6 @@
     <string name="caches_store_offline_map">Shrani zaklade za delo brez povezave</string>
     <string name="caches_store_selected">Shrani izbrane zaklade</string>
     <string name="caches_store_background_title">Shranjevanje zakladov</string>
-    <string name="caches_store_background_already_stored">Nekateri zakladi so že shranjeni. Kaj naj z njimi?</string>
     <string name="caches_store_background_option_nothing">Nič</string>
     <string name="caches_store_background_option_add_to_list">Dodaj na seznam</string>
     <string name="caches_store_background_option_refresh_and_add">Osveži in dodaj na seznam</string>
@@ -568,7 +567,6 @@
     <string name="contribution_projectleader">vodja odprtokodnega projekta</string>
     <string name="contribution_graphics">Grafika</string>
     <string name="debug_user_error_report_title">Prijavi težavo</string>
-    <string name="debug_user_error_errortext">Prišlo je do nepričakovane težave. Prosimo, da nam jo sporočite:</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Trenutni prenosi</string>
     <string name="downloader_pending_downloads">Prenosi v teku</string>
@@ -622,7 +620,6 @@
     <string name="init_oc_uk_description">Povežite c:geo z opencache.uk za iskanje zakladov in dostop ter filtriranje najdenih zakladov.</string>
     <string name="init_login_popup">Prijava</string>
     <string name="init_login_popup_working">Prijavljanje…</string>
-    <string name="init_login_popup_ok">Prijava uspešna</string>
     <string name="init_login_popup_failed">Prijava neuspešna</string>
     <string name="init_login_popup_not_authorized">Ni avtoriziran</string>
     <string name="init_login_popup_invalid_timestamp">Lokalni čas ni veljaven, nastavite trenutni čas na napravi</string>
@@ -662,7 +659,6 @@
     <string name="init_select_language">Izberi jezik</string>
     <string name="init_use_default_language">Privzeti jezik</string>
     <string name="init_showwaypoints">Pokaži dodatne točke</string>
-    <string name="init_showwaypoint_description">Če je manj kot določeno število zakladov na zemljevidu, se pokažejo tudi dodatne točke.</string>
     <string name="init_zoomincludingwaypoints">Izrez zemljevida z dodatnimi točkami</string>
     <string name="init_zoomincludingwaypoints_description">Če je na zemljevidu prikazan samo en zaklad, bo izrez zemljevida takšen, da bodo na zaslonu prikazane vse dodatne točke naenkrat.</string>
     <string name="init_autoDownloads">Samodejni prenos</string>
@@ -1056,7 +1052,6 @@
     <string name="create_internal_cache_currentlist">Uporabi trenuten seznam</string>
     <string name="internal_cache_default_description">To je lasten zaklad</string>
     <string name="internal_goto_targets_title">\'Pojdi na\' točke</string>
-    <string name="internal_goto_targets_description">Ta zaklad shranjuje vaše nedavne »Pojdi na« točke. Ustvari se samodejno, ko v glavnem meniju uporabite funkcijo \"Pojdi na\". Tam vnesene koordinate bodo shranjene v dodatnih točkah tega zaklada. Če teh koordinat ne potrebujete več, lahko varno izbrišete ta zaklad ali katerokoli dodatno točko. Prav tako lahko zaklad premaknete na katerikoli drug seznam po vaši izbiri.</string>
     <string name="init_longtap_map">Dolg dotik na zemljevid</string>
     <string name="goto_targets_list">Lastni zakladi</string>
     <!-- html styles -->
@@ -1131,7 +1126,6 @@
     <string name="variables_deleteall_confirm_text">Želiš izbrisati vse spremenljivke tega zaklada?</string>
     <string name="variables_info">Pomoč</string>
     <string name="variables_varname_dialog_title">Ime spremenljivke</string>
-    <string name="variables_varname_dialog_message">Vpiši ime spremenljivke (lahko ostane tudi prazno)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_paste_from_clipboard">Prilepi iz odložišča</string>
     <string name="calccoord_generate_title">Ustvari dodatne točke</string>
