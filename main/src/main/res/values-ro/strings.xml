@@ -341,7 +341,6 @@
     <string name="about_system_info">c:geo - informaţii despre sistem</string>
     <string name="about_system_info_send_chooser">Trimite informaţiile despre sistem</string>
     <string name="debug_user_error_report_title">Raportează o problemă</string>
-    <string name="debug_user_error_errortext">A apărut o problemă neașteptată pe care v-am ruga să ne-o raportați:</string>
     <!-- download manager -->
     <!-- Android system download manager status messages -->
     <!-- settings -->
@@ -387,7 +386,6 @@
     <string name="init_summary_su">Încarcă geocutii de la Geocaching.su</string>
     <string name="init_login_popup">Autentificare</string>
     <string name="init_login_popup_working">Autentificare în curs…</string>
-    <string name="init_login_popup_ok">Autentificare REUŞITĂ</string>
     <string name="init_login_popup_failed">Autentificare eșuată</string>
     <string name="init_login_popup_failed_reason">Autentificare eșuată: %s</string>
     <string name="init_login_popup_not_authorized">Neautorizat</string>
@@ -412,7 +410,6 @@
     <string name="init_summary_openlastdetailspage">Arată detaliile de pe ultima pagină afişată</string>
     <string name="init_address">Arată adresa</string>
     <string name="init_summary_address">Arată adresa în locul coordonatelor pe ecranul principal</string>
-    <string name="init_showwaypoint_description">Dacă sunt afişate mai puţine cutii decât acest număr, afişează şi punctele adiţionale.</string>
     <string name="init_units">Unităţi de măsură imperiale</string>
     <string name="init_summary_units">Foloseşte unităţi de măsură imperiale în loc de sistemul metric</string>
     <string name="init_log_offline">Însemnări salvate local</string>
