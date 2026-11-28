@@ -244,7 +244,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">OK</string>
     <string name="err_parse">Čtení přihlašovací obrazovky selhalo</string>
-    <string name="err_captcha">Služba vyžaduje Captchu. Otevřete prosím webovou stránku geocaching.com v prohlížeči a vyřešte Captchu, která se zobrazí při přihlašování. Poté se zkuste znovu přihlásit pomocí c:geo.</string>
     <string name="err_server_general">Nelze se připojit k serveru geocachingu. Stránka může být nedostupná nebo je chyba v tvém připojení k Internetu.</string>
     <string name="err_server_gc">Nelze se připojit na Geocaching.com. Stránka může být nedostupná nebo je chyba v tvém připojení k Internetu.</string>
     <string name="err_server_ec">Nelze se připojit na Extremcaching.com. Stránka může být nedostupná nebo je chyba v tvém připojení k Internetu.</string>
@@ -433,7 +432,6 @@
     <string name="caches_store_offline_map">Ukládat kešky offline</string>
     <string name="caches_store_selected">Uložit vybrané</string>
     <string name="caches_store_background_title">Stáhnout kešky</string>
-    <string name="caches_store_background_already_stored">Některé kešky jsou již uloženy. Co by se s nimi mělo stát?</string>
     <string name="caches_store_background_option_nothing">Nedělat nic</string>
     <string name="caches_store_background_option_add_to_list">Přidat na seznam</string>
     <string name="caches_store_background_option_refresh_and_add">Aktualizovat a přidat na seznam</string>
@@ -498,7 +496,6 @@
     <string name="caches_upload_modifiedcoords_warning">Chcete nahrát upravené souřadnice pro všechny (vybrané) kešky a přepsat stávající souřadnice na serveru? Tento krok nelze vrátit zpět.</string>
     <string name="caches_upload_allcoords">Nahrát souřadnice pro všechny kešky</string>
     <string name="caches_upload_allcoords_dialogtitle">VAROVÁNÍ - Nahrávání všech souřadnic</string>
-    <string name="caches_upload_allcoords_warning">Tím přepíšete existující souřadnice na serveru u všech (vybraných) kešek ze seznamu s aktuálními souřadnicemi v listingu v aplikaci c:geo. Používá se to jen ve zvláštních případech, např. pokud jste importovali soubor GPX, který obsahuje upravené souřadnice jako souřadnice v listingu. Tento úkon nelze vrátit. Použít byste ho měli jen v případě, že víte, co děláte. Obvykle je lepší použít funkci \"Nahrát upravené souřadnice\" v téže nabídce.</string>
     <string name="caches_share_geocodes">Sdílet seznam geokódů</string>
     <string name="caches_refresh_selected">Aktualizovat vybrané</string>
     <string name="caches_refresh_all">Aktualizovat vše</string>
@@ -525,7 +522,6 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Tato akce odstraní všechny kešky (%d) z vašeho zařízení.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Odstranění ostatních</string>
-    <string name="caches_warning_remove_caches_from_single_list">%1$d/%2$d kešky jsou pouze v tomto seznamu. Odstraněním těchto kešek ze seznamu je ze zařízení odstraníte.</string>
     <string name="caches_show_attributes_all">Zobrazit přehled atributů pro všechny kešky</string>
     <string name="caches_show_attributes_selected">Zobrazit přehled atributů pro vybrané kešky</string>
     <string name="caches_set_cache_icon">Natavit ikonu kešky</string>
@@ -645,7 +641,6 @@
     <string name="cache_filter_storage_select_title">Vyberte filtr</string>
     <string name="cache_filter_stringfilter_matchcase">Rozlišovat velikost písmen</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Hledaný text</string>
-    <string name="cache_filter_stringfilter_info">S možností \'Vzor\' použijte zástupné znaky * a ?. * představuje nulu, jeden nebo více znaků, ? představuje jeden jediný znak. Například vzor \'H?mburg*\' bude odpovídat např. \'Homburg\' nebo \'Hamburg v noci\', ale ne \'Den v Hamburgu\' nebo \'Hahmburg\'</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Není přítomen</string>
     <string name="cache_filter_stringfilter_type_is_present">Je přítomen</string>
     <string name="cache_filter_stringfilter_type_contains">Obsahuje</string>
@@ -799,7 +794,6 @@
     <string name="contribution_projectleader">lídr projektu otevřeného zdrojového kódu</string>
     <string name="contribution_graphics">grafika</string>
     <string name="debug_user_error_report_title">Nahlásit problém</string>
-    <string name="debug_user_error_errortext">Došlo k neočekávanému problému a rádi bychom vás požádali, abyste nám jej nahlásili:</string>
     <string name="debug_user_error_explain_options">Pomozte nám vyřešit problémy s c:geo tím, že je nahlásíte e-mailem společně se systémovými informacemi a záznamem chyb c:geo.\nK e-mailu vždy prosím uveďte také podrobný popis chyby.\n\nPřed odesláním e-mailu si prosím také přečtěte naše FAQ a/nebo přítomnost řešení známých problémů na sociálních médiích.\nOstatní možnosti kontaktu naleznete v \'O aplikaci\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Aktuální stahování</string>
@@ -813,7 +807,6 @@
     <string name="downloader_retry_download_details">Chcete znovu zkusit stáhnout následující soubor?</string>
     <string name="downloader_delete_all_pending">Odstranit vše</string>
     <string name="downloader_delete_all_confirmation">Odstranit všechna čekající stahování?</string>
-    <string name="downloader_delete_all_message">Tímto zrušíte všechny %d čekající na stažení a odeberete stažené části. Tuto akci nelze vrátit zpět.</string>
     <string name="downloader_deleted_all">Odstraněna všechna čekající stahování</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">Stahování se nezdařilo (a nebude obnoveno)</string>
@@ -917,7 +910,6 @@
     <string name="err_vote_send_rating">Chyba při odesílání hodnocení.</string>
     <string name="init_login_popup">Přihlášení</string>
     <string name="init_login_popup_working">Přihlašování…</string>
-    <string name="init_login_popup_ok">Přihlášení bylo úspěšné</string>
     <string name="init_login_popup_failed">Přihlášení se nezdařilo</string>
     <string name="init_login_popup_failed_reason">Přihlášení se nezdařilo: %s</string>
     <string name="init_login_popup_not_authorized">Neautorizováno</string>
@@ -980,7 +972,6 @@
     <string name="init_translator_external_description">Externí aplikace pro použití k překladu</string>
     <string name="system_default">Podle systému</string>
     <string name="init_showwaypoints">Zobrazit trasové body</string>
-    <string name="init_showwaypoint_description">Pokud je na mapě zobrazeno méně než zadaný počet kešek, zobrazují se i jejich trasové body.</string>
     <string name="init_zoomincludingwaypoints">Přiblížit obsažené trasové body</string>
     <string name="init_zoomincludingwaypoints_description">Při zobrazení jedné kešky: Měl by být zoom upraven tak, aby zahrnoval všechny její trasové body?</string>
     <string name="init_visitedWaypointsSemiTransparent">Navštívené terasové body jsou poloprůhledné</string>
@@ -1004,7 +995,6 @@
     <string name="init_bigSmileysOnMap">Velké ikony</string>
     <string name="init_summary_bigSmileysOnMap">Pokud je tato funkce povolena, budou se symboly jako \"nalezený smajlík\" nebo značka \"opravené souřadnice\" zobrazovat na mapě zvětšené, namísto ikony typu kešky.</string>
     <string name="init_dtMarkerOnCacheIcon">Hodnocení O/T na ikonách kešky</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Zobrazit značku pro hodnocení obtížnosti (vlevo) a terénu (vpravo) na značkách kešky v pravém horním rohu (značka „uložená“ se přesune doprostřed).</string>
     <string name="init_showElevation">Zobrazit nadmořskou výšku</string>
     <string name="init_summary_showElevation">Zobrazí informace o nadmořské výšce pro aktuální polohu, převzaté ze směrovacích dat nebo GNSS (pokud je k dispozici)</string>
     <string name="init_elevation_notAvailable">"Nejsou k dispozici žádné údaje o nadmořské výšce"</string>
@@ -1700,7 +1690,6 @@
     <string name="internal_cache_default_description">Toto je uživatelem definovaná keška</string>
     <string name="internal_cache_default_owner">Vy</string>
     <string name="internal_goto_targets_title">Cíle „Přejít na“</string>
-    <string name="internal_goto_targets_description">V této kešce jsou uloženy všechny vaše nedávné cíle \"Přejít na\". Vytvoří se automaticky, když v hlavní nabídce použijete funkci \"Přejít na\". Zadané souřadnice se uloží jako trasový bod této kešky. Pokud už tyto souřadnice nepotřebujete, můžete bez obav tuto kešku a všechny její trasové body odstranit. Podle potřeby také můžete tuto kešku přesunout do některého jiného seznamu.</string>
     <string name="goto_targets_deprecation_title">Oznámení o ukončení podpory</string>
     <string name="goto_targets_deprecation_notice">Funkce \"Přejít na\" je zastaralá a bude odstraněna v některé z budoucích verzí. Pro nové cíle používejte místo toho kešky definované uživatelem.</string>
     <string name="init_longtap_map">Dlouhé klepnutí na mapu</string>
@@ -1824,7 +1813,6 @@
     <string name="variables_deleteall_confirm_text">Opravdu chcete smazat všechny proměnné pro tuto kešku?</string>
     <string name="variables_info">Nápověda</string>
     <string name="variables_varname_dialog_title">Název proměnné</string>
-    <string name="variables_varname_dialog_message">Zadejte název proměnné (může být prázdný)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Řízený režim</string>
     <string name="calccoord_guided_edit">Klepněte na číslici, kterou chcete upravit</string>
@@ -1931,7 +1919,6 @@
     <string name="map_routing_activate_title">Povolit směrování</string>
     <string name="map_routing_activate">Některé režimy směrování nejsou momentálně k dispozici, protože není aktivní žádný směrovací modul.\n\nChcete aktivovat zabudované směrování aplikace c:geo a stahování směrovacích dat?</string>
     <string name="map_autorotation">Automatické otáčení mapy</string>
-    <string name="map_autorotation_disable">Zakázat automatické otáčení mapy? \n\nMůžete jej opět povolit pomocí nabídky Otáčení mapy</string>
     <string name="quick_settings">Rychlé nastavení</string>
     <string name="quick_settings_info">Některá nastavení mapy (nastavení mapy, skrytí, směrování) byly přesunuty do nového vyskakovacího okna \"Rychlé nastavení\".\nToto vyskakovací okno můžete otevřít pomocí ikony na mapě v dolním středu mapy.</string>
     <string name="zoom_in">Přiblížit</string>
@@ -2730,14 +2717,12 @@
     <string name="wizard_permissions_title">Nastavit oprávnění aplikace</string>
     <string name="wizard_permissions_intro">Aplikace c:geo vyžaduje na správné fungování několik povolení na vašem zařízení.\nV dalších krocích vám je vysvětlíme.</string>
     <string name="wizard_permissions_folder_title">Nastavit složku: %s</string>
-    <string name="wizard_basefolder_request_explanation">Aplikace c:geo potřebuje místní složku pro ukládání dat, jako jsou například soubory GPX, zálohy, koncepty a protokoly. Standardně jsou tyto soubory ukládány do složky pod tzv. \"základní složku\". V dalším kroku takovou složku vyberte nebo vytvořte.\n\n Pokud jste aplikaci c:geo aktualizovali z předchozí verze, vyberte existující složku „c:geo“ v hlavním adresáři v úložišti vašeho zařízení. \nTip: Možná budete muset nejprve odkrýt interní úložiště zařízení ve volbě souborů, které se poté zobrazí.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo potřebuje místní složku pro ukládání offline mapových souborů.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo potřebuje místní složku pro ukládání souborů s motivy pro offline mapy.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo potřebuje místní složku pro ukládání GPX souborů (např. pro import/export kešek nebo stop).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Za účelem použití funkcí automatického stahování a aktualizace integrovaných údajů oblasti pro navigaci je třeba nastavit složku s údaji o oblasti.</string>
     <string name="wizard_select_or_create">V dalším kroku takovou složku vyberte nebo vytvořte.</string>
     <string name="wizard_platforms_title">Konfigurace služeb</string>
-    <string name="wizard_platforms_intro">Na hledání kešek s aplikací c:geo je potřebný účet na geocachingové službě podporované aplikací c:geo.\nVyberte níže požadovanou službu, do které se přihlásíte, případně si vytvořte nový účet.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching a další</string>
     <string name="wizard_advanced_restore_label">Obnovit</string>
