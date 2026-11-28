@@ -224,7 +224,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">Ok</string>
     <string name="err_parse">Klarte ikke å lese innloggingssiden</string>
-    <string name="err_captcha">Tjenesten bruker Captcha. Åpne nettsiden geocaching.com i din nettleser og løs Captcha som vises når du logger inn der. Prøv deretter å logge inn på nytt i c:geo.</string>
     <string name="err_server_general">Får ikke kontakt med serveren til geocaching server. Nettsiden kan være nede eller det er et problem med internettilkoblingen din.</string>
     <string name="err_server_gc">Får ikke kontakt med geocaching.com. Nettsiden kan være nede eller det er et problem med internettilkoblingen din.</string>
     <string name="err_server_ec">Får ikke kontakt med Extremcaching.com. Nettstedet kan være nede eller Internettilkoblingen fungerer ikke.</string>
@@ -381,6 +380,7 @@
     <string name="stored_caches_button">Lagret</string>
     <string name="any_button">Gå til</string>
     <string name="unknown_scan">Fant ingen GC-koder i det skannede bildet.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">ingen cacher</string>
     <string name="caches_more_caches">flere cacher</string>
@@ -450,7 +450,6 @@
     <string name="caches_upload_modifiedcoords_warning">Vil du laste opp korrigerte koordianter for alle (valgte) cacher og overskrive de eksisterende koordinatene på serveren? Dette kan ikke angres.</string>
     <string name="caches_upload_allcoords">Last opp koordinater for alle cacher</string>
     <string name="caches_upload_allcoords_dialogtitle">ADVARSEL - Laster opp alle koordinater</string>
-    <string name="caches_upload_allcoords_warning">Dette vil overskrive de eksisterende koordinatene på serveren for alle (valgte) cacher i valgte liste med koordinatene du har i c:geo. Denne funksjonen bør kun brukes i spesielle tilfeller, for eksempel når du importerer en GPX-fil som inneholder korrigerte koordinater lagret som oppgitte koordinater. Du kan ikke angre, og du må vite hva du gjør. Normalt er det bedre å bruke \"Last opp korrigerte koordinater\" fra samme meny.</string>
     <string name="caches_share_geocodes">Del liste over geokoder</string>
     <string name="caches_refresh_selected">Oppdater valgte</string>
     <string name="caches_refresh_all">Oppdater alle</string>
@@ -724,7 +723,6 @@
     <string name="contribution_projectleader">open kildekode prosjektleder</string>
     <string name="contribution_graphics">grafikk</string>
     <string name="debug_user_error_report_title">Rapporter et problem</string>
-    <string name="debug_user_error_errortext">Det oppsto et uventet problem som vi ønsker at du melder ifra til oss:</string>
     <string name="debug_user_error_explain_options">Hjelp oss å fikse c:geo problemer ved å rapportere dem via e-post med systeminformasjonen og loggfilen til c:geo.\nVennligst legg til en detaljert feilbeskrivelse i e-posten\n\nFør du sender en e-post, vennligst også sjekk vår FAQ og/eller sosiale medier for kjente problemer.\nAndre kontaktalternativer finner du på \'Om c:geo\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Pågående nedlastinger</string>
@@ -733,7 +731,6 @@
     <string name="downloader_retry_download">Nytt forsøk på nedlasting</string>
     <string name="downloader_delete_all_pending">Slett alle</string>
     <string name="downloader_delete_all_confirmation">Slette alle ventende nedlastinger?</string>
-    <string name="downloader_delete_all_message">Dette vil avbryte alle %d ventende nedlastinger og fjerne de pågående nedlastninger. Dette kan ikke angres.</string>
     <string name="downloader_deleted_all">Slettet alle ventende nedlastinger</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">Nedlasting mislyktes (og vil ikke starte automatisk på nytt)</string>
@@ -822,7 +819,6 @@
     <string name="err_vote_send_rating">Feil under sending av vurdering.</string>
     <string name="init_login_popup">Logg inn</string>
     <string name="init_login_popup_working">Logger inn på Geocaching.com…</string>
-    <string name="init_login_popup_ok">Innlogging fullført</string>
     <string name="init_login_popup_failed">Innlogging mislyktes.</string>
     <string name="init_login_popup_failed_reason">Innlogging mislyktes: %s</string>
     <string name="init_login_popup_not_authorized">Ikke godkjent</string>
@@ -875,7 +871,6 @@
     <string name="init_date_format_description">Kort format på datoer, for eksempel i logger</string>
     <string name="system_default">Systemstandard</string>
     <string name="init_showwaypoints">Vis veipunkter</string>
-    <string name="init_showwaypoint_description">Hvis færre enn et gitt antall cacher vises på kartet, vil veipunktene som hører til også vises.</string>
     <string name="init_zoomincludingwaypoints">Kartutsnitt inkluderer veipunkter</string>
     <string name="init_zoomincludingwaypoints_description">Ved visning av en enkelt cache: Skal kartutsnittet justeres slik at alle veipunktene blir synlig?</string>
     <string name="init_visitedWaypointsSemiTransparent">Besøkte veipunkter delvis gjennomsiktig</string>
@@ -1458,7 +1453,6 @@
     <string name="internal_cache_default_description">Dette er en brukerdefinert cache</string>
     <string name="internal_cache_default_owner">Du</string>
     <string name="internal_goto_targets_title">\'Gå til\'-mål</string>
-    <string name="internal_goto_targets_description">Denne cachen lagrer dine siste \"Gå til\"-mål. Den opprettes automatisk når du har brukt \"Gå til\"-funksjonen i hovedmenyen. Koordinatene du legger inn der blir lagret som veipunkter i denne cachen. Hvis du ikke lenger trenger disse koordinatene, kan du trygt slette denne cachen eller tilhørende veipunkter. Du kan også flytte cachen til hvilken som helst liste.</string>
     <string name="init_longtap_map">Langt trykk i kartet</string>
     <string name="goto_targets_list">Interne cacher</string>
     <string name="clear_goto_history_title">Slett goto historikk</string>
@@ -1556,7 +1550,6 @@
     <string name="variables_deleteall_confirm_text">Vil du virkelig slette alle variabler for denne cachen?</string>
     <string name="variables_info">Hjelp</string>
     <string name="variables_varname_dialog_title">Variabelnavn</string>
-    <string name="variables_varname_dialog_message">Skriv inn variabelnavn (kan være tomt)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Guidet modus</string>
     <string name="calccoord_guided_edit">Trykk på et siffer for å redigere</string>
@@ -2293,7 +2286,6 @@
     <string name="wizard_permissions_intro">c:geo trenger noen tillatelser på din enhet for å fungere.\nJeg vil gi flere detaljer i neste trinn.</string>
     <string name="wizard_permissions_folder_title">Velg mappe: %s</string>
     <string name="wizard_platforms_title">Konfigurer tjenester</string>
-    <string name="wizard_platforms_intro">For å finne geocacher i c:geo trenger du en konto hos en geocaching-tjeneste som støttes av c:geo.\nVelg ønsket tjeneste nedenfor for enten for å logge inn med din eksisterende konto eller opprette en ny konto.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; andre</string>
     <string name="wizard_advanced_restore_label">Gjenopprett</string>
