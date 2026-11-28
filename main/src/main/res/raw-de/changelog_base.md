@@ -5,6 +5,7 @@
 - Neu: Karte optional auf dem Sperrbildschirm anzeigen (#18383)
 - Neu: Warnung, wenn nicht alle Caches einer Liste auf der Karte angezeigt werden können (#18506)
 - Änderung: Nur aktivierte Tracks, GeoJSON usw. auf Karte laden (#18236)
+- New: Route optimizer keeps stage order for linear lab adventures (#18908)
 
 ### Cache-Details
 - Neu: Datum "gespeichert vor" umschaltbar zwischen relativ und absolut (#18393)
@@ -14,7 +15,6 @@
 - Neu: Neue Attribute für Opencaching (#18584)
 - Korrektur: Offline-Log-Marker nicht korrekt aktualisiert (#15398)
 - New: Option to show personal note / waypoint user notes in monospace font (#18895)
-- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
 
 ### Wherigo Player
 -
