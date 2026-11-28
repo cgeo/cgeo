@@ -244,7 +244,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">确定</string>
     <string name="err_parse">登录页解析失败</string>
-    <string name="err_captcha">需要完成验证码验证。请用浏览器打开 geocaching.com，在登录时完成验证码验证，然后重新在 c:geo 中登录。</string>
     <string name="err_server_general">无法连接 Geocaching 服务器。网站可能不可用，或者是你的网络连接有问题。</string>
     <string name="err_server_gc">无法连接 Geocaching.com。网站可能不可用，或者是你的网络连接有问题。</string>
     <string name="err_server_ec">无法连接 Extremcaching.com。网站可能不可用，或者是你的网络连接有问题。</string>
@@ -435,7 +434,6 @@
     <string name="caches_store_offline_map">离线存储藏点</string>
     <string name="caches_store_selected">存储选中项</string>
     <string name="caches_store_background_title">下载藏点</string>
-    <string name="caches_store_background_already_stored">部分藏点已经存储。要如何处理？</string>
     <string name="caches_store_background_option_nothing">什么也不做</string>
     <string name="caches_store_background_option_add_to_list">添加到列表</string>
     <string name="caches_store_background_option_refresh_and_add">刷新并添加到列表</string>
@@ -498,7 +496,6 @@
     <string name="caches_upload_modifiedcoords_warning">您想要上传所有（选中的）藏点的已修改坐标，并覆盖服务器上的现有坐标吗？此操作无法撤销。</string>
     <string name="caches_upload_allcoords">上传所有藏点的坐标</string>
     <string name="caches_upload_allcoords_dialogtitle">警告：上传所有坐标</string>
-    <string name="caches_upload_allcoords_warning">这将用 c:geo 中当前的藏点坐标，覆盖列表中所有（或选定）藏点在服务器上的现有坐标！此功能仅适用于特殊情况，例如导入的 GPX 文件将修正后的坐标用作藏点坐标。此操作无法撤销，请仅在清楚其后果时使用。通常应使用同一菜单中的“上传更改后的坐标”。</string>
     <string name="caches_share_geocodes">分享藏点代码列表</string>
     <string name="caches_refresh_selected">刷新选中项</string>
     <string name="caches_refresh_all">刷新全部</string>
@@ -522,7 +519,6 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">此操作将从您的设备中删除所有藏点 (%d)。</string>
     <string name="caches_warning_remove_from_list_user_data_others">仅移除其余藏点</string>
-    <string name="caches_warning_remove_caches_from_single_list">%2$d 个藏点中有 %1$d 个仅存在于此列表中。从列表中移除这些藏点时，也会将其从您的设备中彻底删除。</string>
     <string name="caches_show_attributes_all">显示所有藏点的属性概述</string>
     <string name="caches_show_attributes_selected">显示选中藏点的属性概述</string>
     <string name="caches_set_cache_icon">设置藏点图标</string>
@@ -637,7 +633,6 @@
     <string name="cache_filter_storage_select_title">选择筛选器</string>
     <string name="cache_filter_stringfilter_matchcase">匹配大小写</string>
     <string name="cache_filter_stringfilter_searchtext_hint">搜索文本</string>
-    <string name="cache_filter_stringfilter_info">使用“模式”选项时，可以使用通配符 * 和 ?。* 代表零个、一个或多个字符，? 代表单个字符。例如，模式 \'H?mburg*\' 将匹配 \'Homburg\' 或 \'Hamburg at Night\'，但不会匹配 \'A day in Hamburg\' 或 \'Hahmburg\'。</string>
     <string name="cache_filter_stringfilter_type_is_not_present">不存在</string>
     <string name="cache_filter_stringfilter_type_is_present">存在</string>
     <string name="cache_filter_stringfilter_type_contains">包含</string>
@@ -814,7 +809,6 @@
     <string name="contribution_projectleader">开源项目带头人</string>
     <string name="contribution_graphics">图形</string>
     <string name="debug_user_error_report_title">报告问题</string>
-    <string name="debug_user_error_errortext">出现了一个意外问题，请向我们报告：</string>
     <string name="debug_user_error_explain_options">请通过电子邮件报告 c:geo 问题，附上系统信息和 c:geo 日志文件，帮助我们修复问题。\n请务必在邮件中详细描述错误！\n\n发送邮件前，请先查看我们的常见问题和/或社交媒体页面，了解已知问题。\n其他联系方式请参见“关于 c:geo”。</string>
     <!-- download manager -->
     <string name="debug_current_downloads">当前下载</string>
@@ -828,7 +822,6 @@
     <string name="downloader_retry_download_details">您想要重新下载以下文件吗？</string>
     <string name="downloader_delete_all_pending">全部删除</string>
     <string name="downloader_delete_all_confirmation">删除所有待处理的下载？</string>
-    <string name="downloader_delete_all_message">这将取消所有 %d 个待处理的下载并移除已下载的部分。此操作无法撤销。</string>
     <string name="downloader_deleted_all">已删除所有待处理的下载</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">下载失败且不会重试</string>
@@ -896,7 +889,6 @@
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">名称</string>
     <string name="settings_tileUrl_uri">URI</string>
-    <string name="settings_tileUrl_invalid">请输入包含 {X}、{Y} 和 {Z} 的 HTTP 或 HTTPS URI</string>
     <string name="settings_tileUrl_test">测试</string>
     <string name="settings_tileUrl_testing">正在检查\u2026</string>
     <string name="settings_tileUrl_testok">已收到一个图块</string>
@@ -954,7 +946,6 @@
     <string name="err_vote_send_rating">发送评分时出错。</string>
     <string name="init_login_popup">登录</string>
     <string name="init_login_popup_working">正在登录…</string>
-    <string name="init_login_popup_ok">登录成功</string>
     <string name="init_login_popup_failed">登录失败</string>
     <string name="init_login_popup_failed_reason">登录失败：%s</string>
     <string name="init_login_popup_not_authorized">未授权</string>
@@ -1017,7 +1008,6 @@
     <string name="init_translator_external_description">要使用的外部翻译应用程序</string>
     <string name="system_default">系统默认</string>
     <string name="init_showwaypoints">显示途经点</string>
-    <string name="init_showwaypoint_description">如果地图上显示的藏点少于给定的数量，则额外显示其途经点。</string>
     <string name="init_zoomincludingwaypoints">缩放范围包括途经点</string>
     <string name="init_zoomincludingwaypoints_description">如果在地图上显示单个藏点：是否应调整缩放以包括其所有途经点？</string>
     <string name="init_visitedWaypointsSemiTransparent">已访问的途经点半透明显示</string>
@@ -1041,7 +1031,6 @@
     <string name="init_bigSmileysOnMap">大图标</string>
     <string name="init_summary_bigSmileysOnMap">启用后，地图上会放大显示“已找到”笑脸或“已修改坐标”等标记，以替代藏点类型主图标。</string>
     <string name="init_dtMarkerOnCacheIcon">在藏点图标上显示 D/T 评分</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">在藏点标记的右上角显示总体难度（左）和地形难度（右）的评分标记（“已存储”标记将移至顶部中央）。</string>
     <string name="init_showElevation">显示海拔</string>
     <string name="init_summary_showElevation">显示当前位置的海拔信息，来源为路线规划数据或 GNSS（如可用）</string>
     <string name="init_elevation_notAvailable">"没有可用的海拔数据"</string>
@@ -1720,7 +1709,6 @@
     <string name="internal_cache_default_description">这是一个自定义藏点</string>
     <string name="internal_cache_default_owner">您</string>
     <string name="internal_goto_targets_title">“前往”目标</string>
-    <string name="internal_goto_targets_description">此藏点存储了您最近的“前往”目标。一旦您使用了主菜单中的“前往”功能，它就会自动创建。输入的坐标将存储为此藏点的途经点。如果您不再需要这些坐标，可以安全地删除此藏点或其任何途经点。您也可以将此藏点移动到您选择的任何其他列表中。</string>
     <string name="goto_targets_deprecation_title">废弃功能提醒</string>
     <string name="goto_targets_deprecation_notice">“转到”功能已弃用，并将在未来版本中移除。对于新的目标，请改用自定义藏点。</string>
     <string name="init_longtap_map">长按地图</string>
@@ -1845,7 +1833,6 @@
     <string name="variables_deleteall_confirm_text">您确定要删除此藏点的所有变量吗？</string>
     <string name="variables_info">帮助</string>
     <string name="variables_varname_dialog_title">变量名称</string>
-    <string name="variables_varname_dialog_message">输入变量名称（可为空）</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">引导模式</string>
     <string name="calccoord_guided_edit">点击一个数字进行编辑</string>
@@ -1952,7 +1939,6 @@
     <string name="map_routing_activate_title">启用路线规划</string>
     <string name="map_routing_activate">由于没有激活路线引擎，某些路线规划模式目前不可用。\n\n您是否要激活 c:geo 的内置路线引擎并下载路线数据？</string>
     <string name="map_autorotation">地图自动旋转</string>
-    <string name="map_autorotation_disable">是否禁用地图自动旋转？\n\n您可以通过“地图朝向”菜单再次启用它</string>
     <string name="quick_settings">快速设置</string>
     <string name="quick_settings_info">部分地图设置 (地图设置、隐藏、路线规划) 已移至新的“快速设置”弹出窗口。\n您可以通过地图底部中央的图标打开此窗口。</string>
     <string name="zoom_in">放大</string>
@@ -2713,14 +2699,12 @@
     <string name="wizard_permissions_title">应用访问授权</string>
     <string name="wizard_permissions_intro">c:geo 需要您设备上的某些权限才能正常工作。\n我将在以后的步骤中解释更多细节。</string>
     <string name="wizard_permissions_folder_title">设置文件夹： %s</string>
-    <string name="wizard_basefolder_request_explanation">c:geo 需要一个本地文件夹来存储 GPX 文件、备份、现场笔记和日志文件等数据。默认情况下，这些文件保存在一个称为“基础文件夹”的文件夹下的各个子文件夹中。请在下一步选择或创建基础文件夹。\n\n如果您是从旧版本升级，请选择设备存储根目录下已有的“cgeo”文件夹。\n提示：在接下来显示的文件选择器中，您可能需要先取消隐藏设备的内部存储。</string>
     <string name="wizard_mapfolder_request_explanation">c:geo 需要一个本地文件夹来存储离线地图文件。</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo 需要一个本地文件夹来存储离线地图的主题文件。</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo 需要一个本地文件夹来存储 GPX 文件（例如用于导入/导出藏点或轨迹）。</string>
     <string name="wizard_broutertilesfolder_request_explanation">要使用内置路线规划数据分块的自动下载和更新功能，您需要设置用于存储这些数据的文件夹。</string>
     <string name="wizard_select_or_create">请在下一步中选择或创建此类文件夹。</string>
     <string name="wizard_platforms_title">配置服务</string>
-    <string name="wizard_platforms_intro">要使用 c:geo 寻找藏点，您需要一个 c:geo 支持的地理藏宝服务账号。\n请在下方选择所需的服务，以登录现有账号或创建新账号。</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching 及其他</string>
     <string name="wizard_advanced_restore_label">恢复</string>
