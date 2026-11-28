@@ -244,7 +244,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">D\'acord</string>
     <string name="err_parse">S\'ha produït un error interpretant la pàgina d\'accés</string>
-    <string name="err_captcha">El servei requereix un Captcha. Obriu el lloc web geocaching.com amb el vostre navegador i resol el Captcha que es mostra mentre inicieu sessió allà. A continuació, torneu a intentar iniciar sessió amb C:geo.</string>
     <string name="err_server_general">No es pot contactar amb el servidor de geocaching. És possible que el lloc web estigui inactiu o que la vostra connexió a Internet no funcioni.</string>
     <string name="err_server_gc">No es pot contactar amb Geocaching.com. És possible que el lloc web estigui inactiu o que la vostra connexió a Internet no funcioni.</string>
     <string name="err_server_ec">No es pot contactar amb Extremcaching.com. Potser el lloc web està inactiu o la connexió a Internet no funciona.</string>
@@ -442,7 +441,6 @@
     <string name="caches_store_offline_map">Desa els catxés fora de línia</string>
     <string name="caches_store_selected">Desa els seleccionats</string>
     <string name="caches_store_background_title">Descarregar catxés</string>
-    <string name="caches_store_background_already_stored">Alguns cachés ja estan emmagatzemats. Què hauria de passar amb ells?</string>
     <string name="caches_store_background_option_nothing">No fer res</string>
     <string name="caches_store_background_option_add_to_list">Afegir a la llista</string>
     <string name="caches_store_background_option_refresh_and_add">Actualitza i afegeix a la llista</string>
@@ -520,7 +518,6 @@
     <string name="caches_upload_modifiedcoords_warning">Vols modificar les coordenades de tots els catxés seleccionats i sobreescriure les existents al servidor? No podràs desfer-ho.</string>
     <string name="caches_upload_allcoords">Pujar les coordenades de tots els catxés</string>
     <string name="caches_upload_allcoords_dialogtitle">ATENCIÓ - Pujant totes les coordenades</string>
-    <string name="caches_upload_allcoords_warning">Això sobreescriurà les coordenades existents al servidor per a tots els catxés seleccionats de la vostra llista amb les coordenades de llista actuals a c: geo! Això només s’ha d’utilitzar en casos especials, Ex. en importar un fitxer GPX que conté coordenades corregides com a coordenades de llista. Això no es pot desfer i només l\'heu d\'utilitzar si sabeu què feu. En casos normals, és possible que vulgueu utilitzar la funció \"Pujar coordenades modificades\" del mateix menú.</string>
     <string name="caches_share_geocodes">Comparteix la llista de geocodis</string>
     <string name="caches_refresh_selected">Actualitza els seleccionats</string>
     <string name="caches_refresh_all">Actualitza-ho tot</string>
@@ -545,7 +542,6 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Aquesta acció eliminarà tots els catxés (%d) del dispositiu.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Elimina altres</string>
-    <string name="caches_warning_remove_caches_from_single_list">Els catxés %1$d/%2$d només són en aquesta llista. Si elimineu aquests catxés de la llista, s\'eliminaran del dispositiu.</string>
     <string name="caches_show_attributes_all">Mostra la visió general d\'atributs per a tots els catxés</string>
     <string name="caches_show_attributes_selected">Mostra la visió general d\'atributs per els catxés seleccionats</string>
     <string name="caches_set_cache_icon">Estableix la icona de catxé</string>
@@ -553,7 +549,6 @@
     <string name="caches_set_cache_icon_selected">Estableix la icona de catxé per els catxés seleccionats</string>
     <string name="caches_set_final_wp_as_corrected_coords_all">Estableix els finals com a coordenades</string>
     <string name="caches_set_final_wp_as_corrected_coords_selected">Estableix la posició final com a coordenades (seleccionades)</string>
-    <string name="caches_set_final_wp_as_corrected_coords_info">Aplica el punt de referència final com a coordenades corregides a %1$d catxé.</string>
     <string name="caches_set_final_wp_as_corrected_coords_none_found">No s\'han trobat catxés amb punt de referència final.</string>
     <string name="caches_reset_cache_icons_title">Restableix la icona de catxé</string>
     <string name="caches_make_list_unique">Fer llista única</string>
@@ -670,7 +665,6 @@
     <string name="cache_filter_storage_select_title">Seleccioneu Filtre</string>
     <string name="cache_filter_stringfilter_matchcase">Coincidència</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Cerca de Text</string>
-    <string name="cache_filter_stringfilter_info">Amb l\'opció \"Patró\", utilitzeu comodins * i ?. El * representa zero, un o diversos caràcters, el ? representa un sol caràcter. Per exemple, el patró \"V?la-seca*\" coincidirà, per exemple, \"Vila-seca\" o \"Vila-seca a la nit\", però no \"Un dia a Vila-seca\" o \"Villa-seca\"</string>
     <string name="cache_filter_stringfilter_type_is_not_present">No està present</string>
     <string name="cache_filter_stringfilter_type_is_present">És present</string>
     <string name="cache_filter_stringfilter_type_contains">Conté</string>
@@ -848,7 +842,6 @@
     <string name="contribution_projectleader">Projecte de codi obert</string>
     <string name="contribution_graphics">Gràfics</string>
     <string name="debug_user_error_report_title">Informar d\'un problema</string>
-    <string name="debug_user_error_errortext">S\'ha produït un problema inesperat que us sol·licitaríem que ens comuniqueu:</string>
     <string name="debug_user_error_explain_options">Ajudeu-nos a solucionar els problemes de c: geo informant-los per correu electrònic amb informació del sistema i el fitxer de registre inclòs.\nIncloeu sempre una descripció detallada de l’error al vostre correu electrònic!\n\nAbans d’enviar un missatge, consulteu també les nostres FAQ i / o presència a les xarxes socials per problemes coneguts.\nPodeu trobar altres opcions de contacte a \"Quant a c: geo\"</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Descàrregues actuals</string>
@@ -862,7 +855,6 @@
     <string name="downloader_retry_download_details">Voleu tornar a provar la baixada del fitxer?</string>
     <string name="downloader_delete_all_pending">Suprimeix-ho tot</string>
     <string name="downloader_delete_all_confirmation">Voleu suprimir totes les baixades pendents?</string>
-    <string name="downloader_delete_all_message">Això cancel·larà totes les %d descàrregues pendents i eliminarà les parts descarregades. Aquesta acció no es pot desfer.</string>
     <string name="downloader_deleted_all">S\'han suprimit totes les descàrregues pendents</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">La baixada ha fallat (i no es tornarà a provar)</string>
@@ -930,7 +922,6 @@
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">Nom</string>
     <string name="settings_tileUrl_uri">Uri</string>
-    <string name="settings_tileUrl_invalid">Introduïu una URI http(s) que contingui {X}, {Y} i {Z}</string>
     <string name="settings_tileUrl_test">Prova</string>
     <string name="settings_tileUrl_testing">S\'està comprovant\u2026</string>
     <string name="settings_tileUrl_testok">Es va rebre una tessel·la</string>
@@ -988,7 +979,6 @@
     <string name="err_vote_send_rating">S\'ha produït un error en enviar el missatge</string>
     <string name="init_login_popup">Accés</string>
     <string name="init_login_popup_working">S\'està accedint…</string>
-    <string name="init_login_popup_ok">Accés correcte</string>
     <string name="init_login_popup_failed">S\'ha produït un error al accedir</string>
     <string name="init_login_popup_failed_reason">L\'inici de sessió ha fallat: %s</string>
     <string name="init_login_popup_not_authorized">La connexió no ha estat autoritzada</string>
@@ -1053,7 +1043,6 @@
     <string name="init_translator_external_description">Aplicació de traducció externa per utilitzar</string>
     <string name="system_default">Sistema per defecte</string>
     <string name="init_showwaypoints">Mostra punts de referència</string>
-    <string name="init_showwaypoint_description">Si la quantitat de catxés mostrats al mapa és menor a l\'especificada, també es mostraran les seves fites.</string>
     <string name="init_zoomincludingwaypoints">El zoom inclou punts de pas</string>
     <string name="init_zoomincludingwaypoints_description">Si fiqueu al mapa un catxé: s\'ha d\'ajustar el zoom per incloure tots els seus punts de ruta?</string>
     <string name="init_visitedWaypointsSemiTransparent">Waypoints visitats semitransparents</string>
@@ -1077,7 +1066,6 @@
     <string name="init_bigSmileysOnMap">Icones grans</string>
     <string name="init_summary_bigSmileysOnMap">Si està activat, els símbols de \'\" trobat\" o el marcador de \"coordenades corregides\" es mostraran ampliats al mapa en lloc de la icona de tipus de catxé.</string>
     <string name="init_dtMarkerOnCacheIcon">Classificació D/T a les icones del catxé</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Mostra un marcador per a les classificacions de Dificultat (esquerra) i Terreny (dreta) als marcadors de catxé a la cantonada superior dreta (el marcador \"emmagatzemat\" es mou al centre).</string>
     <string name="init_showElevation">Mostra l\'elevació</string>
     <string name="init_summary_showElevation">Mostra informació d\'elevació per a la posició actual, extreta de les dades d\'encaminament o GNSS (si està disponible)</string>
     <string name="init_elevation_notAvailable">"No hi ha dades d'elevació disponibles"</string>
@@ -1665,7 +1653,6 @@
     <string name="cache_log_menu_popup_title">Registre de %s</string>
     <string name="cache_log_delete_reason_default">El registre s\'ha suprimit amb c:geo</string>
     <string name="ignore_confirm_title">Aneu amb compte</string>
-    <string name="ignore_confirm_message">Ignorar un catxé significa que aquest no tornarà a aparèixer mai més en carregar dades de geocaching.com. Només podreu tornar a veure el catxé si deixeu d\'ignorar-lo al lloc web. A més, s\'eliminaran totes les vostres dades locals relacionades amb aquest catxé.</string>
     <string name="ignore_confirm_toast">El catxé %s s\'ignorarà a partir d\'ara.</string>
     <string name="cache_status">Estat</string>
     <string name="cache_status_offline_log">Registre desat</string>
@@ -1769,7 +1756,6 @@
     <string name="internal_cache_default_description">Es tracta d’un catxé definit per l’usuari</string>
     <string name="internal_cache_default_owner">Tu</string>
     <string name="internal_goto_targets_title">Objectius \"Vés a\"</string>
-    <string name="internal_goto_targets_description">Aquest catxé emmagatzema els vostres objectius recents \"Vés a\". Es crea automàticament un cop heu utilitzat la funció \"Vés a\" al menú principal. Les coordenades que hi introduïu s’emmagatzemaran en punts de ruta d’aquest catxé. Si ja no necessiteu aquestes coordenades, podeu suprimir amb seguretat aquest catxé o qualsevol dels seus punts de ruta. També podeu moure el catxé a qualsevol altra llista.</string>
     <string name="goto_targets_deprecation_title">Avís d\'abandonament</string>
     <string name="goto_targets_deprecation_notice">La funcionalitat \"Vés a\" està obsoleta i s\'eliminarà en una versió futura. Si us plau, utilitzeu catxés definits per l\'usuari per als objectius nous.</string>
     <string name="init_longtap_map">Feu un toc llarg al mapa</string>
@@ -1897,7 +1883,6 @@
     <string name="variables_deleteall_confirm_text">Realment voleu suprimir totes les variables d\'aquest catxé?</string>
     <string name="variables_info">Ajuda</string>
     <string name="variables_varname_dialog_title">Nom de la variable</string>
-    <string name="variables_varname_dialog_message">Introduïu el nom de la variable (pot quedar en blanc)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Mode guiat</string>
     <string name="calccoord_guided_edit">Toca un dígit per editar</string>
@@ -2004,7 +1989,6 @@
     <string name="map_routing_activate_title">Activa l\'encaminament</string>
     <string name="map_routing_activate">Alguns modes d’encaminament actualment no estan disponibles, ja que no hi ha cap motor d’encaminament actiu.\n\nVoleu activar el motor d’encaminament intern de C:geo i la descàrrega de dades d’encaminament?</string>
     <string name="map_autorotation">Rotació automàtica del mapa</string>
-    <string name="map_autorotation_disable">Vols desactivar la rotació automàtica del mapa?\n\nPodeu tornar-la a activar mitjançant el menú de rotació del mapa</string>
     <string name="quick_settings">Configuració ràpida</string>
     <string name="quick_settings_info">Algunes configuracions del mapa (Configuració del mapa, ocultació, encaminament) s\'han mogut a la nova finestra emergent \"Configuració ràpida\".\nPodeu obrir aquesta finestra emergent mitjançant la icona que hi ha al centre de la part inferior del mapa.</string>
     <string name="zoom_in">Ampliar</string>
@@ -2794,14 +2778,12 @@
     <string name="wizard_permissions_title">Definiu els permisos de l\'app</string>
     <string name="wizard_permissions_intro">C: geo necessita certs permisos al dispositiu per funcionar correctament.\nExplicaré més detalls en els passos següents.</string>
     <string name="wizard_permissions_folder_title">Defineix la carpeta: %s</string>
-    <string name="wizard_basefolder_request_explanation">C: geo necessita una carpeta local per emmagatzemar dades com fitxers GPX, còpies de seguretat, notes de camp i fitxers de registre. Per defecte, aquests fitxers s\'emmagatzemen a carpetes anomenades \"carpeta base\". Seleccioneu o creeu aquesta carpeta al pas següent.\n\nSi heu actualitzat C:geo des d\'una versió anterior, seleccioneu la carpeta existent \"cgeo\" al nivell arrel de l\'emmagatzematge del dispositiu.\nConsell: És possible que tinguis de mostrar la carpeta del dispositiu. emmagatzematge intern primer al selector de fitxers que es mostra a continuació.</string>
     <string name="wizard_mapfolder_request_explanation">C: geo necessita una carpeta local per emmagatzemar fitxers de mapes fora de línia.</string>
     <string name="wizard_mapthemesfolder_request_explanation">C: geo necessita una carpeta local per emmagatzemar fitxers de temes per a mapes fora de línia.</string>
     <string name="wizard_gpxfolder_request_explanation">C: geo necessita una carpeta local per emmagatzemar fitxers GPX (per exemple, per importar / exportar catxés o tracks).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Per utilitzar la funció de descàrrega automàtica i actualització de dades de mosaic d’encaminament integrat, heu d’establir una carpeta de dades de mosaic.</string>
     <string name="wizard_select_or_create">Seleccioneu o creeu aquesta carpeta al pas següent.</string>
     <string name="wizard_platforms_title">Configureu els serveis</string>
-    <string name="wizard_platforms_intro">Per trobar geocatxes amb C: geo, necessiteu un compte  d\'un servei de geocatxing compatible.\nSeleccioneu el servei desitjat a continuació per iniciar la sessió amb el vostre compte existent o creeu un compte nou.</string>
     <string name="wizard_platforms_gc">Geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; altres</string>
     <string name="wizard_advanced_restore_label">Restaura</string>
