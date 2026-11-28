@@ -244,7 +244,6 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">OK</string>
     <string name="err_parse">O processamento da página de Início de Sessão falhou</string>
-    <string name="err_captcha">O serviço requer uma validação Captcha. Por favor, com o seu navegador aceda a \'geocaching.com\' e resolva o Captcha que é mostrado ao iniciar a sessão. A seguir, volte a tentar iniciar a sessão no c:geo.</string>
     <string name="err_server_general">Não foi possível contactar o servidor de geocaching. O sítio web pode estar em baixo ou a sua ligação à internet não está a funcionar.</string>
     <string name="err_server_gc">Não é possível contactar o sítio \'Geocaching.com\'. O sítio web pode estar em baixo ou a sua ligação à Internet não está a funcionar.</string>
     <string name="err_server_ec">Não é possível contactar o sítio \'Extremcaching.com\'. O sítio web pode estar indisponível ou a sua ligação à Internet não está a funcionar.</string>
@@ -436,7 +435,6 @@
     <string name="caches_store_offline_map">Armazenar caches p/ utilização offline</string>
     <string name="caches_store_selected">Armazenar seleccionada(s)</string>
     <string name="caches_store_background_title">Transferir caches</string>
-    <string name="caches_store_background_already_stored">Algumas caches já estão armazenadas. O que deve acontecer com elas?</string>
     <string name="caches_store_background_option_nothing">Não fazer nada</string>
     <string name="caches_store_background_option_add_to_list">Adicionar à lista</string>
     <string name="caches_store_background_option_refresh_and_add">Actualizar e adicionar à lista</string>
@@ -500,7 +498,6 @@
     <string name="caches_upload_modifiedcoords_warning">Quer carregar as coordenadas modificadas para todas as caches (seleccionadas) e substituir as coordenadas existentes no servidor? Isto não pode ser anulado.</string>
     <string name="caches_upload_allcoords">Carregar todas as coord. memorizadas</string>
     <string name="caches_upload_allcoords_dialogtitle">AVISO - A enviar todas as coordenadas</string>
-    <string name="caches_upload_allcoords_warning">Isto irá substituir as coordenadas existentes no servidor, para todas as caches (seleccionadas) da sua lista, pelas coordenadas actuais da cache no c:geo! Esta função deve ser utilizada apenas em casos especiais, p. ex. quando importou um ficheiro GPX que contém coordenadas corrigidas como coordenadas da cache. Esta operação não pode ser anulada e só deve usar esta função, se souber o que está a fazer. Em casos normais, poderá preferir usar a função \"Carregar coordenadas modificadas\" no mesmo menu.</string>
     <string name="caches_share_geocodes">Partilhar lista de códigos GC</string>
     <string name="caches_refresh_selected">Actualizar seleccionada(s)</string>
     <string name="caches_refresh_all">Actualizar todas</string>
@@ -525,7 +522,6 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Esta acção apagará todas as caches (%d) do seu dispositivo.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Remover outras</string>
-    <string name="caches_warning_remove_caches_from_single_list">As caches %1$d/%2$d estão apenas nesta lista. Remover essas caches da lista irá apagá-las do seu dispositivo.</string>
     <string name="caches_show_attributes_all">Mostrar visão geral de atributos para todas as caches</string>
     <string name="caches_show_attributes_selected">Mostrar visão geral de atributos para caches seleccionadas</string>
     <string name="caches_set_cache_icon">Definir ícone da cache</string>
@@ -641,7 +637,6 @@
     <string name="cache_filter_storage_select_title">Seleccionar filtro</string>
     <string name="cache_filter_stringfilter_matchcase">Diferenciar maiúsc. e minúsc.</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Texto a pesquisar</string>
-    <string name="cache_filter_stringfilter_info">Com a opção \'Modelo\', utilizar caracteres * e ?. * representa zero, um ou vários caracteres, ? representa um único carácter. Por exemplo, o modelo \'Barr?iro*\' corresponderá a \'Barroiro\' ou \'Barreiro à noite\' mas não a \'Um dia no Barreiro\' ou \'Barrasco\'</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Não está presente</string>
     <string name="cache_filter_stringfilter_type_is_present">Está presente</string>
     <string name="cache_filter_stringfilter_type_contains">Contém</string>
@@ -803,7 +798,6 @@
     <string name="contribution_projectleader">líder do projecto opensource</string>
     <string name="contribution_graphics">grafismo</string>
     <string name="debug_user_error_report_title">Reportar um problema</string>
-    <string name="debug_user_error_errortext">Ocorreu um problema inesperado que gostaríamos que nos reportasse:</string>
     <string name="debug_user_error_explain_options">Ajude-nos a corrigir problemas do c:geo ao reportá-los por e-mail, incluindo as informações do sistema e o ficheiro de depuração.\nPor favor, inclua no mail a descrição detalhada do erro!\n\nAntes de enviar um mail, por favor consulte as nossas \"FAQ\" (Perguntas Frequentes) e/ou verifique nas páginas das redes sociais em que temos presença, por problemas que já sejam conhecidos.\nOutras opções de contacto podem ser encontradas em \'Acerca do c:geo\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Transferências em curso</string>
@@ -817,7 +811,6 @@
     <string name="downloader_retry_download_details">Quer tentar novamente a transferência do seguinte ficheiro?</string>
     <string name="downloader_delete_all_pending">Apagar tudo</string>
     <string name="downloader_delete_all_confirmation">Apagar todas as transferências pendentes?</string>
-    <string name="downloader_delete_all_message">Isto cancelará todas as %d transferências pendentes e removerá as partes já transferidas. Esta acção não pode ser anulada.</string>
     <string name="downloader_deleted_all">Apagadas todas as transferências pendentes</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">A transferência falhou (e não será tentada novamente)</string>
@@ -922,7 +915,6 @@
     <string name="err_vote_send_rating">Erro ao enviar a avaliação.</string>
     <string name="init_login_popup">Início de sessão</string>
     <string name="init_login_popup_working">A iniciar a sessão…</string>
-    <string name="init_login_popup_ok">Sessão iniciada</string>
     <string name="init_login_popup_failed">Falha no início de sessão</string>
     <string name="init_login_popup_failed_reason">Início de sessão falhou: %s</string>
     <string name="init_login_popup_not_authorized">Não autorizado</string>
@@ -985,7 +977,6 @@
     <string name="init_translator_external_description">Aplicação de tradução externa a usar</string>
     <string name="system_default">Padrão do Sistema</string>
     <string name="init_showwaypoints">Mostrar pontos adicionais</string>
-    <string name="init_showwaypoint_description">Se o número de geocaches apresentadas no mapa for inferior ao definido, os respectivos pontos adicionais também são mostrados.</string>
     <string name="init_zoomincludingwaypoints">Zoom incl. pontos adicionais</string>
     <string name="init_zoomincludingwaypoints_description">Ao visualizar o mapa a partir de uma cache (função \"mostrar no mapa\"): O zoom do mapa deve ser ajustado para incluir todos os pontos adicionais dessa cache?</string>
     <string name="init_visitedWaypointsSemiTransparent">Pontos adi. visitados semi-transparentes</string>
@@ -1009,7 +1000,6 @@
     <string name="init_bigSmileysOnMap">Ícones grandes</string>
     <string name="init_summary_bigSmileysOnMap">Se activado, os símbolos como o \'sorriso encontrado\' ou o marcador \'coordenadas corrigidas\' aparecerão ampliados no mapa em vez do ícone do tipo de cache.</string>
     <string name="init_dtMarkerOnCacheIcon">Classificação D/T nos ícones de cache</string>
-    <string name="init_summary_dtMarkerOnCacheIcon">Mostrar um marcador para as classificações Dificuldade (esquerda) e Terreno (direita) nos marcadores das caches no canto superior direito (marcador \"armazenado\" é movido para o meio).</string>
     <string name="init_showElevation">Mostrar Relevo de Altitude</string>
     <string name="init_summary_showElevation">Mostrar informações de relevo da altitude para a posição actual, obtida de dados de encaminhamento ou GNSS (se disponível)</string>
     <string name="init_elevation_notAvailable">"Sem dados de altitude disponíveis"</string>
@@ -1688,7 +1678,6 @@
     <string name="internal_cache_default_description">Esta é uma cache definida pelo utilizador</string>
     <string name="internal_cache_default_owner">Você</string>
     <string name="internal_goto_targets_title">Destinos de \'Ir para\'</string>
-    <string name="internal_goto_targets_description">Esta cache guarda os seus destinos recentes de \"Ir para\". Isto é gerado automaticamente assim que tiver utilizado a funcionalidade \"Ir para\" no menu principal.\n\nAs coordenadas inseridas serão guardadas como pontos adicionais dessa cache. Se não precisar mais dessas coordenadas pode, de forma segura, eliminar esta cache ou quaisquer dos seus pontos adicionais. Também pode mover esta cache para qualquer lista à sua escolha.</string>
     <string name="goto_targets_deprecation_title">Aviso de descontinuação</string>
     <string name="goto_targets_deprecation_notice">A funcionalidade \'Ir para\' está obsoleta e será removida numa versão futura. Em vez disso, por favor, utilize as \'caches definidas pelo utilizador\' para criar marcadores.</string>
     <string name="init_longtap_map">Toque sem soltar no mapa</string>
@@ -1810,7 +1799,6 @@
     <string name="variables_deleteall_confirm_text">Deseja realmente eliminar todas as variáveis para esta cache?</string>
     <string name="variables_info">Ajuda</string>
     <string name="variables_varname_dialog_title">Nome da Variável</string>
-    <string name="variables_varname_dialog_message">Indique o nome da variável (pode ser deixado em branco)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Modo Guia</string>
     <string name="calccoord_guided_edit">Toque num dígito para editar</string>
@@ -1917,7 +1905,6 @@
     <string name="map_routing_activate_title">Permitir rastreamento</string>
     <string name="map_routing_activate">Alguns modos de rastreamento não estão disponíveis de momento, pois não há nenhum motor de encaminhamento activo.\n\nQuer activar o mecanismo de encaminhamento interno do c:geo e transferir os respectivos dados?</string>
     <string name="map_autorotation">Auto-rotação do mapa</string>
-    <string name="map_autorotation_disable">Desactivar rotação automática do mapa?\n\nPode activá-la novamente no menu de rotação do mapa</string>
     <string name="quick_settings">Definições rápidas</string>
     <string name="quick_settings_info">Algumas definições de mapa (Definições de mapa, ocultar, rotas) foram movidas para o novo menu \"Definições rápidas\".\nPode abrir este menu, através do ícone no centro inferior do mapa.</string>
     <string name="zoom_in">Ampliar</string>
@@ -2691,14 +2678,12 @@
     <string name="wizard_permissions_title">Definir autorizações da aplicação</string>
     <string name="wizard_permissions_intro">O c:geo precisa de certas permissões no seu dispositivo para funcionar correctamente.\nVou explicar mais detalhes nos próximos passos.</string>
     <string name="wizard_permissions_folder_title">Definir pasta: %s</string>
-    <string name="wizard_basefolder_request_explanation">O c:geo precisa de uma pasta local para guardar dados como ficheiros GPX, cópias de segurança, notas pessoais e ficheiros de registo. Por predefinição, esses ficheiros são guardados em sub-pastas da chamada \"pasta base\". Seleccione ou crie essa pasta na próxima etapa.\n\nSe tiver actualizado o c:geo de uma versão anterior, seleccione a pasta existente \"cgeo\" no nível de raíz do armazenamento do dispositivo.\nDica: Poderá ter, em primeiro lugar, de retirar a ocultação do armazenamento interno do seu dispositivo no ecrã de selecção de ficheiro que aparecerá a seguir.</string>
     <string name="wizard_mapfolder_request_explanation">O c:geo precisa de uma pasta local para armazenar ficheiros de mapa offline.</string>
     <string name="wizard_mapthemesfolder_request_explanation">O c:geo precisa de uma pasta local para armazenar os ficheiros de temas para mapas offline.</string>
     <string name="wizard_gpxfolder_request_explanation">O c:geo precisa de uma pasta local para armazenar ficheiros GPX (por exemplo, para importar / exportar caches ou percursos).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Para usar a funcionalidade integrada de transferência e actualização automáticas de dados dos blocos para encaminhamento, precisa definir uma pasta para os guardar.</string>
     <string name="wizard_select_or_create">Seleccione ou crie essa pasta no próximo passo.</string>
     <string name="wizard_platforms_title">Configurar serviços</string>
-    <string name="wizard_platforms_intro">Para encontrar geocaches com o c:geo, precisa de uma conta num serviço de geocaching suportado pelo c:geo.\nSeleccione abaixo o serviço pretendido, seja para iniciar a sessão com a sua conta ou para criar uma nova conta.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching e outros</string>
     <string name="wizard_advanced_restore_label">Restaurar</string>
