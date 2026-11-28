@@ -5,6 +5,7 @@
 - New: Optionally show map on lock screen (#18383)
 - New: Warning if not all caches of a list can be displayed on the map (#18506)
 - Change: Load only enabled tracks, GeoJSON etc. on map (#18236)
+- New: Route optimizer keeps stage order for linear lab adventures (#18908)
 
 ### Detaily kešky
 - New: Toggle stored-on-device date between relative and exact (#18393)
@@ -14,7 +15,6 @@
 - New: New attributes for Opencaching (#18584)
 - Fix: Offline log marker not updated correctly (#15398)
 - New: Option to show personal note / waypoint user notes in monospace font (#18895)
-- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
 
 ### Wherigo přehrávač
 -
