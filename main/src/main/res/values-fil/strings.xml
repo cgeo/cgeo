@@ -211,6 +211,7 @@
     <string name="stored_caches_button">Inimbak</string>
     <string name="any_button">Pumunta sa</string>
     <string name="unknown_scan">Sa resulta ng pag-iskan walang kahit anong nakitang mga geocode.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">Dito ay walang mga cache</string>
     <string name="caches_more_caches">Mag-load pa ng maraming cache</string>
@@ -331,7 +332,6 @@
     <string name="init_summary_su">Mag-load ng caches mula sa Geocaching.su</string>
     <string name="init_login_popup">Mag-login</string>
     <string name="init_login_popup_working">Naglo-login sa&#8230;</string>
-    <string name="init_login_popup_ok">OK mag-login</string>
     <string name="init_login_popup_failed">Ang paglo-login ay bigo</string>
     <string name="init_login_popup_failed_reason">Nabigong mag-login: %s</string>
     <string name="init_login_popup_not_authorized">Ang Hindi awtorisado</string>
@@ -356,7 +356,6 @@
     <string name="init_summary_openlastdetailspage">Buksan ang mga detalye kasama ang huling paggamit ng pahina</string>
     <string name="init_address">Ang Adress ay Ipakita</string>
     <string name="init_summary_address">Ang adress ang ipakita sa halip na mga koordinado sa pangunahing iskrin</string>
-    <string name="init_showwaypoint_description">Kung mas mababa ang ibinigay na halaga ng mga cache ito ay naka-display duon sa mapa, ang kanilang mga waypoint ay karagdagang ipapakita.</string>
     <string name="init_units">Ang paggamit ng Imperyal na mga Yunit</string>
     <string name="init_summary_units">Ang paggamit ng mga Yunit ng Imperyal imbis na ang mga Yunit ng Metriko</string>
     <string name="init_log_offline">Ang mga offline na log</string>
