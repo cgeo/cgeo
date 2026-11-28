@@ -379,7 +379,6 @@
     <string name="caches_upload_modifiedcoords_warning">Tüm seçili cache\'ler için değiştirilmiş koordinatları yüklemek ve sunucuda varolan koordinatların üzerine yazmak istiyor musunuz? Bu işlem geri alınamaz.</string>
     <string name="caches_upload_allcoords">Tüm Cache\'lerin koordinatlarını güncelle</string>
     <string name="caches_upload_allcoords_dialogtitle">UYARI - Tüm koordinatlar yükleniyor</string>
-    <string name="caches_upload_allcoords_warning">Bu, listenizin tüm (seçilen) Geocache\'leri için sunucudaki mevcut koordinatların üzerine c: geo! \'daki ​​mevcut listeleme koordinatlarının üzerine yazacaktır! Bu sadece özel durumlarda kullanılmalıdır, örn: listeleme olarak düzeltilmiş koordinatları içeren bir GPX dosyasını içe aktardığınızda. Bu geri alınamaz ve sadece ne yaptığınızı biliyorsanız kullanmalısınız. Normal durumlarda, aynı menüde \"Değiştirilmiş koordinatları yükle\" işlevini kullanmayı tercih edebilirsiniz.</string>
     <string name="caches_refresh_selected">Seçilmişleri yenile</string>
     <string name="caches_refresh_all">Hepsini yenile</string>
     <string name="caches_move_selected">Seçileni taşı</string>
@@ -486,7 +485,6 @@
     <string name="cache_filter_storage_select_title">Filtre seçin</string>
     <string name="cache_filter_stringfilter_matchcase">Büyük-Küçük Harf</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Metin Ara</string>
-    <string name="cache_filter_stringfilter_info">‘Pattern’ opsiyonu ile şu joker karakterleri kullanın: * ve ?.* sıfır, bir veya birden fazla karakteri, ? ise tek bir karakteri temsil eder. Örneğin , ‘H?mburg*’ araması ‘Homburg’ veya ‘Homburg at Night’ ile eşleşecektir ancak ‘A day in Hamburg’ veya ‘Hahmburg’ ile eşleşmeyecektir.</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Mevcut Değil</string>
     <string name="cache_filter_stringfilter_type_is_present">Mevcut</string>
     <string name="cache_filter_stringfilter_type_contains">Şunu İçeriyorsa</string>
@@ -617,7 +615,6 @@
     <string name="contribution_projectleader">Açık kaynak proje lideri</string>
     <string name="contribution_graphics">grafik</string>
     <string name="debug_user_error_report_title">Sorun bildir</string>
-    <string name="debug_user_error_errortext">Bize bildirmenizi istediğimiz beklenmedik bir sorun oluştu, lütfen bildirin:</string>
     <string name="debug_user_error_explain_options">Lütfen, yaşadığınız sorunları, hata dosyası ve sistem verilerini içeren eposta ile bize raporlayarak c:geo\'yu düzeltmemize yardımcı olun.\nHatanın detaylı bir açıklamasını Epostanıza ekleyin!\n\nEpostanızı göndermeden önce bilinen sorunları görüntülemek için SSS ve/veya sosyal medya hesaplarımıza göz atın.\nDiğer iletişim seçenekleri \'c:geo Hakkında\' sekmesinde bulunabilir.</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Mevcut indirmeler</string>
@@ -695,7 +692,6 @@
     <string name="err_vote_send_rating">Puan gönderilirken hata oluştu.</string>
     <string name="init_login_popup">Oturum açma</string>
     <string name="init_login_popup_working">Oturum açılıyor…</string>
-    <string name="init_login_popup_ok">Oturum açıldı</string>
     <string name="init_login_popup_failed">Oturum açma başarısız oldu</string>
     <string name="init_login_popup_failed_reason">Oturum açma başarısız: %s</string>
     <string name="init_login_popup_not_authorized">Yetkili değil</string>
@@ -739,7 +735,6 @@
     <string name="init_select_language">Dil seçin</string>
     <string name="init_use_default_language">Varsayılan dili kullan</string>
     <string name="init_showwaypoints">Yol noktalarını göster</string>
-    <string name="init_showwaypoint_description">Verilen miktardan daha az Geocache görüntülenirse, bunların yol noktaları ek olarak gösterilir.</string>
     <string name="init_zoomincludingwaypoints">Yakınlaştırmada yol noktalarını da göster</string>
     <string name="init_zoomincludingwaypoints_description">Eğer tek bir Geocache haritalanıyorsa: harita yakınlaştırması tüm yol noktalarını da içine almalı mıdır?</string>
     <string name="init_brouterThreshold">Rotayı hesapla</string>
@@ -1258,7 +1253,6 @@
     <string name="internal_cache_default_description">Bu, kullanıcı tanımlı bir Geocache\'dir</string>
     <string name="internal_cache_default_owner">Siz</string>
     <string name="internal_goto_targets_title">\'Konuma git\' hedefleri</string>
-    <string name="internal_goto_targets_description">Bu Geocache, son \"Git\" hedeflerinizi kaydeder. Ana menüdeki \"Git\" işlevini kullandığınızda otomatik olarak oluşturulur. Oraya girilen koordinatlar bu Geocache\'in ara noktalarında saklanacaktır. Bu koordinatlara artık ihtiyacınız yoksa, bu Geocache\'i veya ara noktalarından herhangi birini güvenle silebilirsiniz. Ayrıca, Geocache\'i istediğiniz başka bir listeye taşıyabilirsiniz.</string>
     <string name="init_longtap_map">Haritaya uzun basın</string>
     <string name="goto_targets_list">Kullanıcı tarafından belirlenen Cache\'ler</string>
     <string name="clear_goto_history_title">Konuma git geçmişini temizle</string>
@@ -2029,14 +2023,12 @@
     <string name="wizard_permissions_title">Uygulama izinlerini ayarla</string>
     <string name="wizard_permissions_intro">c:geo\'nun düzgün çalışabilmesi için cihazınızdaki belirli izinlere ihtiyacı vardır.\nDaha fazla detayı ilerideki adımlarda açıklayacağım.</string>
     <string name="wizard_permissions_folder_title">Klasörü ayarla: %s</string>
-    <string name="wizard_basefolder_request_explanation">c:geo; GPX dosyaları, yedekler, alan notları ve kayıt dosyaları gibi verileri saklamak için yerel klasöre ihtiyaç duyar. Varsayılan olarak, bu dosyalar \"temel klasör\" olarak anılan bir klasörün altındaki klasörlerde saklanır. Diğer adımda böyle bir klasör seçin veya oluşturun.\n\nEğer c:geo\'yu bir önceki sürümden güncellediyseniz, depolama alanınızın kök (root) seviyesinde bulunan mevcut \"cgeo\" klasörünü seçin.\nİpucu: Birazdan açılacak \"dosya seçici\" uygulamasından öncelikle cihazınızın dahili depolamasının gizliliğini kaldırmanız gerekebilir.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo, çevrim dışı harita dosyalarını depolamak için yerel bir klasöre ihtiyaç duyar.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo, çevrim dışı haritaların tema dosyalarını depolamak için yerel bir klasöre ihtiyaç duyar.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo, GPX dosyalarını depolamak için yerel bir klasöre ihtiyaç duyar (örn. cache\'leri veya patikalar içe / dışa aktarmak için).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Entegre edilmiş rota deseni dosyalarını oto-indirme ve -güncelleme özelliğini kullanabilmek için, bir desen dosyaları klasörü belirlemeniz gerekiyor.</string>
     <string name="wizard_select_or_create">Sıradaki adımda böyle bir klasör seçin veya oluşturun.</string>
     <string name="wizard_platforms_title">Hizmetleri yapılandır</string>
-    <string name="wizard_platforms_intro">c:geo ile Geocache\'leri bulmak için c:geo tarafından desteklenen bir Geocaching hizmetinden hesabınızın olması gerekiyor.\nTercih ettiğiniz hizmeti var olan hesabınızla giriş yaparak veya yeni bir hesap oluşturak seçebilirsiniz.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; diğerleri</string>
     <string name="wizard_advanced_restore_label">Geri Yükle</string>
