@@ -36,6 +36,26 @@ public class VariableListTest {
     }
 
     @Test
+    public void isWorthAddingWithoutLoss() {
+        final VariableList cv = createTestInstance();
+        cv.addVariable("a", "1", 0);
+        cv.addVariable("b", "", 0);
+
+        //blank values only add variables which don't exist yet
+        assertThat(cv.isWorthAddingWithoutLoss("c", "", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("c", " ", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "", null)).isFalse();
+        assertThat(cv.isWorthAddingWithoutLoss("b", "", null)).isFalse();
+
+        //values are added to new or empty variables, and only overwrite unchanged ones
+        assertThat(cv.isWorthAddingWithoutLoss("c", "3", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("b", "3", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "3", null)).isFalse();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "3", "1")).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "3", "2")).isFalse();
+    }
+
+    @Test
     public void simpleRemove() {
         final VariableList cv = createInstanceWithStandardFill();
         assertVariableList(cv, "a", "f:1", "b", "f:a", "c", "f:b");
