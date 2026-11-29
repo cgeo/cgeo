@@ -3020,6 +3020,8 @@
     <string name="dbi_sqleditor_snippet_saved">Instrukcja zapisana</string>
     <string name="dbi_sqleditor_no_snippets">Nie zapisano jeszcze instrukcji</string>
     <string name="dbi_sqleditor_warning">Edytor SQL jest funkcją eksperymentalną. Może wystąpić utrata danych. Używaj na własne ryzyko!</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Szukaj</string>
     <string name="grid_search_reset">Resetuj</string>
