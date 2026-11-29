@@ -82,3 +82,4 @@
 - Korrektur: Absturz in Wherigo (#18984)
 - Korrektur: Absturz bei der Suche (#18925)
 - Korrektur: Parsen von Koordinaten schlägt fehl, wenn Runden zu 60 Minuten führt (#18928)
+- Korrektur: Absturz beim Öffnen von Hintergrundkarten (#18964)
