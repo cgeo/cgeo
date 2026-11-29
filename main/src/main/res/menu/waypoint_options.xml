@@ -30,6 +30,9 @@
         android:id="@+id/menu_waypoint_translate"
         android:title="@string/translate"/>
     <item
+        android:id="@+id/menu_waypoint_translate_offline"
+        android:title="@string/translator_tooltip"/>
+    <item
         android:id="@+id/menu_waypoint_delete"
         android:title="@string/waypoint_delete"/>
     <item
