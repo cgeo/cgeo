@@ -1,9 +1,14 @@
 package cgeo.geocaching.unifiedmap.layers;
 
+import cgeo.geocaching.R;
+import cgeo.geocaching.ui.TextParam;
+import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.utils.FileUtils;
+import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
 
 import android.content.Context;
+import android.database.sqlite.SQLiteException;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -30,7 +35,13 @@ public class MBTilesLayerHelper {
         final File[] files = getMBTilesSources(context);
         if (files != null) {
             for (File file : files) {
-                result.add(new BitmapTileLayer(map, new MBTilesBitmapTileSource(file.getAbsolutePath(), 192, null)));
+                final MBTilesBitmapTileSource tilesFile;
+                try {
+                    tilesFile = new MBTilesBitmapTileSource(file.getAbsolutePath(), 192, null);
+                    result.add(new BitmapTileLayer(map, tilesFile));
+                } catch (SQLiteException e) {
+                    showAndLogError(context, file, e);
+                }
             }
         }
         return result;
@@ -42,11 +53,24 @@ public class MBTilesLayerHelper {
         final File[] files = getMBTilesSources(context);
         if (files != null) {
             for (File file : files) {
-                Log.e("file: " + file);
-                result.add(new TileMBTilesLayer(new InMemoryTileCache(500), mapView.getModel().mapViewPosition, true, new MBTilesFile(file), AndroidGraphicFactory.INSTANCE));
+                final TileMBTilesLayer tilesFile;
+                try {
+                    tilesFile = new TileMBTilesLayer(new InMemoryTileCache(500), mapView.getModel().mapViewPosition, true, new MBTilesFile(file), AndroidGraphicFactory.INSTANCE);
+                    result.add(tilesFile);
+                } catch (SQLiteException e) {
+                    showAndLogError(context, file, e);
+                }
             }
         }
         return result;
+    }
+
+    private static void showAndLogError(final Context context, final File file, final Exception e) {
+        SimpleDialog.ofContext(context)
+                .setTitle(TextParam.text(LocalizationUtils.getString(R.string.error_opening_backgroundmap)))
+                .setMessage(TextParam.text("'" + file.getAbsolutePath() + "'\r\n\r\n" + e.getMessage()))
+                .show(null);
+        Log.e("Error opening background map: '" + file.getAbsolutePath() + "': " + e.getMessage());
     }
 
     /** returns a list of .mbtiles files found in app-specific media folder, typically /Android/media/(app-id)/*.mbtiles */
