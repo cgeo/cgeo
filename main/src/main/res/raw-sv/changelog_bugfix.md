@@ -82,3 +82,4 @@
 - Fix: Crash in Wherigo (#18984)
 - Fix: Crash in search (#18925)
 - Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
+- Fix: Catch MBTiles database errors on opening (#18964)
