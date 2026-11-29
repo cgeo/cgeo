@@ -2936,6 +2936,8 @@
     <string name="dbi_edit_error">Ошибка при обновлении поля</string>
     <string name="dbi_select_table">Выберите таблицу</string>
     <string name="dbi_sql_editor">SQL редактор</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Поиск</string>
     <string name="grid_search_reset">Сброс</string>
