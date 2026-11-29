@@ -2921,5 +2921,7 @@ Nombre de archivo:%2$s</string>
     <string name="dbi_edit_error">Error al actualizar el campo</string>
     <string name="dbi_sort_reset">Resetear orden</string>
     <string name="dbi_sorted_by">Ordenado por %1$s</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
