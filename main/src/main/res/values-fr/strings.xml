@@ -2902,6 +2902,8 @@
     <string name="dbi_sqleditor_snippet_saved">État stocké</string>
     <string name="dbi_sqleditor_no_snippets">Aucun état enregistré pour le moment</string>
     <string name="dbi_sqleditor_warning">L\'éditeur SQL est une fonctionnalité expérimentale. La perte de données peut se produire. Utilisez à vos risques et périls!</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Chercher</string>
     <string name="grid_search_reset">Réinitialiser</string>

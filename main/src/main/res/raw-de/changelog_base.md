@@ -15,6 +15,8 @@
 - Neu: Neue Attribute für Opencaching (#18584)
 - Korrektur: Offline-Log-Marker nicht korrekt aktualisiert (#15398)
 - New: Option to show personal note / waypoint user notes in monospace font (#18895)
+- Neu: Leere Variablen aus Notizen erstellen (#18469)
+- Korrektur: Anzeigeprobleme bei Listen in Cachebeschreibungen und Logs (#11992) (#12527)
 
 ### Wherigo Player
 -

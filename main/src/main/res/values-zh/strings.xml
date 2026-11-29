@@ -2871,6 +2871,8 @@
     <string name="dbi_sqleditor_snippet_saved">SQL 语句已保存</string>
     <string name="dbi_sqleditor_no_snippets">尚未保存 SQL 语句</string>
     <string name="dbi_sqleditor_warning">SQL 编辑器是一项实验性功能，可能导致数据丢失。使用风险由您自行承担！</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">搜索</string>
     <string name="grid_search_reset">重置</string>

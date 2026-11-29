@@ -15,6 +15,8 @@
 - Nuevo: Nuevos atributos para Opencaching (#18584)
 - Corregido: Marcador de registro sin conexión no actualizaba correctamente (#15398)
 - Nuevo: Opción para mostrar notas personales / waypoint de usuario en fuente de espacio fijo (#18895)
+- New: Create empty variables from notes (#18469)
+- Fix: List display issues (#11992) (#12527)
 
 ### Ejecutador de Wherigos
 -

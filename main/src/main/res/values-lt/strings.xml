@@ -2567,5 +2567,7 @@
     <string name="view_database">Peržiūrėti duomenų bazę</string>
     <string name="dbi_edit_ok">Laukelis atnaujintas</string>
     <string name="dbi_edit_error">Klaida atnaujinant lauką</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

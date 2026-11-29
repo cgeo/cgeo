@@ -2910,6 +2910,8 @@
     <string name="dbi_sqleditor_snippet_saved">Sats sparad</string>
     <string name="dbi_sqleditor_no_snippets">Ingen sats sparad ännu</string>
     <string name="dbi_sqleditor_warning">SQL-redigerare är en experimentell funktion. Dataförlust kan förekomma. Använd på egen risk!</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Sök</string>
     <string name="grid_search_reset">Återställ</string>

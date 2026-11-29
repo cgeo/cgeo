@@ -2784,5 +2784,7 @@
     <string name="view_database">Visualizza database</string>
     <string name="dbi_edit_ok">Campo aggiornato</string>
     <string name="dbi_edit_error">Errore durante l\'aggiornamento del campo</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

@@ -15,6 +15,8 @@
 - Nytt: Nya attribut för Opencaching (#18584)
 - Fix: Offline log marker not updated correctly (#15398)
 - New: Option to show personal note / waypoint user notes in monospace font (#18895)
+- New: Create empty variables from notes (#18469)
+- Fix: List display issues (#11992) (#12527)
 
 ### Wherigo-spelare
 -
