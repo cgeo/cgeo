@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/waypoint"
     android:layout_width="fill_parent"
@@ -159,6 +160,34 @@
                 tools:visiblity="visible"
                 android:hint="@string/waypoint_note"
                 tools:text="Note"/>
+
+            <RelativeLayout
+                android:id="@+id/note_translate_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:id="@+id/note_translate_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginRight="60dip"
+                    android:paddingRight="3dip"
+                    android:focusable="false"
+                    android:textSize="@dimen/textSize_detailsSecondary"
+                    android:textColor="@color/colorTextHint"
+                    android:textIsSelectable="false" />
+
+                <Button
+                    android:id="@+id/note_translate_button"
+                    style="@style/button_icon"
+                    android:layout_alignParentRight="true"
+                    android:tooltipText="@string/translator_tooltip"
+                    app:icon="@drawable/ic_menu_translate" />
+            </RelativeLayout>
 
             <TextView
                 android:id="@+id/user_note"
