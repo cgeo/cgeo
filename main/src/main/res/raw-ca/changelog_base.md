@@ -15,6 +15,8 @@
 - Nou: Nous atributs per a Opencaching (#18584)
 - Correcció: El marcador de registre fora de línia no s'actualitzava correctament (#15398)
 - Nou: Opció per mostrar les notes personals / notes d'usuari dels punts de referència amb tipografia monoespai (#18895)
+- New: Create empty variables from notes (#18469)
+- Fix: List display issues (#11992) (#12527)
 
 ### Wherigo Player
 -
