@@ -1,0 +1,6 @@
+<p>2026.11.29 Bugfix Release</p>
+<p>Fixes crash in Wherigo, some memory leaks and other crashes</p>
+><p>
+   For a detailed changelog see our
+   <a href="https://github.com/cgeo/cgeo/blob/release/main/src/main/res/raw/changelog_bugfix.md">detailed release changelog</a>.
+ </p>
