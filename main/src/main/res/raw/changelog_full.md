@@ -3,6 +3,18 @@ This changelog contains all changes which are not intermediate developing steps.
 
 <!-- --------------------------------------------------------------------------------- --->
 
+## 2026.11.29 Bugfix Release
+
+- Fix: Crash in Wherigo (#18984)
+- Fix: Memory leaks (#18934) (#18937) (#18940)
+- Fix: Crashes while downloading caches (#18931)
+- Fix: Coordinate box highlighted on opening (#16030)
+- Fix: Crash in search (#18925)
+- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
+- Fix: Catch MBTiles database errors on opening (#18964)
+
+<!-- --------------------------------------------------------------------------------- --->
+
 ## 2026.11.22 Bugfix Release
 
 - Fix: Crash when starting "Radar" with GPS Status & Toolbox version 12 (#18889)
