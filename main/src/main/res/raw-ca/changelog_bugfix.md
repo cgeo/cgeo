@@ -76,10 +76,10 @@
 - Correcció: Una pulsació llarga a la navegació inferior s'afegeix a la pila d'activitats (#17179)
 
 ##
-- Fix: Memory leaks (#18934) (#18937) (#18940)
-- Fix: Crashes while downloading caches (#18931)
-- Fix: Coordinate box highlighted on opening (#16030)
-- Fix: Crash in Wherigo (#18984)
-- Fix: Crash in search (#18925)
-- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
-- Fix: Catch MBTiles database errors on opening (#18964)
+- Correcció: Fugues de memòria (#18934) (#18937) (#18940)
+- Correcció: Bloquejos durant la descàrrega de catxés (#18931)
+- Correcció: Casella de coordenades ressaltada en obrir (#16030)
+- Correcció: Bloqueig a Wherigo (#18984)
+- Correcció: Bloqueig a la cerca (#18925)
+- Correcció: L'anàlisi de coordenades falla quan l'arrodoniment dona lloc a un valor de 60 minuts (#18928)
+- Correcció: Capturar errors de la base de dades MBTiles en obrir-la (#18964)
