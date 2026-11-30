@@ -5,7 +5,7 @@
 - Novetat: opció de mostrar el mapa a la pantalla de bloqueig (#18383)
 - Novetat: Avís si no es poden mostrar al mapa tots els catxés d'una llista (#18506)
 - Canvi: Carregar al mapa només les pistes activades, GeoJSON, etc. (#18236)
-- New: Route optimizer keeps stage order for linear lab adventures (#18908)
+- Novetat: L'optimitzador de rutes manté l'ordre de les etapes en les aventures de laboratori lineals (#18908)
 
 ### Detalls del catxé
 - Novetat: Alterna la data emmagatzemada al dispositiu entre relativa i exacta (#18393)
@@ -15,8 +15,8 @@
 - Nou: Nous atributs per a Opencaching (#18584)
 - Correcció: El marcador de registre fora de línia no s'actualitzava correctament (#15398)
 - Nou: Opció per mostrar les notes personals / notes d'usuari dels punts de referència amb tipografia monoespai (#18895)
-- New: Create empty variables from notes (#18469)
-- Fix: List display issues (#11992) (#12527)
+- Nou: Crear variables buides a partir de notes (#18469)
+- Correcció: Problemes de visualització de llistes (#11992) (#12527)
 
 ### Wherigo Player
 -
