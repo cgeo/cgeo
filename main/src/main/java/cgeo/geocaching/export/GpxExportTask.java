@@ -85,7 +85,7 @@ public final class GpxExportTask {
             .addFeature(ProgressDialogFeature.<ExportProgress>of(activity)
                 .setTitle(new GpxExport().getProgressTitle())
                 .setMessageMapper(p -> LocalizationUtils.getPlural(R.plurals.cache_counts, p.total))
-                .setProgressParameter(100, p -> p.total == 0 ? 0 : p.exported * 100 / p.total))
+                .setProgressParameter(p -> 100, p -> p.total == 0 ? 0 : p.exported * 100 / p.total))
             .observeResult(activity, result -> onExportFinished(activity, result.first, result.second),
                 error -> onExportFinished(activity, null, null));
     }
