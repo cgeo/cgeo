@@ -149,12 +149,16 @@ public final class LocalizationUtils {
         return getPluralWithFallback(pluralId, quantity, "thing(s)", params);
     }
 
+    /**
+     * Same as {@link #getPlural(int, int, Object...)}, but with a custom fallback text.
+     * The fallback is used (as "quantity fallback") if no localization context is available;
+     * additional params are ignored in that case.
+     */
     public static String getPluralWithFallback(@PluralsRes final int pluralId, final int quantity, final String fallback, final Object... params) {
         final Context localizationContext = getLocalizationContext();
         if (localizationContext == null) {
             return quantity + " " + fallback;
         }
-        // quantity is always the first format argument, followed by additional params
         return localizationContext.getResources().getQuantityString(pluralId, quantity, ArrayUtils.insert(0, params == null ? ArrayUtils.EMPTY_OBJECT_ARRAY : params, quantity));
     }
 
