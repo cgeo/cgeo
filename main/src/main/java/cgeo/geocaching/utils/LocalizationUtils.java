@@ -25,6 +25,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
@@ -143,11 +144,8 @@ public final class LocalizationUtils {
         if (localizationContext == null) {
             return quantity + " " + fallback;
         }
-        if (params != null && params.length > 0) {
-            return localizationContext.getResources().getQuantityString(pluralId, quantity, params);
-        } else {
-            return localizationContext.getResources().getQuantityString(pluralId, quantity, quantity);
-        }
+        // quantity is always the first format argument, followed by additional params
+        return localizationContext.getResources().getQuantityString(pluralId, quantity, ArrayUtils.insert(0, params == null ? ArrayUtils.EMPTY_OBJECT_ARRAY : params, quantity));
     }
 
     public static String getQuantityString(@PluralsRes final int resourceId, final int quantity, final Object... params) {
