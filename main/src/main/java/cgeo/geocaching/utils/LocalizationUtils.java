@@ -135,6 +135,16 @@ public final class LocalizationUtils {
         }
     }
 
+    /**
+     * Returns a localized quantity string.
+     * The quantity selects the plural form and is also used as first format argument (%1$),
+     * additional params follow from %2$ on.
+     *
+     * @param pluralId the plurals resource id to fetch
+     * @param quantity the number used to select the plural form, also used as first format argument
+     * @param params   optional additional format arguments, starting at %2$
+     * @return the formatted string
+     */
     public static String getPlural(@PluralsRes final int pluralId, final int quantity, final Object... params) {
         return getPluralWithFallback(pluralId, quantity, "thing(s)", params);
     }
