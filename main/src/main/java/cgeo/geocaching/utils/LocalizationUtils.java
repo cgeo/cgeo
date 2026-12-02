@@ -146,7 +146,7 @@ public final class LocalizationUtils {
      * @return the formatted string
      */
     public static String getPlural(@PluralsRes final int pluralId, final int quantity, final Object... params) {
-        return getPluralWithFallback(pluralId, quantity, "thing(s)", params);
+        return getPluralWithFallback(pluralId, "thing(s)", quantity, params);
     }
 
     /**
@@ -154,7 +154,7 @@ public final class LocalizationUtils {
      * The fallback is used (as "quantity fallback") if no localization context is available;
      * additional params are ignored in that case.
      */
-    public static String getPluralWithFallback(@PluralsRes final int pluralId, final int quantity, final String fallback, final Object... params) {
+    public static String getPluralWithFallback(@PluralsRes final int pluralId, final String fallback, final int quantity, final Object... params) {
         final Context localizationContext = getLocalizationContext();
         if (localizationContext == null) {
             return quantity + " " + fallback;
