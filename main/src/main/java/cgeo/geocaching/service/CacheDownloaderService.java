@@ -183,7 +183,7 @@ public class CacheDownloaderService extends AbstractGeocacheBatchService {
         if (processedCount == 1) {
             return null; // see #15881 — suppress notification for a single download
         }
-        return LocalizationUtils.getPlural(R.plurals.caches_store_background_result, processedCount, processedCount);
+        return LocalizationUtils.getPlural(R.plurals.caches_store_background_result, processedCount);
     }
 
     @Override
