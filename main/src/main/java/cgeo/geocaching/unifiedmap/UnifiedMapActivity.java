@@ -170,6 +170,7 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
     private RouteTrackUtils routeTrackUtils = null;
     private ElevationChart elevationChartUtils = null;
     private String lastElevationChartRoute = null; // null=none, empty=individual route, other=track
+    private Dialog mapSettingsPopup = null;
 
     //private boolean overridePositionAndZoom = false; // to preserve those on config changes in favour to mapType defaults
     private enum CacheReloadState { REFRESH, INITIALIZE, RESUME }
@@ -370,7 +371,13 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
         mapFragment.setTileSource(newSource, false);
         Settings.setTileProvider(newSource);
         // map settings popup
-        findViewById(R.id.map_settings_popup).setOnClickListener(v -> MapSettingsUtils.showSettingsPopup(this, viewModel.individualRoute.getValue(), this::refreshMapDataAfterSettingsChanged, this::routingModeChanged, this::compactIconModeChanged, () -> viewModel.configureProximityNotification(), viewModel.mapType.filterContext));
+        findViewById(R.id.map_settings_popup).setOnClickListener(v -> {
+            // a quick second tap must not open another popup on top of the first one
+            if (mapSettingsPopup != null && mapSettingsPopup.isShowing()) {
+                return;
+            }
+            mapSettingsPopup = MapSettingsUtils.showSettingsPopup(this, viewModel.individualRoute.getValue(), this::refreshMapDataAfterSettingsChanged, this::routingModeChanged, this::compactIconModeChanged, () -> viewModel.configureProximityNotification(), viewModel.mapType.filterContext);
+        });
 
         // routes / tracks popup
         findViewById(R.id.map_individualroute_popup).setOnClickListener(v -> routeTrackUtils.showPopup(viewModel.individualRoute.getValue(), viewModel::setTarget, this::showElevationChart));
