@@ -225,10 +225,7 @@ public class FormulaUtils {
     }
 
     public static String rot(final String value, final int rotate) {
-        int rot = rotate;
-        while (rot < 0) {
-            rot += 26;
-        }
+        final int rot = ((rotate % 26) + 26) % 26;
         final StringBuilder sb = new StringBuilder();
         for (char c : value.toCharArray()) {
             if (c >= 'a' && c <= 'z') {
