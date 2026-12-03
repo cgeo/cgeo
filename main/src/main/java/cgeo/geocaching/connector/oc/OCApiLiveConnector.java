@@ -54,7 +54,7 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
     private UserInfo userInfo = new UserInfo(StringUtils.EMPTY, UNKNOWN_FINDS, UserInfoStatus.NOT_RETRIEVED, UNKNOWN_FINDS);
     /** whether the installation reports has_draft_logs (accepts field notes), checked on login */
     private volatile boolean draftLogsAvailable = false;
-    /** whether the installation reports has_user_coords, checked on login */
+    /** whether the installation knows services/caches/save_user_coords, checked on login */
     private volatile boolean userCoordsAvailable = false;
 
     @SuppressWarnings("PMD.ExcessiveParameterList")

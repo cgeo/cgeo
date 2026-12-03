@@ -162,7 +162,8 @@ final class OkapiClient {
     private static final String CACHE_CODE = "code";
     private static final String CACHE_REQ_PASSWORD = "req_passwd";
     private static final String CACHE_MY_NOTES = "my_notes";
-    private static final String CACHE_MY_COORDS = "my_coords";
+    private static final String CACHE_USER_COORDS = "user_coords";
+    private static final String SAVED_VALUE = "saved_value";
     private static final String CACHE_TRACKABLES_COUNT = "trackables_count";
     private static final String CACHE_TRACKABLES = "trackables";
     private static final String CACHE_USER_PROFILE = "profile_url";
@@ -783,12 +784,21 @@ final class OkapiClient {
 
     /**
      * Whether the OKAPI installation lets users store their own coordinates
-     * (services/caches/save_user_coords and the my_coords field). Older installations
-     * don't report has_user_coords at all.
+     * (services/caches/save_user_coords and the user_coords field). Older installations
+     * don't know the method and answer the method lookup with HTTP 400.
      */
     @WorkerThread
     public static boolean hasUserCoords(@NonNull final OCApiConnector connector) {
-        return getInstallationInformation(connector).hasUserCoords;
+        return supportsMethod(connector, OkapiService.SERVICE_SAVE_USER_COORDS);
+    }
+
+    /**
+     * Whether the OKAPI installation knows the given method, according to services/apiref/method.
+     */
+    @WorkerThread
+    private static boolean supportsMethod(@NonNull final OCApiConnector connector, @NonNull final OkapiService service) {
+        final String name = StringUtils.removeStart(service.methodName, "/okapi/");
+        return getRequest(connector, OkapiService.SERVICE_API_METHOD, new Parameters("name", name)).isSuccess;
     }
 
     /**
@@ -800,15 +810,21 @@ final class OkapiClient {
 
         final String userCoords = coords == null ? StringUtils.EMPTY
                 : GeopointFormatter.format(GeopointFormatter.Format.LAT_DECDEGREE_RAW, coords) + SEPARATOR + GeopointFormatter.format(GeopointFormatter.Format.LON_DECDEGREE_RAW, coords);
-        final Parameters params = new Parameters("cache_code", cache.getGeocode(), "user_coords", userCoords);
+        final Parameters params = new Parameters("cache_code", cache.getGeocode(), "new_value", userCoords);
         final JSONResult result = postRequest(connector, OkapiService.SERVICE_SAVE_USER_COORDS, params);
 
         if (!result.isSuccess) {
             Log.e("OkapiClient.uploadUserCoords: " + result.data);
             return false;
         }
-        // the response reports the coordinates as stored now (null if removed)
-        return result.data.path("success").asBoolean(false) && result.data.hasNonNull(CACHE_MY_COORDS) == (coords != null);
+        return isSavedAsRequested(result.data, coords != null);
+    }
+
+    /**
+     * The response of save_user_coords reports the coordinates as stored now in saved_value (null if removed).
+     */
+    static boolean isSavedAsRequested(@NonNull final JsonNode response, final boolean coordsSet) {
+        return response.has(SAVED_VALUE) && response.hasNonNull(SAVED_VALUE) == coordsSet;
     }
 
     /**
@@ -899,7 +915,7 @@ final class OkapiClient {
 
             final ArrayNode wptsJson = (ArrayNode) response.path(CACHE_WPTS);
             cache.mergeWaypoints(parseWaypoints(wptsJson), true);
-            // fallback for installations without the my_coords field (see parseCoreCache)
+            // fallback for installations without the user_coords field (see parseCoreCache)
             if (!cache.hasUserModifiedCoords()) {
                 applyUserCoords(cache, parseUserCoords(wptsJson));
             }
@@ -992,8 +1008,8 @@ final class OkapiClient {
         //set basic properties which are constant / not used for OC platforms
         cache.setPremiumMembersOnly(false);
         cache.setUserModifiedCoords(false);
-        if (response.hasNonNull(CACHE_MY_COORDS)) {
-            applyUserCoords(cache, parseCoords(response.get(CACHE_MY_COORDS).asText()));
+        if (response.hasNonNull(CACHE_USER_COORDS)) {
+            applyUserCoords(cache, parseCoords(response.get(CACHE_USER_COORDS).asText()));
         }
 
         cache.setAttributes(parseAttributes((ArrayNode) response.path(CACHE_ATTRNAMES), (ArrayNode) response.get(CACHE_ATTR_ACODES)));
@@ -1353,9 +1369,9 @@ final class OkapiClient {
             if (connector.getApiSupport() == ApiSupport.current) {
                 res.append(SEPARATOR).append(SERVICE_CACHE_CORE_CURRENT_L3_FIELDS);
             }
-            // only installations with has_user_coords know this field
+            // only installations with services/caches/save_user_coords know this field
             if (connector.supportsOwnCoordinates()) {
-                res.append(SEPARATOR).append(CACHE_MY_COORDS);
+                res.append(SEPARATOR).append(CACHE_USER_COORDS);
             }
         }
 
@@ -1372,7 +1388,7 @@ final class OkapiClient {
             res.append(SEPARATOR).append(SERVICE_CACHE_CORE_L3_FIELDS);
             res.append(SEPARATOR).append(SERVICE_CACHE_ADDITIONAL_L3_FIELDS);
             if (connector.supportsOwnCoordinates()) {
-                res.append(SEPARATOR).append(CACHE_MY_COORDS);
+                res.append(SEPARATOR).append(CACHE_USER_COORDS);
             }
         }
         if (connector.getApiSupport() == ApiSupport.current) {
@@ -1618,8 +1634,6 @@ final class OkapiClient {
         Long imageRcmdMaxPixels;
         @JsonProperty("has_draft_logs")
         boolean hasDraftLogs;
-        @JsonProperty("has_user_coords")
-        boolean hasUserCoords;
 
         @Override
         @NonNull
@@ -1637,7 +1651,6 @@ final class OkapiClient {
                     ", imageMaxUploadSize=" + imageMaxUploadSize +
                     ", imageRcmdMaxPixels=" + imageRcmdMaxPixels +
                     ", hasDraftLogs=" + hasDraftLogs +
-                    ", hasUserCoords=" + hasUserCoords +
                     '}';
         }
     }
