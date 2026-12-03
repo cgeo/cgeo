@@ -28,6 +28,7 @@ import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.CollectionStream;
+import cgeo.geocaching.utils.CryptUtils;
 import cgeo.geocaching.utils.DisposableHandler;
 import cgeo.geocaching.utils.Formatter;
 import cgeo.geocaching.utils.JsonUtils;
@@ -382,13 +383,7 @@ public final class GCParser {
         // cache location
         cache.setLocation(TextUtils.getMatch(page, GCConstants.PATTERN_LOCATION, true, ""));
 
-        // cache hint
-        final String result = TextUtils.getMatch(page, GCConstants.PATTERN_HINT, false, null);
-        if (result != null) {
-            // replace linebreak and paragraph tags
-            final String hint = GCConstants.PATTERN_LINEBREAK.matcher(result).replaceAll("\n");
-            cache.setHint(Strings.CS.replace(hint, "</p>", "").trim());
-        }
+        cache.setHint(parseHint(page));
 
         cache.checkFields();
 
@@ -1137,15 +1132,26 @@ public final class GCParser {
         return addToOrRemoveFromWatchlist(cache, false);
     }
 
+    @NonNull
+    static String parseHint(final String page) {
+        final String encoded = TextUtils.getMatch(page, GCConstants.PATTERN_HINT, false, "");
+        final String withLineBreaks = GCConstants.PATTERN_LINEBREAK.matcher(encoded).replaceAll("\n").replace("</p>", "");
+        final String decoded = CryptUtils.rot13(StringEscapeUtils.unescapeHtml4(withLineBreaks))
+                .trim().replace("\r\n", "\n").replace('\r', '\n');
+        if (!TextUtils.containsHtml(decoded)) {
+            return decoded;
+        }
+        // Display tag- or entity-shaped hint text literally even when the HTML renderer is used.
+        return decoded.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\n", "<br>");
+    }
+
     @Nullable
     static String requestHtmlPage(@Nullable final String geocode, @Nullable final String guid) {
+        // The server's decrypt option strips parts of plain-text hints that look like tags (#18986).
         if (StringUtils.isNotBlank(geocode)) {
-            final Parameters params = new Parameters("decrypt", "y");
-            return GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/geocache/" + geocode, params, false);
+            return GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/geocache/" + geocode, null, false);
         } else if (StringUtils.isNotBlank(guid)) {
-            final Parameters params = new Parameters("decrypt", "y");
-            params.put("guid", guid);
-            return GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/seek/cache_details.aspx", params);
+            return GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/seek/cache_details.aspx", new Parameters("guid", guid));
         }
         return null;
     }

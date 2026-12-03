@@ -18,6 +18,7 @@ import cgeo.geocaching.test.mock.MockedCache;
 import cgeo.geocaching.utils.DisposableHandler;
 import cgeo.geocaching.utils.ImageUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
+import cgeo.geocaching.utils.TextUtils;
 import cgeo.test.Compare;
 import static cgeo.geocaching.connector.gc.GCParser.deleteModifiedCoordinates;
 import static cgeo.geocaching.connector.gc.GCParser.editModifiedCoordinates;
@@ -38,6 +39,27 @@ import org.junit.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class GCParserTest {
+
+    @SmallTest
+    @Test
+    public void testHintPreservesLiteralAngleBrackets() {
+        final String page = "<div id=\"div_hint\">k&lt;|||&gt;k</div>";
+        assertThat(TextUtils.stripHtml(GCParser.parseHint(page))).isEqualTo("x<|||>x");
+    }
+
+    @SmallTest
+    @Test
+    public void testHintPreservesLineBreaksAndBracketedText() {
+        final String page = "<div id=\"div_hint\">[FINAL] N &amp; O&#13;&#10;&lt;o&gt;<br />P</div>";
+        assertThat(TextUtils.stripHtml(GCParser.parseHint(page))).isEqualTo("[FINAL] A & B\n<b>\nC");
+    }
+
+    @SmallTest
+    @Test
+    public void testHintDecodesEntitiesOnce() {
+        final String page = "<div id=\"div_hint\">[&amp;lt;] &#78;</div>";
+        assertThat(TextUtils.stripHtml(GCParser.parseHint(page))).isEqualTo("[&lt;] A");
+    }
 
     @SmallTest
     @Test
