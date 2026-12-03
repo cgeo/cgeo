@@ -61,6 +61,7 @@ import java.util.List;
 import java.util.Locale;
 
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
+import io.reactivex.rxjava3.disposables.SerialDisposable;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.IterableUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -106,6 +107,7 @@ public class TrackableActivity extends TabbedViewPagerActivity {
     private ImageGalleryView imageGallery = null;
     private String fallbackKeywordSearch = null;
     private final CompositeDisposable createDisposables = new CompositeDisposable();
+    private final SerialDisposable loadTrackableDisposable = new SerialDisposable();
     private final CompositeDisposable geoDataDisposable = new CompositeDisposable();
     private static final GeoDirHandler locationUpdater = new GeoDirHandler() {
         @SuppressWarnings("EmptyMethod")
@@ -249,8 +251,10 @@ public class TrackableActivity extends TabbedViewPagerActivity {
     }
 
     private void refreshTrackable() {
+        // a still running load (e.g. the initial one when returning from logging after activity recreation) is replaced by the new one
+        Dialogs.dismiss(waitDialog);
         waitDialog = ProgressDialog.show(this, getTrackableTitle(), LocalizationUtils.getString(R.string.trackable_details_loading), true, true);
-        createDisposables.add(AndroidRxUtils.bindActivity(this, ConnectorFactory.loadTrackable(geocode, guid, id, brand)).subscribe(
+        loadTrackableDisposable.set(AndroidRxUtils.bindActivity(this, ConnectorFactory.loadTrackable(geocode, guid, id, brand)).subscribe(
                 newTrackable -> {
                     if (trackingCode != null) {
                         newTrackable.setTrackingcode(trackingCode);
@@ -707,6 +711,8 @@ public class TrackableActivity extends TabbedViewPagerActivity {
     @Override
     protected void onDestroy() {
         createDisposables.clear();
+        loadTrackableDisposable.dispose();
+        Dialogs.dismiss(waitDialog);
         if (imageGallery != null) {
             imageGallery.clear();
         }
