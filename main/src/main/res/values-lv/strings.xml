@@ -895,9 +895,7 @@ importēti %1$d slēpņi no %2$s</item>
     <string name="export_exportedto">eksportēts uz</string>
     <string name="export_failed">Eksportēšana neizdevās</string>
     <string name="export_fieldnotes_info">Lauka piezīmes tiks eksportētas uz /sdcard/field-notes ar pašreizējo datumu un laiku, kā faila nosaukumu.</string>
-    <string name="export_fieldnotes_upload">Augšupielādēt geocaching.com</string>
     <string name="export_fieldnotes_uploading">Augšupielādē…</string>
-    <string name="export_fieldnotes_upload_success">Veiksmīgi augšupielādēts geocaching.com lapā</string>
     <string name="export_fieldnotes_onlynew">Tikai kopš pēdējās eksportēšanas</string>
     <string name="export_fieldnotes_creating">Lauka piezīmju izveidošana…</string>
     <string name="export_gpx_info">GPX fails tiks eksportēts ar pašreizējo datumu un laiku, kā faila nosaukumu %1$s.</string>
