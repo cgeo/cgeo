@@ -2103,9 +2103,7 @@
     <string name="export_fieldnotes">Exportera fältanteckningar</string>
     <string name="fieldnotes">Fältanteckningar</string>
     <string name="export_fieldnotes_info">Field Notes kommer att exporteras till /sdcard/field-notes med aktuellt datum och tid som filnamn.</string>
-    <string name="export_fieldnotes_upload">Ladda upp till geocaching.com</string>
     <string name="export_fieldnotes_uploading">Laddar upp…</string>
-    <string name="export_fieldnotes_upload_success">Uppladdningen till geocaching.com slutförd</string>
     <string name="export_fieldnotes_onlynew">Bara sedan senaste exporteringen</string>
     <string name="export_fieldnotes_creating">Skapar Field Notes…</string>
     <string name="export_gpx_info">GPX filen kommer att exporteras till %1$s med datum och tid i filnamnet.</string>
