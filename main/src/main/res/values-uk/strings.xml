@@ -939,9 +939,7 @@
     <string name="export_exportedto">Експортовано до</string>
     <string name="export_failed">Експорт не вдався</string>
     <string name="export_fieldnotes_info">Примітки до поля будуть експортовані в /sdcard/field-notes з поточною датою і часом як ім\'я файлу.</string>
-    <string name="export_fieldnotes_upload">завантажити до geocaching.com</string>
     <string name="export_fieldnotes_uploading">завантаження…</string>
-    <string name="export_fieldnotes_upload_success">завантаження до geocaching.com успішно</string>
     <string name="export_fieldnotes_onlynew">Тільки з часу останнього експорту</string>
     <string name="export_fieldnotes_creating">створення приміток до полів…</string>
     <string name="export_gpx_info">Файл GPX буде експортовано до %1$s з поточною датою та часом в якості імені файлу.</string>
