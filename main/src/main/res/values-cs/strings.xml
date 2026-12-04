@@ -2059,9 +2059,7 @@
     <string name="export_fieldnotes">Exportovat poznámky z terénu</string>
     <string name="fieldnotes">poznámky z terénu</string>
     <string name="export_fieldnotes_info">Koncepty budou uloženy do /sdcard/field-notes s názvem souboru podle aktuálního data a času.</string>
-    <string name="export_fieldnotes_upload">Nahrát na geocaching.com</string>
     <string name="export_fieldnotes_uploading">Nahrávání…</string>
-    <string name="export_fieldnotes_upload_success">Nahrávání na geocaching.com bylo úspěšné</string>
     <string name="export_fieldnotes_onlynew">Jen od předchozího nahrání</string>
     <string name="export_fieldnotes_creating">Vytváření konceptů…</string>
     <string name="export_gpx_info">GPX soubor bude exportován do %1$s s názvem souboru podle aktuálního data a času.</string>
