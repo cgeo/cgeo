@@ -1203,7 +1203,8 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
     @Override
     public void refreshWithFilter(final GeocacheFilter filter) {
         viewModel.mapType.filterContext.set(filter);
-        onResume();
+        reloadCachesAndWaypoints();
+        MapUtils.updateFilterBar(this, viewModel.mapType.filterContext);
     }
 
     protected GeocacheFilterContext getFilterContext() {
@@ -1572,6 +1573,8 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
             tileProvider.onResume();
         }
 
+        // remove a listener possibly left over from a previous onResume() (no-op if none was registered yet)
+        WherigoGame.get().removeListener(wherigoListenerId);
         wherigoListenerId = WherigoGame.get().addListener(nt -> {
             final View view = findViewById(R.id.container_wherigo);
             if (view != null) {
