@@ -926,9 +926,7 @@
     <string name="export_exportedto">exportálva</string>
     <string name="export_failed">Sikertelen exportálás</string>
     <string name="export_fieldnotes_info">Az offline logok a /sdcard/field-notes mappába lesznek exportálva. A fájlnév a jelenlegi dátum és időpont lesz.</string>
-    <string name="export_fieldnotes_upload">Feltöltés a geocaching.com-ra</string>
     <string name="export_fieldnotes_uploading">Feltöltés…</string>
-    <string name="export_fieldnotes_upload_success">Sikeres feltöltés a geocaching.com-ra</string>
     <string name="export_fieldnotes_onlynew">Csak az utolsó export óta</string>
     <string name="export_fieldnotes_creating">Offline logok exportálása…</string>
     <string name="export_gpx_info">A GPX fájl ide lesz exportálva: %1$s a jelenlegi dátummal és időponttal a fájl nevében.</string>
