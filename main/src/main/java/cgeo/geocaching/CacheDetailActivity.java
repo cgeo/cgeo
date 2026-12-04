@@ -2848,8 +2848,10 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             if (msg.what == UPDATE_SHOW_STATUS_TOAST && msg.obj instanceof String) {
                 showToast((String) msg.obj);
             } else if (msg.what != UPDATE_LOAD_PROGRESS_DETAIL) {
-                dismissProgress(LocalizationUtils.getString(R.string.cachedetails_progress_refresh, cacheDetailActivity.geocode));
-                cacheDetailActivity.translationStatus.setNotTranslated();
+                if (cacheDetailActivity != null) {
+                    dismissProgress(LocalizationUtils.getString(R.string.cachedetails_progress_refresh, cacheDetailActivity.geocode));
+                    cacheDetailActivity.translationStatus.setNotTranslated();
+                }
                 notifyDataSetChanged(activityRef);
             }
         }
