@@ -81,6 +81,8 @@ public class RouteTrackUtils {
     private View popup = null;
     private Tracks tracks = null;
     private BottomSheetDialog dialog = null;
+    // elevation chart action of the currently shown dialog, needed when its track list gets rebuilt
+    private Action2<Route, Boolean> popupShowElevationChart = null;
     // number of track imports/reloads still running; the dialog's track list gets rebuilt once all of them have finished
     private final AtomicInteger pendingTrackLoads = new AtomicInteger(0);
 
@@ -144,10 +146,14 @@ public class RouteTrackUtils {
      */
     public void showPopup(final IndividualRoute individualRoute, final Action2<Geopoint, String> setTarget, @Nullable final Action2<Route, Boolean> showElevationChart) {
         popup = activity.getLayoutInflater().inflate(R.layout.routes_tracks_dialog, null);
+        popupShowElevationChart = showElevationChart;
         updateDialogIndividualRoute(popup, individualRoute, setTarget, showElevationChart);
         updateDialogTracks(popup, tracks, showElevationChart);
         dialog = Dialogs.bottomSheetDialogWithActionbar(activity, popup, R.string.routes_tracks_dialog_title);
-        dialog.setOnDismissListener(dialog1 -> popup = null);
+        dialog.setOnDismissListener(dialog1 -> {
+            popup = null;
+            popupShowElevationChart = null;
+        });
         dialog.show();
     }
 
@@ -223,7 +229,7 @@ public class RouteTrackUtils {
                     .input(new SimpleDialog.InputOptions().setInitialValue(tracks.getDisplayname(key)), newName -> {
                         if (StringUtils.isNotBlank(newName)) {
                             tracks.setDisplayname(key, newName);
-                            updateDialogTracks(popup, tracks, null);
+                            updateDialogTracks(popup, tracks, popupShowElevationChart);
                         }
                     }));
         } else if (id == R.id.menu_visibility) {
@@ -429,7 +435,7 @@ public class RouteTrackUtils {
     private void onTrackLoadFinished() {
         if (pendingTrackLoads.decrementAndGet() <= 0) {
             pendingTrackLoads.set(0);
-            updateDialogTracks(popup, tracks, null);
+            updateDialogTracks(popup, tracks, popupShowElevationChart);
         }
     }
 
