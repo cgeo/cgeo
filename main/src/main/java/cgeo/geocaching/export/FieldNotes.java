@@ -1,5 +1,6 @@
 package cgeo.geocaching.export;
 
+import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.log.LogEntry;
 import cgeo.geocaching.log.LogType;
 import cgeo.geocaching.log.LogUtils;
@@ -34,20 +35,24 @@ import org.apache.commons.lang3.StringUtils;
  *
  * The columns (cache code, date, log type, text) have a fixed meaning and order; the log type uses
  * the geocaching.com names. There is exactly ONE field notes file per export, and it is hybrid: it
- * holds the offline logs of all platforms (GC, OC, ...). Never split or filter it per platform:
- * every site receives this same file and ignores the records of other platforms itself (geocaching.com
- * only if the first record is a GC code, see #14935), and apps the file is shared with may process
- * the records of several platforms.
+ * holds the offline logs of all platforms (GC, OC, ...). Never split or filter it per platform.
+ *
+ * The file holds the records of all platforms. The records of geocaching.com come first, the
+ * records of other platforms follow, each group in the order they were added: geocaching.com
+ * rejects the whole file if its first record is not a GC code, but ignores records of other
+ * platforms further down (see #14935). No record is left out.
  */
 class FieldNotes {
 
     private static final SynchronizedDateFormat FIELD_NOTE_DATE_FORMAT = new SynchronizedDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", TimeZone.getTimeZone("UTC"), Locale.US);
 
     private int size = 0;
-    private final StringBuilder buffer = new StringBuilder();
+    private final StringBuilder gcRecords = new StringBuilder();
+    private final StringBuilder otherRecords = new StringBuilder();
 
     void add(final Geocache cache, final LogEntry log) {
         size++;
+        final StringBuilder buffer = GCConnector.getInstance().canHandle(cache.getGeocode()) ? gcRecords : otherRecords;
         buffer.append(cache.getGeocode())
                 .append(',')
                 .append(FIELD_NOTE_DATE_FORMAT.format(new Date(log.date)))
@@ -62,7 +67,7 @@ class FieldNotes {
     }
 
     public String getContent() {
-        return buffer.toString();
+        return gcRecords.toString() + otherRecords;
     }
 
     public Uri writeToFolder(final Folder folder, final String filename) {
