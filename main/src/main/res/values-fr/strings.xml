@@ -2094,9 +2094,7 @@
     <string name="export_fieldnotes">Exporter les notes de terrain</string>
     <string name="fieldnotes">Notes de terrain</string>
     <string name="export_fieldnotes_info">Les notes de terrain seront exportées dans le dossier /sdcard/field-notes avec, comme nom de fichier, la date et l\'heure courantes.</string>
-    <string name="export_fieldnotes_upload">Envoyer vers Geocaching.com</string>
     <string name="export_fieldnotes_uploading">Envoi en cours…</string>
-    <string name="export_fieldnotes_upload_success">Envoi effectué avec succès</string>
     <string name="export_fieldnotes_onlynew">Uniquement les notes créées ou modifiées depuis le dernier export</string>
     <string name="export_fieldnotes_creating">Création des notes de terrain…</string>
     <string name="export_gpx_info">Le fichier GPX sera exporté dans %1$s avec la date et l\'heure courantes comme nom de fichier.</string>
