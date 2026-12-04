@@ -2155,9 +2155,7 @@
     <string name="export_fieldnotes">Exporta notes de camp</string>
     <string name="fieldnotes">notes de camp</string>
     <string name="export_fieldnotes_info">Les notes de camp s\'exportaran a /sdcard/field-notes amb la data i hora actuals com a nom de fitxer.</string>
-    <string name="export_fieldnotes_upload">Carrega a geocaching.com</string>
     <string name="export_fieldnotes_uploading">S\'està carregant…</string>
-    <string name="export_fieldnotes_upload_success">La càrrega a geocaching.com s\'ha realitzat amb èxit</string>
     <string name="export_fieldnotes_onlynew">Només des de l\'última exportació</string>
     <string name="export_fieldnotes_creating">S\'estan creant notes de camp…</string>
     <string name="export_gpx_info">El fitxer GPX s\'exportarà a %1$s amb la data i hora actuals com a nom de fitxer.</string>
