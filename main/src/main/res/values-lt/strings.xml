@@ -1859,9 +1859,7 @@
     <string name="export_exportedto">eksportuota į</string>
     <string name="export_failed">Eksportuoti nepavyko</string>
     <string name="export_fieldnotes_info">Lauko pastabos bus eksportuojamos į /sdcard/field-notes su dabartine data ir laiku failo pavadinime.</string>
-    <string name="export_fieldnotes_upload">Įkelti į geocaching.com</string>
     <string name="export_fieldnotes_uploading">Įkeliama…</string>
-    <string name="export_fieldnotes_upload_success">Įkėlimas į geocaching.com sėkmingas</string>
     <string name="export_fieldnotes_onlynew">Tik nuo paskutinio eksportavimo</string>
     <string name="export_fieldnotes_creating">Kuriamos Lauko pastabos…</string>
     <string name="export_gpx_info">GPX failas bus eksportuotas į %1$s su dabartine data ir laiku failo pavadinime.</string>
