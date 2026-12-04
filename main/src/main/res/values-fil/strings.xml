@@ -736,9 +736,7 @@
     <string name="export_exportedto">ang nailuwas sa</string>
     <string name="export_failed">Angn abigong pagluluwas</string>
     <string name="export_fieldnotes_info">Ang mga Tala ng Field ay mai-export sa / sdcard / field-notes sa kasalukuyang petsa at oras bilang kanilang pangalan ng file.</string>
-    <string name="export_fieldnotes_upload">Mag-upload sa geocaching.com</string>
     <string name="export_fieldnotes_uploading">Ang nag-a-upload&#8230;</string>
-    <string name="export_fieldnotes_upload_success">Ang pag-upload sa geocaching.com ay Matagumpay</string>
     <string name="export_fieldnotes_onlynew">Dahil lamang sa pinakahuling pagluwas</string>
     <string name="export_fieldnotes_creating">Gumawa ng mga Nota sa Field&#8230;</string>
     <string name="export_gpx_info">Ang GPX file ay mai-export sa %1$s gamit ang kasalukuyang petsa at oras bilang pangalan ng file nito.</string>
