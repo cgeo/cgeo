@@ -1507,9 +1507,7 @@
     <string name="export_exportedto">aktarılan yer</string>
     <string name="export_failed">Dışa aktarım başarısız</string>
     <string name="export_fieldnotes_info">Alan notları tarih ve saat isminde /sdcard/field-notes dosyasına aktarıldı.</string>
-    <string name="export_fieldnotes_upload">geocaching.com\'a yükle</string>
     <string name="export_fieldnotes_uploading">Yükleniyor…</string>
-    <string name="export_fieldnotes_upload_success">geocaching.com\'a yükleme başarılı</string>
     <string name="export_fieldnotes_onlynew">Son dışa aktarımdan bu yana</string>
     <string name="export_fieldnotes_creating">Saha notları oluşturuluyor…</string>
     <string name="export_gpx_info">Gpx dosyası geçerli tarih ve saati dosya adıyla %1$s klasörüne aktarıldı.</string>
