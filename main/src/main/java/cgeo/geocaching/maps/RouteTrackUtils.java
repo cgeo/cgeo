@@ -62,6 +62,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import io.reactivex.rxjava3.schedulers.Schedulers;
@@ -80,6 +81,8 @@ public class RouteTrackUtils {
     private View popup = null;
     private Tracks tracks = null;
     private BottomSheetDialog dialog = null;
+    // number of track imports/reloads still running; the dialog's track list gets rebuilt once all of them have finished
+    private final AtomicInteger pendingTrackLoads = new AtomicInteger(0);
 
     private final Runnable reloadIndividualRoute;
     private final Runnable clearIndividualRoute;
@@ -115,13 +118,17 @@ public class RouteTrackUtils {
         if (uris != null && this.updateTrack != null) {
             for (Uri uri : uris) {
                 Log.d("[RouteTrackDebug] Start import of track " + uri);
+                pendingTrackLoads.incrementAndGet();
                 GPXTrackOrRouteImporter.doImport(activity, uri, UriUtils.getLastPathSegment(uri), (route) -> {
                     Log.d("[RouteTrackDebug] Finished import of track " + uri + ": " + (route == null ? "null returned" : "updating map"));
-                    if (route != null) {
-                        final String key = tracks.add(activity, uri, updateTrack);
-                        tracks.setRoute(key, route);
-                        updateTrack.updateRoute(key, route, tracks.getColor(key), tracks.getWidth(key));
-                        updateDialogTracks(popup, tracks, null);
+                    try {
+                        if (route != null) {
+                            final String key = tracks.add(activity, uri, updateTrack);
+                            tracks.setRoute(key, route);
+                            updateTrack.updateRoute(key, route, tracks.getColor(key), tracks.getWidth(key));
+                        }
+                    } finally {
+                        onTrackLoadFinished();
                     }
                 });
             }
@@ -402,16 +409,28 @@ public class RouteTrackUtils {
     public void reloadTrack(final Trackfiles trackfile, final Tracks.UpdateTrack updateTrack) {
         final Uri uri = Trackfiles.getUriFromKey(trackfile.getKey());
         Log.d("[RouteTrackDebug] Start reloading track from trackfile " + trackfile.getFilename());
+        pendingTrackLoads.incrementAndGet();
         GPXTrackOrRouteImporter.doImport(activity, uri, trackfile.getDisplayname(), (route) -> {
-            if (route != null) {
-                Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " finished, updating map");
-                route.setHidden(trackfile.isHidden());
-                updateDialogTracks(popup, tracks, null);
-                updateTrack.updateRoute(trackfile.getKey(), route, trackfile.getColor(), trackfile.getWidth());
-            } else {
-                Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " returned null");
+            try {
+                if (route != null) {
+                    Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " finished, updating map");
+                    route.setHidden(trackfile.isHidden());
+                    updateTrack.updateRoute(trackfile.getKey(), route, trackfile.getColor(), trackfile.getWidth());
+                } else {
+                    Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " returned null");
+                }
+            } finally {
+                onTrackLoadFinished();
             }
         });
+    }
+
+    /** rebuilds the dialog's track list once the last pending track import/reload has finished */
+    private void onTrackLoadFinished() {
+        if (pendingTrackLoads.decrementAndGet() <= 0) {
+            pendingTrackLoads.set(0);
+            updateDialogTracks(popup, tracks, null);
+        }
     }
 
     public void updateRouteTrackButtonVisibility(final View button, final IndividualRoute route) {
