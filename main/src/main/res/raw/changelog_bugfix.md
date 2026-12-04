@@ -83,3 +83,7 @@
 - Fix: Crash in search (#18925)
 - Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
 - Fix: Catch MBTiles database errors on opening (#18964)
+
+##
+- Fix: Field notes upload to geocaching.com fails, if first item is for opencaching (#14935) (#18947)
+- Fix: Some crashes (#18973) (#18975)
