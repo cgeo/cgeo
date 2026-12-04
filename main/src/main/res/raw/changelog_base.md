@@ -17,6 +17,7 @@
 - New: Option to show personal note / waypoint user notes in monospace font (#18895)
 - New: Create empty variables from notes (#18469)
 - Fix: List display issues (#11992) (#12527)
+- New: Support upload of field notes to opencaching.de (#14908)
 
 ### Wherigo player
 - 
