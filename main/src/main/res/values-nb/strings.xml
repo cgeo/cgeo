@@ -1754,9 +1754,7 @@
     <string name="export_exportedto">eksportert til</string>
     <string name="export_failed">Eksporteringen mislyktes</string>
     <string name="export_fieldnotes_info">Feltnotater vil bli eksportert til /sdcard/field-notes med dato og tidspunkt som filnavn.</string>
-    <string name="export_fieldnotes_upload">Last opp til geocaching.com</string>
     <string name="export_fieldnotes_uploading">Laster opp…</string>
-    <string name="export_fieldnotes_upload_success">Opplasting til geocaching.com er fullført</string>
     <string name="export_fieldnotes_onlynew">Bare siden forrige eksportering</string>
     <string name="export_fieldnotes_creating">Lager feltnotater…</string>
     <string name="export_gpx_info">GPX-filen blir eksportert til %1$s med dato og tidspunkt som filnavn.</string>
