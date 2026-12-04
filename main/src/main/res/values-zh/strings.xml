@@ -2080,9 +2080,7 @@
     <string name="export_fieldnotes">导出野外笔记 (Field Notes)</string>
     <string name="fieldnotes">野外笔记</string>
     <string name="export_fieldnotes_info">野外笔记将导出到 /sdcard/field-notes，并以当前日期和时间作为文件名。</string>
-    <string name="export_fieldnotes_upload">上传到 geocaching.com</string>
     <string name="export_fieldnotes_uploading">正在上传…</string>
-    <string name="export_fieldnotes_upload_success">上传到 geocaching.com 成功</string>
     <string name="export_fieldnotes_onlynew">仅限上次导出后的内容</string>
     <string name="export_fieldnotes_creating">正在创建野外笔记…</string>
     <string name="export_gpx_info">GPX 文件将导出到 %1$s，并以当前日期和时间作为文件名。</string>
