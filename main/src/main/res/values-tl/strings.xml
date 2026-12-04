@@ -737,9 +737,7 @@
     <string name="export_exportedto">nai-luwas sa</string>
     <string name="export_failed">Bigo ang pag-luluwas</string>
     <string name="export_fieldnotes_info">Ang field ng mga sulat ay dapat ma-luwas sa/sd na kard/field-na sulat na nasa kasalukuyang petsa at oras ng kanilang pangalan ng file.</string>
-    <string name="export_fieldnotes_upload">Mag-upload sa geocaching.com</string>
     <string name="export_fieldnotes_uploading">Nag-uupload&#8230;</string>
-    <string name="export_fieldnotes_upload_success">Ang pag-upload sa geocaching.com ay matagumpay</string>
     <string name="export_fieldnotes_onlynew">Kailan lang nagsimula ang huling pag-luluwas</string>
     <string name="export_fieldnotes_creating">Ang paglikha ng sulat sa field&#8230;</string>
     <string name="export_gpx_info">Ang Gpx na file ay dapat mai-luwas sa %1$s namay kasalukuyang petsa at oras at ng kanyang pangalan sa file.</string>
