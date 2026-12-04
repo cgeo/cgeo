@@ -1988,9 +1988,7 @@
     <string name="export_fieldnotes">Exporteren veldnotities</string>
     <string name="fieldnotes">Veldnotities</string>
     <string name="export_fieldnotes_info">Veld-notities worden geëxporteerd naar /sdcard/field-notes met huidige datum en tijd als bestandsnaam.</string>
-    <string name="export_fieldnotes_upload">Upload naar geocaching.com</string>
     <string name="export_fieldnotes_uploading">Uploaden…</string>
-    <string name="export_fieldnotes_upload_success">Uploaden naar geocaching.com succesvol</string>
     <string name="export_fieldnotes_onlynew">Alles sinds laatste export</string>
     <string name="export_fieldnotes_creating">Veld-notities worden gemaakt…</string>
     <string name="export_gpx_info">Het GPX bestand word geëxporteerd naar %1$s met huidige datum en tijd als bestandsnaam.</string>
