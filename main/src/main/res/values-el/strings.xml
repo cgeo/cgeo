@@ -1543,9 +1543,7 @@
     <string name="export_exportedto">εξαγωγή σε</string>
     <string name="export_failed">Η εξαγωγή απέτυχε</string>
     <string name="export_fieldnotes_info">Οι σημειώσεις πεδίου θα εξαχθούν στο /sdcard/field-notes με την τρέχουσα ημερομηνία και ώρα ως όνομα αρχείου.</string>
-    <string name="export_fieldnotes_upload">Ανεβάσετε στο geocaching.com</string>
     <string name="export_fieldnotes_uploading">Μεταφόρτωση…</string>
-    <string name="export_fieldnotes_upload_success">Επιτυχής μεταφόρτωση στο geocaching.com</string>
     <string name="export_fieldnotes_onlynew">Μόνο μετά την τελευταία εξαγωγή</string>
     <string name="export_fieldnotes_creating">Δημιουργία σημειώσεων πεδίου…</string>
     <string name="export_gpx_info">Το αρχείο GPX θα εξαθεί στο %1$s με την τρέχουσα ημερομηνία και ώρα ως όνομα αρχείου.</string>
