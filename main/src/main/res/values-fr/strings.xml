@@ -244,6 +244,7 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">ok</string>
     <string name="err_parse">Échec login lecture page</string>
+    <string name="err_captcha">Le service utilise un Captcha. Veuillez vous connecter au site geocaching.com avec votre navigateur web et résoudre le Captcha puis essayez de vous connecter à nouveau à c:geo.</string>
     <string name="err_server_general">Échec de la connexion au serveur géocaching. Le site web peut être indisponible ou votre connexion Internet ne fonctionne pas.</string>
     <string name="err_server_gc">Échec de la connexion à Geocaching.com. Le site Web peut être indisponible ou votre connexion Internet ne fonctionne pas.</string>
     <string name="err_server_ec">Impossible de contacter Extremcaching.com. Le site web peut ne pas fonctionner ou votre connexion Internet ne fonctionne pas.</string>
@@ -421,6 +422,11 @@
     <string name="any_button">Aller à</string>
     <string name="unknown_scan">Le scan ne contient aucun géocode.</string>
     <!-- Store waypoints -->
+    <string name="cache_menu_personal_note_artefacts">Stocker les waypoints dans la note personnelle</string>
+    <string name="caches_personal_note_store_artefacts_all">Stocker les waypoints dans la note personnelle pour toutes les caches</string>
+    <string name="caches_personal_note_store_artefacts_selected">Stocker les waypoints dans la note personnelle pour les caches sélectionnées</string>
+    <string name="command_personal_note_store_artefact_progress">Stockage des waypoints dans les notes personnelles…</string>
+    <string name="command_personal_note_store_artefact_result">Notes personnelles mises à jour : %1$d </string>
     <!-- caches -->
     <string name="caches_no_cache">Aucune cache</string>
     <string name="caches_more_caches">Rechercher d\'autres caches</string>
@@ -435,6 +441,7 @@
     <string name="caches_store_offline_map">Stocker les caches localement</string>
     <string name="caches_store_selected">Enregistrer la sélection</string>
     <string name="caches_store_background_title">Télécharger les caches</string>
+    <string name="caches_store_background_already_stored">Certaines caches sont déjà enregistrées. Que souhaitez-vous faire ?</string>
     <string name="caches_store_background_option_nothing">Ne rien faire</string>
     <string name="caches_store_background_option_add_to_list">Ajouter à la liste</string>
     <string name="caches_store_background_option_refresh_and_add">Actualiser et ajouter à la liste</string>
@@ -494,10 +501,21 @@
     <string name="caches_watch_selected">Ajouter la sélection à la liste de suivi</string>
     <string name="caches_unwatch_selected">Retirer la sélection de la liste de suivi</string>
     <string name="watchlist_background_started">La mise à jour de la Watchlist a commencé en arrière-plan</string>
+    <string name="watchlist_add_background_title">Ajout à la liste de suivi</string>
+    <string name="watchlist_add_background_canceled" tools:ignore="PluralsCandidate">Ajout à la liste de suivi annulé : %1$d/%2$d terminé</string>
+    <string name="watchlist_add_background_failed" tools:ignore="PluralsCandidate">L\'ajout à la liste de suivi a échoué : %1$d/%2$d fait</string>
+    <string name="watchlist_remove_background_title">Suppression de la liste de suivi</string>
+    <string name="watchlist_remove_background_canceled" tools:ignore="PluralsCandidate">Suppression de la liste de suivi annulée : %1$d/%2$d effectuée</string>
+    <string name="watchlist_remove_background_failed" tools:ignore="PluralsCandidate">La suppression de la liste de suivi a échoué : %1$d/%2$d effectuée</string>
+    <plurals name="watchlist_remove_background_result">
+        <item quantity="one">Cache %d retirée de la liste de suivi</item>
+        <item quantity="other">%d caches retirées de la liste de suivi</item>
+    </plurals>
     <string name="caches_upload_modifiedcoords">Envoyer les coordonnées modifiées</string>
     <string name="caches_upload_modifiedcoords_warning">Voulez-vous télécharger les coordonnées modifiées pour toutes les caches (sélectionnées) et écraser les coordonnées existantes sur le serveur ? Cela ne peut pas être annulé.</string>
     <string name="caches_upload_allcoords">Envoyer les coordonnées de toutes les caches</string>
     <string name="caches_upload_allcoords_dialogtitle">AVERTISSEMENT - Envoi de toutes les coordonnées</string>
+    <string name="caches_upload_allcoords_warning">Vous allez écraser les coordonnées existantes sur le serveur pour toutes les caches (sélectionnées) de votre liste avec les coordonnées actuellement dans c:geo ! Cette opération ne doit être réalisée que dans des cas particuliers, par exemple lorsque vous avez importé un fichier GPX qui contient des coordonnées corrigées. Cette opération ne peut pas être annulée et vous devez l\'utiliser avec précaution. Habituellement il est préférable d\'utiliser la fonction \"Envoyer les coordonnées modifiées\" disponible dans le même menu.</string>
     <string name="caches_share_geocodes">Partager la liste des géocodes</string>
     <string name="caches_refresh_selected">Rafraîchir la sélection</string>
     <string name="caches_refresh_all">Tout rafraîchir</string>
@@ -522,14 +540,23 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Cette action supprimera toutes les caches (%d) de votre appareil.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Supprimer les autres</string>
+    <plurals name="caches_warning_remove_caches_from_single_list">
+        <item quantity="one">Les caches %1$d/%2$d sont seulement dans cette liste. Supprimer ces caches de la listes les supprimera de votre appareil.</item>
+        <item quantity="other">Les caches %1$d/%2$d sont seulement dans cette liste. Supprimer ces caches de la listes les supprimera de votre appareil.</item>
+    </plurals>
     <string name="caches_show_attributes_all">Afficher la vue d\'ensemble des attributs pour toutes les caches</string>
     <string name="caches_show_attributes_selected">Afficher la vue d\'ensemble des attributs pour les caches sélectionnées</string>
     <string name="caches_set_cache_icon">Définir l\'icône de la cache</string>
     <string name="caches_set_cache_icon_all">Définir l\'icône de cache pour toutes les caches</string>
     <string name="caches_set_cache_icon_selected">Définir l\'icône de cache pour les caches sélectionnées</string>
+    <string name="caches_set_final_wp_as_corrected_coords_all">Définir les coordonnées finales comme coordonnées</string>
+    <string name="caches_set_final_wp_as_corrected_coords_selected">Définir la finale comme coordonnées (sélectionné)</string>
+    <string name="caches_set_final_wp_as_corrected_coords_none_found">Aucune cache avec un waypoint final trouvé.</string>
     <string name="caches_reset_cache_icons_title">Réinitialiser l\'icône de la cache</string>
     <string name="caches_make_list_unique">Rendre la liste unique</string>
     <string name="caches_set_listmarker">Définir le marqueur de liste</string>
+    <string name="caches_recalculate_health_score_all">Recalculer les scores de santé de la cache pour toutes les caches</string>
+    <string name="caches_recalculate_health_score_selected">Recalculer les scores de santé des caches sélectionnées</string>
     <string name="caches_askdeletion">Demande de suppression si vide</string>
     <string name="select_icon">Sélectionnez l\'icône</string>
     <string name="onetime_missing_unicode_info">Votre version d\'Android ne prend pas en charge la détection automatique des icônes - certains caractères peuvent manquer</string>
@@ -640,6 +667,7 @@
     <string name="cache_filter_storage_select_title">Sélectionner un filtre</string>
     <string name="cache_filter_stringfilter_matchcase">Sensible à la casse</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Texte à rechercher</string>
+    <string name="cache_filter_stringfilter_info">Avec l\'option “Motif”, utilisez les jokers * et ?. * représente zéro, un ou plusieurs caractères, ? en représente qu\'un seul. Par exemple le motif “P?ris*” correspondra à \"Piris\" ou \"Paris la nuit”, mais pas à “Une journée à Paris” ou “Parsec”</string>
     <string name="cache_filter_stringfilter_type_is_not_present">N\'est pas présent</string>
     <string name="cache_filter_stringfilter_type_is_present">Est présent</string>
     <string name="cache_filter_stringfilter_type_contains">Contient</string>
@@ -656,6 +684,7 @@
     <string name="cache_filter_checkboxlist_add_items">Ajouter plus d\'éléments</string>
     <string name="cache_filter_checkboxlist_add_all_items">Ajouter tous les éléments</string>
     <string name="cache_filter_checkboxlist_add_items_dialog_title">Ajouter des éléments</string>
+    <string name="cache_filter_cache_icon">Icône de cache personnalisée</string>
     <string name="cache_filter_favorites_absolute">Absolu</string>
     <string name="cache_filter_favorites_percentage">Pourcentage</string>
     <string name="cache_filter_distance_coordinates">Coordonnées</string>
@@ -816,6 +845,7 @@
     <string name="contribution_projectleader">chef de projet open source</string>
     <string name="contribution_graphics">graphiques</string>
     <string name="debug_user_error_report_title">Signaler un problème</string>
+    <string name="debug_user_error_errortext">Une erreur inattendue est survenue, merci de nous la signaler :</string>
     <string name="debug_user_error_explain_options">Aidez nous à corriger les problèmes de c:geo en nous les signalant par email avec les informations systèmes de votre téléphone et le journal de log.\nRajoutez aussi une description détaillé de l\'erreur dans l\'email.\n\nVérifiez également notre FAQ et/ou les réseaux sociaux pour des problèmes déjà identifiés.\nD\'autres possibilités de contact sont disponibles dans «À propos de c:geo »</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Téléchargements en cours</string>
@@ -896,6 +926,7 @@
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">Nom</string>
     <string name="settings_tileUrl_uri">Uri</string>
+    <string name="settings_tileUrl_invalid">Veuillez entrer une Uri http(s) contenant {X}, {Y} et {Z}</string>
     <string name="settings_tileUrl_test">Tester</string>
     <string name="settings_tileUrl_testing">Vérification de\u2026</string>
     <string name="settings_tileUrl_testok">Une tuile a été reçue</string>
@@ -953,6 +984,7 @@
     <string name="err_vote_send_rating">Erreur à l’envoi de l\'évaluation.</string>
     <string name="init_login_popup">Authentification</string>
     <string name="init_login_popup_working">Connexion…</string>
+    <string name="init_login_popup_ok">Connecté</string>
     <string name="init_login_popup_failed">Erreur de connexion</string>
     <string name="init_login_popup_failed_reason">La connexion a échoué : %s</string>
     <string name="init_login_popup_not_authorized">Non autorisé</string>
@@ -973,6 +1005,8 @@
     <string name="init_template_text">Texte du modèle</string>
     <string name="init_log_template">Modèle de log</string>
     <string name="init_log_template_addnew">Ajouter un nouveau modèle</string>
+    <string name="init_log_templates_manage">Gérer les modèles de log</string>
+    <string name="init_log_templates_none">Aucun modèle de log défini</string>
     <string name="init_log_template_remove_confirm">Voulez-vous vraiment supprimer le modèle ?</string>
     <string name="init_log_templates">Modèles de log</string>
     <string name="init_log_template_prefix">Modèle :\u0020</string>
@@ -1015,6 +1049,7 @@
     <string name="init_translator_external_description">Application de traduction externe à utiliser</string>
     <string name="system_default">Par défaut du système</string>
     <string name="init_showwaypoints">Afficher les points de passage</string>
+    <string name="init_showwaypoint_description">Si le nombre de caches indiqué est inférieur à celui affiché sur la carte, leurs waypoints sont affichés en plus.</string>
     <string name="init_zoomincludingwaypoints">Le zoom inclut les points de passage</string>
     <string name="init_zoomincludingwaypoints_description">S\'il n\'y a qu\'une seule cache sur la carte : le zoom doit-il être ajusté pour inclure tous ses points de passage ?</string>
     <string name="init_visitedWaypointsSemiTransparent">Points de passage visités semi-transparents</string>
@@ -1038,6 +1073,7 @@
     <string name="init_bigSmileysOnMap">Grands icônes</string>
     <string name="init_summary_bigSmileysOnMap">Lorsqu\'actif, des icônes de grande taille comme « smiley trouvé » ou « coordonnées modifiées » sont affichés à la place de l\'icône « type de cache ».</string>
     <string name="init_dtMarkerOnCacheIcon">Notation D/T sur les icônes de cache</string>
+    <string name="init_summary_dtMarkerOnCacheIcon">Afficher un marqueur pour la Difficulté (à gauche) et le Terrain (à droite) sur les marqueurs de cache dans le coin supérieur droit (le marqueur \"stocké\" est déplacé au milieu).</string>
     <string name="init_showElevation">Afficher l\'altitude</string>
     <string name="init_summary_showElevation">Afficher les informations d\'altitude pour la position actuelle, prises à partir de données de routage ou GNSS (si disponible)</string>
     <string name="init_elevation_notAvailable">"Aucune donnée d'altitude disponible"</string>
@@ -1051,6 +1087,8 @@
     <string name="init_summary_global_wp_extraction_disable">Désactive globalement l\'extraction des points de passage des notes personnelles. Elle peut encore être activée pour des caches individuellement en désactivant la case à cocher sous la note personnelle.</string>
     <string name="init_prevent_cache_note_merge">Remplacer la note personnelle de la cache</string>
     <string name="init_summary_prevent_cache_note_merge">Si ce paramètre est activé, c:geo supprimera définitivement la note stockée localement et la remplacera par la note personnelle sur le serveur. Aucune fusion ne sera effectuée.</string>
+    <string name="init_notes_monospace">Police Monospace pour les notes</string>
+    <string name="init_summary_notes_monospace">Afficher et modifier vos propres notes (note personnelle de cache, notes de waypoint, dans le calculateur de coordonnées) dans une police avec des largeurs de caractères égales, de sorte que les colonnes, tables et coordonnées soient alignées vers le haut.</string>
     <string name="init_customtabs_as_browser">Utiliser Chrome WebView</string>
     <string name="init_summary_customtabs_as_browser">Les sites web externes seront affichés sans quitter c:geo (uniquement possible si Chrome est installé)</string>
     <string name="init_rot13_hint">Coder l\'indice</string>
@@ -1623,6 +1661,8 @@
     <string name="cache_log_menu_popup_title">Log de %s</string>
     <string name="cache_log_delete_reason_default">Le journal a été supprimé en utilisant c:geo</string>
     <string name="ignore_confirm_title">Soyez prudent</string>
+    <string name="ignore_confirm_message">Ignorer une cache signifie que cette cache n\'apparaitra plus jamais lors du chargement des données depuis geocaching.com. Vous ne pourrez revoir la cache qu\'en la supprimant des caches ignorées sur le site web. Toutes vos données locales liées à cette cache seront également supprimées.</string>
+    <string name="ignore_confirm_toast">La cache %s sera désormais ignorée.</string>
     <string name="cache_status">Statut</string>
     <string name="cache_status_offline_log">Visite enregistrée hors-ligne</string>
     <string name="cache_status_attended">A participé</string>
@@ -1725,6 +1765,7 @@
     <string name="internal_cache_default_description">Ceci est une cache personnelle</string>
     <string name="internal_cache_default_owner">Vous</string>
     <string name="internal_goto_targets_title">Cibles \'Aller à\'</string>
+    <string name="internal_goto_targets_description">Cette cache enregistre vos cibles récentes \"Aller à\". Elle est automatiquement créée à la première utilisation de la fonction \"Aller à\" du menu principal. Les coordonnées entrées ici seront stockées dans les points de passage de cette cache. Dès que vous n\'avez plus besoin de ces coordonnées, vous pouvez supprimer sans risque cette cache ou n\'importe lequel de ses points de passage. Vous pouvez également déplacer la cache dans n\'importe quelle autre liste de votre choix.</string>
     <string name="goto_targets_deprecation_title">Avis d\'obsolescence</string>
     <string name="goto_targets_deprecation_notice">La fonctionnalité \"Aller à\" est obsolète et sera supprimée dans une version ultérieure. Veuillez utiliser des caches définies par l\'utilisateur à la place pour les nouvelles cibles.</string>
     <string name="init_longtap_map">Appui long sur la carte</string>
@@ -1734,6 +1775,8 @@
     <string name="init_ActionbarAutohide">Masquer la barre d\'outils par appui</string>
     <string name="init_summary_ActionbarAutohide">Appuyez sur un espace libre de la carte pour masquer / afficher la barre d\'outils</string>
     <string name="init_autozoom_consider_lastcenter">Restaurer la position de la carte sur le mapping d\'une liste</string>
+    <string name="init_mapOnLockScreen">Verrouiller l\'écran</string>
+    <string name="init_summary_mapOnLockScreen">Afficher la carte sur l\'écran de verrouillage de votre appareil. Pour déverrouiller votre appareil lorsque la carte est affichée, utilisez le bouton retour/geste.</string>
     <string name="init_summary_autozoom_consider_lastcenter_on">Lorsqu\'une liste de caches est mappée et que la carte est restée dans les limites de la liste, restaurer la position d\'aperçu, sinon zoomer pour correspondre à toutes les caches.</string>
     <string name="init_summary_autozoom_consider_lastcenter_off">Quand une liste de caches est mappée, définir le zoom de la carte et les limites pour correspondre à toutes les caches.</string>
     <string name="goto_targets_list">Caches personnalisées</string>
@@ -1835,6 +1878,8 @@
     <string name="projection_type_bearing_hint_distance">Distance</string>
     <string name="projection_type_offset">Décalage</string>
     <string name="projection_type_offset_info">Décalage %1$s mm, lon %2$s mm</string>
+    <string name="projection_type_offset_hint_latitude">Décalage de latitude en milli-minutes</string>
+    <string name="projection_type_offset_hint_longitude">Décalage de longitude en milli-minutes</string>
     <!-- Variables -->
     <string name="variables_titletext">Utilisez cette page pour noter les valeurs et faire les calculs nécessaires pour cette cache.</string>
     <string name="variables_titletext_short">Valeurs et calculs</string>
@@ -1848,6 +1893,7 @@
     <string name="variables_deleteall_confirm_text">Voulez-vous vraiment supprimer toutes les variables pour cette cache ?</string>
     <string name="variables_info">Aide</string>
     <string name="variables_varname_dialog_title">Nom de variable</string>
+    <string name="variables_varname_dialog_message">Indiquez le nom de la variable (peut être laissé vide)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Mode guidé</string>
     <string name="calccoord_guided_edit">Appuyez sur un chiffre pour le modifier</string>
@@ -1953,6 +1999,7 @@
     <string name="map_routing_activate_title">Activer le routage</string>
     <string name="map_routing_activate">Certains modes de routage ne sont actuellement pas disponibles, car aucun moteur de routage n\'est actif.\n\nVoulez-vous activer le moteur de routage interne de c:geo et télécharger les données de routage ?</string>
     <string name="map_autorotation">Rotation automatique de la carte</string>
+    <string name="map_autorotation_disable">Désactiver la rotation automatique de la carte ?\n\nVous pourrez l\'activer à nouveau depuis le menu Rotation de la carte</string>
     <string name="quick_settings">Paramètres rapides</string>
     <string name="quick_settings_info">Certains paramètres de la carte (paramètres de carte, masquage, guidage) ont été déplacés dans la nouvelle fenêtre surgissante \"Réglages rapides\".\nVous pouvez ouvrir cette fenêtre en utilisant l\'icône centrée au bas de la carte.</string>
     <string name="zoom_in">Zoom avant</string>
@@ -2095,6 +2142,9 @@
     <string name="fieldnotes">Notes de terrain</string>
     <string name="export_fieldnotes_info">Les notes de terrain seront exportées dans le dossier /sdcard/field-notes avec, comme nom de fichier, la date et l\'heure courantes.</string>
     <string name="export_fieldnotes_uploading">Envoi en cours…</string>
+    <string name="export_fieldnotes_upload_websites">Envoyer vers les sites web</string>
+    <string name="export_fieldnotes_upload_to_success">Envoi vers %s réussi</string>
+    <string name="export_fieldnotes_upload_to_failed">Échec de l\'envoi vers %s</string>
     <string name="export_fieldnotes_onlynew">Uniquement les notes créées ou modifiées depuis le dernier export</string>
     <string name="export_fieldnotes_creating">Création des notes de terrain…</string>
     <string name="export_gpx_info">Le fichier GPX sera exporté dans %1$s avec la date et l\'heure courantes comme nom de fichier.</string>
@@ -2102,6 +2152,8 @@
     <string name="export_confirm_message">Dans le dossier : %1$s\nFichier : %2$s</string>
     <string name="export_persnotes">Envoyer les notes personnelles</string>
     <string name="export_persnotes_uploading">Envoi de la note personnelle %1$d</string>
+    <string name="export_persnotes_background_canceled" tools:ignore="PluralsCandidate">Envoi annulé : %1$d/%2$d notes envoyées</string>
+    <string name="export_persnotes_background_failed" tools:ignore="PluralsCandidate">Échec dd l\'envoi : %1$d/%2$d notes envoyées</string>
     <plurals name="export_persnotes_upload_success">
         <item quantity="one">%1$d note envoyée avec succès</item>
         <item quantity="other">%1$d notes envoyées avec succès</item>
@@ -2111,6 +2163,8 @@
     <string name="export_modifiedcoords_success">Envoi réussi</string>
     <string name="export_modifiedcoords_result" tools:ignore="PluralsCandidate">Envoi terminé : %1$d échec / %2$d ok</string>
     <string name="export_modifiedcoords_error">Échec de l\'envoi</string>
+    <string name="export_modifiedcoords_background_canceled" tools:ignore="PluralsCandidate">Envoi annulé : %1$d/%2$d terminé</string>
+    <string name="export_modifiedcoords_background_failed" tools:ignore="PluralsCandidate">Échec de l\'envoi : %1$d/%2$d terminé</string>
     <string name="filename_without_extension">Nom du fichier (sans extension)</string>
     <!-- GC attributes -->
     <string name="attribute_dogs_yes">Chiens autorisés</string>
@@ -2336,6 +2390,9 @@
     <string name="attribute_historic_no">Aucun bâtiment abandonné ou ruine</string>
     <string name="attribute_blind_people_yes">Handicap : non-voyant</string>
     <string name="attribute_blind_people_no">Pas de handicap : aveugle</string>
+    <string name="attribute_architecture_detail">Détail architectural</string>
+    <string name="attribute_natural_monument">Monument Naturel</string>
+    <string name="attribute_street_art">Street art</string>
     <string name="attribute_unknown">Attribut inconnu</string>
     <!-- cache attribute categories -->
     <string name="cat_status">Statut de la cache</string>
@@ -2464,6 +2521,7 @@
     <string name="live_map_status_http429">Veuillez ralentir, trop de demandes à %s</string>
     <string name="live_map_status_error">Erreur lors du chargement des données de la carte : %s</string>
     <string name="live_map_status_partial">Résultats partiels (zoom avant pour réduire le nombre de caches à charger) : %s</string>
+    <string name="live_map_status_map_limit">Certaines caches de la liste ont été omises parce que la limite du nombre de caches de la carte configurée a été atteinte.</string>
     <string name="live_map_status_normal">Chargement des données sans problème : %s</string>
     <string name="list_list_headline">Listes :</string>
     <string name="filters_list_headline">Filtres:</string>
@@ -2557,6 +2615,7 @@
     <string name="generating_distance_matrix">Génération de la matrice de distance</string>
     <string name="running_route_optimizations">Optimisations de la route en cours</string>
     <string name="route_optimization_finished">Optimisation de la route terminée</string>
+    <string name="route_linear_alc_order_violated">L\'ordre actuel ne respecte pas l\'ordre des étapes d\'au moins une Adventure Lab linéaire</string>
     <!-- changed permissions one time message -->
     <string name="changed_permissions_title">Permissions modifiées</string>
     <string name="changed_permissions_info">Android a introduit une nouvelle autorisation requise par c:geo. Exécutez l\'assistant de configuration c:geo pour vérifier cette autorisation et obtenir des informations plus détaillées. Vous pouvez soit exécuter l\'assistant maintenant, soit l\'exécuter plus tard en utilisant l\'entrée de menu sur l\'écran d\'accueil de c:geo.\n\nVoulez-vous exécuter l\'assistant de configuration maintenant ?</string>
@@ -2631,6 +2690,7 @@
     <!-- Download map preference and menu entry -->
     <string name="downloadmap_title">Télécharger des cartes hors ligne</string>
     <string name="downloadbackground_title">Télécharger la carte d\'arrière plan</string>
+    <string name="error_opening_backgroundmap">Erreur lors de l\'ouverture de la carte de fond</string>
     <string name="download_title">Télécharger le fichier</string>
     <string name="downloadmap_info">Sélectionnez un fichier de carte pour votre région en appuyant sur l\'icône \"Enregistrer\".\n\nLe téléchargement est effectué en arrière-plan. Lorsque le transfert est terminé, le fichier est copié dans le dossier des cartes c:geo et défini comme la carte actuelle.\n\nAttention : Le téléchargement d\'une carte peut causer un trafic réseau élevé !</string>
     <string name="downloadmap_filename">Téléchargement de %s</string>
@@ -2727,12 +2787,14 @@
     <string name="wizard_permissions_title">Autoriser l\'application</string>
     <string name="wizard_permissions_intro">c:geo a besoin de certaines autorisations sur votre appareil pour fonctionner correctement.\nJe vous donnerai plus de détails lors des prochaines étapes.</string>
     <string name="wizard_permissions_folder_title">Paramétrer le dossier : %s</string>
+    <string name="wizard_basefolder_request_explanation">c:geo a besoin d\'un dossier local pour stocker des données comme des fichiers GPX, des sauvegardes, des notes de terrain et des fichiers journaux. Par défaut, ces fichiers sont stockés dans des sous-dossiers d\'un \"dossier de base\". Sélectionnez ou créez un tel dossier à l\'étape suivante.\n\nSi vous avez mis à jour c:geo à partir d\'une version précédente, sélectionnez le dossier existant \"cgeo\" à la racine du stockage de votre appareil.\nAstuce : Vous devrez peut-être d\'abord afficher le stockage interne de votre appareil dans le sélecteur de fichier qui va s\'afficher tout de suite.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo a besoin d\'un dossier local pour stocker des fichiers de carte hors ligne.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo a besoin d\'un dossier local pour stocker les fichiers de thème pour les cartes hors ligne.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo a besoin d\'un dossier local pour stocker des fichiers GPX (par exemple pour importer/exporter des caches ou des traces).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Pour utiliser la fonction de téléchargement et de mise à jour automatique des données de routage des tuiles vous devez définir un dossier de données de tuiles.</string>
     <string name="wizard_select_or_create">Sélectionnez ou créez un tel dossier à l\'étape suivante.</string>
     <string name="wizard_platforms_title">Paramétrer les services</string>
+    <string name="wizard_platforms_intro">Pour trouver des géocaches avec c:geo, vous avez besoin d\'un compte pour un service de géocaching supporté par c:geo.\nSélectionnez le service souhaité ci-dessous pour vous connecter avec votre compte existant ou créer un nouveau compte.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching &amp; autres</string>
     <string name="wizard_advanced_restore_label">Restaurer</string>
@@ -2892,6 +2954,7 @@
     <string name="dbi_select_table">Sélectionnez une table</string>
     <string name="dbi_pageNumOfNum">%1$d / %2$d</string>
     <string name="dbi_read_only">%1$s dans #%2$d est en lecture seule</string>
+    <string name="dbi_edit_title">Modifier \"%1$s\" à #%2$d</string>
     <string name="dbi_delete_row_title">Supprimer la ligne</string>
     <string name="dbi_delete_row_question">Supprimer la ligne%1$d (%2$s) pour de bon ?</string>
     <string name="dbi_delete_success">Ligne supprimée: %1$s</string>
@@ -2901,7 +2964,20 @@
     <string name="dbi_sqleditor_no_snippets">Aucun état enregistré pour le moment</string>
     <string name="dbi_sqleditor_warning">L\'éditeur SQL est une fonctionnalité expérimentale. La perte de données peut se produire. Utilisez à vos risques et périls!</string>
     <!-- logfile viewer -->
+    <string name="view_logfile">Voir le fichier journal</string>
+    <string name="logview_select_file">Sélectionner le fichier journal</string>
+    <string name="logview_loading">Chargement de %1$s…</string>
+    <string name="logview_error_reading">Erreur lors de la lecture du fichier journal %1$s</string>
+    <string name="logview_cell_title">%1$s à la ligne %2$d</string>
     <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
+    <string name="grid_logcat_date">Date</string>
+    <string name="grid_logcat_time">Heure</string>
+    <string name="grid_logcat_pid">PID</string>
+    <string name="grid_logcat_tid">TID</string>
+    <string name="grid_logcat_level">Niveau</string>
+    <string name="grid_logcat_tag">Tag</string>
+    <string name="grid_logcat_message">Message</string>
+    <string name="grid_logcat_extra">Extra %1$d</string>
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Chercher</string>
     <string name="grid_search_reset">Réinitialiser</string>
