@@ -422,6 +422,11 @@
     <string name="any_button">Gehe zu</string>
     <string name="unknown_scan">Konnte keinen Geocode im Scan finden.</string>
     <!-- Store waypoints -->
+    <string name="cache_menu_personal_note_artefacts">Wegpunkte in persönlicher Notiz speichern</string>
+    <string name="caches_personal_note_store_artefacts_all">Für alle Caches die Wegpunkte in persönlicher Notiz speichern</string>
+    <string name="caches_personal_note_store_artefacts_selected">Für ausgewählte Caches die Wegpunkte in persönlicher Notiz speichern</string>
+    <string name="command_personal_note_store_artefact_progress">Speichere Wegpunkte in persönlicher Notiz…</string>
+    <string name="command_personal_note_store_artefact_result">Persönliche Notizen aktualisiert: %1$d </string>
     <!-- caches -->
     <string name="caches_no_cache">Kein Cache</string>
     <string name="caches_more_caches">Mehr Caches laden</string>
@@ -436,6 +441,7 @@
     <string name="caches_store_offline_map">Caches offline speichern</string>
     <string name="caches_store_selected">Ausgewählte speichern</string>
     <string name="caches_store_background_title">Caches herunterladen</string>
+    <string name="caches_store_background_already_stored">Einige Caches sind bereits gespeichert. Was soll mit ihnen geschehen?</string>
     <string name="caches_store_background_option_nothing">Nichts unternehmen</string>
     <string name="caches_store_background_option_add_to_list">Zur Liste hinzufügen</string>
     <string name="caches_store_background_option_refresh_and_add">Aktualisieren und zur Liste hinzufügen</string>
@@ -495,10 +501,25 @@
     <string name="caches_watch_selected">Ausgewählte zur Beobachtungsliste hinzufügen</string>
     <string name="caches_unwatch_selected">Ausgewählte von der Beobachtungsliste entfernen</string>
     <string name="watchlist_background_started">Beobachtungsliste wird im Hintergrund aktualisiert</string>
+    <string name="watchlist_add_background_title">Zur Watchlist hinzufügen</string>
+    <string name="watchlist_add_background_canceled" tools:ignore="PluralsCandidate">Hinzufügen zur Watchlist abgebrochen: %1$d/%2$d erledigt</string>
+    <string name="watchlist_add_background_failed" tools:ignore="PluralsCandidate">Hinzufügen zur Watchlist fehlgeschlagen: %1$d/%2$d erledigt</string>
+    <plurals name="watchlist_add_background_result">
+        <item quantity="one">%d Cache zur Watchlist hinzugefügt</item>
+        <item quantity="other">%d Caches zur Watchlist hinzugefügt</item>
+    </plurals>
+    <string name="watchlist_remove_background_title">Von Watchlist entfernen</string>
+    <string name="watchlist_remove_background_canceled" tools:ignore="PluralsCandidate">Entfernen von Watchlist abgebrochen: %1$d/%2$d erledigt</string>
+    <string name="watchlist_remove_background_failed" tools:ignore="PluralsCandidate">Entfernen von Watchlist fehlgeschlagen: %1$d/%2$d erledigt</string>
+    <plurals name="watchlist_remove_background_result">
+        <item quantity="one">%d Cache von Watchlist entfernt</item>
+        <item quantity="other">%d Caches von Watchlist entfernt</item>
+    </plurals>
     <string name="caches_upload_modifiedcoords">Geänderte Koordinaten hochladen</string>
     <string name="caches_upload_modifiedcoords_warning">Möchtest du modifizierte Koordinaten für alle (ausgewählten) Caches hochladen und die vorhandenen Koordinaten auf dem Server überschreiben? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="caches_upload_allcoords">Koordinaten für alle Caches hochladen</string>
     <string name="caches_upload_allcoords_dialogtitle">WARNUNG - Alle Koordinaten hochladen</string>
+    <string name="caches_upload_allcoords_warning">Dies wird die existierenden Koordinaten auf dem Server für alle (ausgewählten) Caches deiner Liste durch die aktuellen Listing-Koordinaten in c:geo ersetzen! Dies sollte nur in speziellen Fällen verwendet werden, z.B. wenn du eine GPX-Datei mit korrigierten Koordinaten als Listing-Koordinaten importiert hast. Dies kann nicht rückgängig gemacht werden und du solltest diese Funktion nur verwenden, wenn du weißt, was du tust. In normalen Fällen solltest du stattdessen die Funktion \"Geänderte Koordinaten hochladen\" im gleichen Menü verwenden.</string>
     <string name="caches_share_geocodes">Teile Liste mit Geocodes</string>
     <string name="caches_refresh_selected">Ausgewählte aktualisieren</string>
     <string name="caches_refresh_all">Alle aktualisieren</string>
@@ -523,6 +544,10 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Diese Aktion löscht alle Caches (%d) von deinem Gerät.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Andere entfernen</string>
+    <plurals name="caches_warning_remove_caches_from_single_list">
+        <item quantity="one">%1$d/%2$d Cache ist nur auf dieser Liste. Das Entfernen des Caches aus der Liste wird diesen vom Gerät löschen.</item>
+        <item quantity="other">%1$d/%2$d Caches sind nur auf dieser Liste. Das Entfernen der Caches aus der Liste wird diese vom Gerät löschen.</item>
+    </plurals>
     <string name="caches_show_attributes_all">Attributübersicht für alle Caches anzeigen</string>
     <string name="caches_show_attributes_selected">Attributübersicht für ausgewählte Caches anzeigen</string>
     <string name="caches_set_cache_icon">Cache-Symbol wählen</string>
@@ -530,9 +555,16 @@
     <string name="caches_set_cache_icon_selected">Cache-Symbol für ausgewählte Caches festlegen</string>
     <string name="caches_set_final_wp_as_corrected_coords_all">Finale als Koordinaten festlegen</string>
     <string name="caches_set_final_wp_as_corrected_coords_selected">Finale als Koordinaten festlegen (ausgewählt)</string>
+    <plurals name="caches_set_final_wp_as_corrected_coords_info">
+        <item quantity="one">Verwende den Final-Wegpunkt als korrigierte Koordinate für %1$d Cache.</item>
+        <item quantity="other">Verwende die Final-Wegpunkte als korrigierte Koordinaten für %1$d Caches.</item>
+    </plurals>
+    <string name="caches_set_final_wp_as_corrected_coords_none_found">Keine Caches mit Final-Wegpunkt gefunden.</string>
     <string name="caches_reset_cache_icons_title">Cache-Symbol zurücksetzen</string>
     <string name="caches_make_list_unique">Caches nur auf diese Liste</string>
     <string name="caches_set_listmarker">Listenmarkierung setzen</string>
+    <string name="caches_recalculate_health_score_all">Cache-Gesundheitspunkte für alle Caches neu berechnen</string>
+    <string name="caches_recalculate_health_score_selected">Cache-Gesundheitspunkte für ausgewählte Caches neu berechnen</string>
     <string name="caches_askdeletion">Erinnere ans Löschen wenn leer</string>
     <string name="select_icon">Symbol wählen</string>
     <string name="onetime_missing_unicode_info">Deine Android-Version unterstützt keine automatische Erkennung unterstützter Icons - einige Zeichen könnten nicht angezeigt werden</string>
@@ -1067,6 +1099,8 @@
     <string name="init_summary_global_wp_extraction_disable">Deaktiviere global das Auslesen von Wegpunkten aus den persönlichen Cachenotizen. Es kann dann weiterhin individuell bei Caches aktiviert werden, indem der Haken unter dem Eingabefeld herausgenommen wird.</string>
     <string name="init_prevent_cache_note_merge">Persönliche Cache-Notiz überschreiben</string>
     <string name="init_summary_prevent_cache_note_merge">Wenn diese Einstellung aktiviert ist, wird c:geo die lokal gespeicherte Notiz dauerhaft löschen und durch die persönliche Notiz auf dem Server ersetzen. Es wird keine Zusammenführung der Versionen geben.</string>
+    <string name="init_notes_monospace">Monospace-Schriftart für Notizen</string>
+    <string name="init_summary_notes_monospace">Eigene Notizen (persönliche Cache-Notizen, Wegpunkt-Notizen, Nottozen im Koordinatenrechner) in einer Schrift mit gleicher Zeichenbreite anzeigen und bearbeiten, so dass Spalten, Tabellen und Koordinaten ausgerichtet sind.</string>
     <string name="init_customtabs_as_browser">Chrome WebView verwenden</string>
     <string name="init_summary_customtabs_as_browser">Externe Websites werden angezeigt, ohne c:geo zu verlassen (nur möglich, wenn Chrome installiert ist)</string>
     <string name="init_rot13_hint">Hinweis verschlüsseln</string>
@@ -1639,6 +1673,7 @@
     <string name="cache_log_menu_popup_title">Log von %s</string>
     <string name="cache_log_delete_reason_default">Log wurde mit c:geo gelöscht</string>
     <string name="ignore_confirm_title">Sei vorsichtig</string>
+    <string name="ignore_confirm_message">Ignorieren bedeutet, dass dieser Cache nicht mehr auftaucht, wenn du Daten von geocaching.com lädst. Du kannst ihn nur wieder sichtbar machen, indem du das Ignorieren auf der Webseite aufhebst. Zusätzlich werden alle lokal gespeicherten Daten zu diesem Cache entfernt.</string>
     <string name="ignore_confirm_toast">Cache %s wird von nun an ignoriert.</string>
     <string name="cache_status">Status</string>
     <string name="cache_status_offline_log">Gespeicherter Log</string>
@@ -1742,6 +1777,7 @@
     <string name="internal_cache_default_description">Dies ist ein benutzerdefinierter Cache</string>
     <string name="internal_cache_default_owner">Du</string>
     <string name="internal_goto_targets_title">\'Gehe zu\' Ziele</string>
+    <string name="internal_goto_targets_description">Dieser Cache speichert deine letzten \"Gehe zu\" Ziele. Er wird automatisch erzeugt, sobald du die \"Gehe zu\" Funktion im Hauptmenü benutzt. Die dort eingegebenen Koordinaten werden in Wegpunkten dieses Caches gespeichert. Wenn du diese Koordinaten nicht mehr brauchst, so kannst du diesen Cache oder einen seiner Wegpunkte sicher löschen. Du kannst den Cache auch in jede andere Liste deiner Wahl verschieben.</string>
     <string name="goto_targets_deprecation_title">Abkündigung</string>
     <string name="goto_targets_deprecation_notice">Die \'Gehe zu\' Funktionalität ist abgekündigt und wird in einer zukünftigen Version entfernt. Bitte verwende stattdessen benutzerdefinierte Caches für neue Ziele.</string>
     <string name="init_longtap_map">Langes Tippen auf Karte</string>
@@ -2119,6 +2155,9 @@
     <string name="fieldnotes">Field Notes</string>
     <string name="export_fieldnotes_info">Field Notes werden nach /sdcard/field-notes mit dem aktuellen Datum und Zeit als Dateiname exportiert.</string>
     <string name="export_fieldnotes_uploading">Hochladen…</string>
+    <string name="export_fieldnotes_upload_websites">Auf Webseiten hochladen</string>
+    <string name="export_fieldnotes_upload_to_success">Hochladen nach %s erfolgreich</string>
+    <string name="export_fieldnotes_upload_to_failed">Hochladen nach %s fehlgeschlagen</string>
     <string name="export_fieldnotes_onlynew">Nur seit letztem Export</string>
     <string name="export_fieldnotes_creating">Erstelle Field Notes…</string>
     <string name="export_gpx_info">GPX-Datei wird nach %1$s mit aktuellem Datum und Zeit als Dateiname exportiert.</string>
@@ -2127,6 +2166,7 @@
     <string name="export_persnotes">Persönliche Notizen hochladen</string>
     <string name="export_persnotes_uploading">Persönliche Notiz %1$d wird gesendet</string>
     <string name="export_persnotes_background_canceled" tools:ignore="PluralsCandidate">Upload abgebrochen: %1$d/%2$d Notizen hochgeladen</string>
+    <string name="export_persnotes_background_failed" tools:ignore="PluralsCandidate">Hochladen fehlgeschlagen: %1$d/%2$d Notizen hochgeladen</string>
     <plurals name="export_persnotes_upload_success">
         <item quantity="one">%1$d Notiz erfolgreich hochgeladen</item>
         <item quantity="other">%1$d Notizen erfolgreich hochgeladen</item>
@@ -2136,6 +2176,12 @@
     <string name="export_modifiedcoords_success">Hochladen erfolgreich</string>
     <string name="export_modifiedcoords_result" tools:ignore="PluralsCandidate">Hochladen abgeschlossen: %1$d fehlgeschlagen / %2$d OK</string>
     <string name="export_modifiedcoords_error">Hochladen fehlgeschlagen</string>
+    <string name="export_modifiedcoords_background_canceled" tools:ignore="PluralsCandidate">Hochladen abgebrochen: %1$d/%2$d erledigt</string>
+    <string name="export_modifiedcoords_background_failed" tools:ignore="PluralsCandidate">Hochladen fehlgeschlagen: %1$d/%2$d erledigt</string>
+    <plurals name="export_modifiedcoords_background_result">
+        <item quantity="one">%d Koordinate hochgeladen</item>
+        <item quantity="other">%d Koordinaten hochgeladen</item>
+    </plurals>
     <string name="filename_without_extension">Dateiname (ohne Dateiendung)</string>
     <!-- GC attributes -->
     <string name="attribute_dogs_yes">Hunde erlaubt</string>
@@ -2361,6 +2407,9 @@
     <string name="attribute_historic_no">Kein verlassenes Bauwerk / Ruine</string>
     <string name="attribute_blind_people_yes">Handicap: Blind</string>
     <string name="attribute_blind_people_no">Kein Handicap: Blind</string>
+    <string name="attribute_architecture_detail">Architektur-Details</string>
+    <string name="attribute_natural_monument">Naturdenkmal</string>
+    <string name="attribute_street_art">Straßenkunst</string>
     <string name="attribute_unknown">Unbekanntes Attribut</string>
     <!-- cache attribute categories -->
     <string name="cat_status">Cachestatus</string>
@@ -2489,6 +2538,7 @@
     <string name="live_map_status_http429">Bitte langsamer, zu viele Anfragen an %s</string>
     <string name="live_map_status_error">Fehler beim Laden der Kartendaten: %s</string>
     <string name="live_map_status_partial">Teilergebnisse (Reinzoomen, um die Anzahl der zu ladenden Caches zu reduzieren): %s</string>
+    <string name="live_map_status_map_limit">Einige Caches aus der Liste wurden weggelassen, da die konfigurierte Cache-Grenze der Karte erreicht wurde.</string>
     <string name="live_map_status_normal">Lade Daten ohne Probleme: %s</string>
     <string name="list_list_headline">Listen:</string>
     <string name="filters_list_headline">Filter:</string>
@@ -2582,6 +2632,7 @@
     <string name="generating_distance_matrix">Erstelle Distanzmatrix</string>
     <string name="running_route_optimizations">Optimiere Route</string>
     <string name="route_optimization_finished">Routenoptimierung abgeschlossen</string>
+    <string name="route_linear_alc_order_violated">Die aktuelle Reihenfolge verstößt gegen die Stations-Reihenfolge von mindestens einem linearen Adventure Lab Cache</string>
     <!-- changed permissions one time message -->
     <string name="changed_permissions_title">Veränderte Berechtigungen</string>
     <string name="changed_permissions_info">Android hat eine neue Berechtigung eingeführt, die von c:geo benötigt wird. Führe den c:geo Konfigurations-Assistenten aus, um diese Berechtigung zu überprüfen und detailliertere Informationen zu erhalten. Du kannst den Assistenten jetzt starten oder ihn später über den Menüeintrag auf dem c:geo Startbildschirm ausführen.\n\nMöchtest du den Konfigurations-Assistenten jetzt ausführen?</string>
@@ -2942,6 +2993,8 @@
     <string name="grid_logcat_tid">TID</string>
     <string name="grid_logcat_level">Level</string>
     <string name="grid_logcat_tag">Tag</string>
+    <string name="grid_logcat_message">Nachricht</string>
+    <string name="grid_logcat_extra">Extra %1$d</string>
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Suche</string>
     <string name="grid_search_reset">Zurücksetzen</string>
