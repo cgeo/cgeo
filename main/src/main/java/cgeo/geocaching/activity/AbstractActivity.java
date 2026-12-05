@@ -23,7 +23,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
-import android.util.AndroidRuntimeException;
 import android.util.Pair;
 import android.view.MenuItem;
 import android.view.View;
@@ -179,12 +178,6 @@ public abstract class AbstractActivity extends AppCompatActivity implements IAbs
                 finish();
             }
         });
-
-        try {
-            supportRequestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS);
-        } catch (final AndroidRuntimeException ex) {
-            Log.e("Error requesting indeterminate progress", ex);
-        }
 
         ActivityMixin.onCreate(this, false);
         initEdgeToEdge();
