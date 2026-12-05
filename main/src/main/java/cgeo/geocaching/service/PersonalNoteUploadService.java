@@ -64,7 +64,7 @@ public class PersonalNoteUploadService extends AbstractGeocacheBatchService {
     @Override
     @Nullable
     protected String getCompletedText(final int processedCount) {
-        return LocalizationUtils.getPlural(R.plurals.export_persnotes_upload_success, processedCount, processedCount);
+        return LocalizationUtils.getPlural(R.plurals.export_persnotes_upload_success, processedCount);
     }
 
     @Override

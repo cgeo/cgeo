@@ -66,7 +66,7 @@ public class UploadCoordinatesBatchService extends AbstractGeocacheBatchService 
     @Override
     @Nullable
     protected String getCompletedText(final int processedCount) {
-        return LocalizationUtils.getPlural(R.plurals.export_modifiedcoords_background_result, processedCount, processedCount);
+        return LocalizationUtils.getPlural(R.plurals.export_modifiedcoords_background_result, processedCount);
     }
 
     @Override

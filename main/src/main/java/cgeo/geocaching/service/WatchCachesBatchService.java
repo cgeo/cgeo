@@ -60,7 +60,7 @@ public class WatchCachesBatchService extends AbstractGeocacheBatchService {
     @Override
     @Nullable
     protected String getCompletedText(final int processedCount) {
-        return LocalizationUtils.getPlural(R.plurals.watchlist_add_background_result, processedCount, processedCount);
+        return LocalizationUtils.getPlural(R.plurals.watchlist_add_background_result, processedCount);
     }
 
     @Override
