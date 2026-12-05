@@ -59,7 +59,7 @@ public class TranslationModelDownloadNotification implements ITranslateDownloadL
 
     private void sendProgress(final int filesDone, final int totalFiles, final String fileName) {
         lastUpdate = SystemClock.elapsedRealtime();
-        final String remaining = LocalizationUtils.getString(R.string.translator_model_download_progress_remaining, totalFiles - filesDone, totalFiles);
+        final String remaining = LocalizationUtils.getPlural(R.plurals.translator_model_download_progress_remaining, totalFiles - filesDone, totalFiles);
         final NotificationCompat.Builder builder = Notifications.createNotification(null, NotificationChannels.TRANSLATION_MODEL_DOWNLOAD_NOTIFICATION,
                         LocalizationUtils.getString(R.string.translator_model_download_progress_title, getLanguagesString()))
                 .setContentText(remaining)
