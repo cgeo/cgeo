@@ -87,3 +87,4 @@
 ##
 - Fix: Field notes upload to geocaching.com fails, if first item is for opencaching (#14935) (#18947)
 - Fix: Some crashes (#18973) (#18975)
+- Fix: Image scaling issues in cache listings (#18970)
