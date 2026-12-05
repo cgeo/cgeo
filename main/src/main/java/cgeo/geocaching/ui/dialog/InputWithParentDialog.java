@@ -13,16 +13,10 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.res.ColorStateList;
-import android.graphics.Rect;
-import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
-import android.widget.FrameLayout;
-import android.widget.ListAdapter;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -189,28 +183,22 @@ public class InputWithParentDialog {
                 ? noneLabel : options.initialParent;
         parentSelect.setText(initialParentDisplay, false);
 
-        // The drop-down calculates its height when it opens, and it does not take an open keyboard into
-        // account, so its last entries can end up behind the keyboard. Limit its height to the space between
-        // the field and the keyboard, and whenever the field moves or the keyboard opens or closes, calculate
-        // that space again and show an open drop-down again, so that its size and position are updated.
-        // The dialog and the activity are laid out separately when the keyboard opens or closes, so listen to both.
-        final Activity activity = ViewUtils.toActivity(context);
-        final int[] lastParentSelectLayout = new int[3];
-        final ViewTreeObserver.OnGlobalLayoutListener fitParentDropDown = () -> {
+        // The drop-down's height is calculated when it opens. If the keyboard is closed while it is open,
+        // the dialog moves down but the drop-down keeps its height, so its last entries end up below the
+        // screen. Show it again whenever it moved, so that its size and position are calculated again.
+        final int[] lastParentSelectPosition = new int[2];
+        parentSelect.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             final int[] position = new int[2];
             parentSelect.getLocationOnScreen(position);
-            final int visibleBottom = getVisibleBottom(activity, parentSelect);
-            final int[] layout = {position[0], position[1], visibleBottom};
-            if (Arrays.equals(layout, lastParentSelectLayout)) {
-                return;
-            }
-            System.arraycopy(layout, 0, lastParentSelectLayout, 0, layout.length);
-            fitDropDownAbove(parentSelect, visibleBottom - position[1] - parentSelect.getHeight());
-            if (parentSelect.isPopupShowing()) {
+            if (parentSelect.isPopupShowing() && !Arrays.equals(position, lastParentSelectPosition)) {
                 parentSelect.showDropDown();
             }
-        };
-        parentSelect.getViewTreeObserver().addOnGlobalLayoutListener(fitParentDropDown);
+            System.arraycopy(position, 0, lastParentSelectPosition, 0, position.length);
+        });
+        final Activity activity = ViewUtils.toActivity(context);
+        if (activity != null) {
+            parentSelect.setOnClickListener(v -> Keyboard.hide(activity, v));
+        }
 
         final TextInputEditText newParentView = viewBinding.inputNewParentView;
         final View newParentRow = viewBinding.inputNewParentRow;
@@ -260,11 +248,6 @@ public class InputWithParentDialog {
             builder.setTitle(title.getText(context));
         }
         final AlertDialog dialog = builder.create();
-        if (activity != null) {
-            final View activityRoot = activity.getWindow().getDecorView();
-            activityRoot.getViewTreeObserver().addOnGlobalLayoutListener(fitParentDropDown);
-            dialog.setOnDismissListener(d -> activityRoot.getViewTreeObserver().removeOnGlobalLayoutListener(fitParentDropDown));
-        }
 
         final boolean isRenameMode = options.renameMode;
         final String originalName = options.initialName != null ? options.initialName.trim() : null;
@@ -312,56 +295,6 @@ public class InputWithParentDialog {
         Keyboard.show(context, nameView);
         updateOk.run();
         Dialogs.moveCursorToEnd(nameView);
-    }
-
-    /**
-     * Returns the screen y coordinate where the visible area ends, which is above an open keyboard.
-     * The activity's window is used if there is one: the dialog's own window ends above the keyboard,
-     * so its visible area does not take the keyboard into account.
-     */
-    private static int getVisibleBottom(@Nullable final Activity activity, @NonNull final View view) {
-        final Rect visibleFrame = new Rect();
-        (activity != null ? activity.getWindow().getDecorView() : view).getWindowVisibleDisplayFrame(visibleFrame);
-        return visibleFrame.bottom;
-    }
-
-    /**
-     * Limits the height of the view's drop-down to the given space below the view, if its entries don't
-     * fit into it. Otherwise the drop-down keeps its natural height.
-     */
-    private static void fitDropDownAbove(@NonNull final AutoCompleteTextView view, final int spaceBelow) {
-        final int available = spaceBelow - view.getDropDownVerticalOffset();
-        final Rect padding = new Rect();
-        final Drawable background = view.getDropDownBackground();
-        if (background != null) {
-            background.getPadding(padding);
-        }
-        final int contentLimit = available - padding.top - padding.bottom;
-        final boolean fits = contentLimit <= 0 || getDropDownContentHeight(view, contentLimit) <= contentLimit;
-        view.setDropDownHeight(fits ? ViewGroup.LayoutParams.WRAP_CONTENT : available);
-    }
-
-    /** Returns the height of the drop-down's entries, counting no further than just above the given limit. */
-    private static int getDropDownContentHeight(@NonNull final AutoCompleteTextView view, final int limit) {
-        final ListAdapter adapter = view.getAdapter();
-        if (adapter == null) {
-            return 0;
-        }
-        final int width = view.getDropDownWidth() > 0 ? view.getDropDownWidth() : view.getWidth();
-        final int widthSpec = View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY);
-        final FrameLayout parent = new FrameLayout(view.getContext());
-        int height = 0;
-        for (int i = 0; i < adapter.getCount() && height <= limit; i++) {
-            final View item = adapter.getView(i, null, parent);
-            final ViewGroup.LayoutParams itemLayout = item.getLayoutParams();
-            if (itemLayout != null && itemLayout.height > 0) {
-                height += itemLayout.height;
-            } else {
-                item.measure(widthSpec, View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-                height += item.getMeasuredHeight();
-            }
-        }
-        return height;
     }
 
     private static String getEffectiveParent(final AutoCompleteTextView parentView, final TextInputEditText newParentView,
