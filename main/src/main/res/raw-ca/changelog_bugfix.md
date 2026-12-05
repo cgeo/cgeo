@@ -83,3 +83,8 @@
 - Correcció: Bloqueig a la cerca (#18925)
 - Correcció: L'anàlisi de coordenades falla quan l'arrodoniment dona lloc a un valor de 60 minuts (#18928)
 - Correcció: Capturar errors de la base de dades MBTiles en obrir-la (#18964)
+
+##
+- Correcció: La càrrega de notes de camp a geocaching.com falla si el primer element correspon a opencaching (#14935) (#18947)
+- Correcció: Alguns bloquejos (#18973) (#18975)
+- Fix: Image scaling issues in cache listings (#18970)
