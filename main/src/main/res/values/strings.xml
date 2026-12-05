@@ -396,7 +396,10 @@
     <string name="translator_model_download_success">Translation model for %s downloaded</string>
     <string name="translator_model_download_error">Failed to download translation model %1$s: %2$s</string>
     <string name="translator_model_download_progress_title">Downloading translation model %s</string>
-    <string name="translator_model_download_progress_remaining">Remaining files: %1$d of %2$d</string>
+    <plurals name="translator_model_download_progress_remaining">
+        <item quantity="one">%1$d of %2$d files remaining</item>
+        <item quantity="other">%1$d of %2$d files remaining</item>
+    </plurals>
     <string name="translator_model_download_error_no_network">no internet connection</string>
     <string name="translator_model">Translation model</string>
     <string name="translator_tooltip">Offline translate</string>
