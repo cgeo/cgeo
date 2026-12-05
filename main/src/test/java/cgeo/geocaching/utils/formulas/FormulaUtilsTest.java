@@ -118,6 +118,12 @@ public class FormulaUtilsTest {
         assertThat(FormulaUtils.rot("abc", 0)).isEqualTo("abc");
         assertThat(FormulaUtils.rot("abc", -25)).isEqualTo("bcd");
         assertThat(FormulaUtils.rot("ab1c2", 1)).isEqualTo("bc1d2");
+        assertThat(FormulaUtils.rot("abcxyz", 27)).isEqualTo("bcdyza");
+        assertThat(FormulaUtils.rot("abcxyz", 30)).isEqualTo("efgbcd");
+        assertThat(FormulaUtils.rot("abcxyz", 52)).isEqualTo("abcxyz");
+        assertThat(FormulaUtils.rot("abcxyz", 100)).isEqualTo("wxytuv");
+        assertThat(FormulaUtils.rot("ABCXYZ", 30)).isEqualTo("EFGBCD");
+        assertThat(FormulaUtils.rot("abcxyz", -30)).isEqualTo("wxytuv");
     }
 
     @Test
