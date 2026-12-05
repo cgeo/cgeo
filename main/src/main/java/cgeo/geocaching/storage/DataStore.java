@@ -144,7 +144,7 @@ public class DataStore {
     public static final String DB_FILE_NAME_BACKUP = "cgeo.sqlite";
     public static final String DB_FILE_CORRUPTED_EXTENSION = ".corrupted";
 
-    // some fields names which are referenced multiple times
+    // some field names which are referenced multiple times
     // name scheme is "FIELD_" + table name without prefix + "_" + field name
     private static final String FIELD_LISTS_PREVENTASKFORDELETION = "preventAskForDeletion";
 
@@ -316,8 +316,8 @@ public class DataStore {
             106, // Update lab caches DT rating to zero from minus one
             107, // Unify named filters and conditional markers; new cg_filters schema
             108, // add health_score column to cg_caches
-            109,  // add favorite column to cg_logs
-            110,  // migrate markers/emojis datatype from int to string
+            109, // add favorite column to cg_logs
+            110, // migrate markers/emojis datatype from int to string
             111, // correct a problem in name filter migration: reference by id instead of name
             112  // add diacritic-normalized shadow columns to cg_caches/cg_trackables (nullable, re-runnable)
             ));
@@ -1735,12 +1735,12 @@ public class DataStore {
                     if (oldVersion < 85) {
                         try {
                             //add new columns
-                            createColumnIfNotExists(db, dbTableLogsOffline, "image_title_prefix TEXT");
-                            createColumnIfNotExists(db, dbTableLogsOffline, "image_scale INTEGER");
-                            createColumnIfNotExists(db, dbTableLogsOffline, "favorite INTEGER");
-                            createColumnIfNotExists(db, dbTableLogsOffline, "rating FLOAT");
-                            createColumnIfNotExists(db, dbTableLogsOffline, "password TEXT");
-                            createColumnIfNotExists(db, dbTableLogsOffline, "tweet INTEGER"); // no longer used
+                            createColumnIfNotExists(db, dbTableLogsOffline, "image_title_prefix", "TEXT");
+                            createColumnIfNotExists(db, dbTableLogsOffline, "image_scale", "INTEGER");
+                            createColumnIfNotExists(db, dbTableLogsOffline, "favorite", "INTEGER");
+                            createColumnIfNotExists(db, dbTableLogsOffline, "rating", "FLOAT");
+                            createColumnIfNotExists(db, dbTableLogsOffline, "password", "TEXT");
+                            createColumnIfNotExists(db, dbTableLogsOffline, "tweet", "INTEGER"); // no longer used
                             //add new tables
                             db.execSQL("DROP TABLE IF EXISTS " + dbTableLogsOfflineImages);
                             db.execSQL("DROP TABLE IF EXISTS " + dbTableLogsOfflineTrackables);
@@ -1761,8 +1761,8 @@ public class DataStore {
                     if (oldVersion < 87) {
                         try {
                             //add new columns
-                            createColumnIfNotExists(db, dbTableLogsOffline, "service_log_id TEXT");
-                            createColumnIfNotExists(db, dbTableLogs, "service_log_id TEXT");
+                            createColumnIfNotExists(db, dbTableLogsOffline, "service_log_id", "TEXT");
+                            createColumnIfNotExists(db, dbTableLogs, "service_log_id", "TEXT");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 87);
                         }
@@ -1771,7 +1771,7 @@ public class DataStore {
                     // add timestamp to cg_trail_history
                     if (oldVersion < 88) {
                         try {
-                            createColumnIfNotExists(db, dbTableTrailHistory, "timestamp INTEGER DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableTrailHistory, "timestamp", "INTEGER DEFAULT 0");
                             db.execSQL("UPDATE " + dbTableTrailHistory + " SET timestamp =" + System.currentTimeMillis());
                         } catch (final SQLException e) {
                             onUpgradeError(e, 88);
@@ -1781,7 +1781,7 @@ public class DataStore {
                     // add altitude to cg_trail_history
                     if (oldVersion < 89) {
                         try {
-                            createColumnIfNotExists(db, dbTableTrailHistory, "altitude DOUBLE DEFAULT 0.0");
+                            createColumnIfNotExists(db, dbTableTrailHistory, "altitude", "DOUBLE DEFAULT 0.0");
                             db.execSQL("UPDATE " + dbTableTrailHistory + " SET altitude = 0.0");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 89);
@@ -1791,8 +1791,8 @@ public class DataStore {
                     // add user guid to cg_caches and cg_logs
                     if (oldVersion < 90) {
                         try {
-                            createColumnIfNotExists(db, dbTableCaches, "owner_guid TEXT NOT NULL DEFAULT ''");
-                            createColumnIfNotExists(db, dbTableLogs, "author_guid TEXT NOT NULL DEFAULT ''");
+                            createColumnIfNotExists(db, dbTableCaches, "owner_guid", "TEXT NOT NULL DEFAULT ''");
+                            createColumnIfNotExists(db, dbTableLogs, "author_guid", "TEXT NOT NULL DEFAULT ''");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 90);
                         }
@@ -1801,10 +1801,10 @@ public class DataStore {
                     // add field to cg_extension
                     if (oldVersion < 91) {
                         try {
-                            createColumnIfNotExists(db, dbTableExtension, "long3 LONG NOT NULL DEFAULT 0");
-                            createColumnIfNotExists(db, dbTableExtension, "long4 LONG NOT NULL DEFAULT 0");
-                            createColumnIfNotExists(db, dbTableExtension, "string3 TEXT NOT NULL DEFAULT ''");
-                            createColumnIfNotExists(db, dbTableExtension, "string4 TEXT NOT NULL DEFAULT ''");
+                            createColumnIfNotExists(db, dbTableExtension, "long3", "LONG NOT NULL DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableExtension, "long4", "LONG NOT NULL DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableExtension, "string3", "TEXT NOT NULL DEFAULT ''");
+                            createColumnIfNotExists(db, dbTableExtension, "string4", "TEXT NOT NULL DEFAULT ''");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 91);
                         }
@@ -1813,7 +1813,7 @@ public class DataStore {
                     // add emoji to cg_caches
                     if (oldVersion < 92) {
                         try {
-                            createColumnIfNotExists(db, dbTableCaches, "emoji INTEGER DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableCaches, "emoji", "INTEGER DEFAULT 0");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 92);
                         }
@@ -1822,7 +1822,7 @@ public class DataStore {
                     // add emoji to cg_lists
                     if (oldVersion < 93) {
                         try {
-                            createColumnIfNotExists(db, dbTableLists, "emoji INTEGER DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableLists, "emoji", "INTEGER DEFAULT 0");
                             // migrate marker values
                             db.execSQL("UPDATE " + dbTableLists + " SET emoji = " + 0xe01e + " WHERE marker=1");    // green
                             db.execSQL("UPDATE " + dbTableLists + " SET emoji = " + 0xe030 + " WHERE marker=2");    // orange
@@ -1839,7 +1839,7 @@ public class DataStore {
                     //add scale to offline log image
                     if (oldVersion < 94) {
                         try {
-                            createColumnIfNotExists(db, dbTableLogsOfflineImages, "scale INTEGER");
+                            createColumnIfNotExists(db, dbTableLogsOfflineImages, "scale", "INTEGER");
 
                         } catch (final SQLException e) {
                             onUpgradeError(e, 94);
@@ -1858,7 +1858,7 @@ public class DataStore {
                     //add preventAskForDeletion to cg_lists
                     if (oldVersion < 96) {
                         try {
-                            createColumnIfNotExists(db, dbTableLists, FIELD_LISTS_PREVENTASKFORDELETION + " INTEGER DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableLists, FIELD_LISTS_PREVENTASKFORDELETION, "INTEGER DEFAULT 0");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 96);
                         }
@@ -1895,7 +1895,7 @@ public class DataStore {
                     // add alcMode to cg_caches
                     if (oldVersion < 99) {
                         try {
-                            createColumnIfNotExists(db, dbTableCaches, "alcMode INTEGER DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableCaches, "alcMode", "INTEGER DEFAULT 0");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 99);
                         }
@@ -1904,7 +1904,7 @@ public class DataStore {
                     //create table for category storage
                     if (oldVersion < 100) {
                         try {
-                            createColumnIfNotExists(db, dbTableCaches, "tier TEXT");
+                            createColumnIfNotExists(db, dbTableCaches, "tier", "TEXT");
                             db.execSQL(dbCreateCategories);
                             createIndices(db, 100);
                         } catch (final SQLException e) {
@@ -1915,7 +1915,7 @@ public class DataStore {
                     //create new column
                     if (oldVersion < 101) {
                         try {
-                            createColumnIfNotExists(db, dbTableLogImages, "service_image_id TEXT");
+                            createColumnIfNotExists(db, dbTableLogImages, "service_image_id", "TEXT");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 101);
                         }
@@ -1924,10 +1924,10 @@ public class DataStore {
                     // Adds projection attributes to waypoints
                     if (oldVersion < 102) {
                         try {
-                            createColumnIfNotExists(db, dbTableWaypoints, "projection_type TEXT");
-                            createColumnIfNotExists(db, dbTableWaypoints, "projection_unit TEXT");
-                            createColumnIfNotExists(db, dbTableWaypoints, "projection_formula_1 TEXT");
-                            createColumnIfNotExists(db, dbTableWaypoints, "projection_formula_2 TEXT");
+                            createColumnIfNotExists(db, dbTableWaypoints, "projection_type", "TEXT");
+                            createColumnIfNotExists(db, dbTableWaypoints, "projection_unit", "TEXT");
+                            createColumnIfNotExists(db, dbTableWaypoints, "projection_formula_1", "TEXT");
+                            createColumnIfNotExists(db, dbTableWaypoints, "projection_formula_2", "TEXT");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 102);
                         }
@@ -1936,8 +1936,8 @@ public class DataStore {
                     // Adds more projection attributes to waypoints
                     if (oldVersion < 103) {
                         try {
-                            createColumnIfNotExists(db, dbTableWaypoints, "preprojected_latitude DOUBLE");
-                            createColumnIfNotExists(db, dbTableWaypoints, "preprojected_longitude DOUBLE");
+                            createColumnIfNotExists(db, dbTableWaypoints, "preprojected_latitude", "DOUBLE");
+                            createColumnIfNotExists(db, dbTableWaypoints, "preprojected_longitude", "DOUBLE");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 103);
                         }
@@ -1946,7 +1946,7 @@ public class DataStore {
                     // Adds radius for lab stages to caches
                     if (oldVersion < 104) {
                         try {
-                            createColumnIfNotExists(db, dbTableWaypoints, "geofence DOUBLE");
+                            createColumnIfNotExists(db, dbTableWaypoints, "geofence", "DOUBLE");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 104);
                         }
@@ -2041,7 +2041,7 @@ public class DataStore {
                     // Add health_score column
                     if (oldVersion < 108) {
                         try {
-                            createColumnIfNotExists(db, dbTableCaches, "health_score INTEGER");
+                            createColumnIfNotExists(db, dbTableCaches, "health_score", "INTEGER");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 108);
                         }
@@ -2049,7 +2049,7 @@ public class DataStore {
                     // add favorite flag to cg_logs
                     if (oldVersion < 109) {
                         try {
-                            createColumnIfNotExists(db, dbTableLogs, "favorite INTEGER NOT NULL DEFAULT 0");
+                            createColumnIfNotExists(db, dbTableLogs, "favorite", "INTEGER NOT NULL DEFAULT 0");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 109);
                         }
@@ -2058,8 +2058,8 @@ public class DataStore {
                     // migrate assigned emoji from int codepoint ("emoji" column) to String representation ("emojiString" column)
                     if (oldVersion < 110) {
                         try {
-                            createColumnIfNotExists(db, dbTableCaches, "emojiString TEXT");
-                            createColumnIfNotExists(db, dbTableLists, "emojiString TEXT");
+                            createColumnIfNotExists(db, dbTableCaches, "emojiString", "TEXT");
+                            createColumnIfNotExists(db, dbTableLists, "emojiString", "TEXT");
                             migrateEmojiIntToString(db, dbTableCaches, "geocode");
                             migrateEmojiIntToString(db, dbTableLists, "_id");
                             migrateFilterMarkerIntToString(db);
@@ -2081,9 +2081,9 @@ public class DataStore {
                     // add diacritic-normalized shadow columns for the search bar (#16206); filled lazily by a background task
                     if (oldVersion < 112) {
                         try {
-                            createColumnIfNotExists(db, dbTableCaches, dbFieldCaches_nameNormalized + " TEXT");
-                            createColumnIfNotExists(db, dbTableCaches, dbFieldCaches_ownerNormalized + " TEXT");
-                            createColumnIfNotExists(db, dbTableTrackables, dbFieldTrackables_titleNormalized + " TEXT");
+                            createColumnIfNotExists(db, dbTableCaches, dbFieldCaches_nameNormalized, "TEXT");
+                            createColumnIfNotExists(db, dbTableCaches, dbFieldCaches_ownerNormalized, "TEXT");
+                            createColumnIfNotExists(db, dbTableTrackables, dbFieldTrackables_titleNormalized, "TEXT");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 112);
                         }
@@ -2320,17 +2320,24 @@ public class DataStore {
          * Helper for columns creation. This method ignores duplicate column errors
          * and is useful for migration situations
          */
-        public void createColumnIfNotExists(final SQLiteDatabase db, final String table, final String columnDefinition) {
-            try {
-                db.execSQL("ALTER TABLE " + table + " ADD COLUMN " + columnDefinition);
-                Log.i("[DB] Column '" + table + "'.'" + columnDefinition + "' created");
-            } catch (SQLiteException sle) {
-                if (!sle.getMessage().contains("duplicate column name")) {
-                    throw sle;
-                }
-                Log.iForce("[DB] Column '" + table + "'.'" + columnDefinition + "' was not created because it already exists. " +
-                        "It is expected that this can happen and not an error.");
+        public void createColumnIfNotExists(final SQLiteDatabase db, final String tableName, final String columnName, final String columnDefinition) {
+            if (!columnExists(db, tableName, columnName)) {
+                db.execSQL("ALTER TABLE " + tableName + " ADD COLUMN " + columnName + " " + columnDefinition);
+                Log.iForce("[DB] Column '" + tableName + "'.'" + columnName + " " + columnDefinition + "' created");
             }
+        }
+
+        public boolean columnExists(final SQLiteDatabase db, final String tableName, final String columnName) {
+            try (Cursor cursor = db.rawQuery("PRAGMA table_info(" + tableName + ")", null)) {
+                final int nameIndex = cursor.getColumnIndex("name"); // "-1" must not happen => let it crash in that case
+                while (cursor.moveToNext()) {
+                    if (columnName.equalsIgnoreCase(cursor.getString(nameIndex))) {
+                        Log.iForce("[DB] Column '" + tableName + "'.'" + columnName + "' already exists");
+                        return true;
+                    }
+                }
+            }
+            return false;
         }
     }
 
