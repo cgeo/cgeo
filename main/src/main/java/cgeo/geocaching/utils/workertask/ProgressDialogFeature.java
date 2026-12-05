@@ -20,8 +20,11 @@ public class ProgressDialogFeature<P> implements WorkerTask.TaskFeature<Object, 
 
     private Function<P, String> messageMapper = p -> p == null ? null : p.toString();
 
-    private int maxValue = 100;
+    private static final int DEFAULT_MAX_VALUE = 100;
+
+    private Function<P, Integer> maxMapper = p -> DEFAULT_MAX_VALUE;
     private Function<P, Integer> progressMapper = null;
+    private int currentMax = DEFAULT_MAX_VALUE;
 
     private ProgressDialogFeature(final ComponentActivity activity) {
         this.activity = activity;
@@ -63,9 +66,10 @@ public class ProgressDialogFeature<P> implements WorkerTask.TaskFeature<Object, 
         return this;
     }
 
-    public ProgressDialogFeature<P> setProgressParameter(final int maxValue, final Function<P, Integer> progressMapper) {
+    /** Sets progress parameters, the maximum value is derived from the progress, e.g. the number of items to process */
+    public ProgressDialogFeature<P> setProgressParameter(final Function<P, Integer> maxMapper, final Function<P, Integer> progressMapper) {
         this.indeterminate = false;
-        this.maxValue = maxValue;
+        this.maxMapper = maxMapper;
         this.progressMapper = progressMapper;
         return this;
     }
@@ -119,7 +123,10 @@ public class ProgressDialogFeature<P> implements WorkerTask.TaskFeature<Object, 
 
         progress.show(activity, title == null ? "" : title, initialMessage == null ? "" : initialMessage, indeterminate, null);
         if (!indeterminate) {
-            progress.setMaxProgressAndReset(Math.max(0, maxValue));
+            // start each dialog with the default maximum, not with the one of a previous run
+            // the actual maximum is only known with the first progress event, see setProgress
+            currentMax = DEFAULT_MAX_VALUE;
+            progress.setMaxProgressAndReset(currentMax);
         }
 
         return progress;
@@ -131,11 +138,28 @@ public class ProgressDialogFeature<P> implements WorkerTask.TaskFeature<Object, 
         }
         progress.setMessage(messageMapper.apply(message));
         if (!indeterminate && progressMapper != null) {
+            final int maxValue = getMaxValue(message);
+            if (maxValue != currentMax) {
+                currentMax = maxValue;
+                progress.setMaxProgressAndReset(currentMax);
+            }
             final Integer progressValue = progressMapper.apply(message);
             if (progressValue != null) {
-                progress.setProgress(Math.min(maxValue, Math.max(0, progressValue)));
+                progress.setProgress(Math.min(currentMax, Math.max(0, progressValue)));
             }
         }
+    }
+
+    /**
+     * Returns the maximum value for the given progress, or the last known maximum if it can't be determined (yet).
+     * A maximum of 0 or less (e.g. no items to process) is ignored, as the dialog can't show a percentage for it.
+     */
+    private int getMaxValue(final P message) {
+        if (message == null) {
+            return currentMax;
+        }
+        final Integer maxValue = maxMapper.apply(message);
+        return maxValue != null && maxValue > 0 ? maxValue : currentMax;
     }
 
     private void cancelProgress(final Progress progress) {
