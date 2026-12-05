@@ -17,6 +17,8 @@
 - Nou: Opció per mostrar les notes personals / notes d'usuari dels punts de referència amb tipografia monoespai (#18895)
 - Nou: Crear variables buides a partir de notes (#18469)
 - Correcció: Problemes de visualització de llistes (#11992) (#12527)
+- Nou: Suport per a la càrrega de notes de camp a opencaching.de (#14908)
+- New: Upload modified coordinates to opencaching.de (#14907)
 
 ### Wherigo Player
 -
