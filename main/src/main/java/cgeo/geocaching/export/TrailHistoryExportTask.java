@@ -124,7 +124,7 @@ public final class TrailHistoryExportTask {
             .addFeature(ProgressDialogFeature.<ExportProgress>of(activity)
                 .setTitle(LocalizationUtils.getString(R.string.export_trailhistory_title))
                 .setMessageMapper(p -> p.exported + " / " + p.total)
-                .setProgressParameter(100, p -> p.total == 0 ? 0 : p.exported * 100 / p.total))
+                .setProgressParameter(p -> p.total, p -> p.exported))
             .observeResult(activity, result -> onExportFinished(activity, result, clearTrailHistory), error -> onExportFailed(activity));
     }
 
