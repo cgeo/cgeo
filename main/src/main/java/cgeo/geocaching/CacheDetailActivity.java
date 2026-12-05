@@ -120,6 +120,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -1348,6 +1349,9 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             if (activity == null) {
                 return;
             }
+            // extra logging for #18991
+            Log.e("uiMode activity=" + (activity.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK));
+
             cache = activity.getCache();
             if (cache == null) {
                 return;
