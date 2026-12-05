@@ -56,7 +56,7 @@ import org.oscim.core.BoundingBox;
 
 public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
-    private MapView mMapView;
+    private volatile MapView mMapView;
     private TileCache tileCache;
     private MapsforgeThemeHelper themeHelper;
     private View mapAttribution;
@@ -215,13 +215,15 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public void onDestroyView() {
+        // call super first to stop the background viewport updater before tearing down the map view
+        super.onDestroyView();
 //        themeHelper.disposeTheme();
         mapEventsReceiver = null;
-        if (mMapView != null) {
-            mMapView.destroyAll();
+        final MapView mapView = mMapView;
+        if (mapView != null) {
             mMapView = null;
+            mapView.destroyAll();
         }
-        super.onDestroyView();
     }
 
 
@@ -294,54 +296,53 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public Viewport getViewport() {
-        if (mMapView == null) {
+        // getViewport() is called from a background thread (ViewportUpdater), while mMapView may be reset
+        // concurrently in onDestroyView() => work on a local copy to avoid NPEs
+        final MapView mapView = mMapView;
+        if (mapView == null) {
             return null;
         }
-        final Model model = mMapView.getModel();
+        final Model model = mapView.getModel();
         if (model == null) {
             return null;
         }
         final LatLong center = model.mapViewPosition.getCenter();
-        return new Viewport(new Geopoint(center.latitude, center.longitude), getLatitudeSpan(), getLongitudeSpan());
+        return new Viewport(new Geopoint(center.latitude, center.longitude), getLatitudeSpan(mapView, model), getLongitudeSpan(mapView, model));
     }
 
-    private double getLatitudeSpan() {
-        if (mMapView == null) {
-            return 0;
-        }
+    private static double getLatitudeSpan(@NonNull final MapView mapView, @NonNull final Model model) {
         double span = 0;
-        final long mapSize = MercatorProjection.getMapSize(mMapView.getModel().mapViewPosition.getZoomLevel(), mMapView.getModel().displayModel.getTileSize());
-        final Point center = MercatorProjection.getPixelAbsolute(mMapView.getModel().mapViewPosition.getCenter(), mapSize);
+        final long mapSize = MercatorProjection.getMapSize(model.mapViewPosition.getZoomLevel(), model.displayModel.getTileSize());
+        final Point center = MercatorProjection.getPixelAbsolute(model.mapViewPosition.getCenter(), mapSize);
 
-        if (mMapView.getHeight() > 0) {
+        final int height = mapView.getHeight();
+        if (height > 0) {
             try {
-                final LatLong low = mercatorFromPixels(center.x, center.y - mMapView.getHeight() / 2.0, mapSize);
-                final LatLong high = mercatorFromPixels(center.x, center.y + mMapView.getHeight() / 2.0, mapSize);
+                final LatLong low = mercatorFromPixels(center.x, center.y - height / 2.0, mapSize);
+                final LatLong high = mercatorFromPixels(center.x, center.y + height / 2.0, mapSize);
                 span = Math.abs(high.latitude - low.latitude);
             } catch (final IllegalArgumentException ex) {
                 //should never happen due to handling in "mercatorFromPixels", but leave it here just in case
-                Log.w("Exception when calculating longitude span (center:" + center + ", h/w:" + mMapView.getDimension(), ex);
+                Log.w("Exception when calculating latitude span (center:" + center + ", h/w:" + mapView.getDimension(), ex);
             }
         }
         return span;
     }
 
-    private double getLongitudeSpan() {
-        if (mMapView == null) {
-            return 0;
-        }
+    private static double getLongitudeSpan(@NonNull final MapView mapView, @NonNull final Model model) {
         double span = 0;
-        final long mapSize = MercatorProjection.getMapSize(mMapView.getModel().mapViewPosition.getZoomLevel(), mMapView.getModel().displayModel.getTileSize());
-        final Point center = MercatorProjection.getPixelAbsolute(mMapView.getModel().mapViewPosition.getCenter(), mapSize);
+        final long mapSize = MercatorProjection.getMapSize(model.mapViewPosition.getZoomLevel(), model.displayModel.getTileSize());
+        final Point center = MercatorProjection.getPixelAbsolute(model.mapViewPosition.getCenter(), mapSize);
 
-        if (mMapView.getWidth() > 0) {
+        final int width = mapView.getWidth();
+        if (width > 0) {
             try {
-                final LatLong low = mercatorFromPixels(center.x - mMapView.getWidth() / 2.0, center.y, mapSize);
-                final LatLong high = mercatorFromPixels(center.x + mMapView.getWidth() / 2.0, center.y, mapSize);
+                final LatLong low = mercatorFromPixels(center.x - width / 2.0, center.y, mapSize);
+                final LatLong high = mercatorFromPixels(center.x + width / 2.0, center.y, mapSize);
                 span = Math.abs(high.longitude - low.longitude);
             } catch (final IllegalArgumentException ex) {
                 //should never happen due to handling in "mercatorFromPixels", but leave it here just in case
-                Log.w("Exception when calculating longitude span (center:" + center + ", h/w:" + mMapView.getDimension(), ex);
+                Log.w("Exception when calculating longitude span (center:" + center + ", h/w:" + mapView.getDimension(), ex);
             }
         }
         return span;
