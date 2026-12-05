@@ -129,7 +129,7 @@ public class DeleteCachesCommand extends AbstractCachesCommand {
                     if (count > 0) {
                         final int countToDelete = deleteFromDeviceAction.getCacheCount();
                         final String title = LocalizationUtils.getString(R.string.command_delete_caches_progress);
-                        final String warningMessage = LocalizationUtils.getPlural(R.plurals.caches_warning_delete_user_data, count, count, countToDelete);
+                        final String warningMessage = LocalizationUtils.getPlural(R.plurals.caches_warning_delete_user_data, count, countToDelete);
 
                         final boolean hasCachesToRemoveFromDevice = count < countToDelete;
                         final String othersButtonText = hasCachesToRemoveFromDevice ? LocalizationUtils.getString(R.string.caches_warning_delete_user_data_others) : null;
