@@ -70,7 +70,8 @@ public class MapSettingsUtils {
     // splitting up that method would not help improve readability
     @SuppressLint("SetTextI18n")
     @SuppressWarnings({"PMD.NPathComplexity", "PMD.ExcessiveMethodLength"})
-    public static void showSettingsPopup(final Activity activity, @Nullable final IndividualRoute route, @NonNull final Action2<Boolean, Boolean> onMapSettingsPopupFinished, @NonNull final Action1<RoutingMode> setRoutingValue, @NonNull final Action1<Integer> setCompactIconValue, final Runnable configureProximityNotifications, final GeocacheFilterContext filterContext) {
+    @NonNull
+    public static Dialog showSettingsPopup(final Activity activity, @Nullable final IndividualRoute route, @NonNull final Action2<Boolean, Boolean> onMapSettingsPopupFinished, @NonNull final Action1<RoutingMode> setRoutingValue, @NonNull final Action1<Integer> setCompactIconValue, final Runnable configureProximityNotifications, final GeocacheFilterContext filterContext) {
         isAutotargetIndividualRoute = Settings.isAutotargetIndividualRoute();
         showAutotargetIndividualRoute = isAutotargetIndividualRoute || (route != null && route.getNumSegments() > 0);
         final boolean showPNMastertoggle = Settings.showProximityNotificationMasterToggle();
@@ -205,6 +206,7 @@ public class MapSettingsUtils {
             }));
         }
 
+        return dialog;
     }
 
     private static void configureRoutingButtons(final boolean enabled, final ToggleButtonWrapper<RoutingMode> routingChoiceWrapper) {
