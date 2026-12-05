@@ -17,6 +17,8 @@
 - Nuevo: Opción para mostrar notas personales / waypoint de usuario en fuente de espacio fijo (#18895)
 - New: Create empty variables from notes (#18469)
 - Fix: List display issues (#11992) (#12527)
+- New: Support upload of field notes to opencaching.de (#14908)
+- New: Upload modified coordinates to opencaching.de (#14907)
 
 ### Ejecutador de Wherigos
 -
