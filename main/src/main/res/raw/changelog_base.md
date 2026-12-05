@@ -19,6 +19,9 @@
 - Fix: List display issues (#11992) (#12527)
 - New: Support upload of field notes to opencaching.de (#14908)
 - New: Upload modified coordinates to opencaching.de (#14907)
+- Fix: Rot formula wraps shifts greater than 26 (#18972)
+- New: Optionally display all logs on single log tab (#18741)
+- New: Loading of owner and/or friends logs can be configured separately (#18741)
 
 ### Wherigo player
 - 
