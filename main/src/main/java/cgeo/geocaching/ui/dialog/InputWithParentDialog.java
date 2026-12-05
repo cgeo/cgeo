@@ -349,13 +349,17 @@ public class InputWithParentDialog {
         }
         final int width = view.getDropDownWidth() > 0 ? view.getDropDownWidth() : view.getWidth();
         final int widthSpec = View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY);
-        final int heightSpec = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
         final FrameLayout parent = new FrameLayout(view.getContext());
         int height = 0;
         for (int i = 0; i < adapter.getCount() && height <= limit; i++) {
             final View item = adapter.getView(i, null, parent);
-            item.measure(widthSpec, heightSpec);
-            height += item.getMeasuredHeight();
+            final ViewGroup.LayoutParams itemLayout = item.getLayoutParams();
+            if (itemLayout != null && itemLayout.height > 0) {
+                height += itemLayout.height;
+            } else {
+                item.measure(widthSpec, View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+                height += item.getMeasuredHeight();
+            }
         }
         return height;
     }
