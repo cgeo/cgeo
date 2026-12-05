@@ -228,7 +228,7 @@ public class HtmlImage implements Html.ImageGetter {
     }
 
     public Observable<BitmapDrawable> fetchDrawable(final String url) {
-        return fetchDrawableWithMetadata(url).map(p -> p.bitmapDrawable == null ? getErrorImage() : p.bitmapDrawable);
+        return fetchDrawableWithMetadata(url).map(p -> p.bitmapDrawable == null ? getErrorImage() : ImageUtils.scaleBitmapDrawableToDisplay(p.bitmapDrawable));
     }
 
     public Observable<ImageData> fetchDrawableWithMetadata(final String url) {
@@ -252,7 +252,7 @@ public class HtmlImage implements Html.ImageGetter {
             return Observable.defer(() -> {
                 final ImmutableTriple<Bitmap, Metadata, Boolean> data = loadCachedImage(FileUtils.urlToFile(url), true);
                 return data != null && data.left != null ?
-                    Observable.just(new ImageData(ImageUtils.scaleBitmapToDisplay(data.left), data.middle, Uri.parse(url))) :
+                    Observable.just(new ImageData(new BitmapDrawable(resources, data.left), data.middle, Uri.parse(url))) :
                         Observable.just(IMAGE_ERROR_DATA);
             }).subscribeOn(AndroidRxUtils.computationScheduler);
         }
@@ -264,7 +264,7 @@ public class HtmlImage implements Html.ImageGetter {
 
                 final ImmutableTriple<Bitmap, Metadata, Boolean> data = loadCachedImage(uri, true, -1);
                 return data != null && data.left != null ?
-                    Observable.just(new ImageData(ImageUtils.scaleBitmapToDisplay(data.left), data.middle, uri)) :
+                    Observable.just(new ImageData(new BitmapDrawable(resources, data.left), data.middle, uri)) :
                         Observable.just(IMAGE_ERROR_DATA);
             }).subscribeOn(AndroidRxUtils.computationScheduler);
         }
@@ -299,7 +299,7 @@ public class HtmlImage implements Html.ImageGetter {
 
             private InternalImageData loadFromDisk() {
                 final InternalImageData loadResult = loadImageFromStorage(url, pseudoGeocode, shared);
-                loadResult.bitmapDrawable =  scaleImage(loadResult.bitmap);
+                loadResult.bitmapDrawable =  new BitmapDrawable(resources, loadResult.bitmap);
                 return loadResult;
             }
 
@@ -345,10 +345,6 @@ public class HtmlImage implements Html.ImageGetter {
             return HtmlUtils.IMAGE_NOT_LOADED;
         }
         return ImageUtils.getTransparent1x1Drawable(resources);
-    }
-
-    protected BitmapDrawable scaleImage(final Bitmap bitmap) {
-        return bitmap != null ? ImageUtils.scaleBitmapToDisplay(bitmap) : null;
     }
 
     public Completable waitForEndCompletable(@Nullable final DisposableHandler handler) {

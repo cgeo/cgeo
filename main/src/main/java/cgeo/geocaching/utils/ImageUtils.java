@@ -24,6 +24,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.Point;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
 import android.graphics.Typeface;
@@ -204,18 +205,21 @@ public final class ImageUtils {
     /**
      * Scales a bitmap to the device display size. Also ensures a minimum image size
      *
-     * @param image The image Bitmap representation to scale
+     * @param drawable The image Bitmap representation to scale
      * @return BitmapDrawable The scaled image
      */
     @NonNull
-    public static BitmapDrawable scaleBitmapToDisplay(@NonNull final Bitmap image) {
+    public static BitmapDrawable scaleBitmapDrawableToDisplay(@NonNull final BitmapDrawable drawable) {
+        final Bitmap image = drawable.getBitmap();
 
-        //special case: 1x1 images used for layouting
+        final Point displaySize = DisplayUtils.getDisplaySize();
+        final int maxWidth = displaySize.x - 25;
+        final int maxHeight = displaySize.y - 25;
         final boolean isOneToOne = image.getHeight() == 1 && image.getWidth() == 1;
 
         final int minWidth = isOneToOne ? 1 : ViewUtils.spToPixel(20);
         final int minHeight = isOneToOne ? 1 : ViewUtils.spToPixel(20);
-        return scaleBitmapTo(image, MAX_IMG_DIMEN, MAX_IMG_DIMEN, minWidth, minHeight);
+        return scaleBitmapTo(image, maxWidth, maxHeight, minWidth, minHeight);
     }
 
     /**
