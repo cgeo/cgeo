@@ -5,11 +5,14 @@ import cgeo.geocaching.storage.LocalStorage;
 import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.Log;
 
+import androidx.annotation.Nullable;
+
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
@@ -96,6 +99,28 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
             this.vocabSrcUrl = vocabSrcUrl;
             this.vocabTrgUrl = vocabTrgUrl;
             this.lexUrl      = lexUrl;
+        }
+    }
+
+    /** Counts the files of one download operation and reports them to an optional listener */
+    private static final class DownloadProgress {
+        @Nullable private final ITranslateDownloadListener listener;
+        private final int totalFiles;
+        private int filesDone = 0;
+
+        DownloadProgress(@Nullable final ITranslateDownloadListener listener, final int totalFiles) {
+            this.listener = listener;
+            this.totalFiles = totalFiles;
+        }
+
+        void fileStarted(final String fileName) {
+            if (listener != null) {
+                listener.onFileStarted(filesDone, totalFiles, fileName);
+            }
+        }
+
+        void filesDone(final int count) {
+            filesDone = Math.min(totalFiles, filesDone + count);
         }
     }
 
@@ -187,6 +212,11 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
 
     @Override
     public void downloadLanguage(final String language, final Runnable onSuccess, final Consumer<Exception> onError) {
+        downloadLanguage(language, null, onSuccess, onError);
+    }
+
+    @Override
+    public void downloadLanguage(final String language, @Nullable final ITranslateDownloadListener listener, final Runnable onSuccess, final Consumer<Exception> onError) {
         if (!SUPPORTED_LANGUAGES.contains(language)) {
             runCallback(() -> onError.accept(new IllegalArgumentException("Unsupported language: " + language)));
             return;
@@ -201,12 +231,7 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
         }
         Schedulers.io().scheduleDirect(() -> {
             try {
-                downloadPairFiles(language, PIVOT_LANGUAGE);   // lang → en
-                downloadPairFiles(PIVOT_LANGUAGE, language);   // en  → lang
-                synchronized (availableLock) {
-                    availableLanguages.add(language);
-                    availableLanguages.add(PIVOT_LANGUAGE);
-                }
+                downloadMissingModels(Collections.singletonList(language), listener);
                 runCallback(onSuccess);
             } catch (final Throwable e) {
                 // Catch Throwable (not just Exception) so that nothing escapes uncaught into RxJava
@@ -272,14 +297,15 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
     @Override
     public void getTranslatorWithDownload(final String sourceLanguage, final String targetLanguage,
             final Consumer<ITranslatorImpl> onSuccess, final Consumer<Exception> onError) {
+        getTranslatorWithDownload(sourceLanguage, targetLanguage, null, onSuccess, onError);
+    }
+
+    @Override
+    public void getTranslatorWithDownload(final String sourceLanguage, final String targetLanguage, @Nullable final ITranslateDownloadListener listener,
+            final Consumer<ITranslatorImpl> onSuccess, final Consumer<Exception> onError) {
         Schedulers.io().scheduleDirect(() -> {
             try {
-                if (!PIVOT_LANGUAGE.equals(sourceLanguage)) {
-                    ensureOrDownload(sourceLanguage);
-                }
-                if (!PIVOT_LANGUAGE.equals(targetLanguage)) {
-                    ensureOrDownload(targetLanguage);
-                }
+                downloadMissingModels(Arrays.asList(sourceLanguage, targetLanguage), listener);
                 runCallback(() -> onSuccess.accept(createTranslatorImpl(sourceLanguage, targetLanguage)));
             } catch (final Throwable e) {
                 // Catch Throwable (not just Exception) so that nothing escapes uncaught into RxJava
@@ -436,9 +462,11 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
      * Download all model files for one translation direction.
      * URLs are resolved from Mozilla's model registry; files are served gzip-compressed.
      */
-    private void downloadPairFiles(final String from, final String to) throws IOException {
+    private void downloadPairFiles(final String from, final String to, final DownloadProgress progress) throws IOException {
         synchronized (downloadLock) {
             if (isDirectionComplete(from, to)) {
+                // may have been completed by a concurrent download in the meantime
+                progress.filesDone(pairFileNames(from, to).size());
                 return;
             }
             // Drop whatever is there: leftovers of an aborted download, or files of a c:geo version
@@ -452,10 +480,10 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
             final PairUrls urls = resolveModelUrls(from, to);
             final String lc = from + to;
 
-            downloadFile(urls.modelUrl,    new File(dir, "model." + lc + ".intgemm.alphas.bin"));
-            downloadFile(urls.vocabSrcUrl, new File(dir, "vocab." + lc + ".src.spm"));
-            downloadFile(urls.vocabTrgUrl, new File(dir, "vocab." + lc + ".trg.spm"));
-            downloadFile(urls.lexUrl,      new File(dir, "lex.50.50." + lc + ".s2t.bin"));
+            downloadFile(urls.modelUrl,    new File(dir, "model." + lc + ".intgemm.alphas.bin"), progress);
+            downloadFile(urls.vocabSrcUrl, new File(dir, "vocab." + lc + ".src.spm"), progress);
+            downloadFile(urls.vocabTrgUrl, new File(dir, "vocab." + lc + ".trg.spm"), progress);
+            downloadFile(urls.lexUrl,      new File(dir, "lex.50.50." + lc + ".s2t.bin"), progress);
 
             if (!new File(dir, COMPLETE_MARKER).createNewFile()) {
                 throw new IOException("Could not mark direction " + lc + " as complete");
@@ -629,8 +657,9 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
      * The data is written to a temporary file and only moved into place after the transfer
      * finished, so a file under its final name is always a complete file.
      */
-    private void downloadFile(final String fileUrl, final File dest) throws IOException {
+    private void downloadFile(final String fileUrl, final File dest, final DownloadProgress progress) throws IOException {
         Log.i(TAG + ": Downloading " + fileUrl + " -> " + dest.getName());
+        progress.fileStarted(dest.getName());
         final File part = new File(dest.getParentFile(), dest.getName() + ".part");
         try {
             final InputStream raw = Network.getResponseStream(Network.getRequest(fileUrl));
@@ -648,6 +677,7 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
             if (!part.renameTo(dest)) {
                 throw new IOException("Could not move " + part.getName() + " into place");
             }
+            progress.filesDone(1);
         } finally {
             part.delete(); // does nothing once the file was moved into place
         }
@@ -708,19 +738,50 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
         }
     }
 
-    private void ensureOrDownload(final String language) throws IOException {
-        final boolean available;
-        synchronized (availableLock) {
-            available = availableLanguages.contains(language);
-        }
-        if (!available) {
-            downloadPairFiles(language, PIVOT_LANGUAGE);
-            downloadPairFiles(PIVOT_LANGUAGE, language);
-            synchronized (availableLock) {
-                availableLanguages.add(language);
-                availableLanguages.add(PIVOT_LANGUAGE);
+    /**
+     * Download all models missing on the device for the given languages (both directions to and from the pivot language).
+     * {@code listener} is only informed if there is anything to download at all.
+     */
+    private void downloadMissingModels(final List<String> languages, @Nullable final ITranslateDownloadListener listener) throws IOException {
+        final List<String> missingLanguages = new ArrayList<>();
+        int totalFiles = 0;
+        for (final String language : languages) {
+            if (PIVOT_LANGUAGE.equals(language) || missingLanguages.contains(language)) {
+                continue;
+            }
+            final int missingFiles = countMissingFiles(language, PIVOT_LANGUAGE) + countMissingFiles(PIVOT_LANGUAGE, language);
+            if (missingFiles > 0) {
+                missingLanguages.add(language);
+                totalFiles += missingFiles;
             }
         }
+        final ITranslateDownloadListener activeListener = missingLanguages.isEmpty() ? null : listener;
+        final DownloadProgress progress = new DownloadProgress(activeListener, totalFiles);
+        if (activeListener != null) {
+            activeListener.onDownloadStarted(missingLanguages, totalFiles);
+        }
+        try {
+            for (final String language : missingLanguages) {
+                downloadPairFiles(language, PIVOT_LANGUAGE, progress);   // lang → en
+                downloadPairFiles(PIVOT_LANGUAGE, language, progress);   // en  → lang
+                synchronized (availableLock) {
+                    availableLanguages.add(language);
+                    availableLanguages.add(PIVOT_LANGUAGE);
+                }
+            }
+        } catch (final Throwable e) {
+            if (activeListener != null) {
+                activeListener.onDownloadFailed(asException(e));
+            }
+            throw e;
+        }
+        if (activeListener != null) {
+            activeListener.onDownloadFinished();
+        }
+    }
+
+    private int countMissingFiles(final String from, final String to) {
+        return isDirectionComplete(from, to) ? 0 : pairFileNames(from, to).size();
     }
 
     private static void deleteDir(final File dir) {
