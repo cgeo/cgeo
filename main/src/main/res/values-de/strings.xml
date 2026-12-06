@@ -1045,8 +1045,12 @@
     <string name="init_signature_template_tblocation_geocache_name">Trackable - Geocache-Name</string>
     <string name="init_signature_template_tblocation_user">Trackable - Benutzer</string>
     <string name="init_summary_bettercacher">Cache-Einstufung und -Kategorien von BetterCacher.org laden</string>
-    <string name="init_friends_and_own_logs_wanted">Eigene und Logs von Freunden zeigen</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Zeige zusätzliche Logbuchseite für Logs von dir und deinen Freunden</string>
+    <string name="init_friend_logs_wanted">Logs von Freunden laden</string>
+    <string name="init_summary_friend_logs_wanted">Lade zusätzlich die Logs deiner Freunde</string>
+    <string name="init_load_owner_logs">Logs der Besitzer laden</string>
+    <string name="init_summary_load_owner_logs">Lade zusätzlich die Logs des Cache-Besitzers, einschließlich älterer</string>
+    <string name="init_friendlogs_separate_tab">Separate Tabs für Freunde/eigene Logs</string>
+    <string name="init_summary_friendlogs_separate_tab">Zeige Freunde-, eigene und Besitzer-Logs auf einer eigenen Logbuchseite, anstatt sie innerhalb des Logbuchs zu filtern</string>
     <string name="init_openlastdetailspage">Zuletzt genutzte Seite</string>
     <string name="init_summary_openlastdetailspage">Öffne Details mit zuletzt genutzter Seite</string>
     <string name="init_address">Ort statt Koordinaten</string>
@@ -1598,9 +1602,11 @@
     <string name="cache_hint">Hinweis</string>
     <string name="cache_hint_not_available">Kein Hinweis verfügbar</string>
     <string name="cache_logs">Logbuch</string>
+    <string name="cache_logs_friends">Freunde</string>
+    <string name="cache_logs_own">Eigene</string>
+    <string name="cache_logs_owner">Besitzer</string>
     <string name="cache_latest_logs">Letzte Logs</string>
     <string name="cache_logs_friends_and_own">Logbuch (Freunde/Eigene)</string>
-    <string name="cache_logs_friends">Freunde</string>
     <string name="cache_dialog_loading_details">Lade Cache-Details…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Lade Seite</string>
     <string name="cache_dialog_loading_details_status_details">Verarbeite Details</string>
