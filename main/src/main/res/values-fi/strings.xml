@@ -940,8 +940,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Reissaaja - geokätkön nimi</string>
     <string name="init_signature_template_tblocation_user">Reissaaja - käyttäjä</string>
     <string name="init_summary_bettercacher">Lataa kätkötaso ja -kategoriat BetterCacher.orgista</string>
-    <string name="init_friends_and_own_logs_wanted">Näytä ystävien/omat</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Näytä erillinen lokikirjan sivu omille sekä ystävien lokeille</string>
     <string name="init_openlastdetailspage">Viimeisimmät tiedot -sivu</string>
     <string name="init_summary_openlastdetailspage">Avaa viimeksi avattujen sivujen lisätiedot</string>
     <string name="init_address">Näytä osoite</string>
@@ -1481,9 +1479,9 @@
     <string name="cache_hint">Vihje</string>
     <string name="cache_hint_not_available">Ei vihjettä</string>
     <string name="cache_logs">Lokikirja</string>
+    <string name="cache_logs_friends">Ystävät</string>
     <string name="cache_latest_logs">Viim. lokit</string>
     <string name="cache_logs_friends_and_own">Ystävien/omat lokit</string>
-    <string name="cache_logs_friends">Ystävät</string>
     <string name="cache_dialog_loading_details">Ladataan kätkön tietoja…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Lataa sivua</string>
     <string name="cache_dialog_loading_details_status_details">Käsittelee yksityiskohtia</string>
