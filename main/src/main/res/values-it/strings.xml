@@ -930,8 +930,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Trackable - Nome geocache</string>
     <string name="init_signature_template_tblocation_user">Trackable - Utente</string>
     <string name="init_summary_bettercacher">Carica categorie e livelli di cache da BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Visualizza i tuoi/dei tuoi amici</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Visualizza una pagina di log addizionale per i log dei tuoi amici e i tuoi log</string>
     <string name="init_openlastdetailspage">Carica ultima pagina usata nei dettagli</string>
     <string name="init_summary_openlastdetailspage">Ricorda l\'ultima pagina usata nei dettagli</string>
     <string name="init_address">Visualizza indirizzo</string>
@@ -1472,9 +1470,9 @@
     <string name="cache_hint">Aiuto (spoiler)</string>
     <string name="cache_hint_not_available">Nessun aiuto disponibile</string>
     <string name="cache_logs">Logbook</string>
+    <string name="cache_logs_friends">Amici</string>
     <string name="cache_latest_logs">Log recenti</string>
     <string name="cache_logs_friends_and_own">Log tuoi e degli amici</string>
-    <string name="cache_logs_friends">Amici</string>
     <string name="cache_dialog_loading_details">Caricamento dettagli del cache…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Caricamento pagina</string>
     <string name="cache_dialog_loading_details_status_details">Elaborazione dettagli</string>
