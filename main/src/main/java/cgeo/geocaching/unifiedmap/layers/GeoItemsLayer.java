@@ -27,7 +27,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public class GeoItemsLayer {
 
@@ -55,8 +57,10 @@ public class GeoItemsLayer {
                 viewModel.waypoints.notifyDataChanged();
             }
 
+            final Set<Integer> distinctMarkers = new HashSet<>();
             for (Geocache cache : caches) {
                 final CacheMarker cm = forceCompactIconMode ? MapMarkerUtils.getCacheDotMarker(activity.getResources(), cache) : MapMarkerUtils.getCacheMarker(activity.getResources(), cache, null, true);
+                distinctMarkers.add(cm.hashCode());
                 final String contentKey = getKeyFor(cache, cm);
                 currentlyDisplayedGeocaches.put(cache.getGeocode(), contentKey);
 
@@ -80,6 +84,7 @@ public class GeoItemsLayer {
             }
 
             lastDisplayedGeocaches = currentlyDisplayedGeocaches;
+            MapMarkerUtils.onMapMarkersUpdated(false, distinctMarkers.size());
 
         });
 
@@ -96,8 +101,10 @@ public class GeoItemsLayer {
 
             final Map<String, String> currentlyDisplayedWaypoints = new HashMap<>();
 
+            final Set<Integer> distinctMarkers = new HashSet<>();
             for (Waypoint waypoint : waypoints) {
                 final CacheMarker cm = lastForceCompactIconMode ? MapMarkerUtils.getWaypointDotMarker(activity.getResources(), waypoint) : MapMarkerUtils.getWaypointMarker(activity.getResources(), waypoint, true, true);
+                distinctMarkers.add(cm.hashCode());
                 final String contentKey = getKeyFor(waypoint, cm);
                 currentlyDisplayedWaypoints.put(waypoint.getFullGpxId(), contentKey);
 
@@ -121,6 +128,7 @@ public class GeoItemsLayer {
             }
 
             lastDisplayedWaypoints = currentlyDisplayedWaypoints;
+            MapMarkerUtils.onMapMarkersUpdated(true, distinctMarkers.size());
         });
 
         viewModel.liveLoadStatus.observe(activity, lv -> {
