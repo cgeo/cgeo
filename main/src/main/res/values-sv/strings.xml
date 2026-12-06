@@ -1002,8 +1002,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Spårbar - Geocache-namn</string>
     <string name="init_signature_template_tblocation_user">Spårbar - Användare</string>
     <string name="init_summary_bettercacher">Ladda cache-nivåer och kategorier från BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Visa vänners/egna</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Visa en extra loggbok med dina vänners och egna loggar</string>
     <string name="init_openlastdetailspage">Visning av cachedetaljer</string>
     <string name="init_summary_openlastdetailspage">Visa senaste använda delsidan när detaljer öppnas</string>
     <string name="init_address">Adress/koordinater</string>
@@ -1553,9 +1551,9 @@
     <string name="cache_hint">Tips</string>
     <string name="cache_hint_not_available">Ingen ledtråd tillgänglig</string>
     <string name="cache_logs">Loggbok</string>
+    <string name="cache_logs_friends">Vänner</string>
     <string name="cache_latest_logs">Senaste loggarna</string>
     <string name="cache_logs_friends_and_own">Vänners/egna loggar</string>
-    <string name="cache_logs_friends">Vänner</string>
     <string name="cache_dialog_loading_details">Laddar detaljer om cachen…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Hämtar från gc.com</string>
     <string name="cache_dialog_loading_details_status_details">Analyserar cacheinformation</string>
