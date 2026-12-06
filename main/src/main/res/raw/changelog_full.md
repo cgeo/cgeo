@@ -3,6 +3,14 @@ This changelog contains all changes which are not intermediate developing steps.
 
 <!-- --------------------------------------------------------------------------------- --->
 
+## 2026.12.06 Bugfix Release
+
+- Fix: Image scaling issues in cache listings (#18970)
+- Fix: Field notes upload to geocaching.com fails, if first item is for opencaching (#14935) (#18947)
+- Fix: Some crashes (#18973) (#18975)
+
+<!-- --------------------------------------------------------------------------------- --->
+
 ## 2026.11.29 Bugfix Release
 
 - Fix: Crash in Wherigo (#18984)
