@@ -1016,8 +1016,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Rastreable - Nombre del caché</string>
     <string name="init_signature_template_tblocation_user">Rastreable - Usuario</string>
     <string name="init_summary_bettercacher">Cargar nivel y categoría de caché desde BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Mostrar amigos / propios</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Mostrar una página adicional para los registros de amigos y propios</string>
     <string name="init_openlastdetailspage">Recordar última página</string>
     <string name="init_summary_openlastdetailspage">Mostrar última página vista al consultar los detalles del caché</string>
     <string name="init_address">Mostrar dirección</string>
@@ -1565,9 +1563,9 @@
     <string name="cache_hint">Pista</string>
     <string name="cache_hint_not_available">No hay pista disponible</string>
     <string name="cache_logs">Registros</string>
+    <string name="cache_logs_friends">Amigos</string>
     <string name="cache_latest_logs">Registros recientes</string>
     <string name="cache_logs_friends_and_own">Amigos/propios</string>
-    <string name="cache_logs_friends">Amigos</string>
     <string name="cache_dialog_loading_details">Cargando detalles del caché…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Cargando página</string>
     <string name="cache_dialog_loading_details_status_details">Procesando detalles</string>
