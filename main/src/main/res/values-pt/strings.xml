@@ -961,8 +961,6 @@
     <string name="init_signature_template_tblocation_geocache_name">TB - Nome da Geocache</string>
     <string name="init_signature_template_tblocation_user">TB — Utilizador</string>
     <string name="init_summary_bettercacher">Carregar nível e categorias das caches de BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Mostrar de amigos/meus</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Mostra um livro de registos adicional num novo separador, contendo os registos feitos por si e por amigos</string>
     <string name="init_openlastdetailspage">Mem. último separador visto</string>
     <string name="init_summary_openlastdetailspage">Abre a consulta dos detalhes da cache no último separador visto</string>
     <string name="init_address">Mostrar endereço</string>
@@ -1504,9 +1502,9 @@
     <string name="cache_hint">Dica</string>
     <string name="cache_hint_not_available">Nenhuma dica disponível</string>
     <string name="cache_logs">Todos os registos</string>
+    <string name="cache_logs_friends">Amigos</string>
     <string name="cache_latest_logs">Registos recentes</string>
     <string name="cache_logs_friends_and_own">Registos: Amigos/Meus</string>
-    <string name="cache_logs_friends">Amigos</string>
     <string name="cache_dialog_loading_details">A carregar os detalhes da cache…</string>
     <string name="cache_dialog_loading_details_status_loadpage">A carregar a página</string>
     <string name="cache_dialog_loading_details_status_details">A processar os detalhes</string>
