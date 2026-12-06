@@ -19,6 +19,11 @@
 - Correcció: Problemes de visualització de llistes (#11992) (#12527)
 - Nou: Suport per a la càrrega de notes de camp a opencaching.de (#14908)
 - New: Upload modified coordinates to opencaching.de (#14907)
+- Fix: Rot formula wraps shifts greater than 26 (#18972)
+- New: Optionally display all logs on single log tab (#18741)
+- New: Loading of owner and/or friends logs can be configured separately (#18741)
+- New: Offline translation of waypoint descriptions (#18401)
+- Fix: New list, keyboard hides entries (#18581)
 
 ### Wherigo Player
 -
