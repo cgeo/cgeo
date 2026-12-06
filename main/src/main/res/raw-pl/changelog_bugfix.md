@@ -1,131 +1,90 @@
 ##
-Czas na aktualizację! Jeśli nadal używasz Androida 7 lub starszego, to może być ostatnia aktualizacja c:geo dla Ciebie! Wraz z następnym wydaniem c:geo usuniemy wsparcie dla Androida 5-7, aby zmniejszyć nasze obciążenie związane z konserwacją kodu i zaktualizować niektóre zewnętrzne komponenty używane przez c:geo, które wciąż wstrzymujemy. Wciąż będziemy wspierać Androida od wersji 8 do 16 (i nowsze wersje, kiedy zostaną opublikowane), zakres ponad ośmiu lat historii Androida.
-
-- Naprawiono: Awaria podczas dostępu do tras
-- Naprawiono: Awaria na stronie z punktem nawigacji
-- Zmiana: Wyszukiwanie własnych skrytek rozpoczyna się z nowymi filtrami
-- Naprawiono: Niezapisane etapy labów tracą informacje o „odwiedzeniu” po odświeżeniu
-- Naprawiono: Okresowy monit o aktualizacje źródła kafelków
-- Naprawiono: Losowa lokalizacja przy mapowaniu listy (Google Maps)
-
-##
-- Naprawiono: Awaria w informacjach o skrytce
-- Naprawiono: Wkłady Wherigo nie mogą być już pobierane (zmiana struktury strony internetowej)
-
-##
- - Zmiana: Pliki Wherigo nie mogą być obecnie pobierane, zamiast tego wyświetlana jest dokładna instrukcja
- - Naprawiono: Powód usunięcia dziennika nie wymusza ograniczenia długości
- - Nowość: Rozszerzone logowanie błędów dla awarii w menedżerze pobierania
- - Naprawiono: Informacje o punkcie nawigacji czasami były zbyt długie, a przyciski nieosiągalne
- - Naprawiono: Niektóre informacje o lokalizacji były obcięte
- - Naprawiono: Routing nie działał, pokazywana była tylko linia prosta
- - Naprawiono: Pewne problemy podczas tworzenia folderu
-
-Uwaga: Jeśli używasz wewnętrznego routingu, musisz wykonać następujący krok raz po zainstalowaniu tej wersji: Przejdź do ekranu głównego c:geo, otwórz „Zarządzaj danymi offline” - „Aktualizuj dane routingu” i pozwól c:geo zainstalować zaktualizowane pliki. (Powód: struktura danych routingu BRouter uległa zmianie i wszystkie pliki danych muszą być teraz zgodne z tą samą wersją.)
+- Fix: geocaching.com Ignore List handling not working (#16950)
+- Fix: Several memory leaks (#18615)
+- Fix: Wrong size of scale on Google Maps (#18646)
+- Fix: Endless loop on selecting new format in "Calculate coordinate" (#18672)
+- Fix: Log text folding not working (#18653)
+- Fix: Crash in reading variables (#18667)
+- Naprawiono: Awaria podczas logowania (#18679)
+- Naprawiono: Awaria podczas próby przeczytania wkładu Wherigo (#18681)
+- Naprawiono: Awaria podczas próby uruchomienia wkładu Wherigo (#18675)
+- Naprawiono: Awaria podczas korzystania z map Google (#18676)
+- Fix: Crash in tracks quick settings (#18666)
+- Fix: Crash in offline translation (#18678)
+- Fix: Crash on map rotation (#18680)
+- Fix: Crash on VTM map (#18691)
 
 ##
-- Naprawiono: Parsowanie lokalizacji skrytki nie zawsze się udawało dla niektórych języków strony internetowej
-- Naprawiono: Otwieranie przedmiotów podróżnych z listy obserwowanych nie udawało się
-- Naprawiono: Klawiatura może blokować wybór listy
-- Naprawiono: Dostawca kafelków zdefiniowany przez użytkownika nie obsługuje dodatkowych parametrów URL
-- Naprawiono: Inwentarz / Przedmioty podróżne ze skrytki nie są wczytywane
-- Zmiana: Zaktualizowano wpis user-agent w celu rozwiązania problemów z pobieraniem
-- Naprawiono: Przeglądanie szczegółów przedmiotów podróżnych usuwa je z inwentarza skrytki
+- Fix: Crash on opening a PM cache as basic member (#18737)
+- Fix: Bizarre scrolling issue in log list on Android 17 (#18657)
+- Fix: Wrong language download prompts on resuming activity (#18544)
+- Fix: Random items highlighted in selection dialog with no active items (#18724)
+- Fix: Toggling found-filter via map quick settings repeatedly adds endless "status" filters (#18701)
+- Fix: Updating filter looses marker setting and gets lost as sub filter within a filter (#18711)
+- Fix: Crash with "BadTokenException" after long running tasks (#18703)
+- Fix: "Prepend to route" breaks elevation chart (#18727)
+- Fix: Trackable not updated in status/spotted after logging (#17730)
+- Fix: Error while initiating backup is cut off (#18223)
+- Fix: Search broken in "Delete offline data" dialog (#18594)
+- Fix: Waypoint popup lost on returning to map (#18777)
+- Fix: c:geo keeps asking for missing translation models even after successful download (#18778)
+- Fix: Wrong emoji used when selecting "orange heart" (#18751)
+- Fix: Empty search results reported as "Communication error" (#18774)
+- Fix: Crash on trying to log cache that's no longer available (#18772)
+- Fix: Trackable inventory does not update on refresh (#18390) (#18742)
+- Fix: Filtering caches with square brackets not working consistently (#18766)
+- Fix: Draft log not preserved when editing other online log for same cache (#18764)
+- Fix: Coordinates wrong when having negative sign and no hemisphere info (#18763)
+- Fix: Geofence radius not preserved on editing waypoint (#18759)
+- Fix: Wrong parsing of UTM coordinates near equator (#18757)
+- Fix: Waypoint not stored on successful scan for waypoints in description (#18750)
+- Fix: Handling of dropped trackables (#16203)
+- Fix: Handling when ignoring unsaved caches (#9445)
 
 ##
-- Naprawiono: Okno dialogowe pobierania tłumaczenia offline wyświetlane w instalacjach bez obsługi tłumaczeń offline
-- Naprawiono: Format współrzędnych zmieniający się w arkuszu informacji o skrytce/punkcie nawigacji
-- Naprawiono: Data logowania była przycinana na liście logowań (w zależności od formatu daty i rozmiaru czcionki)
-- Naprawiono: W pewnych sytuacjach nie był wykrywany czas wydarzenia
-- Naprawiono: W pewnych sytuacjach linki w opisie skrytki były nieklikalne
-- Naprawiono: Działania związane z logowaniem przedmiotów podróżnych czasami się mieszały
+- Fix: "Scan for waypoint formulas" does not preserve order (#18749)
+- Fix: Crash in highlighting search results (#18831)
+- Fix: Crashes on map (#18805) (#18832) (#18834) (#18377)
+- Fix: Owner filter not including Adventure Labs (#18840)
+- Fix: Crash for trackables (#18813)
+- Fix: Heading hash sign in log texts not handled correctly (#16147)
+- Fix: Images are scaled down too much on images tab (#18808)
+- Fix: Crash on renaming a route (#18810)
+- Fix: Crash in image handling (#18002)
+- Fix: Crash on logs page when translator is not yet available (#18800)
+- New: Optional memory dump on "out of memory" errors (#18822)
+- Fix: Distance filter/sort for stored caches overestimating east-west distances (#16194)
+- Fix: Failed http responses remain unclosed (#15356)
+- Fix: HTML in waypoint names do not get decoded (#17100)
+- Fix: Offline log date gets overridden by online log date in status (#13975)
+- Fix: Precision of unchanged coordinates in coordinate dialog can deteriorate (#14714)
+- Fix: Restore syncing of personal notes when experimental image feature is activated (#18897)
+- Fix: Crash when starting "Radar" with GPS Status & Toolbox version 12 (#18889)
+- Fix some "app not responding" errors (#18867) (#18871)
+- Fix: Hyperlink in personal note is not parsed correctly (#15071)
+- Fix: Crash on malformatted URL (#18901)
+- Fix some errors related to offline log dates (#7919) (#17030) (#17819) (18853)
+- Fix: Wherigo text inputs lost on forced reopening of dialog (#18855)
+- Fix: Hidden/event date follows system language rather than c:geo settings (#18561)
+- Fix: LOC importer not showing progress (#18229)
+- Fix: LOC importer cannot be cancelled (#18229)
+- Fix: Crash on editing variables (#18137)
+- Fix: Out of memory error in detecting file type (#16731)
+- Fix: No caches returned from geocaching.com with coordinates close to 0 (#12034)
+- Fix: "Resource not found" crash (#18916)
+- Fix: Progress notification in route optimization (#18920)
+- Fix: Long tap on bottom navigation adds to activity stack (#17179)
 
 ##
-- Zmiana: Maksymalna liczba odwiedzin przedmiotów podróżnych GC na dziennik skrytki zmniejszona do 100 (wg żądania z geocaching.com, aby zmniejszyć obciążenie serwera spowodowane przez ekstremalnych miłośników „podróżników”)
-- Naprawiono: Niektóre możliwe wyjątki dotyczące bezpieczeństwa, gdy użytkownik nie przyznał pewnych praw (np. powiadomienia)
-- Naprawiono: Niekompletne okręgi wokół skrytek przy niskim poziomie powiększenia (tylko VTM)
-- Naprawiono: Awaria przy przeładowaniu punktów nawigacji w niektórych sytuacjach
-- Naprawiono: W niektórych sytuacjach filtr daty wydarzenia nie działał
-- Naprawiono: Maksymalny limit logów nie działa niezawodnie przy ustawieniu „nieograniczona”
-- Naprawiono: W określonych warunkach awaria przy otwarciu mapy
-- Naprawiono: Mapa się nie wyświetała jeśli wherigo nie miało widocznych stref
-- Naprawiono: W pewnych sytuacjach występował błąd na karcie obrazów w szczegółach skrytki
-- Naprawiono: Wyszukiwanie na mapie z nieprawidłowymi współrzędnymi
-- Naprawiono: Niektóre tłumaczenia nie są zgodne z wewnętrznymi ustawieniami języka w c:geo
+- Fix: Memory leaks (#18934) (#18937) (#18940)
+- Fix: Crashes while downloading caches (#18931)
+- Fix: Coordinate box highlighted on opening (#16030)
+- Fix: Crash in Wherigo (#18984)
+- Fix: Crash in search (#18925)
+- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
+- Fix: Catch MBTiles database errors on opening (#18964)
 
 ##
-- Zmiana: UnifiedMap ustawiona jako domyślna mapa dla każdego (jako część naszego harmonogramu dla UnifiedMap). Tymczasowo możesz to zmienić przez „Ustawienia” – „Źródła mapy”. W naszych regularnych wydaniach planowane jest usunięcie dotychczasowych map na wiosnę 2026 r.
-- Naprawiono: Pole wyboru Ulubione było resetowane przy ponowym wejściu na ekran logowania offline
-- Naprawiono: Pole do wpisywania promienia geofence pokazuje liczbę dziesiętną
-- Naprawiono: Synchronizacja notatek osobistych nie działała
-- Zmiana: Nowa ikona dla importu śladu GPX/trasy w szybkich ustawieniach śladu/trasy na mapie
-
-##
-- Naprawiono: Wartości ujemne na wykresie wysokości nie są skalowane
-- Naprawiono: Współrzędne bliskie 0 uszkadzane przy eksporcie GPX
-- Naprawiono: Kilka awarii
-- Próba naprawienia: Aplikacja nie odpowiada podczas uruchamiania
-- Próba naprawienia: Brak danych skrytek na mapie na żywo
-
-##
-- Naprawiono: Awaria podczas wyszukiwania słów kluczowych
-- Naprawiono: Awaria na mapie
-- Naprawiono: Tekst wskazówki nie jest już możliwy do zaznaczenia
-- Naprawiono: Kilka problemów z Wherigo
-
-##
-- Naprawiono: Szyfrowanie/odszyfrowywanie podpowiedzi wymaga dodatkowego dotknięcia
-- Naprawiono: Błąd Wherigo podczas czytania starych zapisanych gier
-- Naprawiono: Logowanie wywołane w c:geo czasami nie było zapamiętane
-- Naprawiono: Brak aktualizacji danych na żywo dla znalezionych i zarchiwizowanych skrytek
-- Naprawiono: Punkty nawigacji na mapie offline nie są czasami wyświetlane
-
-##
-- Naprawiono: Niezaszyfrowane wskazówki skrytki (zmiana strony internetowej)
-- Naprawiono: Skrytki Lab nie były wczytywane w aplikacji (zmiana strony internetowej, będziesz musiał zaktualizować zapisane Laby, aby móc wywoływać je z c:geo ponownie)
-- Naprawiono: UnifiedMap VTM: Przełączanie 3D budynków nie działa dla połączonych map
-- Naprawiono: Tłumaczenie offline: Czasami język opisu skrytki był wykrywany jako --
-
-##
-- Naprawiono: Awaria w module tłumaczenia
-- Naprawiono: Błąd przy wykrywaniu logowania (zmiana strony)
-- Naprawiono: Awaria przy pobieraniu wkładu Wherigo
-- Naprawiono: „Wczytaj więcej” nie przestrzega filtrów offline
-
-##
-- Naprawiono: Inwentarz przedmiotów podróżnych nie był ładowany podczas logowania skrytki
-
-##
-- Naprawiono: Migracja skrzynek zdefiniowanych przez użytkownika podczas uruchamiania c:geo nie powiodła się => tymczasowo usunięto
-- Naprawiono: Zakończone zadania Wherigo nie zostały oznaczone jako zakończone lub nieudane
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Fix: Field notes upload to geocaching.com fails, if first item is for opencaching (#14935) (#18947)
+- Fix: Some crashes (#18973) (#18975)
+- Fix: Image scaling issues in cache listings (#18970)

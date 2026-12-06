@@ -4,7 +4,8 @@ import cgeo.geocaching.R;
 import cgeo.geocaching.activity.FilteredActivity;
 import cgeo.geocaching.filters.core.GeocacheFilter;
 import cgeo.geocaching.filters.core.GeocacheFilterContext;
-import cgeo.geocaching.filters.core.NamedFilterGeocacheFilter;
+import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
+import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.ui.ImageParam;
 import cgeo.geocaching.ui.SimpleItemListModel;
 import cgeo.geocaching.ui.TextParam;
@@ -14,7 +15,6 @@ import cgeo.geocaching.ui.dialog.SimpleDialog;
 import android.app.Activity;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.view.View;
 import android.widget.TextView;
 
@@ -26,11 +26,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
+
+import com.google.android.material.button.MaterialButton;
+import org.apache.commons.lang3.StringUtils;
 
 public class FilterUtils {
 
-    /** Separator used in filter names to define display groups, e.g. "Parent::Child". */
-    private static final String NAMED_FILTER_GROUP_SEPARATOR = "::";
+    /** Separator used in filter names to define display groups, e.g. "Parent:Child". */
+    private static final String NAMED_FILTER_GROUP_SEPARATOR = ":";
 
     private FilterUtils() {
         // should not be instantiated
@@ -54,28 +58,35 @@ public class FilterUtils {
             v -> filteredActivity.showSavedFilterList());
     }
 
-    public static void initializeFilterMenu(final Activity activity, final int filterMenuId, @NonNull final FilteredActivity filteredActivity) {
+    public static void initializeFilterMenu(final Activity activity, final int filterMenuId, final int markerMenuId, @NonNull final FilteredActivity filteredActivity) {
         ViewUtils.registerLongClickHandlerForMenuItem(activity, filterMenuId, v -> filteredActivity.showSavedFilterList());
+
+        ViewUtils.registerLongClickHandlerForMenuItem(activity, markerMenuId, v -> {
+            final boolean newState = !Settings.isConditionalCacheMarkersEnabled();
+            Settings.setConditionalCacheMarkersEnabled(newState);
+            GeocacheChangedBroadcastReceiver.sendBroadcast(GeocacheChangedBroadcastReceiver.NAMED_FILTER_CHANGED);
+            return true;
+        });
     }
 
     public static void onClickFilterMenu(@NonNull final FilteredActivity filteredActivity) {
         filteredActivity.showFilterMenu();
     }
 
-    public static void initializeNamedFilterMenu(final Activity activity, final int namedFilterMenuId, @NonNull final FilteredActivity filteredActivity) {
-        ViewUtils.registerLongClickHandlerForMenuItem(activity, namedFilterMenuId, v -> filteredActivity.showNamedFilterActivateDeactivate());
-    }
-
-    public static void onClickNamedFilterMenu(@NonNull final Activity activity) {
-        activity.startActivity(new Intent(activity, NamedFilterActivity.class));
-    }
-
     /** opens a dialog to activate/deactivate named filter markers */
-    public static void openDialogActivateDeactivateNamedFilters(final Context context) {
-        final List<NamedFilter> filters = NamedFilter.getAll();
+    public static void openDialogActivateMarkers(final Context context) {
+        final List<NamedFilter> filters = NamedFilter.getAllWithIcons();
 
-        final SimpleDialog.ItemSelectModel<NamedFilter> model = buildGroupedModel(filters);
-        model.setChoiceMode(SimpleItemListModel.ChoiceMode.MULTI_CHECKBOX);
+        if (filters.isEmpty()) {
+            final SimpleDialog dialog = SimpleDialog.ofContext(context)
+                .setMessage(R.string.named_filter_no_icons_message);
+            if (context instanceof FilteredActivity) {
+                dialog.setNeutralButton(TextParam.id(R.string.named_filter_manage_filter))
+                   .setNeutralAction(() -> FilterUtils.onClickFilterMenu((FilteredActivity) context));
+            }
+            dialog.show();
+            return;
+        }
 
         final Set<NamedFilter> preSelected = new HashSet<>();
         for (final NamedFilter nf : filters) {
@@ -83,35 +94,37 @@ public class FilterUtils {
                 preSelected.add(nf);
             }
         }
+
+        final SimpleDialog.ItemSelectModel<NamedFilter> model = buildGroupedModel(filters);
+        model.setChoiceMode(SimpleItemListModel.ChoiceMode.MULTI_CHECKBOX);
+
         model.setSelectedItems(preSelected);
 
         SimpleDialog.ofContext(context)
-            .setTitle(TextParam.id(R.string.named_filter_activate_deactivate_title))
-            .selectMultiple(model, selected -> {
-                final List<NamedFilter> updated = new ArrayList<>(filters);
-                for (final NamedFilter nf : updated) {
-                    nf.setConditionalMarkerActive(selected.contains(nf));
-                }
-                NamedFilter.storeAll(updated);
-            });
+            .setTitle(R.string.named_filter_enable_markers)
+            .setNeutralButton(TextParam.id(R.string.named_filter_reorder))
+            .setNeutralAction(() -> NamedFilterPriorityActivity.startActivity(context))
+            .selectMultiple(model, NamedFilter::activateMarker);
     }
 
-
-    /** opens a dialog to select one named filter */
-    public static void openDialogSelectNamedFilter(@NonNull final Context activity, @Nullable final TextParam title, final Consumer<NamedFilter> onSelected) {
-        openDialogSelectNamedFilter(activity, title, null, f -> {
-            if (onSelected == null || f == null || !(f.getTree() instanceof NamedFilterGeocacheFilter)) {
-                return;
+    public static void registerFilterActivateDeactivateButton(final Context context, final View button) {
+        if (button instanceof MaterialButton) {
+            ((MaterialButton) button).setIconResource(Settings.isConditionalCacheMarkersEnabled() ? R.drawable.ic_menu_marker : R.drawable.ic_menu_marker_off);
+        }
+        button.setOnClickListener(v -> openDialogActivateMarkers(context));
+        button.setOnLongClickListener(v -> {
+            final boolean newState = !Settings.isConditionalCacheMarkersEnabled();
+            Settings.setConditionalCacheMarkersEnabled(newState);
+            if (button instanceof MaterialButton) {
+                ((MaterialButton) button).setIconResource(Settings.isConditionalCacheMarkersEnabled() ? R.drawable.ic_menu_marker : R.drawable.ic_menu_marker_off);
             }
-            final NamedFilter nf = ((NamedFilterGeocacheFilter) f.getTree()).getNamedFilter();
-            if (nf != null) {
-                onSelected.accept(nf);
-            }
+            GeocacheChangedBroadcastReceiver.sendBroadcast(GeocacheChangedBroadcastReceiver.NAMED_FILTER_CHANGED);
+            return true;
         });
     }
 
     /** opens dialog to select a new filter among named filters. Includes options to clear and select previous (if GeocacheFilterContext is provided) */
-    public static void openDialogSelectNamedFilter(@NonNull final Context context, @Nullable final TextParam title, @Nullable final GeocacheFilterContext filterContext, @Nullable final Consumer<GeocacheFilter> onFilterSelected) {
+    public static void openDialogSelectGeocacheFilter(@NonNull final Context context, @Nullable final TextParam title, @Nullable final GeocacheFilterContext filterContext, @Nullable final Consumer<GeocacheFilter> onFilterSelected) {
         final GeocacheFilter currentFilter = filterContext == null ? null : filterContext.get();
         final boolean isFilterActive = currentFilter != null && currentFilter.isFiltering();
         final GeocacheFilter previousFilter = filterContext == null ? null : filterContext.getPreviousFilter();
@@ -140,7 +153,9 @@ public class FilterUtils {
                 return false;
             })
             .selectSingle(model, selectedNamedFilter -> {
-                final GeocacheFilter newFilter = createFilterForNamedFilter(selectedNamedFilter);
+                final GeocacheFilter sourceFilter = selectedNamedFilter.getFilter();
+                final GeocacheFilter newFilter = sourceFilter == null ? GeocacheFilter.createEmpty() :
+                    GeocacheFilter.create(sourceFilter.isOpenInAdvancedMode(), sourceFilter.isIncludeInconclusive(), selectedNamedFilter, sourceFilter.getTree());
                 if (filterContext != null) {
                     filterContext.set(newFilter);
                 }
@@ -150,12 +165,32 @@ public class FilterUtils {
             });
     }
 
-    public static GeocacheFilter createFilterForNamedFilter(final NamedFilter nf) {
-        if (nf == null) {
-            return GeocacheFilter.createEmpty();
-        }
-        final NamedFilterGeocacheFilter nff = NamedFilterGeocacheFilter.createFor(nf);
-        return GeocacheFilter.createEmpty(true).and(nff);
+    /**
+     * opens dialog to select multi @NamedFilter among named filters.
+     */
+    public static void openDialogMultiSelectNamedFilter(@NonNull final Context context, @Nullable final TextParam title, @Nullable final Consumer<Set<NamedFilter>> onFiltersSelected, final Set<NamedFilter> exceptFilters) {
+        final List<NamedFilter> namedFilters = NamedFilter.getAll().stream()
+                .filter(f -> !exceptFilters.contains(f)).collect(Collectors.toList());
+        final SimpleDialog.ItemSelectModel<NamedFilter> model = buildGroupedModel(namedFilters);
+        model.setChoiceMode(SimpleItemListModel.ChoiceMode.MULTI_CHECKBOX);
+
+        SimpleDialog.ofContext(context)
+                .setTitle(title != null ? title : TextParam.id(R.string.named_filter_select_title))
+                .selectMultiple(model, selectedNamedFilter -> {
+                    if (onFiltersSelected != null) {
+                        onFiltersSelected.accept(selectedNamedFilter);
+                    }
+                });
+    }
+
+    /** Returns the sorted list of unique parent group names extracted from all existing named filters. */
+    public static List<String> getNamedFilterGroups() {
+        return NamedFilter.getAll().stream()
+                .map(f -> getGroupFromFilterName(f.getName()))
+                .filter(g -> g != null && !g.isEmpty())
+                .distinct()
+                .sorted()
+                .collect(Collectors.toCollection(ArrayList::new));
     }
 
     /** builds basic display model for named filters, initialized to "single-plain". Handles grouping */
@@ -172,7 +207,7 @@ public class FilterUtils {
                 }
                 return TextParam.text(name);
             }, (f, gi) -> f.getName(), null)
-            .setDisplayIconMapper(f -> f.getMarkerId() > 0 ? ImageParam.emoji(f.getMarkerId(), 30) : ImageParam.id(R.drawable.ic_menu_filter))
+            .setDisplayIconMapper(f -> StringUtils.isNotBlank(f.getMarkerId()) ? ImageParam.emoji(f.getMarkerId()) : ImageParam.id(R.drawable.ic_menu_marker))
             .activateGrouping(f -> getGroupFromFilterName(f.getName()))
             .setGroupPruner(gi -> gi.getSize() >= 2)
             .setGroupGroupMapper(FilterUtils::getGroupFromFilterName)
@@ -183,6 +218,13 @@ public class FilterUtils {
                     name = name.substring(parentGroup.length() + NAMED_FILTER_GROUP_SEPARATOR.length());
                 }
                 return TextParam.text("**" + name + "**").setMarkdown(true);
+            })
+            .setGroupDisplayIconMapper(gi -> {
+                if (gi.getItems().isEmpty()) {
+                    return ImageParam.id(R.drawable.downloader_folder);
+                }
+                final NamedFilter first = gi.getItems().get(0);
+                return StringUtils.isNotBlank(first.getMarkerId()) ? ImageParam.emoji(first.getMarkerId()) : ImageParam.id(R.drawable.downloader_folder);
             })
             .setReducedGroupSaver("named_filters", g -> g, g -> g);
         return model;

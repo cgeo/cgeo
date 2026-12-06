@@ -34,6 +34,10 @@
             android:title="@string/init_live_compass_in_navigation_action"
             android:summary="@string/init_summary_live_compass_in_navigation_action"
             app:iconSpaceReserved="false" />
+        <ListPreference
+            android:key="@string/pref_named_filter_display_mode"
+            android:title="@string/init_named_filter_display_mode"
+            app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -66,6 +70,12 @@
             android:title="@string/init_prevent_cache_note_merge"
             android:summary="@string/init_summary_prevent_cache_note_merge"
             app:iconSpaceReserved="false" />
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="@string/pref_notes_monospace"
+            android:title="@string/init_notes_monospace"
+            android:summary="@string/init_summary_notes_monospace"
+            app:iconSpaceReserved="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -74,8 +84,20 @@
         <CheckBoxPreference
             android:defaultValue="true"
             android:key="@string/pref_friendlogswanted"
-            android:summary="@string/init_summary_friends_and_own_logs_wanted"
-            android:title="@string/init_friends_and_own_logs_wanted"
+            android:summary="@string/init_summary_friend_logs_wanted"
+            android:title="@string/init_friend_logs_wanted"
+            app:iconSpaceReserved="false" />
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="@string/pref_load_owner_logs"
+            android:summary="@string/init_summary_load_owner_logs"
+            android:title="@string/init_load_owner_logs"
+            app:iconSpaceReserved="false" />
+        <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="@string/pref_friendlogs_separate_tab"
+            android:summary="@string/init_summary_friendlogs_separate_tab"
+            android:title="@string/init_friendlogs_separate_tab"
             app:iconSpaceReserved="false" />
         <CheckBoxPreference
             android:defaultValue="false"

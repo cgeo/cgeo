@@ -3,7 +3,9 @@ package cgeo.geocaching.filters;
 import cgeo.geocaching.filters.core.GeocacheFilter;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
+import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
+import cgeo.geocaching.utils.CommonUtils;
 import cgeo.geocaching.utils.EmojiUtils;
 import cgeo.geocaching.utils.JsonUtils;
 
@@ -11,14 +13,22 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
 /**
@@ -31,23 +41,30 @@ import org.apache.commons.lang3.tuple.ImmutablePair;
  */
 public class NamedFilter {
 
+
+    public static final int DEFAULT_PRIORITY = 0;
+
     // JSON keys
     private static final String JSON_KEY_ID = "id";
     private static final String JSON_KEY_NAME = "name";
     private static final String JSON_KEY_FILTER = "filter";
     private static final String JSON_KEY_MARKER_ID = "markerId";
     private static final String JSON_KEY_CONDITIONAL_MARKER_ACTIVE = "conditionalMarkerActive";
+    private static final String JSON_KEY_CONDITIONAL_MARKER_PRIORITY = "conditionalMarkerPriority";
 
     // --- instance fields ---
-    private final int id;
+    private int id = -1;
     private String name;
     private GeocacheFilter filter;
-    private int markerId;
+    @Nullable private String markerId;
     private boolean conditionalMarkerActive;
+    private int conditionalMarkerPriority = DEFAULT_PRIORITY;
 
     // --- static in-memory list and ID generator ---
-    private static List<NamedFilter> namedFilters = null; // lazy init
-    private static final AtomicInteger nextId = new AtomicInteger(1);
+    private static boolean cacheLoaded = false; // tracks whether we've loaded from DB yet
+    private static final Map<Integer, NamedFilter> namedFilters = new HashMap<>(); // lazy init
+    private static final List<NamedFilter> namedFiltersSortedByName = new ArrayList<>();
+    private static final List<NamedFilter> namedFiltersSortedByPrioAndName = new ArrayList<>();
 
     // injectable functions for testability
     private static Supplier<List<NamedFilter>> loadFunction = DataStore.DBFilters::loadAll;
@@ -57,17 +74,18 @@ public class NamedFilter {
     // Constructor
     // -------------------------------------------------------------------------
 
-    /**
-     * Public constructor for direct construction (deserialization, testing).
-     * For user-facing creation of new filters use {@link #addNew(String, GeocacheFilter)}.
-     */
-    public NamedFilter(final int id, @NonNull final String name, @Nullable final GeocacheFilter filter,
-                       final int markerId, final boolean conditionalMarkerActive) {
-        this.id = id;
+    public NamedFilter(@NonNull final String name, @Nullable final GeocacheFilter filter) {
+        this(name, filter, EmojiUtils.NO_EMOJI, false, DEFAULT_PRIORITY);
+    }
+
+    public NamedFilter(@NonNull final String name, @Nullable final GeocacheFilter filter,
+                       @Nullable final String markerId, final boolean conditionalMarkerActive, final int conditionalMarkerPriority) {
+
         this.name = name;
         this.filter = filter;
         this.markerId = markerId;
         this.conditionalMarkerActive = conditionalMarkerActive;
+        this.conditionalMarkerPriority = conditionalMarkerPriority;
     }
 
     // -------------------------------------------------------------------------
@@ -78,13 +96,19 @@ public class NamedFilter {
         return id;
     }
 
+    public NamedFilter setId(final int id) {
+        this.id = id;
+        return this;
+    }
+
     @NonNull
     public String getName() {
         return name;
     }
 
-    public void setName(@NonNull final String name) {
+    public NamedFilter setName(@NonNull final String name) {
         this.name = name;
+        return this;
     }
 
     @Nullable
@@ -92,24 +116,42 @@ public class NamedFilter {
         return filter;
     }
 
-    public void setFilter(@Nullable final GeocacheFilter filter) {
+    public NamedFilter setFilter(@Nullable final GeocacheFilter filter) {
         this.filter = filter;
+        return this;
     }
 
-    public int getMarkerId() {
+    @Nullable
+    public String getMarkerId() {
         return markerId;
     }
 
-    public void setMarkerId(final int markerId) {
+    @Nullable
+    public boolean hasMarker() {
+        return null != markerId && !markerId.isEmpty();
+    }
+
+    public NamedFilter setMarkerId(@Nullable final String markerId) {
         this.markerId = markerId;
+        return this;
     }
 
     public boolean isConditionalMarkerActive() {
         return conditionalMarkerActive;
     }
 
-    public void setConditionalMarkerActive(final boolean conditionalMarkerActive) {
+    public NamedFilter setConditionalMarkerActive(final boolean conditionalMarkerActive) {
         this.conditionalMarkerActive = conditionalMarkerActive;
+        return this;
+    }
+
+    public int getConditionalMarkerPriority() {
+        return conditionalMarkerPriority;
+    }
+
+    public NamedFilter setConditionalMarkerPriority(final int conditionalMarkerPriority) {
+        this.conditionalMarkerPriority = conditionalMarkerPriority;
+        return this;
     }
 
     // -------------------------------------------------------------------------
@@ -122,8 +164,8 @@ public class NamedFilter {
     @NonNull
     public String getNameAndMarker() {
         final StringBuilder sb = new StringBuilder();
-        if (markerId != EmojiUtils.NO_EMOJI) {
-            sb.append(EmojiUtils.getEmojiAsString(markerId)).append(" ");
+        if (StringUtils.isNotBlank(markerId)) {
+            sb.append(markerId).append(" ");
         }
         sb.append(name);
         return sb.toString();
@@ -134,58 +176,137 @@ public class NamedFilter {
     // -------------------------------------------------------------------------
 
     @NonNull
-    public ObjectNode toJson() {
+    public String toConfig() {
+        return JsonUtils.nodeToString(toJsonNode());
+    }
+
+    private ObjectNode toJsonNode() {
         final ObjectNode node = JsonUtils.createObjectNode();
         JsonUtils.setInt(node, JSON_KEY_ID, id);
         JsonUtils.setText(node, JSON_KEY_NAME, name);
-        JsonUtils.setText(node, JSON_KEY_FILTER, filter != null ? filter.toConfig() : null);
-        JsonUtils.setInt(node, JSON_KEY_MARKER_ID, markerId);
+        JsonUtils.set(node, JSON_KEY_FILTER, filter != null ? filter.toJson() : null);
+        JsonUtils.setText(node, JSON_KEY_MARKER_ID, markerId);
         JsonUtils.setBoolean(node, JSON_KEY_CONDITIONAL_MARKER_ACTIVE, conditionalMarkerActive);
+        JsonUtils.setInt(node, JSON_KEY_CONDITIONAL_MARKER_PRIORITY, conditionalMarkerPriority);
         return node;
     }
 
     @NonNull
-    public static NamedFilter fromJson(@NonNull final JsonNode node) {
+    public static NamedFilter createFromConfig(@NonNull final String config) {
+        final JsonNode node = JsonUtils.stringToNode(config);
+        return createFromJsonNode(node);
+    }
+
+    private static NamedFilter createFromJsonNode(@NonNull final JsonNode node) {
         final int id = JsonUtils.getInt(node, JSON_KEY_ID, 0);
         final String name = JsonUtils.getText(node, JSON_KEY_NAME, "");
-        final String filterConfig = JsonUtils.getText(node, JSON_KEY_FILTER, null);
-        final GeocacheFilter filter = filterConfig != null ? GeocacheFilter.createFromConfig(filterConfig) : null;
-        final int markerId = JsonUtils.getInt(node, JSON_KEY_MARKER_ID, EmojiUtils.NO_EMOJI);
+        final GeocacheFilter filter = GeocacheFilter.createFromJson(JsonUtils.get(node, JSON_KEY_FILTER));
+        final String markerId = JsonUtils.getText(node, JSON_KEY_MARKER_ID, EmojiUtils.NO_EMOJI);
         final boolean conditionalMarkerActive = JsonUtils.getBoolean(node, JSON_KEY_CONDITIONAL_MARKER_ACTIVE, false);
-        return new NamedFilter(id, name != null ? name : "", filter, markerId, conditionalMarkerActive);
+        final int conditionalMarkerPriority = JsonUtils.getInt(node, JSON_KEY_CONDITIONAL_MARKER_PRIORITY, DEFAULT_PRIORITY);
+        return new NamedFilter(name != null ? name : "", filter, markerId, conditionalMarkerActive, conditionalMarkerPriority).setId(id);
+    }
+
+    public static List<NamedFilter> createFromListConfig(final String config) {
+        final List<NamedFilter> result = new ArrayList<>();
+        final JsonNode array = JsonUtils.stringToNode(config);
+        for (final JsonNode node : array) {
+            result.add(createFromJsonNode(node));
+        }
+        return result;
+    }
+
+    public static String toListConfig(final Collection<NamedFilter> filters) {
+        final ArrayNode array = JsonUtils.createArrayNode();
+        for (final NamedFilter nf : filters) {
+            array.add(nf.toJsonNode());
+        }
+        return JsonUtils.nodeToString(array);
     }
 
     // -------------------------------------------------------------------------
     // Static management
     // -------------------------------------------------------------------------
 
-    /** Lazily loads and returns the in-memory list. Must be called within synchronized block. */
-    private static List<NamedFilter> getOrLoadList() {
-        if (namedFilters == null) {
-            namedFilters = new ArrayList<>(loadFunction.get());
-            // Initialize nextId from max existing id
-            int maxId = 0;
-            for (final NamedFilter nf : namedFilters) {
+    /** Lazily loads cache. */
+    private static void ensureCache() {
+        if (!cacheLoaded) {
+            initializeCacheFrom(loadFunction.get());
+            cacheLoaded = true;
+        }
+    }
+
+    private static void initializeCacheFrom(final Collection<NamedFilter> filters) {
+        namedFilters.clear();
+        namedFiltersSortedByName.clear();
+        namedFiltersSortedByPrioAndName.clear();
+        int maxId = 0;
+        for (final NamedFilter nf : filters) {
+            if (nf.id >= 0) {
+                namedFilters.put(nf.id, nf);
+                namedFiltersSortedByName.add(nf);
+                namedFiltersSortedByPrioAndName.add(nf);
                 if (nf.id > maxId) {
                     maxId = nf.id;
                 }
             }
-            nextId.set(maxId + 1);
         }
-        return namedFilters;
+        for (final NamedFilter nf : filters) {
+            if (nf.id < 0) {
+                namedFilters.put(++maxId, nf);
+                namedFiltersSortedByName.add(nf);
+                namedFiltersSortedByPrioAndName.add(nf);
+            }
+        }
+        namedFiltersSortedByName.sort(CommonUtils.getTextSortingComparator(f -> f.name)); // sort by name for display
+        namedFiltersSortedByPrioAndName.sort(Comparator.comparingInt((NamedFilter f) -> f.conditionalMarkerPriority).thenComparing(CommonUtils.getTextSortingComparator(f -> f.name)));
     }
 
     /** Returns an unmodifiable view of all named filters in priority order. */
     @NonNull
     public static synchronized List<NamedFilter> getAll() {
-        return Collections.unmodifiableList(new ArrayList<>(getOrLoadList()));
+        ensureCache();
+        return Collections.unmodifiableList(namedFiltersSortedByName);
     }
+
+    /** Returns an unmodifiable view of all named filters in priority order. */
+    @NonNull
+    public static synchronized List<NamedFilter> getAllWithIcons() {
+        ensureCache();
+        return Collections.unmodifiableList(namedFiltersSortedByName.stream().filter(NamedFilter::hasMarker).collect(Collectors.toList()));
+    }
+
+    /** Returns an unmodifiable view of all named filters in priority order. */
+    @NonNull
+    public static synchronized List<NamedFilter> getAllDeepCopy() {
+        ensureCache();
+        final List<NamedFilter> copy = new ArrayList<>();
+        for (final NamedFilter nf : namedFiltersSortedByName) {
+            copy.add(NamedFilter.createFromConfig(nf.toConfig()));
+        }
+        return copy;
+    }
+
 
     /** Find a filter by its integer id; returns null if not found. */
     @Nullable
     public static synchronized NamedFilter getById(final int id) {
-        for (final NamedFilter nf : getOrLoadList()) {
-            if (nf.id == id) {
+        ensureCache();
+        return namedFilters.get(id);
+    }
+
+    @Nullable
+    public static synchronized GeocacheFilter getFilterbyId(final int id) {
+        final NamedFilter nf = getById(id);
+        return nf != null ? nf.filter : null;
+    }
+
+    /** Find any filter by its name; returns null if not found; returns any filter if multiple exists with that name */
+    @Nullable
+    public static synchronized NamedFilter getFirstByName(final String name) {
+        ensureCache();
+        for (final NamedFilter nf : namedFiltersSortedByName) {
+            if (Strings.CI.equals(name, nf.name)) {
                 return nf;
             }
         }
@@ -194,12 +315,7 @@ public class NamedFilter {
 
     /** Case-insensitive check whether a filter with the given name exists. */
     public static synchronized boolean nameExists(@NonNull final String name) {
-        for (final NamedFilter nf : getOrLoadList()) {
-            if (nf.name.equalsIgnoreCase(name)) {
-                return true;
-            }
-        }
-        return false;
+        return getFirstByName(name) != null;
     }
 
     /**
@@ -208,7 +324,8 @@ public class NamedFilter {
      */
     @Nullable
     public static synchronized NamedFilter filterConfigExists(@Nullable final GeocacheFilter filter) {
-        for (final NamedFilter nf : getOrLoadList()) {
+        ensureCache();
+        for (final NamedFilter nf : namedFiltersSortedByName) {
             if (GeocacheFilter.filtersSame(nf.filter, filter)) {
                 return nf;
             }
@@ -220,24 +337,47 @@ public class NamedFilter {
      * Replaces the in-memory list with {@code newList}, persists via the store function, and broadcasts
      * {@link GeocacheChangedBroadcastReceiver#NAMED_FILTER_CHANGED}.
      */
-    public static synchronized void storeAll(@NonNull final List<NamedFilter> newList) {
-        namedFilters = new ArrayList<>(newList);
-        storeFunction.accept(namedFilters);
+    public static synchronized void storeAll(@NonNull final Collection<NamedFilter> newList) {
+        //safe guard!
+        if (newList == namedFiltersSortedByName || newList == namedFiltersSortedByPrioAndName) {
+            throw new IllegalArgumentException("Cannot pass internal list directly; make a copy first");
+        }
+
+        initializeCacheFrom(newList);
+        storeFunction.accept(namedFiltersSortedByName);
         GeocacheChangedBroadcastReceiver.sendBroadcast(GeocacheChangedBroadcastReceiver.NAMED_FILTER_CHANGED);
     }
 
-    /**
-     * Creates a new filter with an auto-generated id, inserts it at position 0 (highest priority),
-     * persists, and broadcasts.
-     */
-    @NonNull
-    public static synchronized NamedFilter addNew(@NonNull final String name, @Nullable final GeocacheFilter filter) {
-        final int id = nextId.getAndIncrement();
-        final NamedFilter nf = new NamedFilter(id, name, filter, EmojiUtils.NO_EMOJI, false);
-        final List<NamedFilter> newList = new ArrayList<>(getOrLoadList());
-        newList.add(0, nf);
+    /** Replaces an existing filter with the same name (case-insensitive), or adds a new one if none exists. */
+    public static synchronized NamedFilter addOrReplace(final String name, final GeocacheFilter filter, @Nullable final String markerId) {
+        final List<NamedFilter> newList = getAllDeepCopy();
+        final NamedFilter existingFilter = newList.stream().filter(nf -> nf.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+        if (existingFilter != null) {
+            existingFilter.setFilter(filter);
+            existingFilter.setMarkerId(markerId);
+        } else {
+            final NamedFilter newFilter = new NamedFilter(name, filter);
+            newFilter.setMarkerId(markerId);
+            newList.add(newFilter);
+        }
         storeAll(newList);
-        return nf;
+        return namedFilters.values().stream().filter(nf -> nf.getName().equalsIgnoreCase(name)).findFirst().get();
+    }
+
+    public static synchronized void delete(final String name) {
+        final List<NamedFilter> newList = getAllDeepCopy();
+        newList.removeIf(nf -> nf.getName().equalsIgnoreCase(name));
+        storeAll(newList);
+    }
+
+    public static synchronized void activateMarker(final Collection<NamedFilter> filters) {
+        final Set<Integer> filterIds = filters.stream().map(NamedFilter::getId).collect(Collectors.toSet());
+        final List<NamedFilter> newList = getAllDeepCopy();
+        for (final NamedFilter nf : newList) {
+            nf.setConditionalMarkerActive(filterIds.contains(nf.getId()));
+        }
+        storeAll(newList);
+        Settings.setConditionalCacheMarkersEnabled(true);
     }
 
     /**
@@ -249,23 +389,28 @@ public class NamedFilter {
      * Returns an empty pair if {@code cache} is null.
      */
     @NonNull
-    public static ImmutablePair<List<NamedFilter>, List<NamedFilter>> getFiltersMatchingCache(@Nullable final Geocache cache) {
+    public static synchronized ImmutablePair<List<NamedFilter>, List<NamedFilter>> getFiltersMatchingCache(@Nullable final Geocache cache, final boolean onlyActive, final int maxResults) {
         if (cache == null) {
             return new ImmutablePair<>(Collections.emptyList(), Collections.emptyList());
         }
+        ensureCache();
+        int count = 0;
         final List<NamedFilter> active = new ArrayList<>();
-        final List<NamedFilter> passive = new ArrayList<>();
-        final List<NamedFilter> all;
-        synchronized (NamedFilter.class) {
-            all = new ArrayList<>(getOrLoadList());
-        }
-        for (final NamedFilter nf : all) {
+        final List<NamedFilter> passive = !onlyActive ? new ArrayList<>() : Collections.emptyList();
+        for (final NamedFilter nf : namedFiltersSortedByPrioAndName) {
+            if (onlyActive && !nf.conditionalMarkerActive) {
+                continue;
+            }
             final boolean matches = filterMatches(nf, cache);
             if (matches) {
                 if (nf.conditionalMarkerActive) {
                     active.add(nf);
                 } else {
                     passive.add(nf);
+                }
+                count++;
+                if (maxResults > 0 && count >= maxResults) {
+                    break;
                 }
             }
         }
@@ -274,14 +419,14 @@ public class NamedFilter {
 
     /**
      * Returns the marker ids (emoji code-points) of active matching filters for the given cache.
-     * Uses the first list from {@link #getFiltersMatchingCache(Geocache)}.
+     * Uses the active list from {@link #getFiltersMatchingCache(Geocache, boolean, int)}.
      */
     @NonNull
-    public static List<Integer> getMarkersForCache(@Nullable final Geocache cache) {
-        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> pair = getFiltersMatchingCache(cache);
-        final List<Integer> result = new ArrayList<>();
+    public static List<String> getMarkersForCache(@Nullable final Geocache cache, final int maxResults) {
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> pair = getFiltersMatchingCache(cache, true, maxResults);
+        final List<String> result = new ArrayList<>();
         for (final NamedFilter nf : pair.left) {
-            if (nf.markerId != EmojiUtils.NO_EMOJI) {
+            if (StringUtils.isNotBlank(nf.markerId)) {
                 result.add(nf.markerId);
             }
         }
@@ -293,22 +438,13 @@ public class NamedFilter {
     // -------------------------------------------------------------------------
 
     /** FOR UNIT/INSTR-TEST ONLY: inject a load function for unit testing (bypasses DataStore). Pass null to reset to default. */
-    public static void setLoadFunctionForTesting(@Nullable final Supplier<List<NamedFilter>> fn) {
-        loadFunction = fn != null ? fn : DataStore.DBFilters::loadAll;
-        namedFilters = null; // reset lazy cache
-    }
-
-    /** FOR UNIT/INSTR-TEST ONLY: inject a store function for unit testing (bypasses DataStore). Pass null to reset to default. */
-    public static void setStoreFunctionForTesting(@Nullable final Consumer<List<NamedFilter>> fn) {
-        storeFunction = fn != null ? fn : DataStore.DBFilters::storeAll;
-    }
-
-    /** FOR UNIT/INSTR-TEST ONLY: reset the static state (for testing only). */
-    public static void resetForTesting() {
-        namedFilters = null;
-        nextId.set(1);
-        loadFunction = DataStore.DBFilters::loadAll;
-        storeFunction = DataStore.DBFilters::storeAll;
+    public static void resetStorageForTesting(@Nullable final List<NamedFilter> filterStorage) {
+        loadFunction = filterStorage == null ? DataStore.DBFilters::loadAll : () -> filterStorage;
+        storeFunction = filterStorage == null ? DataStore.DBFilters::storeAll : list -> {
+            filterStorage.clear();
+            filterStorage.addAll(list);
+        };
+        cacheLoaded = false; // reset lazy cache
     }
 
     // -------------------------------------------------------------------------

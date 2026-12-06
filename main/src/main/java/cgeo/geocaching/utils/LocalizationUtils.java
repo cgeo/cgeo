@@ -25,6 +25,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
@@ -134,20 +135,31 @@ public final class LocalizationUtils {
         }
     }
 
+    /**
+     * Returns a localized quantity string.
+     * The quantity selects the plural form and is also used as first format argument (%1$),
+     * additional params follow from %2$ on.
+     *
+     * @param pluralId the plurals resource id to fetch
+     * @param quantity the number used to select the plural form, also used as first format argument
+     * @param params   optional additional format arguments, starting at %2$
+     * @return the formatted string
+     */
     public static String getPlural(@PluralsRes final int pluralId, final int quantity, final Object... params) {
-        return getPluralWithFallback(pluralId, quantity, "thing(s)", params);
+        return getPluralWithFallback(pluralId, "thing(s)", quantity, params);
     }
 
-    public static String getPluralWithFallback(@PluralsRes final int pluralId, final int quantity, final String fallback, final Object... params) {
+    /**
+     * Same as {@link #getPlural(int, int, Object...)}, but with a custom fallback text.
+     * The fallback is used (as "quantity fallback") if no localization context is available;
+     * additional params are ignored in that case.
+     */
+    public static String getPluralWithFallback(@PluralsRes final int pluralId, final String fallback, final int quantity, final Object... params) {
         final Context localizationContext = getLocalizationContext();
         if (localizationContext == null) {
             return quantity + " " + fallback;
         }
-        if (params != null && params.length > 0) {
-            return localizationContext.getResources().getQuantityString(pluralId, quantity, params);
-        } else {
-            return localizationContext.getResources().getQuantityString(pluralId, quantity, quantity);
-        }
+        return localizationContext.getResources().getQuantityString(pluralId, quantity, ArrayUtils.insert(0, params == null ? ArrayUtils.EMPTY_OBJECT_ARRAY : params, quantity));
     }
 
     public static String getQuantityString(@PluralsRes final int resourceId, final int quantity, final Object... params) {

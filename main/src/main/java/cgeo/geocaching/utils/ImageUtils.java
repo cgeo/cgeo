@@ -79,6 +79,7 @@ import com.caverock.androidsvg.SVG;
 import com.igreenwood.loupe.Loupe;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observable;
+import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.functions.Consumer;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.EnumUtils;
@@ -91,9 +92,10 @@ public final class ImageUtils {
 
     private static final String OFFLINE_LOG_IMAGE_PREFIX = "cgeo-image-";
 
+    public static final int MAX_IMG_DIMEN = 10000;
+
     // Images whose URL contains one of those patterns will not be available on the Images tab
-    // for opening into an external application.
-    private static final String[] NO_EXTERNAL = {"geocheck.org"};
+    private static final String[] IMG_IGNORE_SRC = { "geocheck.org", "geotjek.dk", "gc-apps.com", "certitudes.org" };
 
     private static final Pattern IMG_TAG = Pattern.compile(Pattern.quote("<img") + "\\s[^>]*?" + Pattern.quote("src=\"") + "(.+?)" + Pattern.quote("\""));
     private static final Pattern IMG_URL = Pattern.compile("(https?://\\S*\\.(jpeg|jpe|jpg|png|webp|gif|svg)((\\?|#|$|\\)|])\\S*)?)");
@@ -103,13 +105,33 @@ public final class ImageUtils {
     public static class ImageFolderCategoryHandler implements ImageGalleryView.EditableCategoryHandler {
 
         private final Folder folder;
+        private Collection<Image> preloadedImages;
 
+        /** Note: constructing may access storage (folder resolution), so avoid calling this on UI thread */
         public ImageFolderCategoryHandler(final String geocode) {
             folder = getSpoilerImageFolder(geocode);
         }
 
+        /**
+         * Reads the images of this category from storage and caches them for the next call to {@link #getAllImages()}.
+         * Intended to be called on a background thread, so that initializing the gallery on UI thread does not need storage access.
+         */
+        public ImageFolderCategoryHandler preloadImages() {
+            preloadedImages = readAllImages();
+            return this;
+        }
+
         @Override
         public Collection<Image> getAllImages() {
+            final Collection<Image> preloaded = preloadedImages;
+            if (preloaded != null) {
+                preloadedImages = null;
+                return preloaded;
+            }
+            return readAllImages();
+        }
+
+        private Collection<Image> readAllImages() {
             return CollectionStream.of(ContentStorage.get().list(folder))
                     .map(fi -> new Image.Builder().setUrl(fi.uri)
                             .setTitle(getTitleFromName(fi.name))
@@ -183,18 +205,18 @@ public final class ImageUtils {
     /**
      * Scales a bitmap to the device display size. Also ensures a minimum image size
      *
-     * @param image The image Bitmap representation to scale
+     * @param drawable The image Bitmap representation to scale
      * @return BitmapDrawable The scaled image
      */
     @NonNull
-    public static BitmapDrawable scaleBitmapToDisplay(@NonNull final Bitmap image) {
-
-        //special case: 1x1 images used for layouting
-        final boolean isOneToOne = image.getHeight() == 1 && image.getWidth() == 1;
+    public static BitmapDrawable scaleBitmapDrawableToDisplay(@NonNull final BitmapDrawable drawable) {
+        final Bitmap image = drawable.getBitmap();
 
         final Point displaySize = DisplayUtils.getDisplaySize();
         final int maxWidth = displaySize.x - 25;
         final int maxHeight = displaySize.y - 25;
+        final boolean isOneToOne = image.getHeight() == 1 && image.getWidth() == 1;
+
         final int minWidth = isOneToOne ? 1 : ViewUtils.spToPixel(20);
         final int minHeight = isOneToOne ? 1 : ViewUtils.spToPixel(20);
         return scaleBitmapTo(image, maxWidth, maxHeight, minWidth, minHeight);
@@ -471,7 +493,7 @@ public final class ImageUtils {
     public static List<Image> getImagesFromHtml(final BiConsumer<String, Image.Builder> modifier, final String... htmlText) {
         final List<Image> result = new ArrayList<>();
         forEachImageUrlInHtml(source -> {
-                if (canBeOpenedExternally(source)) {
+                if (!containsPattern(source, IMG_IGNORE_SRC)) {
                     final Image.Builder builder = new Image.Builder()
                             .setUrl(source, "https");
                     if (modifier != null) {
@@ -601,13 +623,22 @@ public final class ImageUtils {
 
         private Drawable drawable;
         protected final WeakReference<TextView> viewRef;
+        private final Disposable fetch;
 
         @SuppressWarnings("deprecation")
         public ContainerDrawable(@NonNull final TextView view, final Observable<? extends Drawable> drawableObservable) {
             viewRef = new WeakReference<>(view);
             drawable = null;
             setBounds(0, 0, 0, 0);
-            drawableObservable.subscribe(this);
+            fetch = drawableObservable.subscribe(this);
+        }
+
+        /**
+         * The image fetch feeding this container. The creator has to keep it, otherwise the fetch cannot be
+         * cancelled and keeps this container alive until it finishes on its own.
+         */
+        public Disposable getFetch() {
+            return fetch;
         }
 
         @Override
@@ -683,10 +714,6 @@ public final class ImageUtils {
             }
             return view;
         }
-    }
-
-    public static boolean canBeOpenedExternally(final String source) {
-        return !containsPattern(source, NO_EXTERNAL);
     }
 
     @NonNull
@@ -875,11 +902,19 @@ public final class ImageUtils {
     }
 
     public static void initializeImageGallery(final ImageGalleryView imageGallery, final String geocode, final Collection<Image> images, final boolean showOwnCategory) {
+        initializeImageGallery(imageGallery, geocode, images, geocode != null && showOwnCategory ? new ImageFolderCategoryHandler(geocode) : null);
+    }
+
+    /**
+     * initializes an image gallery. If an ownCategoryHandler is given, then an editable "own" category is created using this handler.
+     * Pass a handler with preloaded images (see {@link ImageFolderCategoryHandler#preloadImages()}) to avoid storage access on UI thread.
+     */
+    public static void initializeImageGallery(final ImageGalleryView imageGallery, final String geocode, final Collection<Image> images, @Nullable final ImageFolderCategoryHandler ownCategoryHandler) {
         imageGallery.clear();
         imageGallery.setup(geocode);
         imageGallery.registerCallerActivity();
-        if (geocode != null && showOwnCategory) {
-            imageGallery.setEditableCategory(Image.ImageCategory.OWN.getI18n(), new ImageFolderCategoryHandler(geocode));
+        if (ownCategoryHandler != null) {
+            imageGallery.setEditableCategory(Image.ImageCategory.OWN.getI18n(), ownCategoryHandler);
         }
         if (images != null) {
             //pre-create all contained categories to be in control of their sort order

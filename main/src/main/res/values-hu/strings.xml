@@ -256,9 +256,6 @@
     <string name="err_read_pocket_query_list">Hiba a pocket lekérdezések listájának olvasásakor.</string>
     <string name="info_log_posted">A c:geo sikeresen elküldte a bejegyzést.</string>
     <string name="info_log_saved">A c:geo sikeresen elmentette a bejegyzést.</string>
-    <string name="info_log_post_failed">Log küldése sikertelen.</string>
-    <string name="info_log_post_retry">Újra</string>
-    <string name="info_log_post_save">Offline mentés</string>
     <string name="info_log_cleared">A bejegyzés törölve.</string>
     <string name="info_waypoint_coordinates_cleared">Koordináták törölve.</string>
     <string name="info_log_type_changed">A bejegyzés típusa módosítva!</string>
@@ -294,6 +291,7 @@
     <string name="stored_caches_button">Mentett</string>
     <string name="any_button">Cél</string>
     <string name="unknown_scan">Nem található geokód a szkennelés eredményében.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">Nem található láda</string>
     <string name="caches_more_caches">Nem elég? Keress több ládát!</string>
@@ -325,7 +323,6 @@
     <string name="caches_upload_modifiedcoords_warning">Feltöltöd az összes (kijelölt) láda módosított koordinátáját és felülírod a szerveren lévő koordinátákat? Ezt nem lehet visszavonni.</string>
     <string name="caches_upload_allcoords">Minden láda koordinátáinak feltöltése</string>
     <string name="caches_upload_allcoords_dialogtitle">Figyelem! Folyamatban van az összes koordináta feltöltése</string>
-    <string name="caches_upload_allcoords_warning">Ez művelet felül fog írni minden listádon lévő(és kijelölt) ládához tartozó, már mentett koordinátát a szerveren, az aktuális c:geo-n lévő koordinátákkal. Ez csak különleges esetben használatos, pl.: ha egy GPX fájlt importáltál, mely javított koordinátákat tartalmaz a már listázott koordinátákhoz. Ez művelet visszavonhatatlan, és csak akkor használd, ha tudod mit csinálsz. Normál esetben valószínűleg a \"módosított koordináták feltöltése\" funkciót javasoljuk, ugyanabból a menüből.</string>
     <string name="caches_refresh_selected">Kijelöltek frissítése</string>
     <string name="caches_refresh_all">Összes frissítése</string>
     <string name="caches_move_selected">Kijelöltek mozgatása</string>
@@ -398,15 +395,7 @@
     <string name="cache_filter_userdisplay_not">NEM</string>
     <string name="cache_filter_storage_delete_button">Törlés</string>
     <string name="cache_filter_storage_clear_button">Törlés</string>
-    <string name="cache_filter_storage_load_delete_title">Meglévő szűrő betöltése vagy törlése</string>
     <string name="cache_filter_storage_select_title">Szűrő kiválasztása</string>
-    <string name="cache_filter_storage_delete_title">Szűrő törlése</string>
-    <string name="cache_filter_storage_delete_message">Biztosan törölni szeretnéd ezt a szűrőkonfigurációt?</string>
-    <string name="cache_filter_storage_select_clear_title">Szűrő kiválasztása vagy a jelenlegi szűrő törlése</string>
-    <string name="cache_filter_storage_load_delete_nofilter_message">Még nincs tárolva szűrő.</string>
-    <string name="cache_filter_storage_save_title">Szűrő mentése névvel</string>
-    <string name="cache_filter_storage_save_confirm_title">Szűrő felülírásának mentése</string>
-    <string name="cache_filter_storage_save_confirm_message">Már létezik egy \'%s\' nevű szűrő más konfigurációval. Felülírni?</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Keresés a szövegben</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Nincs jelen</string>
     <string name="cache_filter_stringfilter_type_is_present">Jelen van</string>
@@ -414,6 +403,8 @@
     <string name="cache_filter_stringfilter_type_does_not_contain">Nem tartalmaz</string>
     <string name="cache_filter_stringfilter_type_starts_with">Ezzel kezdődik</string>
     <string name="cache_filter_checkboxlist_add_all_items">Az összes elem hozzáadása</string>
+    <!-- named filter activity -->
+    <!-- dialog to create element with parent -->
     <!-- about -->
     <string name="about_version">Verzió</string>
     <string name="about_changelog">Változások</string>
@@ -440,7 +431,6 @@
     <string name="contribution_projectleader">nyílt forráskódú projekt vezetője</string>
     <string name="contribution_graphics">grafika</string>
     <string name="debug_user_error_report_title">Probléma jelentése</string>
-    <string name="debug_user_error_errortext">Váratlan probléma lépett fel, amelyet légyszi jelents nekünk:</string>
     <!-- download manager -->
     <!-- Android system download manager status messages -->
     <!-- settings -->
@@ -457,6 +447,7 @@
     <string name="settings_title_map_data">Térképek beállításai</string>
     <string name="settings_title_waypoints">Útpontok</string>
     <string name="settings_title_map_content">Térképek részletessége</string>
+    <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="calculate_dataDir_title">Ládaadatok keresése</string>
     <string name="calculate_dataDir">Ládaadatok méretének összegzése</string>
     <string name="settings_data_dir_item">%1$s (%2$s szabad)</string>
@@ -489,7 +480,6 @@
     <string name="init_summary_su">Ládák letöltése a geocaching.su-ról</string>
     <string name="init_login_popup">Bejelentkezés</string>
     <string name="init_login_popup_working">Bejelentkezés a geocaching.com-ra…</string>
-    <string name="init_login_popup_ok">Bejelentkezés ok</string>
     <string name="init_login_popup_failed">Sikertelen bejelentkezés</string>
     <string name="init_login_popup_failed_reason">Sikertelen bejelentkezés: %s</string>
     <string name="init_login_popup_not_authorized">Nincs hitelesítés</string>
@@ -520,7 +510,6 @@
     <string name="init_summary_address">Cím mutatása a főablakban</string>
     <string name="init_select_language">Nyelv kiválasztása</string>
     <string name="init_use_default_language">Alapértelmezett nyelv használata</string>
-    <string name="init_showwaypoint_description">Maximum ennyi útpontot mutasson</string>
     <string name="init_brouterThreshold">Útvonaltervezés</string>
     <string name="init_brouterShowBothDistances">Légvonalbeli távolság mutatása</string>
     <string name="init_autoDownloads">Automatikus letöltés</string>
@@ -760,9 +749,9 @@
     <string name="cache_menu_challenge_checker">Kihívásellenőrző keresése</string>
     <string name="cache_menu_ignore">Láda mellőzése</string>
     <string name="ignore_confirm_title">Légy óvatos</string>
-    <string name="ignore_confirm_message">Egy láda mellőzése azt jelenti, hogy a láda soha többé nem töltődik le a geocaching.com-ról. Csak akkor láthatod ismét ezt a ládát, ha visszavonod a mellőzését a geocaching.com-on.</string>
     <string name="cache_status">Állapot</string>
     <string name="cache_status_offline_log">Offline log</string>
+    <string name="cache_status_attended">Részt vettem</string>
     <string name="cache_status_found">Megtaláltam</string>
     <string name="cache_not_status_found">Nem találtam meg</string>
     <string name="cache_status_archived">Archiválva</string>
@@ -871,6 +860,7 @@
     <string name="map_live_disable">Élő mód vége</string>
     <string name="map_as_list">Mutatás listaként</string>
     <string name="map_select_multiple_items">Elem kiválasztása</string>
+    <string name="google_maps_option_group_theme">Térképstílus beállítások</string>
     <!-- search -->
     <string name="search_coordinates">Koordináták</string>
     <string name="search_address">Cím</string>
@@ -912,6 +902,7 @@
     <string name="user_menu_view_hidden">Ládák száma</string>
     <string name="user_menu_open_browser">Profil megnyitása a böngészőben</string>
     <string name="user_menu_send_message">Üzenet küldése</string>
+    <string name="user_menu_open_contact">Névjegy megnyitása</string>
     <string name="user_unknown">Ismeretlen felhasználó</string>
     <!-- navigation -->
     <string name="navigation">Navigáció</string>
@@ -1274,5 +1265,5 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
-    <!-- emoji categories -->
+    <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

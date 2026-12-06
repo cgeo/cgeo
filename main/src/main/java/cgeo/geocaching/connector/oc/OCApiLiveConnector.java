@@ -4,6 +4,7 @@ import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.connector.ILoggingManager;
 import cgeo.geocaching.connector.UserInfo;
 import cgeo.geocaching.connector.UserInfo.UserInfoStatus;
+import cgeo.geocaching.connector.capability.FieldNotesCapability;
 import cgeo.geocaching.connector.capability.IFavoriteCapability;
 import cgeo.geocaching.connector.capability.IIgnoreCapability;
 import cgeo.geocaching.connector.capability.ILogin;
@@ -15,6 +16,7 @@ import cgeo.geocaching.connector.capability.PersonalNoteCapability;
 import cgeo.geocaching.connector.capability.WatchListCapability;
 import cgeo.geocaching.filters.core.GeocacheFilter;
 import cgeo.geocaching.filters.core.GeocacheFilterType;
+import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.Viewport;
 import cgeo.geocaching.log.LogType;
 import cgeo.geocaching.models.Geocache;
@@ -30,14 +32,18 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.annotation.WorkerThread;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.EnumSet;
 import java.util.Locale;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 
-public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewPort, ILogin, ISearchByFilter, ISearchByNextPage, WatchListCapability, IIgnoreCapability, PersonalNoteCapability, IFavoriteCapability, IVotingCapability {
+public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewPort, ILogin, ISearchByFilter, ISearchByNextPage, WatchListCapability, IIgnoreCapability, PersonalNoteCapability, IFavoriteCapability, IVotingCapability, FieldNotesCapability {
 
     private static final float MIN_RATING = 1;
     private static final float MAX_RATING = 5;
@@ -46,6 +52,10 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
     private final int tokenPublicPrefKeyId;
     private final int tokenSecretPrefKeyId;
     private UserInfo userInfo = new UserInfo(StringUtils.EMPTY, UNKNOWN_FINDS, UserInfoStatus.NOT_RETRIEVED, UNKNOWN_FINDS);
+    /** whether the installation reports has_draft_logs (accepts field notes), checked on login */
+    private volatile boolean draftLogsAvailable = false;
+    /** whether the installation knows services/caches/save_user_coords, checked on login */
+    private volatile boolean userCoordsAvailable = false;
 
     @SuppressWarnings("PMD.ExcessiveParameterList")
     public OCApiLiveConnector(final String name, final String host, final boolean https, final String prefix, final String licenseString, @StringRes final int cKResId, @StringRes final int cSResId, final int isActivePrefKeyId, final int tokenPublicPrefKeyId, final int tokenSecretPrefKeyId, final ApiSupport apiSupport, @NonNull final String abbreviation, final ApiBranch apiBranch, @StringRes final int prefKey) {
@@ -148,6 +158,8 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
     public boolean login() {
         if (supportsPersonalization()) {
             userInfo = OkapiClient.getUserInfo(this);
+            draftLogsAvailable = userInfo.getStatus() == UserInfoStatus.SUCCESSFUL && OkapiClient.hasDraftLogs(this);
+            userCoordsAvailable = userInfo.getStatus() == UserInfoStatus.SUCCESSFUL && OkapiClient.hasUserCoords(this);
         } else {
             userInfo = new UserInfo(StringUtils.EMPTY, UNKNOWN_FINDS, UserInfoStatus.NOT_SUPPORTED, UNKNOWN_FINDS);
         }
@@ -227,6 +239,51 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
     }
 
     @Override
+    public boolean canUploadFieldNotes() {
+        return draftLogsAvailable && supportsPersonalization() && isActive();
+    }
+
+    /**
+     * Upload the export file as it is (hybrid, all platforms, as for geocaching.com).
+     * OKAPI detects the encoding, maps the log type names and ignores the records of other platforms.
+     */
+    @WorkerThread
+    @Override
+    public boolean uploadFieldNotes(@NonNull final File exportFile) {
+        try {
+            return OkapiClient.uploadFieldNotes(this, Files.readAllBytes(exportFile.toPath()));
+        } catch (final IOException e) {
+            Log.e("OCApiLiveConnector.uploadFieldNotes: cannot read " + exportFile, e);
+            return false;
+        }
+    }
+
+    @Override
+    public boolean supportsOwnCoordinates() {
+        return userCoordsAvailable && supportsPersonalization() && isActive();
+    }
+
+    @WorkerThread
+    @Override
+    public boolean uploadModifiedCoordinates(@NonNull final Geocache cache, @NonNull final Geopoint wpt) {
+        final boolean uploaded = OkapiClient.uploadUserCoords(this, cache, wpt);
+        if (uploaded) {
+            DataStore.saveChangedCache(cache);
+        }
+        return uploaded;
+    }
+
+    @WorkerThread
+    @Override
+    public boolean deleteModifiedCoordinates(@NonNull final Geocache cache) {
+        final boolean deleted = OkapiClient.uploadUserCoords(this, cache, null);
+        if (deleted) {
+            DataStore.saveChangedCache(cache);
+        }
+        return deleted;
+    }
+
+    @Override
     public int getPersonalNoteMaxChars() {
         return 20000;
     }
@@ -243,12 +300,7 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
 
     @Override
     public boolean addToIgnorelist(@NonNull final Geocache cache) {
-        final boolean ignored = OkapiClient.setIgnored(cache, this);
-
-        if (ignored) {
-            DataStore.saveChangedCache(cache);
-        }
-        return ignored;
+        return OkapiClient.setIgnored(cache, this);
     }
 
     @Override

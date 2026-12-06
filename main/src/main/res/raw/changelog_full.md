@@ -3,6 +3,285 @@ This changelog contains all changes which are not intermediate developing steps.
 
 <!-- --------------------------------------------------------------------------------- --->
 
+## 2026.12.06 Bugfix Release
+
+- Fix: Image scaling issues in cache listings (#18970)
+- Fix: Field notes upload to geocaching.com fails, if first item is for opencaching (#14935) (#18947)
+- Fix: Some crashes (#18973) (#18975)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.11.29 Bugfix Release
+
+- Fix: Crash in Wherigo (#18984)
+- Fix: Memory leaks (#18934) (#18937) (#18940)
+- Fix: Crashes while downloading caches (#18931)
+- Fix: Coordinate box highlighted on opening (#16030)
+- Fix: Crash in search (#18925)
+- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
+- Fix: Catch MBTiles database errors on opening (#18964)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.11.22 Bugfix Release
+
+- Fix: Crash when starting "Radar" with GPS Status & Toolbox version 12 (#18889)
+- Fix some "app not responding" errors (#18867) (#18871)
+- Fix: Crashes on map (#18805) (#18832) (#18834) (#18377)
+- Fix: "Resource not found" crash (#18916)
+- Fix some errors related to offline log dates (#7919) (#17030) (#17819) (18853)
+- New: Optional memory dump on "out of memory" errors (#18822)
+- Fix: "Scan for waypoint formulas" does not preserve order (#18749)
+- Fix: Crash in highlighting search results (#18831)
+- Fix: Owner filter not including Adventure Labs (#18840)
+- Fix: Crash for trackables (#18813)
+- Fix: Heading hash sign in log texts not handled correctly (#16147)
+- Fix: Images are scaled down too much on images tab (#18808)
+- Fix: Crash on renaming a route (#18810)
+- Fix: Crash in image handling (#18002)
+- Fix: Crash on logs page when translator is not yet available (#18800)
+- Fix: Distance filter/sort for stored caches overestimating east-west distances (#16194)
+- Fix: Failed http responses remain unclosed (#15356)
+- Fix: HTML in waypoint names do not get decoded (#17100)
+- Fix: Offline log date gets overridden by online log date in status (#13975)
+- Fix: Precision of unchanged coordinates in coordinate dialog can deteriorate (#14714)
+- Fix: Restore syncing of personal notes when experimental image feature is activated (#18897)
+- Fix: Hyperlink in personal note is not parsed correctly (#15071)
+- Fix: Crash on malformatted URL (#18901)
+- Fix: Wherigo text inputs lost on forced reopening of dialog (#18855)
+- Fix: Hidden/event date follows system language rather than c:geo settings (#18561)
+- Fix: LOC importer not showing progress (#18229)
+- Fix: LOC importer cannot be cancelled (#18229)
+- Fix: Crash on editing variables (#18137)
+- Fix: Out of memory error in detecting file type (#16731)
+- Fix: No caches returned from geocaching.com with coordinates close to 0 (#12034)
+- Fix: Progress notification in route optimization (#18920)
+- Fix: Long tap on bottom navigation adds to activity stack (#17179)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.10.18 Bugfix Release
+
+- Fix: Crash on opening a PM cache as basic member (#18737)
+- Fix: Bizarre scrolling issue in log list on Android 17 (#18657)
+- Fix: Wrong language download prompts on resuming activity (#18544)
+- Fix: Random items highlighted in selection dialog with no active items (#18724)
+- Fix: Toggling found-filter via map quick settings repeatedly adds endless "status" filters (#18701)
+- Fix: Updating filter looses marker setting and gets lost as sub filter within a filter (#18711)
+- Fix: Crash with "BadTokenException" after long running tasks (#18703)
+- Fix: "Prepend to route" breaks elevation chart (#18727)
+- Fix: Trackable not updated in status/spotted after logging (#17730)
+- Fix: Error while initiating backup is cut off (#18223)
+- Fix: Search broken in "Delete offline data" dialog (#18594)
+- Fix: Waypoint popup lost on returning to map (#18777)
+- Fix: c:geo keeps asking for missing translation models even after successful download (#18778)
+- Fix: Wrong emoji used when selecting "orange heart" (#18751)
+- Fix: Empty search results reported as "Communication error" (#18774)
+- Fix: Crash on trying to log cache that's no longer available (#18772)
+- Fix: Trackable inventory does not update on refresh (#18390) (#18742)
+- Fix: Filtering caches with square brackets not working consistently (#18766)
+- Fix: Draft log not preserved when editing other online log for same cache (#18764)
+- Fix: Coordinates wrong when having negative sign and no hemisphere info (#18763)
+- Fix: Geofence radius not preserved on editing waypoint (#18759)
+- Fix: Wrong parsing of UTM coordinates near equator (#18757)
+- Fix: Waypoint not stored on successful scan for waypoints in description (#18750)
+- Fix: Handling of dropped trackables (#16203)
+- Fix: Handling when ignoring unsaved caches (#9445)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.10.05 Bugfix Release
+
+- Fix: geocaching.com Ignore List handling not working (#16950)
+- Fix: Several memory leaks (#18615)
+- Fix: Wrong size of scale on Google Maps (#18646)
+- Fix: Endless loop on selecting new format in "Calculate coordinate" (#18672)
+- Fix: Log text folding not working (#18653)
+- Fix: Crash in reading variables (#18667)
+- Fix: Crash while logging (#18679)
+- Fix: Crash while trying to read Wherigo cartridge (#18681)
+- Fix: Crash while trying to start Wherigo service (#18675)
+- Fix: Crash while using Google Maps (#18676)
+- Fix: Crash in tracks quick settings (#18666)
+- Fix: Crash in offline translation (#18678)
+- Fix: Crash on map rotation (#18680)
+- Fix: Crash on VTM map (#18691)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.09.23 Feature Release
+
+### Map
+- New: Route optimization caches calculated data
+- New: Enabling live mode keeps waypoints of currently set target visible
+- New: Long-tap on navigation line opens elevation chart (UnifiedMap)
+- New: Show generated waypoints on map
+- New: Download caches ordered by distance
+- Fix: Doubling of individual route items
+- New: Support for Motorider theme (VTM only)
+- New: NoMap tile provider (don't show map, just caches etc.)
+- Change: Max distance to connect points on history track lowered to 500m (configurable)
+- New: Allow importing KML files as tracks (eg: trackable itinerary)
+- New: Offer to set cache icon even if cache is not yet stored
+- New: Infobox for elevation chart showing remaining distance, ascent, descent
+- New: Display coordinates of waypoints in waypoint popup
+- Fix: Map quick settings may show buttons "1"/"2" for empty routing profiles after switching language
+- New: Calculate missing elevation data on importing tracks (if elevation data is downloaded)
+- Fix: Tile downloader stopping under certain conditions (OpenStreetMap online maps only)
+- New: Conditional cache markers
+- New: Show navigation hint (arrow + distance)
+- Change: Reduce memory requirements of map activity
+- Fix: Google Map resets position to N0 / W0 on mapping a cache list
+
+**Legacy Maps**
+
+As announced with 2025.07.17 and 2025.12.01 releases, we have finally removed the legacy implementations for our maps. You will be switched to our new UnifiedMap automatically and should notice no differences except a couple of new features, some of which are
+- Map rotation for OpenStreetMap based maps (online + offline)
+- Cluster popup for Google Maps
+- Hide map sources you don't need
+- Elevation chart for routes and tracks
+- Switch between lists directly from map
+- "Driving mode" for OpenStreetMap based maps
+- Long-tap on track / individual route for further options
+
+### Cache details
+- New: Detect additional characters in formulas: –, ⋅, ×
+- New: Preserve timestamp of own logs on refreshing a cache
+- New: Optional compass mini view (see settings => cache details => Show direction in cache detail view)
+- New: Show owners' logs on "friends/own" tab
+- Change: "Friends/own" tab shows log counts for that tab instead of global counters
+- Change: Improved header in variable and waypoint tabs
+- Fix: Two "delete log" items shown
+- Fix: c:geo crashing in cache details when rotating screen
+- Change: More compact layout for "adding new waypoint"
+- New: Option to load images for geocaching.com caches in "unchanged" size
+- New: Variables view can be filtered
+- New: Visualize calculated coordinates overflow in waypoint list
+- New: Menu entry in waypoint list to mark certain waypoint types as visited
+- New: Placeholders for trackable logging (geocache name, geocache code, user)
+- Change: Removed the link to outdated WhereYouGo player. Integrated Wherigo player is now default for Wherigos.
+- Fix: Missing quick toggle in guided mode of waypoint calculator
+- New: Aggregate functions with range support: add/sum, min/minimum, max/maximum, cnt/count, avg/average, multiply/product/prod
+- Fix: Incorrect handling of DNF status for opencaching platforms
+- New: Delete offline log after merge with online log
+- New: Show confirmation when deleting caches with offline logs
+- New: Show confirmation when deleting all caches from "All" list
+- New: Allow Markdown formatting for listing text in user-defined caches
+- Change: Store cache before adding user image
+- Fix: Crash on loading images embedded directly in listing text
+- New: Show own favorites in log view (Geocaching.com + offline logs)
+- New: Sending log is done in background
+- Fix: Inventory hidden on logging under certain conditions
+- New: Averaging of coordinates on creating waypoint / setting coordinates for user-defined caches
+- Fix: Description not loaded (website change)
+
+### Wherigo player
+- New: Offline translation for Wherigos
+- New: Improved button handling
+- New: Status auto-save
+- New: Option to create shortcout to Wherigo player on your mobile's home screen
+- Fix: Missing/wrong media files lead to error
+
+### General
+- New: Share option after logging a cache
+- Change: Do not show "needs maintenance" or "needs archived" options for own caches
+- Fix: Restoring a backup may duplicate track files in internal storage and subsequent backups
+- Change: Removed references to Twitter
+- New: Delete orphaned trackfiles on clean up and restore backup
+- New: Warning on trying to add too many caches to a bookmark list
+- New: Watch/unwatch list functions
+- New: Offer offline translation with Google Translate or DeepL apps (if installed)
+- New: Delete items from search history
+- Change: Remove GCVote (service discontinued)
+- New: Colored toolbar on cache details pages
+- New: Select multiple bookmark lists / pocket queries to download
+- New: Preview bookmark lists
+- Change: Increase minimum required Android version to Android 8
+- New: Default quick buttons for new installations
+- Fix: Titles in range input dialogs cut off
+- Fix: Notification for nightly update points to regular APK even for FOSS variant
+- New: "Ignore year" option for date filters
+- New: Make remote URI clickable in pending downloads
+- Change: Use system-settings as default theme for new installations
+- New: GPX export: Write GSAK Lat/LonBeforeCorrect annotations when exporting original waypoints
+- New: Show undo bar when deleting caches from list from map
+- Fix: Crahs in percentage favorite filter
+- New: Make it easier to use simple lists as parent lists
+- Change: Use local timezone (of device, not event) for calendar entries (instead of UTC)
+- Fix: Some texts ignore language switching
+- Fix: "Use imperial settings" not initialized correctly on fresh installs
+- Change: Bergamot open source offline translation module replacing closed-source Google ML Kit translator
+- Change: New emoji selector
+
+**Edge to Edge**
+
+Due to Play Store policies we have updated the Android API level this version of c:geo targets + we have changed some of the screen layout routines. This may come with some unwanted side effects, especially on newer Android versions. If you experience any problems with this version of c:geo, please report either on [GitHub](https://github.com/cgeo/cgeo) or via email to [support@cgeo.org](mailto:support@cgeo.org)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.08.05 Bugfix Release
+
+Time to update! If you are still using Android 7 or older, this might be the last c:geo update for you!
+With our next feature release of c:geo we will drop support for Android 5-7 to reduce our maintenance load and to be able to update some external components used by c:geo which we are currently still holding back.
+We will still be supporting Android 8 up to Android 16 then (and newer versions when they will be published), a span of more than eight years of Android history.
+
+- Fix: Cannot upload changed coordinates (website change)
+- Fix: Cannot upload personal notes (website change)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.07.25 Bugfix Release
+
+Time to update! If you are still using Android 7 or older, this might be the last c:geo update for you!
+With our next feature release of c:geo we will drop support for Android 5-7 to reduce our maintenance load and to be able to update some external components used by c:geo which we are currently still holding back.
+We will still be supporting Android 8 up to Android 16 then (and newer versions when they will be published), a span of more than eight years of Android history.
+
+- Fix: Cache/waypoint popup opening delayed on some devices
+- Fix: Edit cache description does not support copy & paste
+- Fix: Some crashes and "app not responding"
+- Fix: Deleting of trackable log fails (website change)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.06.19 Bugfix Release
+
+Time to update! If you are still using Android 7 or older, this might be the last c:geo update for you!
+With our next feature release of c:geo we will drop support for Android 5-7 to reduce our maintenance load and to be able to update some external components used by c:geo which we are currently still holding back.
+We will still be supporting Android 8 up to Android 16 then (and newer versions when they will be published), a span of more than eight years of Android history.
+
+- Fix: Logging caches (website change)
+- Fix: Logging trackables (website change)
+- Fix: Deleting of log images broken (website change)
+- Fix: Cache attributes not detected correctly under certain conditions
+- Change: Unify track and individual route loading buttons
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.06.04 Bugfix Release
+
+Time to update! If you are still using Android 7 or older, this might be the last c:geo update for you!
+With our next feature release of c:geo we will drop support for Android 5-7 to reduce our maintenance load and to be able to update some external components used by c:geo which we are currently still holding back.
+We will still be supporting Android 8 up to Android 16 then (and newer versions when they will be published), a span of more than eight years of Android history.
+
+- Fix: Pocket query import broken (website change)
+
+<!-- --------------------------------------------------------------------------------- --->
+
+## 2026.05.21 Bugfix Release
+
+Time to update! If you are still using Android 7 or older, this might be the last c:geo update for you!
+With our next feature release of c:geo we will drop support for Android 5-7 to reduce our maintenance load and to be able to update some external components used by c:geo which we are currently still holding back.
+We will still be supporting Android 8 up to Android 16 then (and newer versions when they will be published), a span of more than eight years of Android history.
+
+- Fix: Crash when accessing routes
+- Fix: Crash on waypoint page
+- Change: Search for "own caches" starts with fresh filters
+- Fix: Unsaved lab adventure stages losing "visited" info on refresh
+- Fix: Recurring prompt for tile source updates
+- Fix: Random location on mapping a list (Google Maps)
+
+<!-- --------------------------------------------------------------------------------- --->
+
 ## 2026.05.15 Bugfix Release
 
 Time to update! If you are still using Android 7 or older, this might be the last c:geo update for you! With our next feature release of c:geo we will drop support for Android 5-7 to reduce our maintenance load and to be able to update some external components used by c:geo which we are currently still holding back. We will still be supporting Android 8 up to Android 16 then (and newer versions when they will be published), a span of more than eight years of Android history.

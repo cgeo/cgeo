@@ -15,7 +15,6 @@ import cgeo.geocaching.ui.ImageParam;
 import cgeo.geocaching.utils.CollectionStream;
 import cgeo.geocaching.utils.JsonUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
-import cgeo.geocaching.utils.config.LegacyFilterConfig;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -269,10 +268,6 @@ public class StatusGeocacheFilter extends BaseGeocacheFilter {
         this.statusHasUserDefinedWaypoints = statusHasWaypoint;
     }
 
-    @Override
-    public void setConfig(final LegacyFilterConfig config) {
-        setConfigInternal(config.getDefaultList());
-    }
 
     private void setConfigInternal(final List<String> configValues) {
         statusOwned = null;
@@ -326,12 +321,6 @@ public class StatusGeocacheFilter extends BaseGeocacheFilter {
         }
     }
 
-    @Override
-    public LegacyFilterConfig getConfig() {
-        final LegacyFilterConfig result = new LegacyFilterConfig();
-        result.putDefaultList(getConfigInternal());
-        return result;
-    }
 
     private List<String> getConfigInternal() {
         final List<String> result = new ArrayList<>();
@@ -569,7 +558,8 @@ public class StatusGeocacheFilter extends BaseGeocacheFilter {
 
     private boolean hasFoundOfflineLog(final Geocache cache) {
         if (cache.hasLogOffline()) {
-            return cache.getOfflineLog().logType.isFoundLog();
+            final LogType offlineLogType = cache.getOfflineLogType();
+            return offlineLogType != null && offlineLogType.isFoundLog();
         }
         return false;
     }

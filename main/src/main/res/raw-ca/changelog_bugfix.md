@@ -1,131 +1,90 @@
 ##
-Hora d'actualitzar! Si encara feu servir Android 7 o una versió anterior, aquesta podria ser la darrera actualització de c:geo! Amb la propera versió de c:geo, deixarem de tenir compatibilitat amb Android 5-7 per reduir la càrrega de manteniment i poder actualitzar alguns components externs que utilitza c:geo i que actualment encara estem retenint. Continuarem donant suport a Android 8 fins a Android 16 aleshores (i a les versions més noves quan es publiquin), un període de més de vuit anys d'història d'Android.
-
-- Correcció: Error en accedir a rutes
-- Correcció: Error a la pàgina de punts de referència
-- Canvi: La cerca de "catxés pròpis" comença amb filtres nous
-- Correcció: Les etapes de lab aventure no desades perdien la informació de "visitada" en actualitzar-les
-- Correcció: Sol·licitud recurrent per a actualitzacions de la font de les tessel·les
-- Correcció: Ubicació aleatòria en un mapa d'una llista (Google Maps)
-
-##
-- Correcció: Error a la fitxa informativa del catxé
-- Correcció: Ja no es poden descarregar els cartutxos Wherigo (canvi de lloc web)
-
-##
- - Canvi: Actualment no es poden descarregar els fitxers de Wherigo, mostreu les instruccions de mitigació
- - Correcció: El motiu de l'eliminació del registre no aplica el límit de longitud
- - Nou: Registre ampliat per a errors al gestor de descàrregues
- - Correcció: El full d'informació dels punts de referència pot arribar a ser massa llarg i els botons són inaccessibles
- - Correcció: Alguna informació d'ubicació es trunca
- - Correcció: L'encaminament intern ja no funciona, només es mostra la línia recta
- - Correcció: Alguns problemes de creació de carpetes
-
-Nota: Si feu servir l'encaminament intern, haureu d'executar el pas següent un cop instal·lat aquesta versió: Aneu a la pantalla d'inici de c:geo, obriu "Gestiona dades fora de línia" - "Actualitza dades d'encaminament" i deixeu que c:geo instal·li els fitxers actualitzats. (Motiu: L'estructura del fitxer de dades d'encaminament de BRouter ha canviat i tots els fitxers de dades d'encaminament han de complir la mateixa versió.)
+- Correcció: la gestió de la llista d'ignorats de geocaching.com no funcionava (#16950)
+- Correcció: Diverses fuites de memòria (#18615)
+- Correcció: Mida incorrecta de l'escala a Google Maps (#18646)
+- Correcció: Bucle infinit en seleccionar un format nou a "Calcula la coordenada" (#18672)
+- Correcció: El plegat del text del registre no funciona (#18653)
+- Correcció: Fallada en la lectura de variables (#18667)
+- Correcció: Fallada en iniciar sessió (#18679)
+- Correcció: Fallada en intentar llegir un cartutx Wherigo (#18681)
+- Correcció: Fallada en intentar iniciar el servei Wherigo (#18675)
+- Correcció: Fallada en utilitzar Google Maps (#18676)
+- Correcció: Fallada a la configuració ràpida dels tracks (#18666)
+- Correcció: Fallada en la traducció fora de línia (#18678)
+- Correcció: Fallada en la rotació de mapes (#18680)
+- Correcció: Fallada al mapa VTM (#18691)
 
 ##
-- Correcció: L'anàlisi de la cadena d'ubicació del catxé falla per a determinats idiomes de llocs web
-- Correcció: Error en obrir un element rastrejable des de la llista de seguiment
-- Correcció: El teclat pot estar bloquejant la selecció de la llista
-- Correcció: El proveïdor definit per l'usuari no admet paràmetres d'URL addicionals
-- Correcció: L'inventari / els elements rastrejables d'un catxé ja no es carreguen
-- Canvi: S'ha actualitzat l'agent d'usuari intern per solucionar alguns problemes de descàrrega
-- Correcció: En visualitzar els detalls rastrejables, s'eliminen de l'inventari del catxé
+- Correcció: Fallada en obrir un catxé per a membres prèmium sent membre bàsic (#18737)
+- Correcció: Problema d'esplaçament estrany a la llista de registres a Android 17 (#18657)
+- Correcció: Avisos de descàrrega en l'idioma incorrecte en reprendre l'activitat (#18544)
+- Correcció: Elements aleatoris ressaltats al diàleg de selecció sense elements actius (#18724)
+- Correcció: Alternar el filtre de troballes mitjançant la configuració ràpida del mapa afegeix repetidament filtres d'«estat» infinits (#18701)
+- Correcció: en actualitzar el filtre, es perd la configuració del marcador i el filtre queda ocult com a subfiltre dins d'un altre filtre (#18711)
+- Correcció: Fallada amb "BadTokenException" després de tasques de llarga durada (#18703)
+- Correcció: "Anteposar a la ruta" trenca el gràfic d'elevació (#18727)
+- Correcció: L'estat o la ubicació de l'objecte rastrejable no s'actualitzava després de registrar-lo (#17730)
+- Correcció: El missatge d'error en iniciar la còpia de seguretat apareixia truncat (#18223)
+- Correcció: La cerca no funcionava al quadre de diàleg «Suprimeix les dades fora de línia» (#18594)
+- Correcció: Es perd la finestra emergent del punt de referència en tornar al mapa (#18777)
+- Correcció: c:geo continua demanant models de traducció que falten, fins i tot després d'haver-los descarregat correctament (#18778)
+- Correcció: S'utilitzava l'emoji incorrecte en seleccionar el «cor taronja» (#18751)
+- Correcció: Resultats de cerca buits notificats com a «Error de comunicació» (#18774)
+- Correcció: Bloqueig en intentar registrar un catxé que ja no està disponible (#18772)
+- Correcció: L'inventari rastrejable no s'actualitza en refrescar (#18390) (#18742)
+- Correcció: El filtratge de catxés amb claudàtors no funciona de manera consistent (#18766)
+- Correcció: El registre esborrany no es conserva en editar un altre registre en línia per al mateix catxé (#18764)
+- Correcció: Coordenades incorrectes quan tenen signe negatiu i no hi ha informació sobre l'hemisferi (#18763)
+- Correcció: El radi de la geofence no es manté en editar un punt de referència (#18759)
+- Correcció: Anàlisi incorrecta de coordenades UTM a prop de l'equador (#18757)
+- Correcció: El punt de referència no es desava en detectar correctament punts de referència a la descripció (#18750)
+- Correcció: Gestió dels elements rastrejables perduts (#16203)
+- Correcció: Gestió en ignorar catxés no desats (#9445)
 
 ##
-- Correcció: El quadre de diàleg de descàrrega de traducció fora de línia es mostra en instal·lacions sense suport de traducció fora de línia
-- Correcció: Canvi de format de coordenades a la fitxa informativa del catxé/punt de referència
-- Correcció: Data de registre tallada a la llista de registres (segons el format de data i la mida de la lletra)
-- Correcció: No es detecten els horaris de les trobades en determinades condicions
-- Correcció: L'enllaç de la fitxa no es pot fer clic en determinades condicions
-- Correcció: Les accions de registre per als elements rastrejables de vegades es barregen
+- Correcció: «Cerca fórmules de punts de referència» no manté l'ordre (#18749)
+- Correcció: Bloqueig en ressaltar els resultats de la cerca (#18831)
+- Correcció: Bloquejos al mapa (#18805) (#18832) (#18834) (#18377)
+- Correcció: El filtre per propietari no inclou els Adventure Labs (#18840)
+- Correcció: Fallada relacionada amb els elements rastrejables (#18813)
+- Correcció: El símbol de coixinet (#) en els encapçalaments dels textos de registre no es gestionava correctament (#16147)
+- Correcció: Les imatges es redueixen massa a la pestanya d'imatges (#18808)
+- Correcció: Bloqueig en canviar el nom d'una ruta (#18810)
+- Correcció: Fallada en el tractament d'imatges (#18002)
+- Correcció: Bloqueig a la pàgina de registres quan el traductor encara no està disponible (#18800)
+- Nou: Bolcat de memòria opcional en errors de manca de memòria (#18822)
+- Correcció: El filtre/ordenació per distància dels catxés emmagatzemats sobreestimava les distàncies est-oest (#16194)
+- Correcció: Les respostes HTTP fallides romanen sense tancar (#15356)
+- Correcció: l'HTML en els noms dels punts de referència no es descodifica (#17100)
+- Correcció: La data del registre fora de línia es veu substituïda per la data del registre en línia a l'estat (#13975)
+- Correcció: La precisió de les coordenades que no han canviat al diàleg de coordenades pot deteriorar-se (#14714)
+- Correcció: Restablir la sincronització de les notes personals quan s'activa la funcionalitat experimental d'imatges (#18897)
+- Correcció: Bloqueig en iniciar «Radar» amb GPS Status & Toolbox versió 12 (#18889)
+- Es corregeixen alguns errors de tipus «l'aplicació no respon» (#18867) (#18871)
+- Correcció: L'enllaç en una nota personal no s'analitza correctament (#15071)
+- Correcció: Bloqueig davant d'una URL mal formatada (#18901)
+- Es corregeixen alguns errors relacionats amb les dates dels registres fora de línia (#7919) (#17030) (#17819) (18853)
+- Correcció: Pèrdua d'entrades de text de Wherigo en reobrir-se el diàleg de manera forçada (#18855)
+- Correcció: La data d'un element ocult o d'un esdeveniment segueix l'idioma del sistema en lloc de la configuració de c:geo (#18561)
+- Correcció: l'importador LOC no mostra el progrés (#18229)
+- Correcció: no es pot cancel·lar la importació LOC (#18229)
+- Correcció: Bloqueig en editar variables (#18137)
+- Correcció: Error de manca de memòria en detectar el tipus de fitxer (#16731)
+- Correcció: No es retornen catxés de geocaching.com amb coordenades properes a 0 (#12034)
+- Correcció: fallada per «Recurs no trobat» (#18916)
+- Correcció: Notificació de progrés en l'optimització de rutes (#18920)
+- Correcció: Una pulsació llarga a la navegació inferior s'afegeix a la pila d'activitats (#17179)
 
 ##
-- Canvi: S'ha reduït a 100 el nombre màxim de visites de rastrejables de GC per registre de catxé (segons la sol·licitud de geocaching.com per reduir la càrrega del servidor causada pels amants extrems dels rastrejables)
-- Correcció: Algunes possibles excepcions de seguretat quan l'usuari no ha atorgat certs drets (per exemple: notificacions)
-- Correcció: Cercles de catxés incomplets en nivells de zoom baixos (només VTM)
-- Correcció: Error en recarregar punts de referència en determinades condicions de càrrega
-- Correcció: El filtre de data d'esdeveniment no funciona en determinades condicions
-- Correcció: El límit màxim de línia de registre no funciona de manera fiable en la configuració "il·limitada"
-- Correcció: Error en obrir el mapa sota certes condicions
-- Correcció: No es mostra el mapa si wherigo no té zones visibles
-- Correcció: Error a la pestanya d'imatge dels detalls de catxé en determinades condicions
-- Correcció: Cerques de mapes amb coordenades no vàlides
-- Correcció: Algunes traduccions no respecten la configuració d'idioma c:geo-intern
+- Correcció: Fugues de memòria (#18934) (#18937) (#18940)
+- Correcció: Bloquejos durant la descàrrega de catxés (#18931)
+- Correcció: Casella de coordenades ressaltada en obrir (#16030)
+- Correcció: Bloqueig a Wherigo (#18984)
+- Correcció: Bloqueig a la cerca (#18925)
+- Correcció: L'anàlisi de coordenades falla quan l'arrodoniment dona lloc a un valor de 60 minuts (#18928)
+- Correcció: Capturar errors de la base de dades MBTiles en obrir-la (#18964)
 
 ##
-- Canvi: UnifiedMap s'ha definit com a mapa predeterminat per a tothom (com a part del nostre full de ruta cap a UnifiedMap). Podeu tornar a canviar a "configuració" - "fonts del mapa" de moment. L'eliminació dels mapes antics està prevista per a la primavera del 2026 a les nostres versions habituals.
-- Correcció: La casella de selecció de preferits es restableix en tornar a entrar a la pantalla de registre fora de línia
-- Correcció: El quadre d'entrada del radi de la geozona mostra un nombre decimal
-- Correcció: La sincronització de notes personals no funciona
-- Canvi: Nova icona per a la importació de rutes/tracks GPX a la configuració ràpida de rutes/tracks del mapa
-
-##
-- Correcció: Els valors negatius del gràfic d'elevació no s'escalen
-- Correcció: Coordenades properes a 0 trencades a les exportacions GPX
-- Correcció: Alguns errors
-- Intenta solucionar: ANR a l'inici
-- Intenta solucionar: Falten dades de catxés al mapa en directe
-
-##
-- Correcció: Error en la cerca de paraules clau
-- Correcció: Error al mapa
-- Correcció: El text de la pista ja no es pot seleccionar
-- Correcció: Diversos problemes amb Wherigo
-
-##
-- Correcció: Xifrar/desxifrar una pista requereix un toc addicional inicialment
-- Correcció: Wherigo s'ha bloquejat en llegir partides guardades antigues
-- Correcció: De vegades no es recorda el registre des de c:geo
-- Correcció: Falta una actualització de dades en directe per a trobats & catxés arxivats
-- Correcció: Els punts de referència del mapa fora de línia de vegades no es mostren
-
-##
-- Correcció: Suggeriments de catxé sense xifrar (canvi de lloc web)
-- Correcció: Els Labs no es carregaven a l'aplicació (canvi de lloc web, haureu d'actualitzar els Adventure labs emmagatzemades per poder tornar-les a cridar des de c:geo)
-- Correcció: UnifiedMap VTM: L'activació o desactivació d'edificis en 3D no funciona per a mapes combinats
-- Correcció: Traducció fora de línia: De vegades es detecta l'idioma de la llista com a --
-
-##
-- Correcció: Error al mòdul de traducció
-- Correcció: La detecció d'inici de sessió falla (canvi de lloc web)
-- Correcció: Error en recuperar el cartutx Wherigo
-- Correcció: "Carrega'n més" no respecta els filtres fora de línia
-
-##
-- Correcció: L'inventari rastrejable no es carregava en registrar un catxé
-
-##
-- Correcció: La migració de catxés definits per l'usuari durant l'inici de c:geo falla => s'ha eliminat de moment'
-- Correcció: Les tasques de Wherigo finalitzades no es marquen com a finalitzades o fallides
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Correcció: La càrrega de notes de camp a geocaching.com falla si el primer element correspon a opencaching (#14935) (#18947)
+- Correcció: Alguns bloquejos (#18973) (#18975)
+- Fix: Image scaling issues in cache listings (#18970)

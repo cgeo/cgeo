@@ -7,6 +7,7 @@ import cgeo.geocaching.databinding.CheckboxItemBinding;
 import cgeo.geocaching.databinding.DialogEdittextBinding;
 import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.GeopointFormatter;
+import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.ui.dialog.Dialogs;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.utils.AndroidRxUtils;
@@ -24,6 +25,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
@@ -33,11 +35,14 @@ import android.text.Editable;
 import android.text.InputFilter;
 import android.text.Selection;
 import android.text.Spannable;
+import android.text.Spanned;
 import android.text.TextWatcher;
-import android.text.method.ScrollingMovementMethod;
+import android.text.method.ArrowKeyMovementMethod;
+import android.text.style.URLSpan;
 import android.text.util.Linkify;
 import android.util.AttributeSet;
 import android.util.Pair;
+import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -61,10 +66,12 @@ import android.widget.Toast;
 import static android.view.MenuItem.SHOW_AS_ACTION_ALWAYS;
 
 import androidx.annotation.AttrRes;
+import androidx.annotation.DimenRes;
 import androidx.annotation.DrawableRes;
 import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.annotation.StyleRes;
 import androidx.annotation.StyleableRes;
 import androidx.appcompat.widget.TooltipCompat;
@@ -72,6 +79,8 @@ import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.drawable.DrawableCompat;
 import androidx.core.text.util.LinkifyCompat;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -154,6 +163,13 @@ public class ViewUtils {
         if (view != null) {
             view.setText(text);
         }
+    }
+
+    /**
+     * Sets text for given TextView (without crashing on null view)
+     */
+    public static void setText(final TextView view, final @StringRes int textId) {
+        TextParam.id(textId).applyTo(view);
     }
 
     public static void setMaxTextLength(@NonNull final EditText textField, @Nullable final TextInputLayout textLayout, final int maxLength) {
@@ -340,7 +356,7 @@ public class ViewUtils {
             binding.input.setMaxLines(maxLines);
             binding.input.setImeOptions(EditorInfo.IME_FLAG_NO_ENTER_ACTION);
             binding.input.setVerticalScrollBarEnabled(true);
-            binding.input.setMovementMethod(ScrollingMovementMethod.getInstance());
+            binding.input.setMovementMethod(ArrowKeyMovementMethod.getInstance());
             binding.input.setScrollBarStyle(View.SCROLLBARS_INSIDE_INSET);
             binding.input.invalidate();
             Dialogs.moveCursorToEnd(binding.input);
@@ -804,6 +820,52 @@ public class ViewUtils {
         }
     }
 
+    /**
+     * Corrects the end of the web links Linkify has set in a text view (see {@link TextUtils#getWebLinkEnd}).
+     * Linkify's handling of brackets around and inside links differs between Android versions,
+     * e.g. for "[name](https://example.com/page)" or "https://en.wikipedia.org/wiki/Mercury_(planet)".
+     */
+    public static void fixWebLinkEnds(@NonNull final TextView textView) {
+        try {
+            fixWebLinkEnds(textView.getText());
+        } catch (RuntimeException re) {
+            Log.w("Caught Error on correcting link ends", re);
+        }
+    }
+
+    private static void fixWebLinkEnds(final CharSequence textViewText) {
+        if (!(textViewText instanceof Spannable)) {
+            return;
+        }
+        final Spannable text = (Spannable) textViewText;
+        final URLSpan[] spans = text.getSpans(0, text.length(), URLSpan.class);
+        for (final URLSpan span : spans) {
+            final String url = span.getURL();
+            final int start = text.getSpanStart(span);
+            final int end = text.getSpanEnd(span);
+            final String linkText = text.subSequence(start, end).toString();
+            // the URL may have a scheme Linkify added in front of the link text, e.g. "http://" for "www.example.com",
+            // and Linkify writes the scheme in lower case, e.g. "https://" for "HTTPS://example.com"
+            if (url == null || !(url.regionMatches(true, 0, "http://", 0, 7) || url.regionMatches(true, 0, "https://", 0, 8))
+                    || !url.regionMatches(true, url.length() - linkText.length(), linkText, 0, linkText.length())) {
+                continue;
+            }
+            int limit = text.length();
+            for (final URLSpan other : spans) {
+                final int otherStart = text.getSpanStart(other);
+                if (otherStart > start && otherStart < limit) {
+                    limit = otherStart;
+                }
+            }
+            final int newEnd = TextUtils.getWebLinkEnd(text, start, end, limit);
+            if (newEnd != end && newEnd > start) {
+                final String newUrl = newEnd < end ? url.substring(0, url.length() - (end - newEnd)) : url + text.subSequence(end, newEnd);
+                text.removeSpan(span);
+                text.setSpan(new URLSpan(newUrl), start, newEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+    }
+
     /** Sets padding (in DP) to apply to each list item.
      *  List of int[] are added to each other to get the final padding. For each int[] following rule applies:
      *  If 4 numbers are given, they are applied to left, top, right, bottom in that order
@@ -918,5 +980,57 @@ public class ViewUtils {
                 view.setOnLongClickListener(v -> longClickHandler.test(v));
             }
         });
+    }
+
+    public static void debugDumpDrawable(final String  name, final Drawable drawable) {
+        if (drawable == null) {
+            return;
+        }
+
+        try {
+            final Bitmap bitmap = Bitmap.createBitmap(drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight(), Bitmap.Config.ARGB_8888);
+            final Canvas canvas = new Canvas(bitmap);
+            drawable.setBounds(0, 0, canvas.getWidth(), canvas.getHeight());
+            drawable.draw(canvas);
+            debugDumpBitmap(name, bitmap);
+        } catch (final Exception e) {
+            Log.e("DEBUG image dump (bitmap) failed for file " + name, e);
+        }
+    }
+
+    public static void debugDumpBitmap(final String  name, final Bitmap bitmap) {
+        if (bitmap == null) {
+            return;
+        }
+        try {
+            final File dir = CgeoApplication.getInstance().getExternalFilesDir("debug-dumpimages");
+            if (dir == null) {
+                return;
+            }
+            if (!dir.exists() && !dir.mkdirs()) {
+                Log.e("DEBUG image dump: could not create dir " + dir.getAbsolutePath());
+                return;
+            }
+            final File file = new File(dir, name + ".png");
+            try (FileOutputStream fos = new FileOutputStream(file)) {
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
+            }
+            Log.iForce("DEBUG image dump: wrote " + file.getAbsolutePath());
+        } catch (final Exception e) {
+            Log.e("DEBUG image dump failed for file " + name, e);
+        }
+    }
+
+
+
+    /**
+     * Sets the font of a view showing or editing the user's own notes (personal note, waypoint note, ...),
+     * depending on {@link Settings#isNotesMonospace()}.
+     * Monospace characters are wider, so the text is then set in a smaller size.
+     */
+    public static void setNoteFont(@NonNull final TextView view, @DimenRes final int textSize, @DimenRes final int monospaceTextSize) {
+        final boolean monospace = Settings.isNotesMonospace();
+        view.setTypeface(monospace ? Typeface.MONOSPACE : Typeface.DEFAULT);
+        view.setTextSize(TypedValue.COMPLEX_UNIT_PX, view.getResources().getDimension(monospace ? monospaceTextSize : textSize));
     }
 }

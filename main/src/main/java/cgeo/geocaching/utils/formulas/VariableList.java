@@ -59,9 +59,9 @@ public class VariableList {
     /** Returns true if the given 'newValue' for the given variable 'var' can/should be added without overriding existing info in list */
     public boolean isWorthAddingWithoutLoss(final String var, final String newValue, @Nullable final String oldValue) {
         final VariableMap.VariableState state = getState(var);
-        //if new value is blank, it is not worth adding
+        //if new value is blank, it is only worth adding as a new (empty) variable, so it can be filled in later
         if (StringUtils.isBlank(newValue)) {
-            return false;
+            return !contains(var);
         }
         //if there's a new value but not an old value, then it IS worth adding
         if (state == null || StringUtils.isBlank(state.getFormulaString())) {
@@ -99,8 +99,11 @@ public class VariableList {
     public Map<String, String> toMap() {
         final Map<String, String> result = new HashMap<>();
         for (String varName : variableList) {
-            final String varValue = getState(varName).getFormulaString();
-            result.put(varName, StringUtils.isBlank(varValue) ? "" : varValue);
+            final VariableMap.VariableState state = getState(varName);
+            if (null != state) {
+                final String varValue = state.getFormulaString();
+                result.put(varName, StringUtils.isBlank(varValue) ? "" : varValue);
+            }
         }
         return result;
     }
@@ -136,7 +139,7 @@ public class VariableList {
                 pos--;
             }
         }
-        variableMap.put(varname, formula);
+        variableMap.put(varname, nonNullFormula(formula));
         variableList.add(pos, varname);
         variablesSet.put(varname, null);
         wasModified = true;
@@ -154,6 +157,16 @@ public class VariableList {
         variableMap.put(var, formula);
         wasModified = true;
         return true;
+    }
+
+    /**
+     * A variable of this list must not have a null formula in the VariableMap: there, null marks a variable
+     * which only exists because another one needs it, and such a variable is dropped from the map
+     * when no other variable needs it any more (while it would stay in this list without a state).
+     */
+    @NonNull
+    private static String nonNullFormula(@Nullable final String formula) {
+        return formula == null ? "" : formula;
     }
 
     public static boolean isVisible(final String varname) {
@@ -227,7 +240,7 @@ public class VariableList {
                 //must be a database error, ignore duplicate variable
                 continue;
             }
-            variableMap.put(entry.varname, entry.formula);
+            variableMap.put(entry.varname, nonNullFormula(entry.formula));
             this.variableList.add(entry.varname);
             this.variablesSet.put(entry.varname, entry.id);
         }

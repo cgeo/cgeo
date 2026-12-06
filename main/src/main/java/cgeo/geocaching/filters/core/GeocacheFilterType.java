@@ -12,6 +12,7 @@ import org.apache.commons.text.WordUtils;
 public enum GeocacheFilterType {
 
     NAME("name", R.string.cache_filter_name, R.string.cache_filtergroup_basic, NameGeocacheFilter::new),
+    CACHE_ICON("cache_icon", R.string.cache_filter_cache_icon, R.string.cache_filtergroup_userspecific, CacheIconGeocacheFilter::new),
     OWNER("owner", R.string.cache_filter_owner, R.string.cache_filtergroup_basic, OwnerGeocacheFilter::new),
     DESCRIPTION("description", R.string.cache_filter_description, R.string.cache_filtergroup_basic, DescriptionGeocacheFilter::new),
     TYPE("type", R.string.cache_filter_type, R.string.cache_filtergroup_basic, TypeGeocacheFilter::new),
@@ -42,8 +43,10 @@ public enum GeocacheFilterType {
     STORED_SINCE("stored_since", R.string.cache_filter_stored_since, R.string.cache_filtergroup_userspecific, StoredSinceGeocacheFilter::new),
     CATEGORY("category", R.string.cache_filter_category, R.string.cache_filtergroup_details, CategoryGeocacheFilter::new),
     TIER("tier", R.string.cache_filter_tier, R.string.cache_filtergroup_details, TierGeocacheFilter::new),
+    HEALTH_SCORE("health_score", R.string.cache_filter_health_score, R.string.cache_filtergroup_details, HealthScoreGeocacheFilter::new),
     NAMED_FILTER("named_filter", R.string.cache_filter_named_filter, R.string.cache_filtergroup_special, NamedFilterGeocacheFilter::new),
-    LOGICAL_FILTER_GROUP(null, R.string.cache_filter_logical_filter_group, R.string.cache_filtergroup_special, AndGeocacheFilter::new);
+    LOGICAL_FILTER_GROUP("logical", R.string.cache_filter_logical_filter_group, R.string.cache_filtergroup_special, AndGeocacheFilter::new),
+    CONSTANT_FILTER("constant", 0, 0, () -> ConstantGeocacheFilter.ALWAYS_TRUE);
 
 
     private final String typeId;

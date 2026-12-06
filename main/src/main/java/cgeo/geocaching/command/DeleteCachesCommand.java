@@ -1,6 +1,8 @@
 package cgeo.geocaching.command;
 
 import cgeo.geocaching.R;
+import cgeo.geocaching.connector.ConnectorFactory;
+import cgeo.geocaching.connector.internal.InternalConnector;
 import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.log.OfflineLogEntry;
@@ -44,7 +46,7 @@ public class DeleteCachesCommand extends AbstractCachesCommand {
                                @Nullable final Runnable onFinishedCallback) {
         super(context, caches, R.string.command_delete_caches_progress);
         this.onFinishedCallback = onFinishedCallback;
-        
+
         final List<Geocache> toDelete = new ArrayList<>(caches);
         deleteFromDeviceAction = new DeleteFromDeviceAction(toDelete);
         removeFromListAction = null;
@@ -100,7 +102,7 @@ public class DeleteCachesCommand extends AbstractCachesCommand {
         if (cacheCount > 0) {
             final int allCacheCount = getCaches().size();
             final String title = LocalizationUtils.getString(R.string.command_remove_caches_from_list_progress);
-            final String warningMessage = LocalizationUtils.getString(R.string.caches_warning_remove_caches_from_single_list, cacheCount, allCacheCount);
+            final String warningMessage = LocalizationUtils.getPlural(R.plurals.caches_warning_remove_caches_from_single_list, cacheCount, allCacheCount);
 
             final boolean hasCachesToRemoveFromListOnly = allCacheCount > cacheCount;
             final String othersButtonText = hasCachesToRemoveFromListOnly ? LocalizationUtils.getString(R.string.caches_warning_remove_from_list_user_data_others) : null;
@@ -127,7 +129,7 @@ public class DeleteCachesCommand extends AbstractCachesCommand {
                     if (count > 0) {
                         final int countToDelete = deleteFromDeviceAction.getCacheCount();
                         final String title = LocalizationUtils.getString(R.string.command_delete_caches_progress);
-                        final String warningMessage = LocalizationUtils.getPlural(R.plurals.caches_warning_delete_user_data, count, count, countToDelete);
+                        final String warningMessage = LocalizationUtils.getPlural(R.plurals.caches_warning_delete_user_data, count, countToDelete);
 
                         final boolean hasCachesToRemoveFromDevice = count < countToDelete;
                         final String othersButtonText = hasCachesToRemoveFromDevice ? LocalizationUtils.getString(R.string.caches_warning_delete_user_data_others) : null;
@@ -279,7 +281,9 @@ public class DeleteCachesCommand extends AbstractCachesCommand {
                     || cache.hasUserdefinedWaypoints()
                     || cache.hasUserModifiedCoords()
                     || !cache.getVariables().isEmpty()
-                    || cache.getWaypoints().stream().anyMatch(Waypoint::isUserModified);
+                    || cache.getWaypoints().stream().anyMatch(Waypoint::isUserModified)
+                    // internal caches are considered user data, as they are not available to other users
+                    || ConnectorFactory.getConnector(cache) instanceof InternalConnector;
         }
     }
 

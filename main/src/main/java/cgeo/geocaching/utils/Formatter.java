@@ -347,8 +347,8 @@ public final class Formatter {
     public static String formatCacheInfoHistory(final Geocache cache) {
         final List<String> infos = new ArrayList<>(3);
         infos.add(StringUtils.upperCase(cache.getShortGeocode()));
-        infos.add(formatDate(cache.getVisitedDate()));
-        infos.add(formatTime(cache.getVisitedDate()));
+        infos.add(formatDate(cache.getHistoryDate()));
+        infos.add(formatTime(cache.getHistoryDate()));
         return StringUtils.join(infos, SEPARATOR);
     }
 
@@ -401,6 +401,20 @@ public final class Formatter {
         }
 
         return LocalizationUtils.getString(R.string.cache_offline_stored_ago, ago);
+    }
+
+    /**
+     * Format the timestamp when a cache was stored on the device as an exact date,
+     * e.g. "Stored 29 July 2026". Uses the device-configured date format and always
+     * includes the year. Counterpart to {@link #formatStoredAgo(long)}.
+     *
+     * @param updatedTimeMillis milliseconds since the epoch, or 0 if unknown
+     * @return the formatted string
+     */
+    @NonNull
+    public static String formatStoredExact(final long updatedTimeMillis) {
+        final String date = updatedTimeMillis == 0L ? "" : formatFullDate(updatedTimeMillis);
+        return LocalizationUtils.getString(R.string.cache_offline_stored_ago, date);
     }
 
     /**

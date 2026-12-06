@@ -2,6 +2,7 @@ package cgeo.geocaching.filters;
 
 import cgeo.geocaching.enumerations.CacheType;
 import cgeo.geocaching.filters.core.GeocacheFilter;
+import cgeo.geocaching.filters.core.GeocacheFilterType;
 import cgeo.geocaching.filters.core.NamedFilterGeocacheFilter;
 import cgeo.geocaching.filters.core.TypeGeocacheFilter;
 import cgeo.geocaching.models.Geocache;
@@ -11,71 +12,77 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.stream.Collectors;
 
-import com.fasterxml.jackson.databind.JsonNode;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-import static org.assertj.core.api.Java6Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class NamedFilterTest {
 
+    private static final String EMOJI_SMILEY = new String(Character.toChars(0x1f600));
+    private static final String EMOJI_HEART = new String(Character.toChars(0x2764));
+
+    private final List<NamedFilter> storage = new ArrayList<>();
+
     @Before
     public void setUp() {
-        // Inject no-op store and empty load functions for testing
-        NamedFilter.setLoadFunctionForTesting(ArrayList::new);
-        NamedFilter.setStoreFunctionForTesting(list -> { });
-        // Reset in-memory state by providing an empty list
-        NamedFilter.storeAll(new ArrayList<>());
+        storage.clear();
+        NamedFilter.resetStorageForTesting(storage);
     }
 
     @After
     public void tearDown() {
-        // Reset all static state to defaults (no-DB)
-        NamedFilter.resetForTesting();
+        NamedFilter.resetStorageForTesting(null);
     }
 
     @Test
     public void testPublicConstructorStoresAllFields() {
         final GeocacheFilter filter = GeocacheFilter.create(false, false, null);
-        final NamedFilter nf = new NamedFilter(42, "TestName", filter, 0x1f600, true);
+        final NamedFilter nf = new NamedFilter("TestName", filter, EMOJI_SMILEY, true, NamedFilter.DEFAULT_PRIORITY).setId(42);
 
         assertThat(nf.getId()).isEqualTo(42);
         assertThat(nf.getName()).isEqualTo("TestName");
         assertThat(nf.getFilter()).isEqualTo(filter);
-        assertThat(nf.getMarkerId()).isEqualTo(0x1f600);
+        assertThat(nf.getMarkerId()).isEqualTo(EMOJI_SMILEY);
         assertThat(nf.isConditionalMarkerActive()).isTrue();
     }
 
     @Test
-    public void testAddNewAutoIncrementsId() {
-        final NamedFilter first = NamedFilter.addNew("First", null);
-        final NamedFilter second = NamedFilter.addNew("Second", null);
-
-        assertThat(first.getId()).isNotEqualTo(second.getId());
-    }
-
-    @Test
-    public void testAddNewInsertsAtPositionZero() {
-        final NamedFilter first = NamedFilter.addNew("First", null);
-        final NamedFilter second = NamedFilter.addNew("Second", null);
+    public void testAddNewSortsAlphabetically() {
+        final NamedFilter n1 = NamedFilter.addOrReplace("B - Second", GeocacheFilter.createEmpty(), EmojiUtils.NO_EMOJI);
+        final NamedFilter n2 = NamedFilter.addOrReplace("A - First", GeocacheFilter.createEmpty(), EmojiUtils.NO_EMOJI);
+        final NamedFilter n3 = NamedFilter.addOrReplace("C - Third", GeocacheFilter.createEmpty(), EmojiUtils.NO_EMOJI);
 
         // Second added should be at position 0 (highest priority)
-        assertThat(NamedFilter.getAll().get(0)).isEqualTo(second);
-        assertThat(NamedFilter.getAll().get(1)).isEqualTo(first);
+        assertThat(NamedFilter.getAll().get(0).toConfig()).isEqualTo(n2.toConfig());
+        assertThat(NamedFilter.getAll().get(1).toConfig()).isEqualTo(n1.toConfig());
+        assertThat(NamedFilter.getAll().get(2).toConfig()).isEqualTo(n3.toConfig());
+    }
+
+
+    @Test
+    public void testAddOrReplaceExistingFilter() {
+        final NamedFilter originalFilter = NamedFilter.addOrReplace("Test", GeocacheFilter.createEmpty(), EmojiUtils.NO_EMOJI);
+
+        final int originalId = 10;
+        originalFilter.setId(originalId);
+
+        final NamedFilter updatedFilter = NamedFilter.addOrReplace("Test", GeocacheFilter.createEmpty(), EmojiUtils.RED_FLAG);
+        final NamedFilter newFilter = NamedFilter.addOrReplace("Test new", GeocacheFilter.createEmpty(), EmojiUtils.RED_FLAG);
+
+        assertThat(originalFilter.getId()).isEqualTo(originalId);
+        assertThat(updatedFilter.getId()).isEqualTo(originalId);
+        assertThat(newFilter.getId()).isNotEqualTo(originalId);
     }
 
     @Test
     public void testGetAllReturnsUnmodifiableList() {
-        NamedFilter.addNew("Test", null);
+        NamedFilter.addOrReplace("Test", null, EmojiUtils.NO_EMOJI);
         final List<NamedFilter> all = NamedFilter.getAll();
         try {
-            all.add(new NamedFilter(99, "Extra", null, EmojiUtils.NO_EMOJI, false));
+            all.add(new NamedFilter("Extra", null).setId(99));
             // If we get here, the list was mutable - fail
             assertThat(false).as("List should be unmodifiable").isTrue();
         } catch (final UnsupportedOperationException e) {
@@ -85,25 +92,22 @@ public class NamedFilterTest {
 
     @Test
     public void testStoreAllCallsStoreFunction() {
-        final List<List<NamedFilter>> captured = new ArrayList<>();
-        NamedFilter.setStoreFunctionForTesting(captured::add);
 
         final List<NamedFilter> newList = Arrays.asList(
-                new NamedFilter(1, "A", null, EmojiUtils.NO_EMOJI, false),
-                new NamedFilter(2, "B", null, EmojiUtils.NO_EMOJI, false)
+                new NamedFilter("A", null).setId(1),
+                new NamedFilter("B", null).setId(2)
         );
         NamedFilter.storeAll(newList);
 
-        assertThat(captured).hasSize(1);
-        assertThat(captured.get(0)).hasSize(2);
+        assertThat(storage).hasSize(2);
     }
 
     @Test
     public void testStoreAllReplacesInMemoryList() {
-        NamedFilter.addNew("Old", null);
+        NamedFilter.addOrReplace("Old", null, EmojiUtils.NO_EMOJI);
         final List<NamedFilter> newList = Arrays.asList(
-                new NamedFilter(10, "NewA", null, EmojiUtils.NO_EMOJI, false),
-                new NamedFilter(11, "NewB", null, EmojiUtils.NO_EMOJI, false)
+                new NamedFilter("NewA", null).setId(10),
+                new NamedFilter("NewB", null).setId(11)
         );
         NamedFilter.storeAll(newList);
 
@@ -115,7 +119,7 @@ public class NamedFilterTest {
 
     @Test
     public void testGetByIdReturnsCorrectFilter() {
-        final NamedFilter nf = new NamedFilter(55, "ByIdTest", null, EmojiUtils.NO_EMOJI, false);
+        final NamedFilter nf = new NamedFilter("ByIdTest", null).setId(55);
         NamedFilter.storeAll(Collections.singletonList(nf));
 
         assertThat(NamedFilter.getById(55)).isEqualTo(nf);
@@ -129,7 +133,7 @@ public class NamedFilterTest {
     @Test
     public void testNameExistsCaseInsensitive() {
         NamedFilter.storeAll(Collections.singletonList(
-                new NamedFilter(1, "Test", null, EmojiUtils.NO_EMOJI, false)));
+                new NamedFilter("Test", null).setId(1)));
 
         assertThat(NamedFilter.nameExists("test")).isTrue();
         assertThat(NamedFilter.nameExists("TEST")).isTrue();
@@ -143,7 +147,7 @@ public class NamedFilterTest {
         typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
         final GeocacheFilter gf = GeocacheFilter.create(false, false, typeFilter);
 
-        final NamedFilter nf = new NamedFilter(1, "Tradi", gf, EmojiUtils.NO_EMOJI, false);
+        final NamedFilter nf = new NamedFilter("Tradi", gf).setId(1);
         NamedFilter.storeAll(Collections.singletonList(nf));
 
         // Create an equivalent filter
@@ -160,7 +164,7 @@ public class NamedFilterTest {
         typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
         final GeocacheFilter gf = GeocacheFilter.create(false, false, typeFilter);
         NamedFilter.storeAll(Collections.singletonList(
-                new NamedFilter(1, "Tradi", gf, EmojiUtils.NO_EMOJI, false)));
+                new NamedFilter("Tradi", gf).setId(1)));
 
         final TypeGeocacheFilter typeFilter2 = new TypeGeocacheFilter();
         typeFilter2.setValues(Collections.singletonList(CacheType.MYSTERY));
@@ -178,17 +182,17 @@ public class NamedFilterTest {
         final TypeGeocacheFilter typeFilter = new TypeGeocacheFilter();
         typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
         final GeocacheFilter activeGf = GeocacheFilter.create(false, false, typeFilter);
-        final NamedFilter activeNf = new NamedFilter(1, "Active", activeGf, 0x1f600, true);
+        final NamedFilter activeNf = new NamedFilter("Active", activeGf, EMOJI_SMILEY, true, NamedFilter.DEFAULT_PRIORITY).setId(1);
 
         // Passive filter that matches
         final TypeGeocacheFilter typeFilter2 = new TypeGeocacheFilter();
         typeFilter2.setValues(Collections.singletonList(CacheType.TRADITIONAL));
         final GeocacheFilter passiveGf = GeocacheFilter.create(false, false, typeFilter2);
-        final NamedFilter passiveNf = new NamedFilter(2, "Passive", passiveGf, 0x2764, false);
+        final NamedFilter passiveNf = new NamedFilter("Passive", passiveGf, EMOJI_HEART, false, NamedFilter.DEFAULT_PRIORITY).setId(2);
 
         NamedFilter.storeAll(Arrays.asList(activeNf, passiveNf));
 
-        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache);
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, false, 0);
         assertThat(result.getLeft()).containsExactly(activeNf);
         assertThat(result.getRight()).containsExactly(passiveNf);
     }
@@ -202,9 +206,9 @@ public class NamedFilterTest {
         typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
         final GeocacheFilter gf = GeocacheFilter.create(false, false, typeFilter);
         NamedFilter.storeAll(Collections.singletonList(
-                new NamedFilter(1, "NoMatch", gf, 0x1f600, true)));
+                new NamedFilter("NoMatch", gf, EMOJI_SMILEY, true, 0).setId(1)));
 
-        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache);
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, false, 0);
         assertThat(result.getLeft()).isEmpty();
         assertThat(result.getRight()).isEmpty();
     }
@@ -214,22 +218,102 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.MYSTERY);
 
-        final NamedFilter activeNf = new NamedFilter(1, "AllActive", null, 0x1f600, true);
-        final NamedFilter passiveNf = new NamedFilter(2, "AllPassive", null, 0x2764, false);
+        final NamedFilter activeNf = new NamedFilter("AllActive", null, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter passiveNf = new NamedFilter("AllPassive", null, EMOJI_HEART, false, 0).setId(2);
         NamedFilter.storeAll(Arrays.asList(activeNf, passiveNf));
 
-        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache);
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, false, 0);
         assertThat(result.getLeft()).containsExactly(activeNf);
         assertThat(result.getRight()).containsExactly(passiveNf);
     }
 
     @Test
     public void testGetFiltersMatchingCacheNullCacheReturnsEmptyPair() {
-        NamedFilter.addNew("Test", null);
-        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(null);
+        NamedFilter.addOrReplace("Test", null, EmojiUtils.NO_EMOJI);
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(null, false, 0);
         assertThat(result.getLeft()).isEmpty();
         assertThat(result.getRight()).isEmpty();
     }
+
+    @Test
+    public void testGetFiltersMatchingCacheMaxResultsLimitsCombinedCount() {
+        final Geocache cache = new Geocache();
+        cache.setType(CacheType.TRADITIONAL);
+
+        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
+        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
+
+        // all same priority -> sorted alphabetically: A1, A2 (active), P1, P2 (passive)
+        final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter a2 = new NamedFilter("A2", gf, EMOJI_SMILEY, true, 0).setId(2);
+        final NamedFilter p1 = new NamedFilter("P1", gf, EMOJI_HEART, false, 0).setId(3);
+        final NamedFilter p2 = new NamedFilter("P2", gf, EMOJI_HEART, false, 0).setId(4);
+        NamedFilter.storeAll(Arrays.asList(a1, a2, p1, p2));
+
+        // maxResults counts across active+passive combined, in priority/name order
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, false, 3);
+        assertThat(result.getLeft()).containsExactly(a1, a2);
+        assertThat(result.getRight()).containsExactly(p1);
+    }
+
+    @Test
+    public void testGetFiltersMatchingCacheMaxResultsZeroMeansUnlimited() {
+        final Geocache cache = new Geocache();
+        cache.setType(CacheType.TRADITIONAL);
+
+        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
+        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
+
+        final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter p1 = new NamedFilter("P1", gf, EMOJI_HEART, false, 0).setId(2);
+        NamedFilter.storeAll(Arrays.asList(a1, p1));
+
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, false, 0);
+        assertThat(result.getLeft()).containsExactly(a1);
+        assertThat(result.getRight()).containsExactly(p1);
+    }
+
+    @Test
+    public void testGetFiltersMatchingCacheMaxResultsNegativeMeansUnlimited() {
+        final Geocache cache = new Geocache();
+        cache.setType(CacheType.TRADITIONAL);
+
+        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
+        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
+
+        final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter p1 = new NamedFilter("P1", gf, EMOJI_HEART, false, 0).setId(2);
+        NamedFilter.storeAll(Arrays.asList(a1, p1));
+
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, false, -1);
+        assertThat(result.getLeft()).containsExactly(a1);
+        assertThat(result.getRight()).containsExactly(p1);
+    }
+
+    @Test
+    public void testGetFiltersMatchingCacheMaxResultsWithOnlyActive() {
+        final Geocache cache = new Geocache();
+        cache.setType(CacheType.TRADITIONAL);
+
+        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
+        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
+
+        final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter a2 = new NamedFilter("A2", gf, EMOJI_SMILEY, true, 0).setId(2);
+        final NamedFilter a3 = new NamedFilter("A3", gf, EMOJI_SMILEY, true, 0).setId(3);
+        final NamedFilter p1 = new NamedFilter("P1", gf, EMOJI_HEART, false, 0).setId(4);
+        NamedFilter.storeAll(Arrays.asList(a1, a2, a3, p1));
+
+        // onlyActive=true skips passive filters entirely, so maxResults only limits the active ones
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, true, 2);
+        assertThat(result.getLeft()).containsExactly(a1, a2);
+        assertThat(result.getRight()).isEmpty();
+    }
+
 
     @Test
     public void testGetMarkersForCacheUsesActiveFromPair() {
@@ -240,36 +324,73 @@ public class NamedFilterTest {
         tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
-        final NamedFilter activeNf = new NamedFilter(1, "A", gf, 0x1f600, true);
-        final NamedFilter passiveNf = new NamedFilter(2, "P", gf, 0x2764, false);
+        final NamedFilter activeNf = new NamedFilter("A", gf, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter passiveNf = new NamedFilter("P", gf, EMOJI_HEART, false, 0).setId(2);
         NamedFilter.storeAll(Arrays.asList(activeNf, passiveNf));
 
-        final List<Integer> markers = NamedFilter.getMarkersForCache(cache);
-        assertThat(markers).containsExactly(0x1f600);
+        final List<String> markers = NamedFilter.getMarkersForCache(cache, 0);
+        assertThat(markers).containsExactly(EMOJI_SMILEY);
     }
 
     @Test
-    public void testToJsonFromJsonRoundTrip() {
+    public void testGetMarkersForCacheMaxResultsLimitsMarkers() {
+        final Geocache cache = new Geocache();
+        cache.setType(CacheType.TRADITIONAL);
+
         final TypeGeocacheFilter tf = new TypeGeocacheFilter();
         tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
-        final NamedFilter original = new NamedFilter(77, "RoundTrip", gf, 0x1f600, true);
-        final JsonNode json = original.toJson();
-        final NamedFilter restored = NamedFilter.fromJson(json);
+        final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter a2 = new NamedFilter("A2", gf, EMOJI_HEART, true, 0).setId(2);
+        final NamedFilter a3 = new NamedFilter("A3", gf, EMOJI_SMILEY, true, 0).setId(3);
+        NamedFilter.storeAll(Arrays.asList(a1, a2, a3));
+
+        final List<String> markers = NamedFilter.getMarkersForCache(cache, 2);
+        assertThat(markers).containsExactly(EMOJI_SMILEY, EMOJI_HEART);
+    }
+
+    @Test
+    public void testGetMarkersForCacheMaxResultsZeroReturnsAll() {
+        final Geocache cache = new Geocache();
+        cache.setType(CacheType.TRADITIONAL);
+
+        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
+        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
+
+        final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
+        final NamedFilter a2 = new NamedFilter("A2", gf, EMOJI_HEART, true, 0).setId(2);
+        NamedFilter.storeAll(Arrays.asList(a1, a2));
+
+        final List<String> markers = NamedFilter.getMarkersForCache(cache, 0);
+        assertThat(markers).containsExactly(EMOJI_SMILEY, EMOJI_HEART);
+    }
+
+    @Test
+    public void testToJsonFromJsonRoundTrip() {
+        final TypeGeocacheFilter tf = GeocacheFilterType.TYPE.create();
+        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
+
+        final NamedFilter original = new NamedFilter("RoundTrip", gf, EMOJI_SMILEY, true, 0).setId(77);
+        final String config = original.toConfig();
+        final NamedFilter restored = NamedFilter.createFromConfig(config);
 
         assertThat(restored.getId()).isEqualTo(77);
         assertThat(restored.getName()).isEqualTo("RoundTrip");
-        assertThat(restored.getMarkerId()).isEqualTo(0x1f600);
+        assertThat(restored.getMarkerId()).isEqualTo(EMOJI_SMILEY);
         assertThat(restored.isConditionalMarkerActive()).isTrue();
         assertThat(restored.getFilter()).isNotNull();
+        assertThat(restored.getFilter().getTree()).isInstanceOf(TypeGeocacheFilter.class);
+        assertThat(((TypeGeocacheFilter) restored.getFilter().getTree()).getType()).isEqualTo(GeocacheFilterType.TYPE);
+        assertThat(((TypeGeocacheFilter) restored.getFilter().getTree()).getValues()).containsExactly(CacheType.TRADITIONAL);
     }
 
     @Test
     public void testFromJsonUsesStoredId() {
-        final NamedFilter original = new NamedFilter(123, "StoredId", null, EmojiUtils.NO_EMOJI, false);
-        final JsonNode json = original.toJson();
-        final NamedFilter restored = NamedFilter.fromJson(json);
+        final NamedFilter original = new NamedFilter("StoredId", null, EmojiUtils.NO_EMOJI, false, 0).setId(123);
+        final NamedFilter restored = NamedFilter.createFromConfig(original.toConfig());
 
         assertThat(restored.getId()).isEqualTo(123);
     }
@@ -278,23 +399,24 @@ public class NamedFilterTest {
     public void testNoEndlessLoopOnSelfReference() {
         // Create a NamedFilterGeocacheFilter that references itself
         final NamedFilterGeocacheFilter selfRef = new NamedFilterGeocacheFilter();
-        selfRef.setNamedFilterId(999);
+
         final GeocacheFilter gf = GeocacheFilter.create(false, false, selfRef);
-        final NamedFilter nf = new NamedFilter(999, "Self", gf, EmojiUtils.NO_EMOJI, true);
+        final NamedFilter nf = new NamedFilter("Self", gf, EmojiUtils.NO_EMOJI, true, 0).setId(999);
+        selfRef.setNamedFilters(Collections.singletonList(nf));
         NamedFilter.storeAll(Collections.singletonList(nf));
 
         // This should not throw or hang
         final Geocache cache = new Geocache();
-        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache);
+        final ImmutablePair<List<NamedFilter>, List<NamedFilter>> result = NamedFilter.getFiltersMatchingCache(cache, false, 0);
         // No specific assertion about result content — just verify no infinite loop
         assertThat(result).isNotNull();
     }
 
     @Test
     public void testPriorityOrderPreservedAfterStoreAll() {
-        final NamedFilter a = new NamedFilter(1, "A", null, EmojiUtils.NO_EMOJI, false);
-        final NamedFilter b = new NamedFilter(2, "B", null, EmojiUtils.NO_EMOJI, false);
-        final NamedFilter c = new NamedFilter(3, "C", null, EmojiUtils.NO_EMOJI, false);
+        final NamedFilter a = new NamedFilter("A", null).setId(1);
+        final NamedFilter b = new NamedFilter("B", null).setId(2);
+        final NamedFilter c = new NamedFilter("C", null).setId(3);
         NamedFilter.storeAll(Arrays.asList(a, b, c));
 
         final List<NamedFilter> all = NamedFilter.getAll();
@@ -303,33 +425,5 @@ public class NamedFilterTest {
         assertThat(all.get(2).getName()).isEqualTo("C");
     }
 
-    @Test
-    public void testStoreAllBroadcastsSent() {
-        final List<List<NamedFilter>> calls = new ArrayList<>();
-        NamedFilter.setStoreFunctionForTesting(calls::add);
 
-        NamedFilter.storeAll(new ArrayList<>());
-        assertThat(calls).hasSize(1);
-    }
-
-    @Test
-    public void testAtomicIdGenerationThreadsafe() throws InterruptedException {
-        final int threadCount = 20;
-        final CountDownLatch latch = new CountDownLatch(threadCount);
-        final ExecutorService executor = Executors.newFixedThreadPool(threadCount);
-        final List<Integer> ids = Collections.synchronizedList(new ArrayList<>());
-
-        for (int i = 0; i < threadCount; i++) {
-            executor.submit(() -> {
-                final NamedFilter nf = NamedFilter.addNew("Thread", null);
-                ids.add(nf.getId());
-                latch.countDown();
-            });
-        }
-        latch.await();
-        executor.shutdown();
-
-        // All IDs must be unique
-        assertThat(ids.stream().distinct().collect(Collectors.toList())).hasSize(threadCount);
-    }
 }

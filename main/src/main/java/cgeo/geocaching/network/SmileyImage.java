@@ -1,9 +1,8 @@
 package cgeo.geocaching.network;
 
-import cgeo.geocaching.utils.ImageUtils;
+import cgeo.geocaching.utils.ImageUtils.ContainerDrawable;
 import cgeo.geocaching.utils.ImageUtils.LineHeightContainerDrawable;
 
-import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.widget.TextView;
 
@@ -19,18 +18,7 @@ public class SmileyImage extends HtmlImage {
     }
 
     @Override
-    protected BitmapDrawable scaleImage(final Bitmap bitmap) {
-        final TextView view = viewRef.get();
-        if (bitmap == null || view == null) {
-            return null;
-        }
-        final BitmapDrawable drawable = new BitmapDrawable(view.getResources(), bitmap);
-        drawable.setBounds(ImageUtils.scaleImageToLineHeight(drawable, view));
-        return drawable;
-    }
-
-    @Override
-    protected BitmapDrawable getContainerDrawable(final TextView view, final Observable<BitmapDrawable> drawable) {
+    protected ContainerDrawable getContainerDrawable(final TextView view, final Observable<BitmapDrawable> drawable) {
         return new LineHeightContainerDrawable(view, drawable);
     }
 

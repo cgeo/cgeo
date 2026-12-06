@@ -12,12 +12,14 @@ import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.text.Html;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.style.BackgroundColorSpan;
+import android.text.style.BulletSpan;
 import android.text.style.ClickableSpan;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.ImageSpan;
@@ -36,7 +38,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -44,6 +48,9 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.nodes.Node;
+import org.jsoup.nodes.TextNode;
 
 public final class HtmlUtils {
 
@@ -262,9 +269,258 @@ public final class HtmlUtils {
     public static Pair<Spannable, Boolean> renderHtml(final String html, final Function<String, Drawable> imageGetter) {
         final String preparedHtml = prepareParseBody(html);
         final UnknownTagsHandler unknownTagsHandler = new UnknownTagsHandler();
-        final SpannableStringBuilder description = new SpannableStringBuilder(HtmlCompat.fromHtml(preparedHtml, HtmlCompat.FROM_HTML_MODE_LEGACY, imageGetter::apply, unknownTagsHandler));
+        final SpannableStringBuilder description = fromHtmlWithLists(preparedHtml, imageGetter::apply, unknownTagsHandler);
+        fixSpanOrder(description);
         return new Pair<>(description, unknownTagsHandler.isProblematicDetected());
 
+    }
+
+    /**
+     * Fix span order by reorganize them to have correct color
+     */
+    private static void fixSpanOrder(final SpannableStringBuilder ssb) {
+        final ForegroundColorSpan[] colorSpans = ssb.getSpans(0, ssb.length(), ForegroundColorSpan.class);
+
+        // sorting by position
+        Arrays.sort(colorSpans, (a, b) -> {
+            final int sa = ssb.getSpanStart(a);
+            final int sb = ssb.getSpanStart(b);
+            if (sa != sb) {
+                return sa - sb;
+            }
+            final int ea = ssb.getSpanEnd(a);
+            final int eb = ssb.getSpanEnd(b);
+            return eb - ea;
+        });
+
+        // rearrange after sorting
+        for (ForegroundColorSpan span : colorSpans) {
+            final int start = ssb.getSpanStart(span);
+            final int end = ssb.getSpanEnd(span);
+            final int flags = ssb.getSpanFlags(span);
+
+            ssb.removeSpan(span);
+            ssb.setSpan(span, start, end, flags);
+        }
+
+        // rearrange spans with same size
+        for (int i = 0; i < colorSpans.length - 1; i++) {
+            final ForegroundColorSpan currentSpan = colorSpans[i];
+            final ForegroundColorSpan next = colorSpans[i + 1];
+
+            final int startCurrent = ssb.getSpanStart(currentSpan);
+            final int endCurrent = ssb.getSpanEnd(currentSpan);
+            final int startNext = ssb.getSpanStart(next);
+            final int endNext = ssb.getSpanEnd(next);
+
+            // if span are same, need to reorganize them
+            if (startCurrent == startNext && endCurrent == endNext) {
+                final int flags = ssb.getSpanFlags(currentSpan);
+                // current span moves to the end of the list and gets the highest priority
+                ssb.removeSpan(currentSpan);
+                ssb.setSpan(currentSpan, startCurrent, endCurrent, flags);
+            }
+        }
+    }
+
+    /**
+     * Like {@code HtmlCompat.fromHtml(html, FROM_HTML_MODE_LEGACY, ...)}, but renders lists properly: numbered
+     * {@code ol}, one line per item, bullet/number with a hanging indent and nesting (#11992, #12527).
+     * {@code ul}/{@code li} stay with Android, so their styling (text-align, color, ...) is kept.
+     */
+    @NonNull
+    public static SpannableStringBuilder fromHtmlWithLists(@Nullable final String html, @Nullable final Html.ImageGetter imageGetter, @NonNull final UnknownTagsHandler tagHandler) {
+        return replaceBulletsWithListItems(HtmlCompat.fromHtml(markUnorderedLists(StringUtils.defaultString(html)),
+                HtmlCompat.FROM_HTML_MODE_LEGACY | HtmlCompat.FROM_HTML_SEPARATOR_LINE_BREAK_LIST_ITEM | HtmlCompat.FROM_HTML_SEPARATOR_LINE_BREAK_LIST,
+                imageGetter, tagHandler));
+    }
+
+    /**
+     * marks start and end of every ul with private empty tags, so that the TagHandler (which never sees ul or li) learns
+     * where the list starts and ends; a wrapping element would not do, as TagSoup ignores end tags of unknown elements
+     */
+    @NonNull
+    static String markUnorderedLists(@NonNull final String html) {
+        if (!Strings.CI.contains(html, "<ul")) {
+            return html;
+        }
+        final Document document = Jsoup.parseBodyFragment(html);
+        document.outputSettings().prettyPrint(false);
+        for (final Element ul : document.select("ul")) {
+            ul.before("<" + UnknownTagsHandler.UL_START_TAG + "></" + UnknownTagsHandler.UL_START_TAG + ">");
+            ul.after("<" + UnknownTagsHandler.UL_END_TAG + "></" + UnknownTagsHandler.UL_END_TAG + ">");
+        }
+        return document.body().html();
+    }
+
+    // copies all spans into a new Spannable instead of removeSpan()/setSpan() in place, which is quadratic for long listings
+    private static SpannableStringBuilder replaceBulletsWithListItems(final Spanned text) {
+        final UnknownTagsHandler.ListRange[] lists = text.getSpans(0, text.length(), UnknownTagsHandler.ListRange.class);
+        final BulletSpan[] items = text.getSpans(0, text.length(), BulletSpan.class);
+        // document order, outer item before a nested one starting at the same position
+        Arrays.sort(items, Comparator.<BulletSpan>comparingInt(text::getSpanStart).thenComparing(Comparator.<BulletSpan>comparingInt(text::getSpanEnd).reversed()));
+        final Map<UnknownTagsHandler.ListRange, Integer> counters = new HashMap<>();
+        final String[] numbers = new String[items.length];
+        final UnknownTagsHandler.ListRange[] itemLists = new UnknownTagsHandler.ListRange[items.length];
+        for (int i = 0; i < items.length; i++) {
+            itemLists[i] = findInnermostList(text, lists, text.getSpanStart(items[i]), text.getSpanEnd(items[i]));
+            numbers[i] = itemLists[i] != null && itemLists[i].ordered ? counters.merge(itemLists[i], 1, Integer::sum) + "." : null;
+        }
+        final SpannableStringBuilder result = new SpannableStringBuilder(text.toString());
+        int next = 0;
+        for (final Object span : text.getSpans(0, text.length(), Object.class)) {
+            if (span instanceof BulletSpan) {
+                // Android draws leading margins in span order: items are emitted in document order (outer before nested),
+                // else a nested marker is drawn at the outer position; reusing the bullet slots keeps setSpan() cheap
+                final BulletSpan item = items[next];
+                // all items of one list share the indent of its widest number, so their texts stay aligned
+                final String widestNumber = numbers[next] == null ? null : counters.get(itemLists[next]) + ".";
+                result.setSpan(new ListItemSpan(numbers[next], widestNumber), text.getSpanStart(item), text.getSpanEnd(item), text.getSpanFlags(item));
+                next++;
+            } else if (!(span instanceof UnknownTagsHandler.ListRange)) {
+                result.setSpan(span, text.getSpanStart(span), text.getSpanEnd(span), text.getSpanFlags(span));
+            }
+        }
+        return result;
+    }
+
+    @Nullable
+    private static UnknownTagsHandler.ListRange findInnermostList(final Spanned text, final UnknownTagsHandler.ListRange[] lists, final int start, final int end) {
+        UnknownTagsHandler.ListRange innermost = null;
+        int innermostLength = Integer.MAX_VALUE;
+        for (final UnknownTagsHandler.ListRange list : lists) {
+            final int listStart = text.getSpanStart(list);
+            final int listEnd = text.getSpanEnd(list);
+            if (listStart <= start && end <= listEnd && listEnd - listStart < innermostLength) {
+                innermost = list;
+                innermostLength = listEnd - listStart;
+            }
+        }
+        return innermost;
+    }
+
+    /*
+     * Convert HTML into the markdown dialect geocaching.com uses for logs (CommonMark with GC specifics).
+     * GC-flavoured, not plain CommonMark: a heading is written in GC's documented "# text #" form with the
+     * closing hashes, emitted as its own block with a blank line around it, so that consecutive headings do
+     * not merge and no heading line ends in whitespace (which would make gc.com re-parse it as a paragraph).
+     * The HTML is walked as a jsoup DOM, which is robust against attributes, nesting and adjacency, so the
+     * edit -&gt; send -&gt; edit round-trip stays idempotent. (#16147)
+     */
+    public static String htmlToGCMarkdown(final String html) {
+        final Document document = Jsoup.parseBodyFragment(html);
+        final StringBuilder markdown = new StringBuilder();
+        appendChildrenAsMarkdown(document.body(), markdown);
+        return markdown.toString()
+            .replaceAll("[ \\t]+\n", "\n") // no trailing whitespace on any line
+            .replaceAll("\n{3,}", "\n\n")  // collapse runs of blank lines
+            .trim();
+    }
+
+    private static void appendChildrenAsMarkdown(final Node parent, final StringBuilder markdown) {
+        for (final Node child : parent.childNodes()) {
+            appendNodeAsMarkdown(child, markdown);
+        }
+    }
+
+    private static void appendNodeAsMarkdown(final Node node, final StringBuilder markdown) {
+        if (node instanceof TextNode) {
+            markdown.append(((TextNode) node).text());
+            return;
+        }
+        if (!(node instanceof Element)) {
+            return;
+        }
+        final Element element = (Element) node;
+        switch (element.normalName()) {
+            case "strong":
+            case "b":
+                appendInline(element, markdown, "**");
+                break;
+            case "em":
+            case "i":
+                appendInline(element, markdown, "*");
+                break;
+            case "a":
+                markdown.append('[');
+                appendChildrenAsMarkdown(element, markdown);
+                markdown.append("](").append(element.attr("href")).append(')');
+                break;
+            case "h1":
+                appendHeading(element, markdown, "#");
+                break;
+            case "h2":
+                appendHeading(element, markdown, "##");
+                break;
+            case "h3":
+                appendHeading(element, markdown, "###");
+                break;
+            case "hr":
+                markdown.append("\n\n---\n\n");
+                break;
+            case "br":
+                markdown.append('\n');
+                break;
+            case "blockquote":
+                appendBlockquote(element, markdown);
+                break;
+            case "p":
+                markdown.append("\n\n");
+                appendChildrenAsMarkdown(element, markdown);
+                markdown.append("\n\n");
+                break;
+            case "ul":
+                appendList(element, markdown, false);
+                break;
+            case "ol":
+                appendList(element, markdown, true);
+                break;
+            case "li":
+                markdown.append("\n* ");
+                appendChildrenAsMarkdown(element, markdown);
+                break;
+            default:
+                appendChildrenAsMarkdown(element, markdown);
+                break;
+        }
+    }
+
+    private static void appendInline(final Element element, final StringBuilder markdown, final String marker) {
+        markdown.append(marker);
+        appendChildrenAsMarkdown(element, markdown);
+        markdown.append(marker);
+    }
+
+    //each heading on its own line as "# text #" with a blank line around it, so GC keeps them separate (#16147)
+    private static void appendHeading(final Element element, final StringBuilder markdown, final String hashes) {
+        final StringBuilder inner = new StringBuilder();
+        appendChildrenAsMarkdown(element, inner);
+        markdown.append("\n\n").append(hashes).append(' ').append(inner.toString().trim()).append(' ').append(hashes).append("\n\n");
+    }
+
+    //blockquote back to CommonMark "> " lines (GC's editor "Quote" button), so the round-trip keeps the quote
+    private static void appendBlockquote(final Element element, final StringBuilder markdown) {
+        final StringBuilder inner = new StringBuilder();
+        appendChildrenAsMarkdown(element, inner);
+        final String quoted = inner.toString().trim()
+            .replaceAll("\n{2,}", "\n")   // no blank lines inside the quote
+            .replaceAll("(?m)^", "> ");   // prefix each line
+        markdown.append("\n\n").append(quoted).append("\n\n");
+    }
+
+    //ol keeps its "1." numbering (ul uses "* ") so the ordered-list round-trip stays idempotent
+    private static void appendList(final Element element, final StringBuilder markdown, final boolean ordered) {
+        markdown.append("\n\n");
+        int index = 1;
+        for (final Node child : element.childNodes()) {
+            if (child instanceof Element && "li".equals(((Element) child).normalName())) {
+                markdown.append(ordered ? index + ". " : "* ");
+                appendChildrenAsMarkdown(child, markdown);
+                markdown.append('\n');
+                index++;
+            }
+        }
+        markdown.append('\n');
     }
 
     /** returns formatted HTML data (syntax-corrected as well as pretty-printed and colorized according to input parameters) */

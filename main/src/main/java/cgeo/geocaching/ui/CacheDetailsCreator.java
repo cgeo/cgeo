@@ -18,6 +18,8 @@ import cgeo.geocaching.network.SmileyImage;
 import cgeo.geocaching.sensors.LocationDataProvider;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.ui.dialog.ContextMenuDialog;
+import cgeo.geocaching.ui.dialog.SimpleDialog;
+import cgeo.geocaching.utils.CacheUtils;
 import cgeo.geocaching.utils.Formatter;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
@@ -155,9 +157,11 @@ public final class CacheDetailsCreator {
 
     public void addCacheState(final Geocache cache) {
         final List<String> states = new ArrayList<>(5);
-        String date = getVisitedDate(cache);
+        String date = formatDate(cache.getVisitedDate());
         if (cache.hasLogOffline()) {
-            states.add(LocalizationUtils.getString(R.string.cache_status_offline_log) + date);
+            // use the date of the saved log itself, a refresh may have set the visited date to an older online log (#13975)
+            final LogEntry offlineLog = cache.getOfflineLog();
+            states.add(LocalizationUtils.getString(R.string.cache_status_offline_log) + (offlineLog != null ? formatDate(offlineLog.date) : date));
             // reset the found date, to avoid showing it twice
             date = "";
         }
@@ -187,9 +191,8 @@ public final class CacheDetailsCreator {
         }
     }
 
-    private static String getVisitedDate(final Geocache cache) {
-        final long visited = cache.getVisitedDate();
-        return visited != 0 ? " (" + Formatter.formatShortDate(visited) + ")" : "";
+    private static String formatDate(final long date) {
+        return date != 0 ? " (" + Formatter.formatShortDate(date) + ")" : "";
     }
 
     private static Float distanceNonBlocking(final ICoordinate target) {
@@ -411,6 +414,19 @@ public final class CacheDetailsCreator {
             logIcon.setLayoutParams(lp);
             logIcon.setBackgroundResource(marker);
             markers.addView(logIcon);
+        }
+
+        final Integer healthScore = cache.getHealthScore();
+        if (healthScore != null && healthScore != Geocache.HEALTH_SCORE_UNKNOWN) {
+            final LinearLayout.LayoutParams lpp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, smileySize);
+            lpp.setMargins(ViewUtils.dpToPixel(10), 0, 5, 0);
+            final TextView tv = ViewUtils.createTextItem(context, R.style.text_label, TextParam.text("(" + healthScore + " %)"));
+            tv.setLayoutParams(lpp);
+            tv.setOnClickListener(v -> SimpleDialog.ofContext(context)
+                .setTitle(TextParam.id(R.string.log_health_score_explanation_title))
+                .setMessage(TextParam.text(CacheUtils.getLogHealthScoreExplanationAsMarkDown()).setMarkdown(true))
+                .show());
+            markers.addView(tv);
         }
     }
 

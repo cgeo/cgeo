@@ -19,6 +19,7 @@ import android.view.MenuItem;
 import android.widget.ArrayAdapter;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 
 import java.util.ArrayList;
@@ -76,7 +77,12 @@ public final class LoggingUI {
         }
     }
 
-    public static boolean onMenuItemSelected(final MenuItem item, final Activity activity, final Geocache cache, final DialogInterface.OnDismissListener listener) {
+    public static boolean isMenuItemSelected(final MenuItem item) {
+        final int itemId = item.getItemId();
+        return itemId == R.id.menu_log_visit || itemId == R.id.menu_log_visit_offline;
+    }
+
+    public static boolean onMenuItemSelected(final MenuItem item, final Activity activity, @NonNull final Geocache cache, final DialogInterface.OnDismissListener listener) {
         final int itemId = item.getItemId();
         if (itemId == R.id.menu_log_visit) {
             cache.logVisitForResult(activity, REQUEST_CODE_LOG);
@@ -107,10 +113,9 @@ public final class LoggingUI {
     }
 
     private static void doShowOfflineMenu(final Geocache cache, final Activity activity, final DialogInterface.OnDismissListener listener) {
-        final LogEntry currentLog = DataStore.loadLogOffline(cache.getGeocode());
-        final LogType currentLogType = currentLog == null ? null : currentLog.logType;
-
         final List<LogType> offlineLogTypes = cache.getPossibleOfflineLogTypes();
+        final LogType currentLogType = getQuickOfflineLogType(DataStore.loadLogOffline(cache.getGeocode()), offlineLogTypes);
+
         final ArrayList<LogTypeEntry> list = new ArrayList<>();
         for (final LogType logType : offlineLogTypes) {
             list.add(new LogTypeEntry(logType, null, logType == currentLogType));
@@ -164,6 +169,24 @@ public final class LoggingUI {
         alertDialog.show();
     }
 
+    /**
+     * Get the log type of the quick offline log menu matching the given offline log.
+     * NM/NA logs are stored as NOTE with a report problem, so map them back to their menu entry, if available.
+     */
+    @Nullable
+    private static LogType getQuickOfflineLogType(@Nullable final LogEntry offlineLog, @NonNull final List<LogType> logTypes) {
+        if (offlineLog == null) {
+            return null;
+        }
+        if (offlineLog.logType == LogType.NOTE && offlineLog.reportProblem != ReportProblemType.NO_PROBLEM) {
+            final LogType problemLogType = offlineLog.reportProblem == ReportProblemType.ARCHIVE ? LogType.NEEDS_ARCHIVE : LogType.NEEDS_MAINTENANCE;
+            if (logTypes.contains(problemLogType)) {
+                return problemLogType;
+            }
+        }
+        return offlineLog.logType;
+    }
+
     private static void showOfflineTemplateMenu(final Geocache cache, final Activity activity, final DialogInterface.OnDismissListener listener) {
         final List<Settings.PrefLogTemplate> templates = Settings.getLogTemplates();
 
@@ -192,8 +215,11 @@ public final class LoggingUI {
         if (cache == null) {
             return;
         }
-        menu.findItem(R.id.menu_log_visit).setVisible(cache.supportsLogging() && !Settings.getLogOffline());
-        menu.findItem(R.id.menu_log_visit_offline).setVisible(cache.supportsLogging() && Settings.getLogOffline());
+
+        final boolean supportsLogging = cache.supportsLogging();
+        final boolean isOfflineLogging = Settings.getLogOffline();
+        menu.findItem(R.id.menu_log_visit).setVisible(supportsLogging && !isOfflineLogging);
+        menu.findItem(R.id.menu_log_visit_offline).setVisible(supportsLogging && isOfflineLogging);
     }
 
     public static void addMenuItems(final Activity activity, final Menu menu, final Geocache cache) {

@@ -2,6 +2,8 @@ package cgeo.geocaching.utils.formulas;
 
 import cgeo.geocaching.R;
 import cgeo.geocaching.activity.Keyboard;
+import cgeo.geocaching.models.geoitem.GeoItem;
+import cgeo.geocaching.models.geoitem.GeoItemUtils;
 import cgeo.geocaching.ui.SimpleItemListModel;
 import cgeo.geocaching.ui.TextParam;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
@@ -60,6 +62,13 @@ public class FormulaUtils {
     private static final Pattern COORDINATE_SCAN_PATTERN = Pattern.compile(
             "(?<lat>[nNsS](\\h*[0-9]|\\h+[A-Za-z])" + COORDINATE_SCAN_DIGIT_PATTERN + ")\\s*([a-zA-Z,()-]{2,}\\s+){0,3}(?<lon>[eEwWoO](\\h*[0-9]|\\h+[A-Za-z])" + COORDINATE_SCAN_DIGIT_PATTERN + ")"
     );
+
+    // ’ ‘ ′ ´ (right/left single quote, prime, acute accent)
+    private static final Pattern SCAN_MINUTE_LOOKALIKES = Pattern.compile("[’‘′´]");
+    // ” “ ″ (right/left double quote, double prime)
+    private static final Pattern SCAN_SECOND_LOOKALIKES = Pattern.compile("[”“″]");
+    // º ˚ (masculine ordinal indicator, ring above)
+    private static final Pattern SCAN_DEGREE_LOOKALIKES = Pattern.compile("[º˚]");
 
     private static final Pattern DEGREE_TRAILINGSTUFF_REMOVER = Pattern.compile("(\\s+[a-zA-Z]{2,}|[.,(\\[+:*/-])$");
 
@@ -216,10 +225,7 @@ public class FormulaUtils {
     }
 
     public static String rot(final String value, final int rotate) {
-        int rot = rotate;
-        while (rot < 0) {
-            rot += 26;
-        }
+        final int rot = ((rotate % 26) + 26) % 26;
         final StringBuilder sb = new StringBuilder();
         for (char c : value.toCharArray()) {
             if (c >= 'a' && c <= 'z') {
@@ -252,7 +258,7 @@ public class FormulaUtils {
 
     public static List<Pair<String, String>> scanForCoordinates(final Collection<String> texts, final Collection<Pair<String, String>> excludePairs) {
         final List<Pair<String, String>> result = new ArrayList<>();
-        final Set<String> patternsFound = new HashSet<>();
+        final List<String> patternsFound = new ArrayList<>();
         if (excludePairs != null) {
             for (Pair<String, String> p : excludePairs) {
                 patternsFound.add(pairToKey(p));
@@ -261,7 +267,6 @@ public class FormulaUtils {
         for (String text : texts) {
             scanCoordinatePattern(text, result, patternsFound);
         }
-        Collections.sort(result, (p1, p2) -> TextUtils.COLLATOR.compare(pairToKey(p1), pairToKey(p2)));
         return result;
     }
 
@@ -277,7 +282,7 @@ public class FormulaUtils {
         return processFoundDegree(preprocessScanText(degree)).replaceAll("\\h", "");
     }
 
-    private static void scanCoordinatePattern(final String stext, final List<Pair<String, String>> result, final Set<String> resultSet) {
+    private static void scanCoordinatePattern(final String stext, final List<Pair<String, String>> result, final List<String> resultSet) {
         if (stext == null) {
             return;
         }
@@ -327,8 +332,14 @@ public class FormulaUtils {
     }
 
     private static String preprocessScanText(final String text) {
-        return text.replaceAll("\\h|\\s", " ").trim()
+        final String normalized = text.replaceAll("\\h|\\s", " ").trim()
                 .replace(',', '.');
+        //normalize typographic look-alikes of degree, minute and second signs (e.g. from text editors) to their plain ASCII/Latin-1 counterparts
+        return SCAN_DEGREE_LOOKALIKES.matcher(
+                SCAN_SECOND_LOOKALIKES.matcher(
+                        SCAN_MINUTE_LOOKALIKES.matcher(normalized).replaceAll("'")
+                ).replaceAll("\"")
+        ).replaceAll("°");
     }
 
     private static String processFoundDegree(final String degree) {
@@ -456,6 +467,13 @@ public class FormulaUtils {
             default:
                 return 0;
         }
+    }
+
+    public static Value geocachesInAreaFunction(final ValueList parameter) {
+        parameter.assertCheckCount(2, 3, false);
+        parameter.assertCheckType(0, v -> v.getRaw() instanceof GeoItem, "must be GeoItem", false);
+        final int limit = (int) parameter.get(2).getAsLong();
+        return Value.of(GeoItemUtils.countGeocachesInArea((GeoItem) parameter.get(0).getRaw(), parameter.getAsString(1, ""), limit));
     }
 
     /** Shows a function selection dialog, and upon user selection pastes the function into the formula field given by 'formulaView' */

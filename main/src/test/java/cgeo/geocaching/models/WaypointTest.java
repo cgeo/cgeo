@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 
 import org.junit.Test;
-import static org.assertj.core.api.Java6Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class WaypointTest {
 
@@ -50,6 +50,18 @@ public class WaypointTest {
         assertThat(waypoint.getGeocode()).isEqualTo("P1");
     }
 
+
+    @Test
+    public void testGeofenceUnsetAndZero() {
+        final Waypoint waypoint = new Waypoint("Test waypoint", WaypointType.PARKING, false);
+        assertThat(waypoint.getGeofence()).isZero();
+
+        waypoint.setGeofence(null);
+        assertThat(waypoint.getGeofence()).isZero();
+
+        waypoint.setGeofence(0f);
+        assertThat(waypoint.getGeofence()).isZero();
+    }
 
     @Test
     public void testMerge() {

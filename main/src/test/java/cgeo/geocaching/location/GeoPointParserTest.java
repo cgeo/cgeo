@@ -4,10 +4,10 @@ import java.util.Collection;
 import java.util.Iterator;
 
 import org.junit.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.failBecauseExceptionWasNotThrown;
 import static org.assertj.core.api.Assertions.offset;
-import static org.assertj.core.api.Java6Assertions.assertThat;
-import static org.assertj.core.api.Java6Assertions.within;
+import static org.assertj.core.api.Assertions.within;
 
 public class GeoPointParserTest {
 
@@ -28,6 +28,12 @@ public class GeoPointParserTest {
     public void testFullCoordinates() {
         final Geopoint goal = new Geopoint(REF_LATITUDE, REF_LONGITUDE);
         assertGeopointEquals(goal, GeopointParser.parse("N 49° 56.031 | E 8° 38.564"), 1e-6f);
+    }
+
+    @Test
+    public void testOverflowMinutes() {
+        assertThat(GeopointParser.parseLongitude("E 011 60.000")).isCloseTo(12.0, within(1e-8));
+        assertThat(GeopointParser.parseLongitude("E 011° 29' 60.000\"")).isCloseTo(11.5, within(1e-8));
     }
 
     private static void assertGeopointEquals(final Geopoint expected, final Geopoint actual, final float tolerance) {
@@ -220,6 +226,8 @@ public class GeoPointParserTest {
     @Test
     public void testUTM() {
         GeopointParser.parse("54S E 293848 N 3915114");
+        assertGeopointEquals(new Geopoint(1.3d, 103.8d), GeopointParser.parse("48N E 366494 N 143721"), 2e-3f);
+        assertGeopointEquals(new Geopoint(3.15785d, 101.71165d), GeopointParser.parse("47N E 801396 N 349434"), 2e-3f);
     }
 
     @Test
@@ -257,10 +265,14 @@ public class GeoPointParserTest {
         GeopointParser.parse("S 89° 59′ 59.99″ W 179° 59′ 59.99″");
         assertParsingFails("S 90° 00′ 00.01″ W 180° 00′ 00.00″");
         assertParsingFails("S 90° 00′ 00.00″ W 180° 00′ 00.01″");
-        assertParsingFails("S 89° 59′ 60.00″ W 179° 59′ 59.99″");
-        assertParsingFails("S 89° 59′ 59.99″ W 179° 59′ 60.00″");
-        assertParsingFails("S 89° 60′ 00.00″ W 179° 59′ 59.99″");
-        assertParsingFails("S 89° 59′ 59.99″ W 179° 60′ 00.00″");
+        GeopointParser.parse("S 89° 59′ 60.00″ W 179° 59′ 59.99″");
+        GeopointParser.parse("S 89° 59′ 59.99″ W 179° 59′ 60.00″");
+        assertParsingFails("S 89° 59′ 60.01″ W 179° 59′ 59.99″");
+        assertParsingFails("S 89° 59′ 59.99″ W 179° 59′ 60.01″");
+        GeopointParser.parse("S 89° 60′ 00.00″ W 179° 59′ 60.00″");
+        GeopointParser.parse("S 89° 59′ 60.00″ W 179° 60′ 00.00″");
+        assertParsingFails("S 89° 60′ 00.01″ W 179° 59′ 59.99″");
+        assertParsingFails("S 89° 59′ 59.99″ W 179° 60′ 00.01″");
     }
 
     @Test
@@ -269,8 +281,10 @@ public class GeoPointParserTest {
         GeopointParser.parse("S 89° 59′ W 179° 59′");
         assertParsingFails("S 90° 01′ W 180° 00′");
         assertParsingFails("S 90° 00′ W 180° 01′");
-        assertParsingFails("S 89° 60′ W 180° 00′");
-        assertParsingFails("S 90° 00′ W 179° 60′");
+        GeopointParser.parse("S 89° 60′ W 180° 00′");
+        GeopointParser.parse("S 90° 00′ W 179° 60′");
+        assertParsingFails("S 89° 61′ W 180° 00′");
+        assertParsingFails("S 90° 00′ W 179° 61′");
     }
 
     @Test
@@ -279,8 +293,10 @@ public class GeoPointParserTest {
         GeopointParser.parse("S 89° 59.999′ W 179° 59.999′");
         assertParsingFails("S 90° 00.001′ W 180° 00.000′");
         assertParsingFails("S 90° 00.000′ W 180° 00.001′");
-        assertParsingFails("S 89° 60.000′ W 180° 00.000′");
-        assertParsingFails("S 90° 00.000′ W 179° 60.000′");
+        GeopointParser.parse("S 89° 60.000′ W 180° 00.000′");
+        GeopointParser.parse("S 90° 00.000′ W 179° 60.000′");
+        assertParsingFails("S 89° 60.001′ W 180° 00.000′");
+        assertParsingFails("S 90° 00.000′ W 179° 60.001′");
     }
 
     @Test
@@ -370,6 +386,23 @@ public class GeoPointParserTest {
         final Geopoint ref = new Geopoint("N", "49", "56", "31", "E", "8", "38", "564");
         final Geopoint point = GeopointParser.parse("N49° 56.031', E08° 38.564'");
         assertThat(point).isEqualTo(ref);
+    }
+
+    @Test
+    public void test8713() {
+        // decimal degrees with trailing hemisphere (e.g. mapy.cz): "50.3481209N, 7.0445565E"
+        final Geopoint ref = new Geopoint(50.3481209, 7.0445565);
+        assertGeopointEquals(GeopointParser.parse("50.3481209N, 7.0445565E"), ref, 1e-6f);
+        // without space after the comma separator
+        assertGeopointEquals(GeopointParser.parse("50.3481209N,7.0445565E"), ref, 1e-6f);
+        // with a space before the hemisphere letter
+        assertGeopointEquals(GeopointParser.parse("50.3481209 N, 7.0445565 E"), ref, 1e-6f);
+        // with degree sign
+        assertGeopointEquals(GeopointParser.parse("50.3481209°N, 7.0445565°E"), ref, 1e-6f);
+        // German "O" (Ost) equals East
+        assertGeopointEquals(GeopointParser.parse("50.3481209N, 7.0445565O"), ref, 1e-6f);
+        // southern and western hemisphere yield negative values
+        assertGeopointEquals(GeopointParser.parse("50.3481209S, 7.0445565W"), new Geopoint(-50.3481209, -7.0445565), 1e-6f);
     }
 
     @Test

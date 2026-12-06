@@ -1,131 +1,90 @@
 ##
-Time to update! If you are still using Android 7 or older, this might be the last c:geo update for you! With our next feature release of c:geo we will drop support for Android 5-7 to reduce our maintenance load and to be able to update some external components used by c:geo which we are currently still holding back. We will still be supporting Android 8 up to Android 16 then (and newer versions when they will be published), a span of more than eight years of Android history.
-
-- Fix: Crash when accessing routes
-- Fix: Crash on waypoint page
-- Change: Search for "own caches" starts with fresh filters
-- Fix: Unsaved lab adventure stages losing "visited" info on refresh
-- Fix: Recurring prompt for tile source updates
-- Fix: Random location on mapping a list (Google Maps)
-
-##
-- Fix: Crash in cache infosheet
-- Fix: Wherigo cartridges cannot be downloaded anymore (website change)
-
-##
- - Change: Wherigo files cannot be downloaded currently, display mitigation instructions
- - Fix: Log delete reason does not enforce lengh limit
- - New: Extended logging for crashes in download manager
- - Fix: Waypoint infosheet can become too long, buttons unreachable
- - Fix: Some location info gets truncated
- - Fix: Internal routing no longer working, only straight line shown
- - Fix: Some folder creation issues
-
-Note: If you are using internal routing, you will need to execute the following step once after installing this release: Go to c:geo home screen, open "Manage offline data" - "Update routing data", and let c:geo install the updated files. (Reason: BRouter routing data file structure has changed and all routing data files must comply to the same version.)
+- Correction : la gestion des listes ignorées ne fonctionne pas (#16950)
+- Correction : Plusieurs fuites de mémoire (#18615)
+- Correction : Taille incorrecte de l'échelle sur Google Maps (#18646)
+- Correction : Boucle sans fin en sélectionnant un nouveau format dans "Coordonnées de calcul" (#18672)
+- Corriger : Le repliement du texte du log ne fonctionne pas (#18653)
+- Correction : Crash dans la lecture des variables (#18667)
+- Correction : Crash pendant le log (#18679)
+- Correction : Crash en essayant de lire la cartouche Wherigo (#18681)
+- Correction : Crash en essayant de démarrer le service Wherigo (#18675)
+- Correction : Crash lors de l'utilisation de Google Maps (#18676)
+- Correction : Crash dans les réglages rapides des pistes (#18666)
+- Correction : Crash en traduction hors ligne (#18678)
+- Correction : Crash lors de la rotation de la carte (#18680)
+- Correction : Crash sur la carte VTM (#18691)
 
 ##
-- Fix: Parsing cache location string fails for certain website languages
-- Fix: Opening trackable from watchlist fails
-- Fix: Keyboard may be blocking list selection
-- Fix: User-defined tileprovider not supporting additional URL parameters
-- Fix: Inventory / Trackables of a cache not loaded anymore
-- Change: Updated internal user-agent to address some download issues
-- Fix: Viewing trackable details removes it from cache inventory
+- Correction : Crash lors de l'ouverture d'une cache Premium en tant que membre de base (#18737)
+- Correction : Comportement étrange du défilement dans la liste des logs sur Android 17 (#18657)
+- Correction : Mauvaise invite de téléchargement de langue lors de la reprise de l'activité (#18544)
+- Correction : Éléments aléatoires mis en surbrillance dans la boîte de dialogue de sélection sans éléments actifs (#18724)
+- Correction : Basculer le filtre trouvé via les réglages rapides de la carte ajoute à plusieurs reprises des filtres « statut» sans fin (#18701)
+- Correction : La mise à jour du filtre perd le réglage du marqueur et est perdu en tant que sous-filtre dans un filtre (#18711)
+- Correction : Crash avec "BadTokenException" après des tâches dont l'exécution est longue (#18703)
+- Correction : "Ajouter à la route" casse le diagramme d'altitude (#18727)
+- Correction : Trackable non mis à jour dans le statut/la découverte après le log (#17730)
+- Correction : Erreur lorsque l'initiation de la sauvegarde est coupée (#18223)
+- Correction : Recherche cassée dans la boîte de dialogue « Supprimer les données hors ligne » (#18594)
+- Correction : popup de waypoint perdu lors du retour sur la carte (#18777)
+- Correction : c:geo continue de demander les modèles de traduction manquants même après un téléchargement réussi (#18778)
+- Correction : Mauvais emoji utilisé lors de la sélection de « cœur orange » (#18751)
+- Correction : Résultats de recherche vides signalés comme "Erreur de communication" (#18774)
+- Correction : Crash en essayant de loguer une cache qui n'est plus disponible (#18772)
+- Correction : L'inventaire des objets voyageurs ne se met pas à jour à l'actualisation (#18390) (#18742)
+- Correction : Le filtrage des caches avec des crochets ne fonctionne pas systématiquement (#18766)
+- Corriger : Le brouillon du log n'est pas conservé lors de l'édition d'un autre log en ligne pour la même cache (#18764)
+- Correction : Les coordonnées sont fausses lorsque le signe négatif est présent et qu'il n'y a pas d'information sur l'hémisphère (#18763)
+- Correction : Le rayon de géorepérage non préservé lors de l'édition du waypoint (#18759)
+- Correction : Mauvaise analyse des coordonnées UTM près de l'équateur (#18757)
+- Correction : Waypoint non stocké lors d'une analyse réussie des waypoints dans la description (#18750)
+- Correction : Gestion des objets voyageurs déposés (#16203)
+- Correction : Traitement des caches ignorées non enregistrés (#9445)
 
 ##
-- Fix: Offline translation download dialog shown in installations without offline translation support
-- Fix: Coordinate format changing in cache/waypoint info sheet
-- Fix: Log date cut off in list of logs (depending on date format and font size)
-- Fix: Event times not detected in certain conditions
-- Fix: Link in listing not clickable under certain conditions
-- Fix: Logging actions for trackables get mixed up sometimes
+- Correction : "Recherche de formules de waypoint" ne préserve pas l'ordre (#18749)
+- Correction : plantage lors de la mise en surbrillance des résultats de recherche (#18831)
+- Correction : crash sur la carte (#18805) (#18832) (#18834) (#18377)
+- Correction : Le filtre propriétaire n'inclut pas Adventure Labs (#18840)
+- Correction : Crash pour les objets voyageurs (#18813)
+- Correction : Le hachage de l'en-tête dans le texte des logs n'est pas géré correctement (#16147)
+- Correction : Les images sont trop réduites dans l'onglet images (#18808)
+- Correction : Crash lors du renommage d'une route (#18810)
+- Correction : Crash dans la gestion des images (#18002)
+- Correction : Crash sur la page des logs quand le traducteur n'est pas encore disponible (#18800)
+- Nouveau : sauvegarde mémoire optionnelle en cas d'erreurs "hors mémoire" (#18822)
+- Correction : Filtre/tri de distance pour les caches stockées surestimant les distances est-ouest (#16194)
+- Correction : Les réponses http qui ont échoué restent non fermées (#15356)
+- Correction : Les noms HTML dans les waypoints ne sont pas décodés (#17100)
+- Correction : La date du journal hors-ligne est remplacée par la date de connexion en ligne dans le statut (#13975)
+- Correction : La précision des coordonnées inchangées dans la boîte de dialogue des coordonnées peut se détériorer (#14714)
+- Correction : Restaurer la synchronisation des notes personnelles lorsque la fonction d'image expérimentale est activée (#18897)
+- Correction : Crash lorsque vous démarrez « Radar » avec le GPS Status & Boîte à outils version 12 (#18889)
+- Corrige certaines erreurs "app not responding" (#18867) (#18871)
+- Correction : L'hyperlien dans la note personnelle n'est pas analysé correctement (#15071)
+- Correction : Crash sur URL malformatée (#18901)
+- Corrige certaines erreurs liées aux dates du journal hors ligne (#7919) (#17030) (#17819) (18853)
+- Correction : Les entrées de texte Wherigo perdues lors de la réouverture forcée de la boîte de dialogue (#18855)
+- Correction : La date de la cache/de l'event prend en compte la langue du système plutôt que les paramètres de c:geo (#18561)
+- Correction : L'importateur de LOC n'affiche pas la progression (#18229)
+- Correction : L'importateur de LOC ne peut pas être annulé (#18229)
+- Correction : Crash lors de l'édition des variables (#18137)
+- Correction : Erreur mémoire insuffisante lors de la détection du type de fichier (#16731)
+- Correction : Aucune cache retournée sur geocaching.com avec des coordonnées proches de 0 (#12034)
+- Correction : plantage lors de "Ressource non trouvée" (#18916)
+- Correction : Notification de progression dans l'optimisation de la route (#18920)
+- Correction : Un appui long sur la navigation inférieure ajoute à la pile d'activité (#17179)
 
 ##
-- Change: Maximum number of GC trackables visiting per cache log reduced to 100 (as per request from geocaching.com to reduce their server load caused by extreme trackable lovers)
-- Fix: Some possible security exceptions when user has not granted certain rights (eg.: notifications)
-- Fix: Cache circles incomplete on low zoom levels (VTM only)
-- Fix: Crash on reloading waypoints in certain load conditions
-- Fix: Event date filter not working under certain conditions
-- Fix: Max log line limit not working reliably in "unlimited" setting
-- Fix: Crash on opening map under certain conditions
-- Fix: No map shown if wherigo has no visible zones
-- Fix: Crash on cache details' image tab under certain conditions
-- Fix: Map searches with invalid coordinates
-- Fix: Some translations do not respect c:geo-internal language setting
+- Correction : Fuites de mémoire (#18934) (#18937) (#18940)
+- Correction : crash lors du téléchargement des caches (#18931)
+- Corrige : Boîte de coordonnées en surbrillance à l'ouverture (#16030)
+- Correction : Crash dans Wherigo (#18984)
+- Correction : Crash dans la recherche (#18925)
+- Correction : L'analyse des coordonnées échoue lorsque l'arrondi conduit à une valeur de 60 minutes (#18928)
+- Correction : Capture des erreurs à l'ouverture de la base de données de MBTiles (#18964)
 
 ##
-- Change: UnifiedMap set as default map for anyone (as part of our roadmap to UnifiedMap) You can switch back in "settings" - "map sources" for the time being. Removal of legacy maps is planned for spring 2026 in our regular releases.
-- Fix: Favorite checkbox gets reset on reentering offline log screen
-- Fix: Geofence radius input box shows decimal number
-- Fix: Syncing of personal notes not working
-- Change: New icon for GPX track/route import in map track/route quick settings
-
-##
-- Fix: Negative values in elevation chart not scaled
-- Fix: Coordinates near 0 broken in GPX exports
-- Fix: Some crashes
-- Try to fix: ANR on startup
-- Try to fix: Missing geocache data on live map
-
-##
-- Fix: Crash in keyword search
-- Fix: Crash in map
-- Fix: Hint text no longer selectable
-- Fix: Several Wherigo issues
-
-##
-- Fix: Encrypting/decrypting a hint needs an extra tap initially
-- Fix: Wherigo crash on reading old saved games
-- Fix: Logging from within c:geo not remembered sometimes
-- Fix: Missing live data update for found & archived caches
-- Fix: Waypoints in offline map are not shown sometimes
-
-##
-- Correction: indices des caches non encryptés (changement sur le site web)
-- Correction : Lab Aventures ne se chargent pas dans l'application (changement sur le site web, vous devrez mettre à jour les adventure labs stockées pour pouvoir les appeler à nouveau de c:geo)
-- Correction : UnifiedMap VTM : basculer les bâtiments 3D ne fonctionne pas pour les cartes combinées
-- Correction: Traduction hors ligne: Liste des langages parfois détectés comme --
-
-##
-- Correction : Crash dans le module de traduction
-- Correction : Échec de la détection de la connexion (changement du site)
-- Correction : Crash lors de la récupération de la cartouche Wherigo
-- Correction : « Charger plus» ne respecte pas les filtres hors ligne
-
-##
-- Correction : L'inventaire des objets voyageurs n'est pas chargé lors du log d'une cache
-
-##
-- Correctif : La migration des caches définies par l'utilisateur au démarrage de c:geo échoue => retiré pour le moment
-- Correctif : Les tâches Wherigo terminées ne sont pas marquées comme terminées ou échouées
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Correction : Échec de l'envoi des notes de terrain sur geocaching.com, si le premier élément est pour opencaching (#14935) (#18947)
+- Correction : Quelques plantages (#18973) (#18975)
+- Fix: Image scaling issues in cache listings (#18970)

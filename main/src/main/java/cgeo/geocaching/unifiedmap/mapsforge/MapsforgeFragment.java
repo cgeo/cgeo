@@ -12,6 +12,7 @@ import cgeo.geocaching.unifiedmap.UnifiedMapActivity;
 import cgeo.geocaching.unifiedmap.geoitemlayer.IProviderGeoItemLayer;
 import cgeo.geocaching.unifiedmap.geoitemlayer.MapsforgeV6GeoItemLayer;
 import cgeo.geocaching.unifiedmap.layers.MBTilesLayerHelper;
+import cgeo.geocaching.unifiedmap.overlays.TileOverlayLayerHelper;
 import cgeo.geocaching.unifiedmap.tileproviders.AbstractMapsforgeOnlineTileProvider;
 import cgeo.geocaching.unifiedmap.tileproviders.AbstractMapsforgeTileProvider;
 import cgeo.geocaching.unifiedmap.tileproviders.AbstractTileProvider;
@@ -33,7 +34,11 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.core.text.HtmlCompat;
 import androidx.core.util.Pair;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 import org.mapsforge.core.graphics.Canvas;
@@ -46,10 +51,10 @@ import org.mapsforge.core.util.MercatorProjection;
 import org.mapsforge.core.util.Parameters;
 import org.mapsforge.map.android.graphics.AndroidGraphicFactory;
 import org.mapsforge.map.android.mbtiles.TileMBTilesLayer;
-import org.mapsforge.map.android.util.AndroidUtil;
 import org.mapsforge.map.android.view.MapView;
 import org.mapsforge.map.layer.Layer;
 import org.mapsforge.map.layer.cache.TileCache;
+import org.mapsforge.map.layer.download.TileDownloadLayer;
 import org.mapsforge.map.model.Model;
 import org.mapsforge.map.model.common.Observer;
 import org.mapsforge.map.view.InputListener;
@@ -57,11 +62,14 @@ import org.oscim.core.BoundingBox;
 
 public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
-    private MapView mMapView;
+    private volatile MapView mMapView;
     private TileCache tileCache;
     private MapsforgeThemeHelper themeHelper;
     private View mapAttribution;
     private boolean doReapplyTheme = false;
+    private MapEventsReceiver mapEventsReceiver = null;
+    private final List<TileDownloadLayer> overlayLayers = new ArrayList<>();
+    private final Map<String, TileCache> overlayCaches = new HashMap<>();
 
     public MapsforgeFragment() {
         super(R.layout.unifiedmap_mapsforge_fragment);
@@ -79,12 +87,16 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
         Parameters.PARENT_TILES_RENDERING = Parameters.ParentTilesRendering.SPEED;
 
         mMapView = requireView().findViewById(R.id.mapViewMapsforge);
+        // the render theme reads its colours through this callback, so it has to be in place
+        // before any theme is parsed - which happens once the tile layer is added below
+        mMapView.getModel().displayModel.setThemeCallback(Settings.getMapGrayscale() ? new GrayscaleThemeCallback() : null);
         setMapRotation(Settings.getMapRotation());
         mapAttribution = requireView().findViewById(R.id.map_attribution);
 
         // create tile cache (taking driving mode into account when calculating tile cache size)
         setDrivingMode(true);
-        tileCache = AndroidUtil.createTileCache(requireContext(), "mapcache", mMapView.getModel().displayModel.getTileSize(), 2f, mMapView.getModel().frameBufferModel.getOverdrawFactor());
+        // use own tile cache implementation to avoid blocking UI thread when purging (e.g. on destroy)
+        tileCache = BackgroundPurgingFileSystemTileCache.createTileCache(requireContext(), "mapcache", mMapView.getModel().displayModel.getTileSize(), 2f, mMapView.getModel().frameBufferModel.getOverdrawFactor());
         setDrivingMode(false);
 
         themeHelper = new MapsforgeThemeHelper(requireActivity());
@@ -120,6 +132,9 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
     }
 
     private void startMap() {
+        if (mMapView == null) {
+            return;
+        }
         mMapView.getMapScaleBar().setVisible(true);
         mMapView.getMapScaleBar().setDistanceUnitAdapter(mMapView.getMapScaleBar().getDistanceUnitAdapter());
         mMapView.setBuiltInZoomControls(false);
@@ -134,6 +149,7 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
                 mMapView.getLayerManager().getLayers().add(backgroundMap);
             }
         }
+        addTileOverlays();
 
         if (this.mapAttribution != null) {
             this.mapAttribution.setOnClickListener(v -> displayMapAttribution());
@@ -179,35 +195,82 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
             applyTheme(); // @todo: There must be a less resource-intensive way of applying style-changes...
             doReapplyTheme = false;
         }
-        mMapView.getLayerManager().getLayers().add(new MapEventsReceiver());
+        if (mapEventsReceiver == null && mMapView != null) {
+            mapEventsReceiver = new MapEventsReceiver();
+            mMapView.getLayerManager().getLayers().add(mapEventsReceiver);
+        }
     }
 
     @Override
     public void onResume() {
         super.onResume();
         // mMapView.onResume();
-        mMapView.getModel().mapViewPosition.addObserver(this);
-        if (currentTileProvider instanceof AbstractMapsforgeOnlineTileProvider) {
-            ((AbstractMapsforgeOnlineTileProvider) currentTileProvider).addTileLayer(this, mMapView);
+        if (mMapView != null) {
+            mMapView.getModel().mapViewPosition.addObserver(this);
+            if (currentTileProvider instanceof AbstractMapsforgeOnlineTileProvider) {
+                ((AbstractMapsforgeOnlineTileProvider) currentTileProvider).addTileLayer(this, mMapView);
+            }
         }
+        addTileOverlays();
     }
 
     @Override
     public void onPause() {
         // mMapView.onPause();
-        if (currentTileProvider instanceof AbstractMapsforgeOnlineTileProvider) {
-            ((AbstractMapsforgeOnlineTileProvider) currentTileProvider).removeTileLayer(mMapView);
+        removeTileOverlays();
+        if (mMapView != null) {
+            if (currentTileProvider instanceof AbstractMapsforgeOnlineTileProvider) {
+                ((AbstractMapsforgeOnlineTileProvider) currentTileProvider).removeTileLayer(mMapView);
+            }
+            mMapView.getModel().mapViewPosition.removeObserver(this);
         }
         super.onPause();
+    }
 
-        mMapView.getModel().mapViewPosition.removeObserver(this);
+    /**
+     * (Re-)creates the layers for the enabled tile overlays. Existing ones are removed first, as
+     * this is called both on tile source changes and on resume and layers must not stack up.
+     */
+    private void addTileOverlays() {
+        removeTileOverlays();
+        for (TileDownloadLayer overlay : TileOverlayLayerHelper.getTileLayersMapsforge(requireContext(), mMapView, overlayCaches)) {
+            // appended, so that overlays end up above the base map, which is inserted at index 0
+            mMapView.getLayerManager().getLayers().add(overlay);
+            overlay.onResume();
+            overlayLayers.add(overlay);
+        }
+    }
+
+    /** Tear down the overlay layers but keep their caches, mirroring AbstractMapsforgeTileProvider.removeTileLayer */
+    private void removeTileOverlays() {
+        for (TileDownloadLayer overlay : overlayLayers) {
+            overlay.onPause();
+            mMapView.getLayerManager().getLayers().remove(overlay);
+            overlay.onDestroy(); // without this the layer's JobQueue keeps holding mapViewPosition
+        }
+        overlayLayers.clear();
+    }
+
+    private void destroyTileOverlayCaches() {
+        for (TileCache cache : overlayCaches.values()) {
+            cache.destroy();
+        }
+        overlayCaches.clear();
     }
 
     @Override
     public void onDestroyView() {
-//        themeHelper.disposeTheme();
-        mMapView.destroyAll();
+        // call super first to stop the background viewport updater before tearing down the map view
         super.onDestroyView();
+//        themeHelper.disposeTheme();
+        removeTileOverlays();
+        destroyTileOverlayCaches();
+        mapEventsReceiver = null;
+        final MapView mapView = mMapView;
+        if (mapView != null) {
+            mMapView = null;
+            mapView.destroyAll();
+        }
     }
 
 
@@ -225,14 +288,16 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public void prepareForTileSourceChange() {
-        ((AbstractMapsforgeTileProvider) currentTileProvider).prepareForTileSourceChange(mMapView);
+        if (currentTileProvider != null && mMapView != null) {
+            ((AbstractMapsforgeTileProvider) currentTileProvider).prepareForTileSourceChange(mMapView);
+        }
         super.prepareForTileSourceChange();
     }
 
     @Override
     public boolean setTileSource(final AbstractTileProvider newSource, final boolean force) {
         final boolean needsUpdate = super.setTileSource(newSource, force);
-        if (needsUpdate) {
+        if (needsUpdate && mMapView != null) {
             ((AbstractMapsforgeTileProvider) currentTileProvider).addTileLayer(this, mMapView);
             startMap();
         }
@@ -245,7 +310,7 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public IProviderGeoItemLayer<?> createGeoItemProviderLayer() {
-        return new MapsforgeV6GeoItemLayer(mMapView);
+        return mMapView != null ? new MapsforgeV6GeoItemLayer(mMapView) : null;
     }
 
 
@@ -254,6 +319,10 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public void setCenter(final Geopoint geopoint) {
+        this.position = geopoint;
+        if (mMapView == null) {
+            return;
+        }
         try {
             mMapView.setCenter(new LatLong(geopoint.getLatitude(), geopoint.getLongitude()));
         } catch (IllegalArgumentException e) {
@@ -265,54 +334,62 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public Geopoint getCenter() {
+        if (mMapView == null) {
+            return position != null ? position : new Geopoint(0.0d, 0.0d);
+        }
         final LatLong pos = mMapView.getModel().mapViewPosition.getMapPosition().latLong;
         return new Geopoint(pos.getLatitude(), pos.getLongitude());
     }
 
     @Override
     public Viewport getViewport() {
-        if (mMapView == null) {
+        // getViewport() is called from a background thread (ViewportUpdater), while mMapView may be reset
+        // concurrently in onDestroyView() => work on a local copy to avoid NPEs
+        final MapView mapView = mMapView;
+        if (mapView == null) {
             return null;
         }
-        final Model model = mMapView.getModel();
+        final Model model = mapView.getModel();
         if (model == null) {
             return null;
         }
         final LatLong center = model.mapViewPosition.getCenter();
-        return new Viewport(new Geopoint(center.latitude, center.longitude), getLatitudeSpan(), getLongitudeSpan());
+        return new Viewport(new Geopoint(center.latitude, center.longitude), getLatitudeSpan(mapView, model), getLongitudeSpan(mapView, model));
     }
 
-    private double getLatitudeSpan() {
+    private static double getLatitudeSpan(@NonNull final MapView mapView, @NonNull final Model model) {
         double span = 0;
-        final long mapSize = MercatorProjection.getMapSize(mMapView.getModel().mapViewPosition.getZoomLevel(), mMapView.getModel().displayModel.getTileSize());
-        final Point center = MercatorProjection.getPixelAbsolute(mMapView.getModel().mapViewPosition.getCenter(), mapSize);
+        final long mapSize = MercatorProjection.getMapSize(model.mapViewPosition.getZoomLevel(), model.displayModel.getTileSize());
+        final Point center = MercatorProjection.getPixelAbsolute(model.mapViewPosition.getCenter(), mapSize);
 
-        if (mMapView.getHeight() > 0) {
+        final int height = mapView.getHeight();
+        if (height > 0) {
             try {
-                final LatLong low = mercatorFromPixels(center.x, center.y - mMapView.getHeight() / 2.0, mapSize);
-                final LatLong high = mercatorFromPixels(center.x, center.y + mMapView.getHeight() / 2.0, mapSize);
+                final LatLong low = mercatorFromPixels(center.x, center.y - height / 2.0, mapSize);
+                final LatLong high = mercatorFromPixels(center.x, center.y + height / 2.0, mapSize);
                 span = Math.abs(high.latitude - low.latitude);
             } catch (final IllegalArgumentException ex) {
                 //should never happen due to handling in "mercatorFromPixels", but leave it here just in case
-                Log.w("Exception when calculating longitude span (center:" + center + ", h/w:" + mMapView.getDimension(), ex);
+                Log.w("Exception when calculating latitude span (center:" + center + ", h/w:" + mapView.getDimension(), ex);
             }
         }
         return span;
     }
 
-    private double getLongitudeSpan() {
+    private static double getLongitudeSpan(@NonNull final MapView mapView, @NonNull final Model model) {
         double span = 0;
-        final long mapSize = MercatorProjection.getMapSize(mMapView.getModel().mapViewPosition.getZoomLevel(), mMapView.getModel().displayModel.getTileSize());
-        final Point center = MercatorProjection.getPixelAbsolute(mMapView.getModel().mapViewPosition.getCenter(), mapSize);
+        final long mapSize = MercatorProjection.getMapSize(model.mapViewPosition.getZoomLevel(), model.displayModel.getTileSize());
+        final Point center = MercatorProjection.getPixelAbsolute(model.mapViewPosition.getCenter(), mapSize);
 
-        if (mMapView.getWidth() > 0) {
+        final int width = mapView.getWidth();
+        if (width > 0) {
             try {
-                final LatLong low = mercatorFromPixels(center.x - mMapView.getWidth() / 2.0, center.y, mapSize);
-                final LatLong high = mercatorFromPixels(center.x + mMapView.getWidth() / 2.0, center.y, mapSize);
+                final LatLong low = mercatorFromPixels(center.x - width / 2.0, center.y, mapSize);
+                final LatLong high = mercatorFromPixels(center.x + width / 2.0, center.y, mapSize);
                 span = Math.abs(high.longitude - low.longitude);
             } catch (final IllegalArgumentException ex) {
                 //should never happen due to handling in "mercatorFromPixels", but leave it here just in case
-                Log.w("Exception when calculating longitude span (center:" + center + ", h/w:" + mMapView.getDimension(), ex);
+                Log.w("Exception when calculating longitude span (center:" + center + ", h/w:" + mapView.getDimension(), ex);
             }
         }
         return span;
@@ -341,6 +418,9 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public void setDrivingMode(final boolean enabled) {
+        if (mMapView == null) {
+            return;
+        }
         mMapView.setMapViewCenterY(enabled ? 0.75f : 0.5f);
         mMapView.getModel().frameBufferModel.setOverdrawFactor(Math.max(mMapView.getModel().frameBufferModel.getOverdrawFactor(), mMapView.getMapViewCenterY() * 2));
     }
@@ -355,6 +435,9 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
     }
 
     public void zoomToBounds(final BoundingBox bounds) {
+        if (mMapView == null) {
+            return;
+        }
         if (bounds.getLatitudeSpan() == 0 && bounds.getLongitudeSpan() == 0) {
             setCenter(new Geopoint(bounds.getCenterPoint().getLatitude(), bounds.getCenterPoint().getLongitude()));
         } else {
@@ -372,6 +455,9 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
     }
 
     private void zoomToBoundsDirect(final BoundingBox bounds) {
+        if (mMapView == null) {
+            return;
+        }
         setCenter(new Geopoint(bounds.getCenterPoint().getLatitude(), bounds.getCenterPoint().getLongitude()));
         final int tileSize = mMapView.getModel().displayModel.getTileSize();
         final byte newZoom = LatLongUtils.zoomForBounds(new Dimension(mMapView.getWidth(), mMapView.getHeight()),
@@ -381,16 +467,25 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
     @Override
     public int getCurrentZoom() {
+        if (mMapView == null) {
+            return zoomLevel;
+        }
         return mMapView.getModel().mapViewPosition.getZoomLevel();
     }
 
     @Override
     public void setZoom(final int zoomLevel) {
-        mMapView.setZoomLevel((byte) Math.max(Math.min(zoomLevel, getZoomMax()), getZoomMin()));
+        this.zoomLevel = zoomLevel;
+        if (mMapView != null) {
+            mMapView.setZoomLevel((byte) Math.max(Math.min(zoomLevel, getZoomMax()), getZoomMin()));
+        }
     }
 
     @Override
     public void zoomInOut(final boolean zoomIn) {
+        if (mMapView == null) {
+            return;
+        }
         if (zoomIn) {
             mMapView.getModel().mapViewPosition.zoomIn();
         } else {
@@ -401,16 +496,24 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
     @Override
     public void setMapRotation(final int mapRotation) {
         super.setMapRotation(mapRotation);
-        mMapView.getTouchGestureHandler().setRotationEnabled(mapRotation == Settings.MAPROTATION_MANUAL);
+        if (mMapView != null) {
+            mMapView.getTouchGestureHandler().setRotationEnabled(mapRotation == Settings.MAPROTATION_MANUAL);
+        }
     }
 
     @Override
     public float getCurrentBearing() {
+        if (mMapView == null) {
+            return 0.0f;
+        }
         return AngleUtils.normalize(360 - mMapView.getMapRotation().degrees); // Mapsforge uses opposite way of calculating bearing compared to GM
     }
 
     @Override
     public void setBearing(final float bearing) {
+        if (mMapView == null) {
+            return;
+        }
         final float adjustedBearing = AngleUtils.normalize(360 - bearing); // Mapsforge uses opposite way of calculating bearing compared to GM
         mMapView.rotate(new Rotation(adjustedBearing, mMapView.getWidth() * 0.5f, mMapView.getHeight() * 0.5f));
         mMapView.getLayerManager().redrawLayers();
@@ -454,6 +557,9 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
         @Override
         public boolean onLongPress(final LatLong tapLatLong, final Point layerXY, final Point tapXY) {
+            if (mMapView == null) {
+                return false;
+            }
             final int[] location = new int[2];
             mMapView.getLocationOnScreen(location);
             onTapCallback(tapLatLong.getLatitudeE6(), tapLatLong.getLongitudeE6(), (int) tapXY.x + location[0], (int) tapXY.y + location[1], true);
@@ -462,6 +568,9 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
 
         @Override
         public boolean onTap(final LatLong tapLatLong, final Point layerXY, final Point tapXY) {
+            if (mMapView == null) {
+                return false;
+            }
             final int[] location = new int[2];
             mMapView.getLocationOnScreen(location);
             onTapCallback(tapLatLong.getLatitudeE6(), tapLatLong.getLongitudeE6(), (int) tapXY.x + location[0], (int) tapXY.y + location[1], false);

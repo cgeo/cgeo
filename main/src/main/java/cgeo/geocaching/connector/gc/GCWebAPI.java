@@ -23,8 +23,11 @@ import cgeo.geocaching.utils.Log;
 import static cgeo.geocaching.connector.gc.GCAuthAPI.apiProxyReq;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 
+import java.math.BigDecimal;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -32,15 +35,19 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.IntFunction;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.reactivex.rxjava3.core.Single;
 import org.apache.commons.lang3.ArrayUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
@@ -60,6 +67,16 @@ public class GCWebAPI {
 
     private GCWebAPI() {
         // Utility class, do not instantiate
+    }
+
+    /**
+     * Formats coordinates as "lat,lon" for search parameters. Values below 0.001 are written as plain decimals,
+     * as gc.com does not understand the scientific notation of Double.toString() (e.g. "-1.6E-5").
+     */
+    @VisibleForTesting
+    @NonNull
+    static String formatCoordinates(final double latitude, final double longitude) {
+        return BigDecimal.valueOf(latitude).toPlainString() + ',' + BigDecimal.valueOf(longitude).toPlainString();
     }
 
     /**
@@ -114,7 +131,8 @@ public class GCWebAPI {
 
         private final Set<CacheType> cacheTypes = new HashSet<>();
         private final Set<CacheSize> cacheSizes = new HashSet<>();
-        private final Set<CacheAttribute> cacheAttributes = new HashSet<>();
+        private final Map<CacheAttribute, Boolean> cacheAttributes = new HashMap<>();
+        private final Map<CacheAttribute, Boolean> cacheExcludeAttributes = new HashMap<>();
 
         private String hiddenBy = null;
         private final List<String> notFoundBy = new ArrayList<>();
@@ -180,16 +198,19 @@ public class GCWebAPI {
         }
 
         /**
-         * filters for given cache attriutes. Only positive attributes can be filtered, no exclude possible
-         * TODO does not work with V1, only works with V2!
+         * filters for given cache attributes. The boolean value indicates whether the attribute is present.
          */
-        public WebApiSearch addCacheAttributes(final CacheAttribute... ca) {
-            cacheAttributes.addAll(Arrays.asList(ca));
+        public WebApiSearch addCacheAttributes(final Map<CacheAttribute, Boolean> attributes) {
+            cacheAttributes.putAll(attributes);
+            return this;
+        }
+        public WebApiSearch addCacheExcludeAttributes(final Map<CacheAttribute, Boolean> attributes) {
+            cacheExcludeAttributes.putAll(attributes);
             return this;
         }
 
         public Set<CacheAttribute> getCacheAttributes() {
-            return this.cacheAttributes;
+            return this.cacheAttributes.keySet();
         }
 
         /**
@@ -417,19 +438,19 @@ public class GCWebAPI {
                     }
                     return new MapSearchResultSet();
                 }
-                params.put("box", String.valueOf(this.box.getLatitudeMax()) + ',' + this.box.getLongitudeMin() +
-                        ',' + this.box.getLatitudeMin() + ',' + this.box.getLongitudeMax());
+                params.put("box", formatCoordinates(this.box.getLatitudeMax(), this.box.getLongitudeMin()) +
+                        ',' + formatCoordinates(this.box.getLatitudeMin(), this.box.getLongitudeMax()));
 
                 //6.4.24: seems like gc.com adds a strange "rad=16000" parameter to every box search. Always 16000, regardless of zoom level.
                 // Don't know why yet...
                 params.put("rad", "16000");
 
                 //set origin to middle of viewport (will be overridden if origin is set explicitly later)
-                params.put("origin", String.valueOf(this.box.getCenter().getLatitude()) + ',' + this.box.getCenter().getLongitude());
+                params.put("origin", formatCoordinates(this.box.getCenter().getLatitude(), this.box.getCenter().getLongitude()));
             }
 
             if (origin != null) {
-                params.put("origin", String.valueOf(origin.getLatitude()) + ',' + origin.getLongitude());
+                params.put("origin", formatCoordinates(origin.getLatitude(), origin.getLongitude()));
             }
 
             if (!this.cacheTypes.isEmpty()) {
@@ -442,7 +463,17 @@ public class GCWebAPI {
             }
 
             if (!this.cacheAttributes.isEmpty()) {
-                params.put("att", CollectionStream.of(this.cacheAttributes).map(ct -> ct.gcid).toJoinedString(","));
+                params.put("att", CollectionStream.of(this.cacheAttributes.entrySet())
+                        .filter(entry -> entry.getKey().gcid >= 0)
+                        .map(entry -> entry.getKey().gcid + (Boolean.FALSE.equals(entry.getValue()) ? ":2" : ""))
+                        .toJoinedString(","));
+            }
+
+            if (!this.cacheExcludeAttributes.isEmpty()) {
+                params.put("natt", CollectionStream.of(this.cacheExcludeAttributes.entrySet())
+                        .filter(entry -> entry.getKey().gcid >= 0)
+                        .map(entry -> entry.getKey().gcid + (Boolean.FALSE.equals(entry.getValue()) ? ":2" : ""))
+                        .toJoinedString(","));
             }
 
             //Hide owned/hide found caches, only works for premium members
@@ -533,7 +564,7 @@ public class GCWebAPI {
                     //to sort by distance we need to set an origin of distance measurement
                     //6.4.24: gc.com seems to avoid dorigin param when box is set. So let's avoid it too...
                     final Geopoint dOrigin = origin != null ? origin : LocationDataProvider.getInstance().currentGeo().getCoords();
-                    params.put("dorigin", String.valueOf(dOrigin.getLatitude()) + ',' + dOrigin.getLongitude());
+                    params.put("dorigin", formatCoordinates(dOrigin.getLatitude(), dOrigin.getLongitude()));
                 }
                 params.put("asc", "" + sortAsc);
             }
@@ -782,12 +813,14 @@ public class GCWebAPI {
         try {
 
             final MapSearchResultSet mapSearchResultSet = search.execute();
-            result.setLeftToFetch(con, mapSearchResultSet.total - search.getTake() - search.getSkip());
-            result.setPartialResult(con, search.getTake() > 0 && mapSearchResultSet.results.size() == search.getTake());
+            final List<MapSearchResult> pageResults = mapSearchResultSet.results == null ? Collections.emptyList() : mapSearchResultSet.results;
+            final boolean emptyPage = pageResults.isEmpty();
+            result.setLeftToFetch(con, emptyPage ? 0 : mapSearchResultSet.total - search.getTake() - search.getSkip());
+            result.setPartialResult(con, !emptyPage && search.getTake() > 0 && pageResults.size() == search.getTake());
             final List<Geocache> foundCaches = new ArrayList<>();
 
-            if (mapSearchResultSet.results != null) {
-                for (final GCWebAPI.MapSearchResult r : mapSearchResultSet.results) {
+            if (!emptyPage) {
+                for (final GCWebAPI.MapSearchResult r : pageResults) {
 
                     final Geopoint cacheCoord = r.postedCoordinates == null ? null : new Geopoint(r.postedCoordinates.latitude, r.postedCoordinates.longitude);
 
@@ -924,24 +957,41 @@ public class GCWebAPI {
         return trackableInventoryEntries;
     }
 
-    /*
-     * https://www.geocaching.com/api/proxy/web/v1/trackables/geocache/...
+    /**
+     * Retrieves the complete Travel Bug inventory of a cache.
+     *
+     * @return the complete inventory, including an empty list for a known empty inventory, or {@code null} if the response is incomplete or invalid
      */
+    @Nullable
     static List<TrackableInventoryEntry> getTrackablesOfCache(final String geocode) {
+        return collectTrackablesOfCache(skip -> apiProxyReq()
+                .uri("/web/v1/trackables/geocache/" + geocode + "?take=" + MAX_TAKE + "&skip=" + skip)
+                .requestJson(TrackableInventoryEntryList.class).blockingGet());
+    }
+
+    @Nullable
+    @VisibleForTesting
+    static List<TrackableInventoryEntry> collectTrackablesOfCache(@NonNull final IntFunction<TrackableInventoryEntryList> pageLoader) {
         final List<TrackableInventoryEntry> trackableInventoryEntries = new ArrayList<>();
         int skip = 0;
         try {
             TrackableInventoryEntryList result;
             do {
-                result = apiProxyReq().uri("/web/v1/trackables/geocache/" + geocode + "?take=" + MAX_TAKE + "&skip=" + skip).requestJson(TrackableInventoryEntryList.class).blockingGet();
+                result = pageLoader.apply(skip);
                 if (result == null || result.data == null) {
-                    break;
+                    return null;
+                }
+                for (final TrackableInventoryEntry entry : result.data) {
+                    if (entry == null || StringUtils.isBlank(entry.referenceCode)) {
+                        return null;
+                    }
                 }
                 trackableInventoryEntries.addAll(result.data);
                 skip += MAX_TAKE;
             } while (result.data.size() == MAX_TAKE);
-        } catch (Exception e) {
+        } catch (final Exception e) {
             Log.w("Problems getting trackables: " + e.getMessage());
+            return null;
         }
         return trackableInventoryEntries;
     }

@@ -49,6 +49,16 @@ public class WherigoLayer {
         addAllWherigoElements();
     }
 
+    /**
+     * releases the given layer if it is the currently used one (to be called when the owning map is destroyed).
+     * Wherigo elements are not removed from the layer, as its map is about to be destroyed anyway.
+     */
+    public void releaseLayer(final GeoItemLayer<String> layer) {
+        if (layer != null && layer == this.currentLayer) {
+            this.currentLayer = null;
+        }
+    }
+
     public void refresh() {
         removeAllWherigoElements();
         addAllWherigoElements();
@@ -102,12 +112,8 @@ public class WherigoLayer {
             }
         }
 
-        return builder.setStyle(GeoStyle.builder()
-            .setStrokeColor(color)
-            .setFillColor(Color.argb(128, Color.red(color), Color.green(color), Color.blue(color)))
-            .setStrokeWidth(5f)
-            .build()
-        ).setIcon(GeoIcon.builder().setText(zone.name).build()).build();
+        return builder.setStyle(GeoStyle.transparentFill(color, 128, 5f))
+            .setIcon(GeoIcon.builder().setText(zone.name).build()).build();
     }
 
 

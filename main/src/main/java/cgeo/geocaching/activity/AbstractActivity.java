@@ -1,11 +1,13 @@
 package cgeo.geocaching.activity;
 
 import cgeo.geocaching.R;
+import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.models.CalculatedCoordinate;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.models.Waypoint;
 import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
 import cgeo.geocaching.settings.Settings;
+import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.ui.TextParam;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.utils.ActionBarUtils;
@@ -21,7 +23,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.os.Bundle;
-import android.util.AndroidRuntimeException;
 import android.util.Pair;
 import android.view.MenuItem;
 import android.view.View;
@@ -42,8 +43,10 @@ import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.viewbinding.ViewBinding;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
 import io.reactivex.rxjava3.disposables.Disposable;
@@ -51,6 +54,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 public abstract class AbstractActivity extends AppCompatActivity implements IAbstractActivity {
 
     private final CompositeDisposable resumeDisposable = new CompositeDisposable();
+    private final CompositeDisposable destroyDisposable = new CompositeDisposable();
 
     private final String logToken = "[" + this.getClass().getName() + "]";
 
@@ -106,11 +110,27 @@ public abstract class AbstractActivity extends AppCompatActivity implements IAbs
         this.resumeDisposable.addAll(resumeDisposable);
     }
 
+    /**
+     * Register disposables which are disposed once this activity is destroyed. Use this for work which has to
+     * survive a pause (a running login, a file move, ...) but must not outlive the activity. For everything which
+     * is only relevant while the activity is in the foreground use {@link #resumeDisposables(Disposable...)}.
+     */
+    public void destroyDisposables(final Disposable... destroyDisposable) {
+        this.destroyDisposable.addAll(destroyDisposable);
+    }
+
     @Override
     public void onPause() {
         Log.v(logToken + ".onPause");
         resumeDisposable.clear();
         super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        Log.v(logToken + ".onDestroy()");
+        destroyDisposable.clear();
+        super.onDestroy();
     }
 
     protected static void disableSuggestions(final EditText edit) {
@@ -127,10 +147,19 @@ public abstract class AbstractActivity extends AppCompatActivity implements IAbs
     protected void attachBaseContext(final Context newBase) {
         // Apply user-selected locale to activity context
         final Locale locale = Settings.getApplicationLocale();
-        final Configuration configuration = new Configuration(newBase.getResources().getConfiguration());
-        configuration.setLocale(locale);
-        final Context localeContext = newBase.createConfigurationContext(configuration);
-        super.attachBaseContext(localeContext);
+        // Android sets the default locale back to the system's when an activity starts,
+        // restore it for Java-side formatting (e.g. dates), see CgeoApplication.initApplicationLocale()
+        Locale.setDefault(locale);
+        super.attachBaseContext(newBase);
+        // Apply user-selected locale as override configuration instead of wrapping the base context
+        // with createConfigurationContext(): the latter detaches the activity's Resources from the
+        // activity-tracked resources of ResourcesManager, which can lead to stale AssetManagers and
+        // Resources$NotFoundException ("File res/xx.xml from xml type layout resource ID ...", see #18916)
+        final Configuration override = new Configuration();
+        override.setLocale(Settings.getApplicationLocale());
+        // keep the night mode AppCompat applied via its own wrapper context, otherwise it gets lost (see #18991)
+        override.uiMode = getBaseContext().getResources().getConfiguration().uiMode;
+        applyOverrideConfiguration(override);
     }
 
     @Override
@@ -151,12 +180,6 @@ public abstract class AbstractActivity extends AppCompatActivity implements IAbs
                 finish();
             }
         });
-
-        try {
-            supportRequestWindowFeature(Window.FEATURE_INDETERMINATE_PROGRESS);
-        } catch (final AndroidRuntimeException ex) {
-            Log.e("Error requesting indeterminate progress", ex);
-        }
 
         ActivityMixin.onCreate(this, false);
         initEdgeToEdge();
@@ -286,8 +309,13 @@ public abstract class AbstractActivity extends AppCompatActivity implements IAbs
 
                 SimpleDialog.of(this).setTitle(TextParam.id(R.string.variables_scanlisting_choosepattern_title))
                         .selectMultiple(model, set -> {
-                            final int added = cache.addCalculatedWaypoints(set, LocalizationUtils.getString(R.string.calccoord_generate_waypointnameprefix));
+                            final List<Pair<String, String>> sortedSelection = patterns.stream()
+                                    .filter(set::contains)
+                                    .collect(Collectors.toList());
+
+                            final int added = cache.addCalculatedWaypoints(sortedSelection, LocalizationUtils.getString(R.string.calccoord_generate_waypointnameprefix));
                             if (added > 0) {
+                                DataStore.saveCache(cache, EnumSet.of(LoadFlags.SaveFlag.DB));
                                 GeocacheChangedBroadcastReceiver.sendBroadcast(this, cache.getGeocode());
                             }
                         });

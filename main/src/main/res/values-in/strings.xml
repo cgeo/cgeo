@@ -183,9 +183,6 @@
     <string name="err_read_pocket_query_list">Kesalahan membaca daftar permintaan pocket.</string>
     <string name="info_log_posted">c: geo berhasil mengirimkan log.</string>
     <string name="info_log_saved">c: geo berhasil menyimpan log.</string>
-    <string name="info_log_post_failed">Posting log gagal.</string>
-    <string name="info_log_post_retry">Coba kembali</string>
-    <string name="info_log_post_save">Simpan offline</string>
     <string name="info_log_cleared">Log dibersihkan.</string>
     <string name="info_waypoint_coordinates_cleared">Koordinat telah dibersihkan.</string>
     <string name="info_log_type_changed">Jenis log telah berubah!</string>
@@ -217,6 +214,7 @@
     <string name="stored_caches_button">Disimpan</string>
     <string name="any_button">Pergi ke</string>
     <string name="unknown_scan">Tidak menemukan geocode apapun dalam hasil pemindaian.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">Tidak ada cache di sini</string>
     <string name="caches_more_caches">Memuat lebih banyak cache</string>
@@ -278,6 +276,8 @@
     <string name="list_dialog_rename">Ubah nama</string>
     <string name="list_not_available">Daftar tidak lagi tersedia, beralih ke daftar standar</string>
     <!-- caches lists filter -->
+    <!-- named filter activity -->
+    <!-- dialog to create element with parent -->
     <!-- about -->
     <string name="about_version">Versi</string>
     <string name="about_changelog">Perubahan</string>
@@ -305,6 +305,7 @@
     <string name="settings_summary_logging">Mengkonfigurasi tanda tangan anda dan mengatur pembukuan pilihan.</string>
     <string name="settings_title_map_data">Data Peta</string>
     <string name="settings_title_map_content">Konten Peta</string>
+    <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="calculate_dataDir_title">Pemakaian data Geocache</string>
     <string name="calculate_dataDir">Menghitung geocache penggunaan data disk</string>
     <string name="settings_data_dir_item">%1$s (%2$s gratis)</string>
@@ -333,7 +334,6 @@
     <string name="init_oc_uk_description">Otorisasi c:geo dengan opencache.uk untuk mencari cache dan akses/filter cache yang anda temukan.</string>
     <string name="init_summary_su">Muat cache dari Geocaching.su</string>
     <string name="init_login_popup_working">Sedang masuk&#8230;</string>
-    <string name="init_login_popup_ok">Masuk Ok</string>
     <string name="init_login_popup_failed">Gagal masuk</string>
     <string name="init_login_popup_failed_reason">Gagal masuk: %s</string>
     <string name="init_login_popup_not_authorized">Tidak diizinkan</string>
@@ -358,7 +358,6 @@
     <string name="init_summary_openlastdetailspage">Buka rincian dengan halaman terakhir yang di gunakan</string>
     <string name="init_address">Tampilkan Alamat</string>
     <string name="init_summary_address">Tampilkan alamat alternatif dari koordinat pada layar utama</string>
-    <string name="init_showwaypoint_description">Jika kurang dari jumlah cache yang diberikan ditampilkan di peta, titik arah mereka ditunjukkan juga.</string>
     <string name="init_units">Gunakan Unit Imperial</string>
     <string name="init_summary_units">Gunakan satuan Imperial, bukan satuan Metrik</string>
     <string name="init_log_offline">Login Offline</string>
@@ -563,7 +562,6 @@
     <string name="cache_menu_challenge_checker">Cari pemeriksa penolakan</string>
     <string name="cache_menu_ignore">Mengabaikan cache</string>
     <string name="ignore_confirm_title">Berhati-hati</string>
-    <string name="ignore_confirm_message">Mengabaikan cache berarti bahwa cache ini tidak akan pernah muncul lagi ketika memuat data dari geocaching.com. Anda hanya akan dapat melihat cache lagi dengan membatalkan abaian pada situs tersebut.</string>
     <string name="cache_status_offline_log">Log disimpan</string>
     <string name="cache_status_found">Ditemukan</string>
     <string name="cache_not_status_found">Tidak ditemukan</string>
@@ -1047,5 +1045,5 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
-    <!-- emoji categories -->
+    <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

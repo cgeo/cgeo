@@ -10,8 +10,8 @@ import java.util.Collections;
 import java.util.List;
 
 import org.junit.Test;
-import static org.assertj.core.api.Java6Assertions.assertThat;
-import static org.assertj.core.api.Java6Assertions.fail;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.fail;
 
 public class FormulaUtilsTest {
 
@@ -118,6 +118,12 @@ public class FormulaUtilsTest {
         assertThat(FormulaUtils.rot("abc", 0)).isEqualTo("abc");
         assertThat(FormulaUtils.rot("abc", -25)).isEqualTo("bcd");
         assertThat(FormulaUtils.rot("ab1c2", 1)).isEqualTo("bc1d2");
+        assertThat(FormulaUtils.rot("abcxyz", 27)).isEqualTo("bcdyza");
+        assertThat(FormulaUtils.rot("abcxyz", 30)).isEqualTo("efgbcd");
+        assertThat(FormulaUtils.rot("abcxyz", 52)).isEqualTo("abcxyz");
+        assertThat(FormulaUtils.rot("abcxyz", 100)).isEqualTo("wxytuv");
+        assertThat(FormulaUtils.rot("ABCXYZ", 30)).isEqualTo("EFGBCD");
+        assertThat(FormulaUtils.rot("abcxyz", -30)).isEqualTo("wxytuv");
     }
 
     @Test
@@ -421,6 +427,17 @@ public class FormulaUtilsTest {
 
         assertScanCoordinates("N 45° A.B(C+D)'  E 9° (A-B).(2*D)EF\n", "N 45° A.B(C+D)'|E 9° (A-B).(2*D)EF");
         assertScanCoordinates("N 45° A.B(C+D!) E 9°(A-B).(2*D)EF", "N 45° A.B(C+D!)|E 9°(A-B).(2*D)EF");
+
+        //from Issue #18884: typographic minute sign (U+2019) as produced by text editors
+        assertScanCoordinates("Final: N 47° 0A.BCD’ E 008° 3E.FGH\n\nFinalberechnung", "N 47° 0A.BCD'|E 008° 3E.FGH");
+    }
+
+    @Test
+    public void scanForCoordinatesTypographicLookalikes() {
+        //Issue #18884
+        assertScanCoordinates("N48º 12.ABC’ E10º 67.DEF’", "N48° 12.ABC'|E10° 67.DEF'");
+        assertScanCoordinates("N48˚ 12.ABC′ E10˚ 67.DEF′", "N48° 12.ABC'|E10° 67.DEF'");
+        assertScanCoordinates("N48° 12‘ 34” E10° 67´ 89″", "N48° 12' 34\"|E10° 67' 89\"");
     }
 
     @Test

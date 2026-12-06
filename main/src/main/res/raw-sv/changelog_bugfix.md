@@ -1,131 +1,90 @@
 ##
-Dags att uppdatera! Om du fortfarande använder Android 7 eller äldre kan detta vara den sista uppdateringen av c:geo för dig! Med vår nästa version av c:geo kommer vi att släppa stödet för Android 5-7 för att minska vår underhållsbelastning och för att kunna uppdatera några externa komponenter som används av c:geo som vi för närvarande fortfarande håller tillbaka. Vi kommer fortfarande att stödja Android 8 upp till Android 16 (och nyare versioner när de publiceras), en spännvidd av mer än åtta år av Android-historia.
-
-- Fix: Crash when accessing routes
-- Fix: Crash on waypoint page
-- Change: Search for "own caches" starts with fresh filters
-- Fix: Unsaved lab adventure stages losing "visited" info on refresh
-- Fix: Recurring prompt for tile source updates
-- Fix: Random location on mapping a list (Google Maps)
-
-##
-- Fix: Crash in cache infosheet
-- Fix: Wherigo cartridges cannot be downloaded anymore (website change)
-
-##
- - Ändra: Wherigo-filer kan inte laddas ner för närvarande, visa instruktioner för åtgärder
- - Fix: Orsak till radering av logg upprätthåller inte längdgräns
- - Nytt: Utökad loggning för krascher i nedladdningshanteraren
- - Fix: Waypoint infosheet kan bli för lång, knappar oåtkomliga
- - Fix: Viss platsinformation blir trunkerad
- - Fix: Intern routing fungerar inte längre, endast rak linje visas
- - Fix: Några problem med att skapa mappar
-
-Obs: Om du använder intern routing måste du köra följande steg en gång efter installationen av denna utgåva: Gå till c:geo startskärm, öppna "Hantera offline data" - "Uppdatera routing data" och låt c:geo installera de uppdaterade filerna. (Orsak: BRouter routing datafil-struktur har förändrats och alla routing datafiler måste följa samma version.)
+- Fix: Hanteringen av ignorera-listan från geocaching.com fungerade inte (#16950)
+- Fix: Flera minnesläckor (#18615)
+- Fix: Fel storlek på skalan på Google Maps (#18646)
+- Fix: Oändlig loop vid val av nytt format i "Beräkna koordinat" (#18672)
+- Fix: Loggtext-vikning fungerar inte (#18653)
+- Fix: Krasch i läsvariabler (#18667)
+- Fix: Kraschar vid loggning (#18679)
+- Fix: Kraschar vid läsning av Wherigo-kassetter (#18681)
+- Fix: Kraschar vid start av Wherigo-kassetter (#18675)
+- Fix: Krasch vid användning av Google Maps (#18676)
+- Fix: Krasch i snabbinställningar för spår (#18666)
+- Fix: Krasch i offline-översättning (#18678)
+- Fix: Krasch vid kartrotation (#18680)
+- Fix: Krasch vid VTM-kartan (#18691)
 
 ##
-- Fix: Tolkning av cache-platssträng misslyckas för vissa språk på webbplatsen
-- Fix: Att öppna spårbar från bevakningslistan misslyckas
-- FIx: Tangentbord kan blockera listval
-- Fix: Användardefinierad tile-leverantör stöder inte ytterligare URL-parametrar
-- Fix: Innehav / Spårbara för en cache laddats inte längre
-- Ändra: Uppdaterad intern användaragent för att ta itu med några nedladdningsproblem
-- Fix: Viewing trackable details removes it from cache inventory
+- Fix: Crash on opening a PM cache as basic member (#18737)
+- Fix: Bizarre scrolling issue in log list on Android 17 (#18657)
+- Fix: Wrong language download prompts on resuming activity (#18544)
+- Fix: Random items highlighted in selection dialog with no active items (#18724)
+- Fix: Toggling found-filter via map quick settings repeatedly adds endless "status" filters (#18701)
+- Fix: Updating filter looses marker setting and gets lost as sub filter within a filter (#18711)
+- Fix: Crash with "BadTokenException" after long running tasks (#18703)
+- Fix: "Prepend to route" breaks elevation chart (#18727)
+- Fix: Trackable not updated in status/spotted after logging (#17730)
+- Fix: Error while initiating backup is cut off (#18223)
+- Fix: Search broken in "Delete offline data" dialog (#18594)
+- Fix: Waypoint popup lost on returning to map (#18777)
+- Fix: c:geo keeps asking for missing translation models even after successful download (#18778)
+- Fix: Wrong emoji used when selecting "orange heart" (#18751)
+- Fix: Empty search results reported as "Communication error" (#18774)
+- Fix: Crash on trying to log cache that's no longer available (#18772)
+- Fix: Trackable inventory does not update on refresh (#18390) (#18742)
+- Fix: Filtering caches with square brackets not working consistently (#18766)
+- Fix: Draft log not preserved when editing other online log for same cache (#18764)
+- Fix: Coordinates wrong when having negative sign and no hemisphere info (#18763)
+- Fix: Geofence radius not preserved on editing waypoint (#18759)
+- Fix: Wrong parsing of UTM coordinates near equator (#18757)
+- Fix: Waypoint not stored on successful scan for waypoints in description (#18750)
+- Fix: Hantering av lämnade spårbara objekt (#16203)
+- Fix: Hantering vid ignorering av osparade cacher (#9445)
 
 ##
-- Fix: dialogrutan för Offline-översättning som visas i installationer utan stöd för översättningar offline
-- Fix: Koordinatformat ändras i cache/vägpunkt informationsblad
-- Fix: Inloggningsdatum avskurna i listan över loggar (beroende på datumformat och teckenstorlek)
-- Fix: Händelsetider kan inte upptäckas under vissa förhållanden
-- Fix: Länk i listan inte klickbar under vissa villkor
-- Fix: Åtgärder vid loggning av spårbara objekt blandas ibland
+- Fix: "Skanna efter vägpunkt-formler" bevarar inte ordning (#18749)
+- Fix: Krasch vid markering av sökresultat (#18831)
+- Fix: Krasch på kartan (#18805) (#18832) (#18834) (#18377)
+- Fix: Ägarfilter inkluderar inte Adventure Labs (#18840)
+- Fix: Krasch för spårbara objekt (#18813)
+- Fix: Rubrik hash-tecken i loggtexter som inte hanteras korrekt (#16147)
+- Fix: Bilderna skalas ner för mycket på bildfliken (#18808)
+- Fix: Krasch vid namnbyte av rutt (#18810)
+- Fix: Krasch i bildhantering (#18002)
+- Fix: Krasch på loggsidan när översättare ännu inte är tillgänglig (#18800)
+- Nytt: Valfri minnesdump vid fel "slut på minne" (#18822)
+- Fix: Avstånd filter/sortering för lagrade cacher som överskattar öst-västliga avstånd (#16194)
+- Fix: Misslyckade http-svar förblir oavslutade (#15356)
+- Fix: HTML in waypoint names do not get decoded (#17100)
+- Fix: Offline log date gets overridden by online log date in status (#13975)
+- Fix: Precision of unchanged coordinates in coordinate dialog can deteriorate (#14714)
+- Fix: Restore syncing of personal notes when experimental image feature is activated (#18897)
+- Fix: Crash when starting "Radar" with GPS Status & Toolbox version 12 (#18889)
+- Fix some "app not responding" errors (#18867) (#18871)
+- Fix: Hyperlink in personal note is not parsed correctly (#15071)
+- Fix: Crash on malformatted URL (#18901)
+- Fix some errors related to offline log dates (#7919) (#17030) (#17819) (18853)
+- Fix: Wherigo text inputs lost on forced reopening of dialog (#18855)
+- Fix: Hidden/event date follows system language rather than c:geo settings (#18561)
+- Fix: LOC importer not showing progress (#18229)
+- Fix: LOC importer cannot be cancelled (#18229)
+- Fix: Crash on editing variables (#18137)
+- Fix: Out of memory error in detecting file type (#16731)
+- Fix: No caches returned from geocaching.com with coordinates close to 0 (#12034)
+- Fix: "Resource not found" crash (#18916)
+- Fix: Progress notification in route optimization (#18920)
+- Fix: Long tap on bottom navigation adds to activity stack (#17179)
 
 ##
-- Förändring: Maximalt antal GC-spårbara objekt som besöks per cache-logg reduceras till 100 (enligt begäran från geocaching.com för att minska deras server belastning som orsakas av extrema spårbara-älskare)
-- Fix: Några möjliga säkerhetsundantag när användaren inte har beviljat vissa rättigheter (t.ex.: notifieringar)
-- Fix: Cache-cirklar ofullständiga på låga zoomnivåer (endast VTM)
-- Fix: Crash on reloading waypoints in certain load conditions
-- Fix: Event date filter not working under certain conditions
-- Fix: Max log line limit not working reliably in "unlimited" setting
-- Fix: Krasch när karta öppnas under vissa förutsättningar
-- Fix: Ingen karta visas om wherigo inte har några synliga zoner
-- Fix: Krasch på cachedetaljernas bildflik under vissa förutsättningar
-- Fix: Kartsökningar med ogiltiga koordinater
-- Fix: Vissa översättningar respekterar inte c:geo-interna språkinställningar
+- Fix: Memory leaks (#18934) (#18937) (#18940)
+- Fix: Crashes while downloading caches (#18931)
+- Fix: Coordinate box highlighted on opening (#16030)
+- Fix: Crash in Wherigo (#18984)
+- Fix: Crash in search (#18925)
+- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
+- Fix: Catch MBTiles database errors on opening (#18964)
 
 ##
-- Ändring: Sätt UnifiedMap som standardkarta för vem som helst (som del av vår färdplan till UnifiedMap) Du kan för tillfället byta tillbaka i "inställningar" - "kartkällor". Borttagning av äldre kartor är planerad till våren 2026 i våra ordinarie utgåvor.
-- Fix: Favorit-kryssrutan återställs när du återgår till offline-loggskärmen
-- Fix: Geofence-radie-inmatningsrutan visar decimaltal
-- Fix: Synkronisering av personliga anteckningar fungerar inte
-- Ändra: Ny ikon för GPX-spår/ruttimport i snabbinställningar för kartspår/rutt
-
-##
-- Fix: Negativa värden i höjddiagram skalas inte
-- Fix: Koordinater nära 0 felaktiga i GPX-export
-- Fix: Vissa krascher
-- Försök att fixa: ANR vid start
-- Försök att fixa: Saknar geocache-data på livekartan
-
-##
-- Fix: Krasch vid sökning på nyckelord
-- Fix: Krasch i kartan
-- Fix: Tipstext inte längre valbar
-- Fix: Flera Wherigo-problem
-
-##
-- Fix: Kryptera/dekryptera en ledtråd behöver ett extra tryck initialt
-- Fix: Wherigo kraschar vid läsning av gamla sparade spel
-- Fix: Loggning inifrån c:geo inte ihågkommen ibland
-- Fix: Saknar live-data-uppdatering för hittade & arkiverade cacher
-- Fix: Vägpunkter i offline-karta visas inte ibland
-
-##
-- Fix: Okrypterade cache-tips (ändring av webbplatsen)
-- Fix: Lab Adventures laddas inte i appen (webbplats ändras, du kommer att behöva uppdatera lagrade lab-äventyr för att kunna använda dem från c:geo igen)
-- Fix: UnifiedMap VTM: Växla 3D-byggnader fungerar inte för kombinerade kartor
-- Fix: Offline-översättning: Listspråk detekteras ibland som --
-
-##
-- Fix: Krasch i översättningsmodulen
-- Fix: Inloggningsdetektering misslyckas (webbplatsändring)
-- Fix: Krasch vid hämtning av Wherigo-cartridge
-- Fix: "Ladda mer" tar inte hänsyn till offline-filter
-
-##
-- Fix: Inventarie med spårbara inte laddat vid loggning av en cache
-
-##
-- Fix: Migrering av användardefinierade cacher under c:geo uppstart misslyckas => tog bort det tills vidare
-- Fix: Avslutade Wherigo-uppgifter inte markerade som färdiga eller misslyckade
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Fix: Field notes upload to geocaching.com fails, if first item is for opencaching (#14935) (#18947)
+- Fix: Some crashes (#18973) (#18975)
+- Fix: Image scaling issues in cache listings (#18970)

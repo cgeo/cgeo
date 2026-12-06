@@ -7,8 +7,8 @@ import static cgeo.geocaching.models.CalculatedCoordinateType.DEGREE_MINUTE_SEC;
 import static cgeo.geocaching.models.CalculatedCoordinateType.PLAIN;
 
 import org.junit.Test;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.offset;
-import static org.assertj.core.api.Java6Assertions.assertThat;
 
 public class CalculatedCoordinateTest {
 
@@ -22,6 +22,14 @@ public class CalculatedCoordinateTest {
         final Geopoint gp = cc.calculateGeopoint(x -> Value.of(3));
         assertThat(gp.getLatitude()).isEqualTo(48.20575, offset(1e-8));
         assertThat(gp.getLongitude()).isEqualTo(13.14455, offset(1e-8));
+    }
+
+    @Test
+    public void negativeDegreePartsWithoutHemisphere() {
+        final CalculatedCoordinate cc = CalculatedCoordinate.createFromConfig("{CC|-49°30'30\"|-123°30'}");
+        final Geopoint gp = cc.calculateGeopoint(null);
+        assertThat(gp.getLatitude()).isEqualTo(-49d - 30d / 60 - 30d / 3600, offset(1e-6));
+        assertThat(gp.getLongitude()).isEqualTo(-123.5d, offset(1e-6));
     }
 
     @Test

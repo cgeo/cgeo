@@ -5,7 +5,6 @@ import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.storage.ContentStorage;
 import cgeo.geocaching.storage.LocalStorage;
 import cgeo.geocaching.utils.AndroidRxUtils;
-import cgeo.geocaching.utils.DisplayUtils;
 import cgeo.geocaching.utils.DisposableHandler;
 import cgeo.geocaching.utils.FileUtils;
 import cgeo.geocaching.utils.ImageUtils;
@@ -19,7 +18,6 @@ import cgeo.geocaching.utils.html.HtmlUtils;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
 import android.net.Uri;
 import android.text.Html;
@@ -169,9 +167,8 @@ public class HtmlImage implements Html.ImageGetter {
         this.viewRef = new WeakReference<>(view);
         this.userInitiatedRefresh = userInitiatedRefresh;
 
-        final Point displaySize = DisplayUtils.getDisplaySize();
-        this.maxWidth = displaySize.x - 25;
-        this.maxHeight = displaySize.y - 25;
+        this.maxWidth = ImageUtils.MAX_IMG_DIMEN;
+        this.maxHeight = ImageUtils.MAX_IMG_DIMEN;
         this.resources = CgeoApplication.getInstance().getResources();
     }
 
@@ -210,7 +207,10 @@ public class HtmlImage implements Html.ImageGetter {
         BitmapDrawable result = null;
         final TextView textView = viewRef.get();
         if (textView != null) {
-            result = getContainerDrawable(textView, drawable);
+            final ContainerDrawable container = getContainerDrawable(textView, drawable);
+            // hand the fetch to the same container which aborts all other loads of this HtmlImage
+            disposable.add(container.getFetch());
+            result = container;
         } else {
             final Maybe<BitmapDrawable> lastElement = drawable.lastElement()
                     .timeout(5, TimeUnit.SECONDS).onErrorComplete();
@@ -223,12 +223,12 @@ public class HtmlImage implements Html.ImageGetter {
         return result;
     }
 
-    protected BitmapDrawable getContainerDrawable(final TextView textView, final Observable<BitmapDrawable> drawable) {
+    protected ContainerDrawable getContainerDrawable(final TextView textView, final Observable<BitmapDrawable> drawable) {
         return new ContainerDrawable(textView, drawable);
     }
 
     public Observable<BitmapDrawable> fetchDrawable(final String url) {
-        return fetchDrawableWithMetadata(url).map(p -> p.bitmapDrawable == null ? getErrorImage() : p.bitmapDrawable);
+        return fetchDrawableWithMetadata(url).map(p -> p.bitmapDrawable == null ? getErrorImage() : ImageUtils.scaleBitmapDrawableToDisplay(p.bitmapDrawable));
     }
 
     public Observable<ImageData> fetchDrawableWithMetadata(final String url) {
@@ -252,7 +252,7 @@ public class HtmlImage implements Html.ImageGetter {
             return Observable.defer(() -> {
                 final ImmutableTriple<Bitmap, Metadata, Boolean> data = loadCachedImage(FileUtils.urlToFile(url), true);
                 return data != null && data.left != null ?
-                    Observable.just(new ImageData(ImageUtils.scaleBitmapToDisplay(data.left), data.middle, Uri.parse(url))) :
+                    Observable.just(new ImageData(new BitmapDrawable(resources, data.left), data.middle, Uri.parse(url))) :
                         Observable.just(IMAGE_ERROR_DATA);
             }).subscribeOn(AndroidRxUtils.computationScheduler);
         }
@@ -264,7 +264,7 @@ public class HtmlImage implements Html.ImageGetter {
 
                 final ImmutableTriple<Bitmap, Metadata, Boolean> data = loadCachedImage(uri, true, -1);
                 return data != null && data.left != null ?
-                    Observable.just(new ImageData(ImageUtils.scaleBitmapToDisplay(data.left), data.middle, uri)) :
+                    Observable.just(new ImageData(new BitmapDrawable(resources, data.left), data.middle, uri)) :
                         Observable.just(IMAGE_ERROR_DATA);
             }).subscribeOn(AndroidRxUtils.computationScheduler);
         }
@@ -299,7 +299,7 @@ public class HtmlImage implements Html.ImageGetter {
 
             private InternalImageData loadFromDisk() {
                 final InternalImageData loadResult = loadImageFromStorage(url, pseudoGeocode, shared);
-                loadResult.bitmapDrawable =  scaleImage(loadResult.bitmap);
+                loadResult.bitmapDrawable =  new BitmapDrawable(resources, loadResult.bitmap);
                 return loadResult;
             }
 
@@ -345,10 +345,6 @@ public class HtmlImage implements Html.ImageGetter {
             return HtmlUtils.IMAGE_NOT_LOADED;
         }
         return ImageUtils.getTransparent1x1Drawable(resources);
-    }
-
-    protected BitmapDrawable scaleImage(final Bitmap bitmap) {
-        return bitmap != null ? ImageUtils.scaleBitmapToDisplay(bitmap) : null;
     }
 
     public Completable waitForEndCompletable(@Nullable final DisposableHandler handler) {

@@ -12,7 +12,6 @@ import cgeo.geocaching.models.geoitem.GeoIcon;
 import cgeo.geocaching.models.geoitem.GeoItem;
 import cgeo.geocaching.models.geoitem.GeoPrimitive;
 import cgeo.geocaching.settings.Settings;
-import cgeo.geocaching.ui.ViewUtils;
 import cgeo.geocaching.unifiedmap.geoitemlayer.GeoItemLayer;
 import cgeo.geocaching.utils.ImageUtils;
 import cgeo.geocaching.utils.LifecycleAwareBroadcastReceiver;
@@ -24,18 +23,17 @@ import static cgeo.geocaching.utils.DisplayUtils.getDimensionInDp;
 import android.content.res.Resources;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.res.ResourcesCompat;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
-
-import javax.annotation.Nullable;
 
 import info.appdev.charting.charts.LineChart;
 import info.appdev.charting.components.Legend;
@@ -62,7 +60,7 @@ public class ElevationChart {
     private boolean expanded = Settings.getBoolean(R.string.pref_elevationChartExpanded, false);
     private final MarkerView mv;
 
-    private static class Data {
+    static class Data {
         Geopoint point;
         int upRemaining;
         int downRemaining;
@@ -82,7 +80,8 @@ public class ElevationChart {
         this.geoItemLayer = geoItemLayer;
         toolbar = activity.findViewById(R.id.toolbar);
         res = activity.getResources();
-        mv = new MarkerView(activity, R.layout.elevationchart_infobox);
+        mv = new ElevationChartMarkerView(activity, R.layout.elevationchart_infobox);
+        mv.setChartView(chart);
     }
 
     public void removeElevationChart() {
@@ -108,7 +107,7 @@ public class ElevationChart {
             // follow tap on elevation chart in route on map
             chart.setOnChartValueSelectedListener(new OnChartValueSelectedListener() {
                 @Override
-                public void onValueSelected(final EntryFloat e, final Highlight h) {
+                public void onValueSelected(@NonNull final EntryFloat e, @NonNull final Highlight h) {
                     final Data data = (Data) e.getData();
                     if (data != null) {
                         final Geopoint center = data.point;
@@ -118,7 +117,6 @@ public class ElevationChart {
                             geoItemLayer.put(ELEVATIONCHART_MARKER, marker);
                         }
                     }
-                    updateInfoBox(e);
                 }
 
                 @Override
@@ -137,7 +135,9 @@ public class ElevationChart {
             toolbar.getMenu().clear();
             toolbar.inflateMenu(R.menu.map_routetrack_context);
             RouteTrackUtils.configureContextMenu(toolbar.getMenu(), false, route, true);
-            toolbar.setOnMenuItemClickListener(item -> routeTrackUtils.handleContextMenuClick(item, null, route, onDelete));
+            // the track key needs to be resolved now: if the track gets hidden, its route is released from memory and can no longer be mapped to its key
+            final String trackKey = routeTrackUtils.getTrackKey(route);
+            toolbar.setOnMenuItemClickListener(item -> routeTrackUtils.handleContextMenuClick(item, toolbar.getMenu(), null, trackKey, route, onDelete));
             MenuUtils.enableIconsInOverflowMenu(toolbar.getMenu());
         }
 
@@ -162,10 +162,10 @@ public class ElevationChart {
         float lastElevation = 0f;
         for (RouteSegment segment : route.getSegments()) {
             final ArrayList<Float> elevation = segment.getElevation();
-            if (elevation == null) {
-                return;
-            }
-            final Iterator<Float> it = elevation.iterator();
+            // The first point of an individual route has no preceding leg, so its segment
+            // may not have elevation data. The next segment's routed points include this
+            // starting point and its elevation. Keep processing later segments.
+            final Iterator<Float> it = elevation == null ? Collections.emptyIterator() : elevation.iterator();
             for (Geopoint point : segment.getPoints()) {
                 if (lastPoint != null) {
                     distance += lastPoint.distanceTo(point);
@@ -254,18 +254,6 @@ public class ElevationChart {
         yAxis2.setEnabled(false);
     }
 
-    private void updateInfoBox(@Nullable final EntryFloat entry) {
-        final RelativeLayout info = mv.findViewById(R.id.elevation_infobox);
-        if (info == null || entry == null) {
-            return;
-        }
-        final Data data = (Data) entry.getData();
-        ViewUtils.setText(mv.findViewById(R.id.elevationText), Units.formatElevation(entry.getY()));
-        ViewUtils.setText(mv.findViewById(R.id.distanceText), data == null ? "" : Units.getDistanceFromMeters(data.distanceRemaining / 100f));
-        ViewUtils.setText(mv.findViewById(R.id.upText), data == null ? "" : Units.formatElevation(data.upRemaining / 100f));
-        ViewUtils.setText(mv.findViewById(R.id.downText), data == null ? "" : Units.formatElevation(data.downRemaining / 100f));
-    }
-
     /** find position on track closest to given coords (max 100m) and highlight it */
     public void showPositionOnTrack(final Geopoint coords) {
         // calculate new position on track only if minimum distance reached
@@ -294,6 +282,9 @@ public class ElevationChart {
     /** hides chart and map marker */
     private void closeChart(final GeoItemLayer<String> geoItemLayer) {
         chartBlock.setVisibility(View.GONE);
+        if (chart != null) {
+            chart.setOnChartValueSelectedListener(null);
+        }
         geoItemLayer.remove(ELEVATIONCHART_MARKER);
         LifecycleAwareBroadcastReceiver.sendBroadcast(chart.getContext(), Intents.ACTION_ELEVATIONCHART_CLOSED);
     }

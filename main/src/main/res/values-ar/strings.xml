@@ -189,9 +189,6 @@
     <string name="err_read_pocket_query_list">خطأ في قراءة قائمة Pocket query.</string>
     <string name="info_log_posted">c:geo قام بنجاح بتقديم سجل زيارتك.</string>
     <string name="info_log_saved">c:geo قام بنجاح بحفظ سجل زيارتك.</string>
-    <string name="info_log_post_failed">فشل في نشر سجل الزيارة.</string>
-    <string name="info_log_post_retry">أعد المحاولة</string>
-    <string name="info_log_post_save">حفظ في وضع عدم الاتصال</string>
     <string name="info_log_cleared">تم مسح سجل تسجيل الزيارة.</string>
     <string name="info_waypoint_coordinates_cleared">تم مسح الإحداثيات.</string>
     <string name="info_log_type_changed">تم تغيير نوع سجل الزيارة!</string>
@@ -224,6 +221,7 @@
     <string name="stored_caches_button">تم التخزين</string>
     <string name="any_button">اذهب إلى</string>
     <string name="unknown_scan">لم تجد أي كود للمخبآت في نتائج المسح.</string>
+    <!-- Store waypoints -->
     <!-- caches -->
     <string name="caches_no_cache">لا يوجد مخبآت هنا</string>
     <string name="caches_more_caches">تحميل المزيد من المخبآت</string>
@@ -285,6 +283,8 @@
     <string name="list_dialog_rename">أعد تسمية</string>
     <string name="list_not_available">القائمة لم تعد متوفرة، الانتقال إلى القائمة الموحدة</string>
     <!-- caches lists filter -->
+    <!-- named filter activity -->
+    <!-- dialog to create element with parent -->
     <!-- about -->
     <string name="about_version">الإصدار</string>
     <string name="about_changelog">سجل التغييرات</string>
@@ -312,6 +312,7 @@
     <string name="settings_summary_logging">تهيئة توقيعك و ظبط خيارات تسجيل الزيارات.</string>
     <string name="settings_title_map_data">بيانات الخريطة</string>
     <string name="settings_title_map_content">محتوى الخريطة</string>
+    <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="calculate_dataDir_title">استخدام بيانات العلبة المخبئة</string>
     <string name="calculate_dataDir">حساب مساحة استخدام بيانات العلبة المخبئة</string>
     <string name="settings_data_dir_item">%1$s (مجاناً %2$s)</string>
@@ -341,7 +342,6 @@
     <string name="init_summary_su">تحميل المخبآت من opencaching.su</string>
     <string name="init_login_popup">تسجيل الدخول</string>
     <string name="init_login_popup_working">جاري تسجيل الدخول&#8230;</string>
-    <string name="init_login_popup_ok">تم تسجيل الدخول</string>
     <string name="init_login_popup_failed">فشل تسجيل الدخول</string>
     <string name="init_login_popup_failed_reason">فشل تسجيل الدخول: %s</string>
     <string name="init_login_popup_not_authorized">غير مسموح به</string>
@@ -366,7 +366,6 @@
     <string name="init_summary_openlastdetailspage">افتح التفاصيل باستخدام آخر صفحة مستخدمة</string>
     <string name="init_address">عرض العنوان</string>
     <string name="init_summary_address">عرض العنوان بدلاً من الإحدثيات على الشاشة الرئسية</string>
-    <string name="init_showwaypoint_description">إذا تم عرض كمية أقل من المخبآت على الخريطة، يتم عرض إحدثيات الطريق الخاصة بهم إضافة إلى ذلك.</string>
     <string name="init_units">استخدم وحدات القياس الإمبراطورية</string>
     <string name="init_summary_units">استخدام وحدات القياس الإمبراطورية بدلاً من الوحدات المترية</string>
     <string name="init_log_offline">تسجيل الزيارات في وضع عدم الاتصال</string>
@@ -562,7 +561,6 @@
     <string name="cache_menu_challenge_checker">البحث عن مدقق المخبآت</string>
     <string name="cache_menu_ignore">تجاهل المخبئ</string>
     <string name="ignore_confirm_title">انتبه</string>
-    <string name="ignore_confirm_message">تجاهل المخبئ يعني أن هذا المخبئ لن يظهر مرة أخرى عند تحميل البيانات من geocaching.com. يمكنك رؤية المخبئ مرة أخرى فقط عندما تقوم بإلغاء تجاهل المخبئ على الموقع.</string>
     <string name="cache_status">الوضع</string>
     <string name="cache_status_offline_log">تسجيل الزيارة محفوظ</string>
     <string name="cache_status_found">تم العثور عليه</string>
@@ -1025,5 +1023,5 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
-    <!-- emoji categories -->
+    <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

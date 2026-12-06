@@ -1,131 +1,90 @@
 ##
-Zeit zum Aktualisieren! Wenn du noch Android 7 oder älter verwendest, ist dies möglicherweise das letzte c:geo Update für dich! Mit unserem nächsten Feature Release von c:geo werden wir die Unterstützung für Android 5-7 einstellen, um unseren Wartungsaufwand zu reduzieren und einige von c:geo verwendete externe Komponenten aktualisieren zu können, die wir derzeit noch zurückhalten. Wir werden dann weiterhin Android 8 bis Android 16 unterstützen (und neuere Versionen, wenn sie veröffentlicht werden), was mehr als acht Jahre Android-Geschichte umfasst.
-
-- Korrektur: Absturz beim Zugriff auf Routen
-- Korrektur: Absturz auf Wegpunkt-Seite
-- Änderung: Suche nach "eigenen Caches" beginnt mit neuen Filtern
-- Korrektur: Nicht gespeicherte Lab-Wegpunkte verlieren "besucht"-Information beim Aktualisieren
-- Korrektur: Wiederkehrende Aufforderung für Update von Routingdaten
-- Korrektur: Zufällige Kartenposition bei Anzeige einer Liste (Google Maps)
-
-##
-- Korrektur: Absturz im Cache-Popup
-- Korrektur: Wherigo-Cartridges können nicht mehr heruntergeladen werden (Webseitenänderung)
-
-##
- - Änderung: Wherigo-Dateien können momentan nicht heruntergeladen werden, zeige Umgehungslösung an
- - Korrektur: Grund für das Löschen von Logs erzwingt keine Längenbegrenzung
- - Neu: Erweitertes Logging für Abstürze im Download-Manager
- - Korrektur: Wegpunktpopup kann zu lang werden, Buttons nicht erreichbar
- - Korrektur: Bestimmte Standortinformationen werden abgeschnitten
- - Korrektur: Internes Routing funktioniert nicht mehr, nur gerade Linie angezeigt
- - Korrektur: Probleme beim Erstellen von Ordnern
-
-Hinweis: Wenn du das interne Routing verwendest, führe nach der Installation dieser Version einmalig folgenden Schritt aus: Gehe zum c:geo Startbildschirm, öffne "Offline-Daten verwalten" - "Routingdaten aktualisieren" und lass c:geo die Updates installieren. (Grund: BRouter Routing Datenstruktur hat sich geändert und alle Routing-Datendateien müssen der gleichen Version entsprechen.)
+- Korrektur: geocaching.com Ignoriere-Liste funktioniert nicht (#16950)
+- Korrektur: Einige Speicherlecks (#18615)
+- Korrektur: Falsche Größe der Maßstabsanzeige bei Google Maps (#18646)
+- Korrektur: Endlosschleife bei der Auswahl eines neuen Formats in "Koordinaten berechnen" (#18672)
+- Korrektur: Einklappen von Logtext funktionierte nicht (#18653)
+- Korrektur: Absturz beim Generieren von Variablen (#18667)
+- Korrektur: Absturz während des Loggens (#18679)
+- Korrektur: Absturz beim Versuche Wherigo-Cartridges zu lesen (#18681)
+- Korrektur: Absturz beim Versuch den Wherigo-Dienst zu starten (#18675)
+- Korrektur: Absturz bei Nutzung von Google Maps (#18676)
+- Korrektur: Absturz in den Schnelleinstellungen zu Tracks (#18666)
+- Korrektur: Absturz bei Offline-Übersetzung (#18678)
+- Korrektur: Absturz bei Drehung der Karte (#18680)
+- Korrektur: Absturz auf der VTM-Karte (#18691)
 
 ##
-- Korrektur: Erkennung der Cacheregion schlägt bei manchen Website-Sprachen fehl
-- Korrektur: Öffnen von Trackables aus der Watchlist schlägt fehl
-- Korrektur: Die Tastatur blockiert ggf. die Listenauswahl
-- Korrektur: Benutzerdefinierter Kartenanbieter unterstützt keine zusätzlichen URL-Parameter
-- Korrektur: Inventar / Trackables eines Caches werden nicht mehr geladen/aktualisiert
-- Änderung: Interner User-Agent aktualisiert, um einige Download-Probleme zu lösen
-- Korrektur: Ansehen der Trackable-Details entfernt ihn aus dem Cache-Inventar
+- Korrektur: Absturz beim Öffnen eines Premium Member-Caches als Basic Member (#18737)
+- Korrektur: Merkwürdige Scrolleffekte in Log-Liste unter Android 17 (#18657)
+- Korrektur: Falsche Hinweise für Sprachen-Download beim Fortsetzen der Aktivität (#18544)
+- Korrektur: Zufällige Elemente markiert im Auswahldialog ohne aktive Elemente (#18724)
+- Korrektur: Umschalten des Gefunden-Filters über Kartenschnelleinstellungen fügt jeweils "Status"-Filter hinzu (#18701)
+- Korrektur: Aktualisieren eines Filters verliert Marker-Einstellung und Verbindung zu Sub-Filtern (#18711)
+- Korrektur: Absturz mit "BadTokenException" nach lang laufenden Aufgaben (#18703)
+- Korrektur: Kein Höhendiagramm mehr nach "Vor Route einfügen" (#18727)
+- Korrektur: Trackable-Status nicht aktualisiert nach Logging (#17730)
+- Korrektur: Fehlermeldung beim Start einer Sicherung ist abgeschnitten (#18223)
+- Korrektur: Suche im "Offline-Daten löschen" Dialog fehlgeschlagen (#18594)
+- Korrektur: Wegpunkt-Popup geht bei Rückkehr zur Karte verloren (#18777)
+- Korrektur: c:geo fragt auch nach erfolgreichem Download weiter nach fehlenden Übersetzungsmodellen (#18778)
+- Korrektur: Falscher Emoji beim Auswählen von "orangenen Herzen" (#18751)
+- Korrektur: Leere Suchergebnisse als "Kommunikationsfehler" gemeldet (#18774)
+- Korrektur: Absturz beim Loggen eines nicht mehr verfügbaren Caches (#18772)
+- Korrektur: Trackable Inventar wird beim Aktualisieren eines Caches nicht aktualisiert (#18390) (#18742)
+- Korrektur: Filtern von Caches mit eckigen Klammern funktioniert nicht konsistent (#18766)
+- Korrektur: Logentwurf bleibt nicht erhalten, wenn mehrere Logs beim selben Cache bearbeitet werden (#18764)
+- Korrektur: Falsche Koordinaten bei negativem Vorzeichen und fehlender Angabe zu Hemisphäre (#18763)
+- Korrektur: Geofence-Radius geht beim Bearbeiten eines Wegpunktes verloren (#18759)
+- Korrektur: UTM Koordinaten in Äquatornähe werden falsch interpretiert (#18757)
+- Korrektur: Wegpunkt wird nicht gespeichert nach erfolgreichem Scan des Listings auf Wegpunkte (#18750)
+- Korrektur: Handhabung abgelegter Trackables (#16203)
+- Korrektur: Handhabung beim Ignorieren ungespeicherter Caches (#9445)
 
 ##
-- Korrektur: Download-Dialog für Offline-Übersetzungen wird auch in Installationen ohne Unterstützung von Offline-Übersetzungen angezeigt
-- Korrektur: Koordinatenformat wechselt auf Cache/Wegpunkt-Infoseite
-- Korrektur: Logdatum in Logliste abgeschnitten (je nach Datumsformat und Schriftgröße)
-- Korrektur: Event-Zeiten unter bestimmten Bedingungen nicht erkannt
-- Korrektur: Link in Listings unter bestimmten Bedingungen nicht anklickbar
-- Korrektur: Log-Aktionen für Trackables werden manchmal vertauscht
+- Korrektur: "Suche nach Wegpunkt-Formeln" bewahrt Reihenfolge nicht (#18749)
+- Korrektur: Absturz bei Hervorhebung der Suchergebnisse (#18831)
+- Korrektur: Abstürze auf der Karte (#18805) (#18832) (#18834) (#18377)
+- Korrektur: Besitzer-Filter beinhaltet Adventure Labs nicht (#18840)
+- Korrektur: Absturz bei Trackables (#18813)
+- Korrektur: #-Symbol zu Beginn von Logtexten nicht korrekt behandelt (#16147)
+- Korrektur: Bilder werden auf der Registerkarte Bilder zu stark herunterskaliert (#18808)
+- Korrektur: Absturz beim Umbenennen einer Route (#18810)
+- Korrektur: Absturz in der Bildverarbeitung (#18002)
+- Korrektur: Absturz auf der Logseite, wenn Übersetzer noch nicht verfügbar ist (#18800)
+- Neu: Optionaler Speicher-Dump bei "out of memory" Fehlern (#18822)
+- Korrektur: Distanzfilter/Sortieren gespeicherter Caches überschätzen Ost-West-Entfernungen (#16194)
+- Korrektur: Fehlgeschlagene http-Antworten bleiben ungeschlossen (#15356)
+- Korrektur: HTML in Wegpunktnamen nicht dekodiert (#17100)
+- Korrektur: Offline-Log-Datum wird durch Online-Log-Datum im Status überschrieben (#13975)
+- Korrektur: Genauigkeit unveränderter Koordinaten im Koordinatendialog kann sich verschlechtern (#14714)
+- Korrektur: Synchronisation von persönlichen Notizen defekt, wenn experimentelle Bildfunktion auf geocaching.com aktiviert ist (#18897)
+- Korrektur: Absturz beim Starten von "Radar" mit GPS-Status & Toolbox Version 12 (#18889)
+- Korrektur einiger "App reagiert nicht"-Fehler (#18867) (#18871)
+- Korrektur: Link in persönlicher Notiz wird nicht korrekt analysiert (#15071)
+- Korrektur: Absturz bei falsch formatierter Adresse (#18901)
+- Korrektur einiger Fehler im Zusammenhang mit Offline-Log-Datum (#7919) (#17030) (#17819) (18853)
+- Korrektur: Wherigo-Texteingaben gehen bei erzwungenem Wiederöffnen des Dialogs verloren (#18855)
+- Korrektur: Versteckt/Eventdatum folgt der Systemsprache statt den c:geo Einstellungen (#18561)
+- Korrektur: LOC Import zeigt keinen Fortschritt an (#18229)
+- Korrektur: LOC Import kann nicht abgebrochen werden (#18229)
+- Korrektur: Absturz beim Bearbeiten von Variablen (#18137)
+- Korrektur: "Out of memory"-Fehler bei Erkennung des Dateityps (#16731)
+- Korrektur: Keine Caches von geocaching.com gefunden bei Koordinaten nahe 0 (#12034)
+- Korrektur: "Ressource nicht gefunden" Absturz (#18916)
+- Korrektur: Fortschrittsbenachrichtigung bei Routenoptimierung (#18920)
+- Korrektur: Langes Tippen auf untere Navigation fügt Aktivität dem Stack hinzu (#17179)
 
 ##
-- Änderung: Maximale Anzahl von "Besuchen" von GC-Trackables pro Cache-Log auf 100 reduziert (auf Bitte von geocaching.com hin, um die Serverlast zu reduzieren, die durch extreme Trackable-Liebhaber verursacht wird)
-- Korrektur: Mögliche Sicherheits-Abbrüche, wenn der Benutzer bestimmte Rechte nicht gewährt hat (z. B.: Benachrichtigungen)
-- Korrektur: Cache-Kreise unvollständig bei niedrigen Zoomstufen (nur VTM)
-- Korrektur: Absturz beim Laden von Wegpunkten unter bestimmten Lastbedingungen
-- Korrektur: Event-Filter funktioniert unter bestimmten Bedingungen nicht
-- Korrektur: Maximales Log-Limit funktioniert nicht zuverlässig in der "unbegrenzten" Einstellung
-- Korrektur: Absturz beim Öffnen OSM-basierter Karten unter bestimmten Bedingungen
-- Fix: Keine Karte angezeigt, wenn in Wherigo keine sichtbaren Zonen vorhanden sind
-- Korrektur: Absturz beim Bilder-Tab der Cache-Details unter bestimmten Bedingungen
-- Korrektur: Kartensuche mit ungültigen Koordinaten
-- Korrektur: Einige Übersetzungen berücksichtigen die c:geo-interne Sprachauswahl nicht
+- Korrektur: Speicherlecks (#18934) (#18937) (#18940)
+- Korrektur: Abstürze beim Herunterladen von Caches (#18931)
+- Korrektur: Koordinatenbox beim Öffnen des Dialogs hervorgehoben (#16030)
+- Korrektur: Absturz in Wherigo (#18984)
+- Korrektur: Absturz bei der Suche (#18925)
+- Korrektur: Parsen von Koordinaten schlägt fehl, wenn Runden zu 60 Minuten führt (#18928)
+- Korrektur: Absturz beim Öffnen von Hintergrundkarten (#18964)
 
 ##
-- Änderung: Die Vereinheitlichte Karte ist nun die Standardkarte für alle Nutzer (ein Schritt zur Ablösung der alten Karten). Kann vorläufig unter "Einstellungen" - "Kartenquellen" noch umgeschaltet werden. Das Entfernen der alten Kartenimplementierung ist im Rahmen unserer regulären Releases im Frühjahr 2026 geplant.
-- Korrektur: Favoriten-Checkbox wird beim erneuten Öffnen des Offline-Logs zurückgesetzt
-- Korrektur: Geofence Radius Eingabefeld zeigt Dezimalzahl an
-- Korrektur: Synchronisation von persönlichen Notizen funktioniert nicht
-- Änderung: Neues Icon für GPX-Track/Routenimport in Track-/Routen-Schnelleinstellungen auf Karte
-
-##
-- Korrektur: Negative Werte im Höhendiagramm nicht skaliert
-- Korrektur: Koordinaten nahe 0 in GPX-Exporten fehlerhaft
-- Korrektur: Mehrere Abstürze
-- Mögliche Korrektur: Langsamer Programmstart
-- Mögliche Korrektur: Fehlende Geocache-Daten auf Live-Karte
-
-##
-- Korrektur: Absturz bei der Stichwortsuche
-- Korrektur: Absturz in der Karte
-- Korrektur: Hinweistext nicht mehr auswählbar
-- Korrektur: Mehrere Wherigo-Probleme
-
-##
-- Korrektur: Verschlüsseln/Entschlüsseln eines Hinweises erfordert initial ein extra Tippen
-- Korrektur: Wherigo Absturz beim Lesen alter Spielstände
-- Korrektur: Fund-Log von innerhalb c:geo manchmal nicht gespeichert
-- Korrektur: Fehlendes Live-Datenupdate für gefundene & archivierte Caches
-- Korrektur: Wegpunkte werden in der Offline-Karte manchmal nicht angezeigt
-
-##
-- Fix: Cache-Hinweise nicht mehr verschlüsselt (Webseiten-Änderung)
-- Fix: Labcaches können in der App nicht geöffnet werden (Webseiten-Änderung, du musst gespeicherte Labcaches aktualisieren um sie erneut aus c:geo zu öffnen)
-- Korrektur: UnifiedMap VTM: Umschalten von 3D-Gebäude funktioniert nicht für kombinierte Karten
-- Fix: Offline-Übersetzung: Listing-Sprache manchmal als -- erkannt
-
-##
-- Korrektur: Absturz in Übersetzungsfunktion
-- Korrektur: Loginerkennung fehlgeschlagen (Website-Änderung)
-- Korrektur: Absturz beim Abrufen der Wherigo-Cartridge
-- Fix: "Mehr laden" ignoriert Offline-Filter
-
-##
-- Korrektur: Trackable Inventar beim Loggen eines Caches nicht geladen
-
-##
-- Korrektur: Migration von benutzerdefinierten Caches während des Starts von c:geo schlägt fehl, c:geo startet dann nicht mehr => Migration bis auf Weiteres entfernt
-- Korrektur: Beendete Wherigo Aufgaben nicht als beendet oder fehlgeschlagen markiert
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- Korrektur: Der Upload von Feldnotizen auf geocaching.com ist fehlgeschlagen, wenn die erste Notiz für Opencaching bestimmt ist (#14935) (#18947)
+- Korrektur: Einige Abstürze (#18973) (#18975)
+- Korrektur: Fehler beim Skalieren von Bildern in Caches (#18970)

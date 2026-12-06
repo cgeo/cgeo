@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 
 import org.junit.Test;
-import static org.assertj.core.api.Java6Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThat;
 
 public class VariableListTest {
 
@@ -33,6 +33,26 @@ public class VariableListTest {
         assertVariableList(cv, "b", "f:3", "a", "f:2");
         cv.addVariable("c", "3", 5);
         assertVariableList(cv, "b", "f:3", "a", "f:2", "c", "f:3");
+    }
+
+    @Test
+    public void isWorthAddingWithoutLoss() {
+        final VariableList cv = createTestInstance();
+        cv.addVariable("a", "1", 0);
+        cv.addVariable("b", "", 0);
+
+        //blank values only add variables which don't exist yet
+        assertThat(cv.isWorthAddingWithoutLoss("c", "", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("c", " ", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "", null)).isFalse();
+        assertThat(cv.isWorthAddingWithoutLoss("b", "", null)).isFalse();
+
+        //values are added to new or empty variables, and only overwrite unchanged ones
+        assertThat(cv.isWorthAddingWithoutLoss("c", "3", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("b", "3", null)).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "3", null)).isFalse();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "3", "1")).isTrue();
+        assertThat(cv.isWorthAddingWithoutLoss("a", "3", "2")).isFalse();
     }
 
     @Test
@@ -119,6 +139,31 @@ public class VariableListTest {
 
     }
 
+
+    @Test
+    public void addWithoutFormulaKeepsStateWhenNoLongerNeeded() {
+        final VariableList cv = createTestInstance();
+        cv.addVariable("A", null);
+        final String unnamed = cv.addVariable(null, "A");
+        assertVariableList(cv, unnamed, "f:A", "A", "f:");
+
+        // A is no longer needed by any other variable, it must stay in the list with its state
+        cv.changeVariable(unnamed, "");
+        assertVariableList(cv, unnamed, "f:", "A", "f:");
+        assertThat(cv.getEntries()).extracting(e -> e.varname).containsExactly(unnamed, "A");
+
+        cv.changeVariable(unnamed, "A");
+        cv.removeVariable(unnamed);
+        assertVariableList(cv, "A", "f:");
+    }
+
+    @Test
+    public void setEntriesWithoutFormula() {
+        final VariableList cv = createTestInstance();
+        cv.setEntries(Arrays.asList(new VariableList.VariableEntry(1, "A", null), new VariableList.VariableEntry(2, "B", "A")));
+        cv.changeVariable("B", "");
+        assertVariableList(cv, "A", "f:", "B", "f:");
+    }
 
     /**
      * expectedParams syntax: pure string = expected var, prefix with f: to assert formula

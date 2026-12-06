@@ -213,6 +213,14 @@ public final class Network {
         return RxOkHttpUtils.request(OK_HTTP_CLIENT, request);
     }
 
+    @NonNull
+    public static Single<Response> deleteJsonRequest(final String uri, final Parameters headers, final ObjectNode json) {
+        final Builder request = new Request.Builder().url(uri).delete(RequestBody.create(MEDIA_TYPE_APPLICATION_JSON,
+                json.toString()));
+        addHeaders(request, headers, null);
+        return RxOkHttpUtils.request(OK_HTTP_CLIENT, request.build());
+    }
+
     /**
      * POST HTTP request with Json POST DATA
      *
@@ -577,7 +585,11 @@ public final class Network {
      */
     @Nullable
     public static String getResponseData(final Response response, final boolean replaceWhitespace) {
-        return response.isSuccessful() ? getResponseDataNoError(response, replaceWhitespace) : null;
+        if (response.isSuccessful()) {
+            return getResponseDataNoError(response, replaceWhitespace);
+        }
+        response.close();
+        return null;
     }
 
     /**
@@ -610,6 +622,7 @@ public final class Network {
                 if (resp.isSuccessful()) {
                     final MediaType mediaType = MediaType.parse(resp.header("content-type", ""));
                     if (mediaType == null || !Strings.CS.equals(mediaType.type(), "text") || !Strings.CS.equals(mediaType.subtype(), "html")) {
+                        resp.close();
                         throw new IOException("unable to parse non HTML page with media type " + mediaType + " for " + uri);
                     }
                     final InputStream inputStream = resp.body().byteStream();
@@ -620,6 +633,7 @@ public final class Network {
                         resp.close();
                     }
                 }
+                resp.close();
                 throw new IOException("unsuccessful request " + uri);
             } catch (final Throwable t) {
                 return Single.error(t);
@@ -655,23 +669,30 @@ public final class Network {
                 response.close();
             }
         }
+        response.close();
         return Single.error(new IOException("request was not successful: " + response));
     };
 
     /**
-     * Filter only successful responses for use with flatMap.
+     * Filter only successful responses for use with flatMap. Unsuccessful responses are closed.
      */
-    public static final Function<Response, Single<Response>> withSuccess = response -> response.isSuccessful() ? Single.just(response) : Single.error(new IOException("unsuccessful response: " + response));
+    public static final Function<Response, Single<Response>> withSuccess = response -> {
+        if (response.isSuccessful()) {
+            return Single.just(response);
+        }
+        response.close();
+        return Single.error(new IOException("unsuccessful response: " + response));
+    };
 
     /**
      * Wait until a request has completed and check its response status. An exception will be thrown if the
-     * request does not complete successfully.success status.
+     * request does not complete successfully. The response is closed in either case, as its body is not needed.
      *
      * @param response the response to check
      */
     @NonNull
     public static Completable completeWithSuccess(final Single<Response> response) {
-        return Completable.fromSingle(response.flatMap(withSuccess));
+        return Completable.fromSingle(response.flatMap(withSuccess).doOnSuccess(Response::close));
     }
 
     public static final Function<Response, Single<String>> getResponseDataReplaceWhitespace = response -> getResponseData.apply(response).map(TextUtils::replaceWhitespace);

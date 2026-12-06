@@ -17,6 +17,7 @@ import cgeo.geocaching.sensors.LocationDataProvider;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.unifiedmap.DefaultMap;
+import cgeo.geocaching.utils.AveragedCoordsUtils;
 import cgeo.geocaching.utils.ClipboardUtils;
 import cgeo.geocaching.utils.EditUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
@@ -45,8 +46,10 @@ import androidx.appcompat.widget.Toolbar;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import com.google.android.material.textfield.TextInputLayout;
+import io.reactivex.rxjava3.disposables.CompositeDisposable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import org.apache.commons.lang3.StringUtils;
 
@@ -70,8 +73,10 @@ public class CoordinateInputDialog {
     private TextView lonSymbol1, lonSymbol2, lonSymbol3, lonSymbol4;
     private List<EditText> orderedInputs;
     private Geopoint gp;
+    /** text of the input fields as written for gp, to detect whether the user changed the coordinates */
+    private String guiTextForGp = null;
     private static Geopoint cacheCoordinates;
-    private Disposable geoDisposable;
+    private final CompositeDisposable geoDisposable = new CompositeDisposable();
     private CoordinateDialogDisplayModeEnum waypointOptions = CoordinateDialogDisplayModeEnum.Normal;
     private final GeoDirHandler geoUpdate = new GeoDirHandler() {
         @Override
@@ -112,9 +117,7 @@ public class CoordinateInputDialog {
         }
 
         if (inputData.getCalculatedCoordinate() != null && inputData.getCalculatedCoordinate().isFilled()) {
-            final AbstractActivity activity = (AbstractActivity) context;
-            final androidx.fragment.app.FragmentManager fragmentManager = activity.getSupportFragmentManager();
-            CoordinatesCalculateGlobalDialog.show(fragmentManager, callback, inputData);
+            CoordinatesCalculateGlobalDialog.show((AbstractActivity) context, callback, inputData);
             return;
         }
         new CoordinateInputDialog(context, callback, CoordinateDialogDisplayModeEnum.Waypoint).show(inputData);
@@ -242,6 +245,8 @@ public class CoordinateInputDialog {
             editText.setOnFocusChangeListener(new PadZerosOnFocusLostListener());
             EditUtils.disableSuggestions(editText);
         }
+        plainLatitude.setOnFocusChangeListener((v, hasFocus) -> postUpdateCoordinateBoxHighlight());
+        plainLongitude.setOnFocusChangeListener((v, hasFocus) -> postUpdateCoordinateBoxHighlight());
 
         // Manage the options buttons
         final Button useCurrentLocation = binding.current;
@@ -251,7 +256,7 @@ public class CoordinateInputDialog {
         final Button setFromMap = binding.map;
         final Button clearCoordinates = binding.clear;
 
-        // Do noy display any option buttons if simple mode
+        // Do not display any option buttons if simple mode
         if (waypointOptions == CoordinateDialogDisplayModeEnum.Simple) {
             useCurrentLocation.setVisibility(View.GONE);
             useCacheCoordinates.setVisibility(View.GONE);
@@ -261,8 +266,20 @@ public class CoordinateInputDialog {
             clearCoordinates.setVisibility(View.GONE);
         } else {
             useCurrentLocation.setOnClickListener(v -> {
-                gp = currentCoords();
-                updateGui();
+                useCurrentLocation.setEnabled(false);
+                final Geopoint savedCoords = gp;
+                final Disposable[] acuDisposable = new Disposable[1];
+                final AveragedCoordsUtils acu = new AveragedCoordsUtils(context, binding.touchInterceptor, currentCoords(), binding.averagingPlaceholder, newCoords -> {
+                    gp = newCoords;
+                    updateGui();
+                }, newCoords -> {
+                    gp = newCoords == null ? savedCoords : newCoords;
+                    updateGui();
+                    useCurrentLocation.setEnabled(true);
+                    geoDisposable.remove(acuDisposable[0]);
+                });
+                acuDisposable[0] = acu.start(GeoDirHandler.UPDATE_GEODATA, 250, TimeUnit.MILLISECONDS);
+                geoDisposable.add(acuDisposable[0]);
             });
 
             // For waypoints only - option to select coordinates from map
@@ -293,9 +310,6 @@ public class CoordinateInputDialog {
                 calculateCoordinates.setVisibility(View.VISIBLE);
 
                 calculateCoordinates.setOnClickListener(v -> {
-                    final AbstractActivity activity = (AbstractActivity) context;
-                    final androidx.fragment.app.FragmentManager fragmentManager = activity.getSupportFragmentManager();
-
                     final CalculatedCoordinate cc = new CalculatedCoordinate();
                     cc.setType(CalculatedCoordinateType.values()[spinner.getSelectedItemPosition()]);
 
@@ -305,9 +319,10 @@ public class CoordinateInputDialog {
                     cc.setLongitudePattern(patternsFromGui.second);
 
                     inputData.setCalculatedCoordinate(cc);
-                    CoordinatesCalculateGlobalDialog.show(fragmentManager, callback, inputData);
-                    geoDisposable.dispose();
-                    dialog.dismiss();
+                    if (CoordinatesCalculateGlobalDialog.show((AbstractActivity) context, callback, inputData)) {
+                        geoDisposable.dispose();
+                        dialog.dismiss();
+                    }
                 });
             } else {
                 calculateCoordinates.setVisibility(View.GONE);
@@ -340,13 +355,19 @@ public class CoordinateInputDialog {
 
         dialog.show();
 
-        geoDisposable = geoUpdate.start(GeoDirHandler.UPDATE_GEODATA);
+        geoDisposable.add(geoUpdate.start(GeoDirHandler.UPDATE_GEODATA));
     }
 
     // Close dialog and return selected coordinates to caller
     private boolean saveAndFinishDialog() {
 
         final String result = readGui();
+
+        // input fields show the coordinates in the selected format only (e.g. DDD° MM.MMM), so use them only if changed by the user (#14714)
+        if (gp != null && result.equals(guiTextForGp)) {
+            callback.onDialogClosed(gp);
+            return true;
+        }
 
         try {
             final Geopoint entered = new Geopoint(result);
@@ -399,6 +420,11 @@ public class CoordinateInputDialog {
 
     // Refresh the text fields according to the selected coordinate format
     private void updateGui() {
+        updateGuiFields();
+        guiTextForGp = readGui();
+    }
+
+    private void updateGuiFields() {
 
         if (currentFormat.equals(Settings.CoordInputFormatEnum.Plain)) {
             eLatFrame.setVisibility(View.VISIBLE);
@@ -603,6 +629,16 @@ public class CoordinateInputDialog {
         return true;
     }
 
+    /**
+     * Highlights the coordinate box only while one of its input fields has the focus
+     * (not the hemisphere buttons, which can get the focus with keyboard or D-pad navigation).
+     * Posted, so that moving the focus from one field to the next doesn't switch the highlight off in between.
+     */
+    private void postUpdateCoordinateBoxHighlight() {
+        final View box = binding.coordinateBox;
+        box.post(() -> box.setBackgroundResource(box.findFocus() instanceof EditText ? R.drawable.border_active : R.drawable.border));
+    }
+
     private class PadZerosOnFocusLostListener implements View.OnFocusChangeListener {
 
         @Override
@@ -613,6 +649,7 @@ public class CoordinateInputDialog {
                     editText.setText(padZeros(editText));
                 }
             }
+            postUpdateCoordinateBoxHighlight();
         }
     }
 
@@ -674,7 +711,7 @@ public class CoordinateInputDialog {
     public interface CoordinateUpdate {
         void updateCoordinates(Geopoint gp);
 
-        default void updateCoordinates(CoordinateInputData coordinateInputData) {
+        default void updateCoordinates(final CoordinateInputData coordinateInputData) {
             updateCoordinates(coordinateInputData.getGeopoint());
         }
     }

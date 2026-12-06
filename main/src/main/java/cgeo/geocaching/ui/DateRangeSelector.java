@@ -12,9 +12,15 @@ import android.widget.LinearLayout;
 
 import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
 
+import java.util.Arrays;
 import java.util.Date;
 
+import com.google.android.material.datepicker.CalendarConstraints;
+import com.google.android.material.datepicker.CompositeDateValidator;
+import com.google.android.material.datepicker.DateValidatorPointBackward;
+import com.google.android.material.datepicker.DateValidatorPointForward;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
 public class DateRangeSelector extends LinearLayout {
@@ -52,11 +58,12 @@ public class DateRangeSelector extends LinearLayout {
         final DateRangeSelectorViewBinding binding = DateRangeSelectorViewBinding.bind(view);
         this.setOrientation(VERTICAL);
 
-        minDateEditor.init(binding.dateFrom, null, binding.dateFromReset, ((FragmentActivity) getContext()).getSupportFragmentManager());
+        final FragmentManager fm = ((FragmentActivity) getContext()).getSupportFragmentManager();
+        minDateEditor.init(binding.dateFrom, null, binding.dateFromReset, fm);
         minDateEditor
                 .setPreselectDate(new Date())
                 .setChangeListener(d -> onChange(d, true));
-        maxDateEditor.init(binding.dateTo, null, binding.dateToReset, ((FragmentActivity) getContext()).getSupportFragmentManager());
+        maxDateEditor.init(binding.dateTo, null, binding.dateToReset, fm);
         maxDateEditor
                 .setPreselectDate(new Date())
                 .setChangeListener(d -> onChange(d, false));
@@ -81,6 +88,19 @@ public class DateRangeSelector extends LinearLayout {
         if (changeListener != null) {
             changeListener.call(new ImmutablePair<>(minDateEditor.getDate(), maxDateEditor.getDate()));
         }
+    }
+
+    public void setDatePickerBounds(final long startDate, final long endDate) {
+        final CalendarConstraints constraints = new CalendarConstraints.Builder()
+                .setStart(startDate)
+                .setEnd(endDate)
+                .setValidator(CompositeDateValidator.allOf(Arrays.asList(
+                        DateValidatorPointForward.from(startDate),
+                        DateValidatorPointBackward.before(endDate))))
+                .build();
+
+        minDateEditor.setDateConstraints(constraints);
+        maxDateEditor.setDateConstraints(constraints);
     }
 
     public void setMinMaxDate(final Date minDate, final Date maxDate) {

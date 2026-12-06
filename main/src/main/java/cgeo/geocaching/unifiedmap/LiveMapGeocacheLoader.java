@@ -44,13 +44,19 @@ public class LiveMapGeocacheLoader {
         public final Viewport cachedViewport;
         public final Map<String, ConnectorState> connectorStates;
         public final Set<String> connectorInError;
+        public final boolean handoffPartial;
 
         LiveDataState(final LoadState state, final Viewport cachedViewport, final Map<String, ConnectorState> connectorStates) {
+            this(state, cachedViewport, connectorStates, false);
+        }
+
+        public LiveDataState(final LoadState state, final Viewport cachedViewport, final Map<String, ConnectorState> connectorStates, final boolean handoffPartial) {
             this.loadState = state;
             this.cachedViewport = cachedViewport;
             this.connectorStates = Collections.unmodifiableMap(connectorStates == null ? Collections.emptyMap() : connectorStates);
             this.connectorInError = this.connectorStates.entrySet().stream()
                 .filter(e -> e.getValue().isError()).map(Map.Entry::getKey).collect(Collectors.toSet());
+            this.handoffPartial = handoffPartial;
         }
 
         public boolean isError() {
@@ -58,7 +64,7 @@ public class LiveMapGeocacheLoader {
         }
 
         public boolean isPartial(final Viewport viewport) {
-            return this.cachedViewport != null && !cachedViewport.includes(viewport);
+            return handoffPartial || this.cachedViewport != null && !cachedViewport.includes(viewport);
         }
 
         @NonNull
@@ -248,9 +254,21 @@ public class LiveMapGeocacheLoader {
                 Log.iForce(LOGPRAEFIX + "END  " + logParams + ": cachedViewport:" + this.cachedResultAvailableViewport + ", state: " + stateData);
 
             } catch (Exception e) {
-                Log.e(LOGPRAEFIX + "UNEXPECTED ERROR" + logParams, e);
-                setState(LoadState.STOPPED, Collections.singletonMap("Overall",
-                    new ConnectorState("Overall", StatusCode.UNKNOWN_ERROR, null, 0, 0, 0, -1, "Exception: " + e.getMessage())));
+                if (isInterruptionException(e)) {
+                    //this happens regularly when the loader gets destroyed (e.g. activity/fragment teardown, screen rotation)
+                    //while an online request is still in progress
+                    Log.iForce(LOGPRAEFIX + "search interupted, will retry: " + logParams);
+                    //reset dirtytime so request is executed again (after PROCESS_DELAY grace period)
+                    synchronized (loader) {
+                        if (this.loader.dirtyTime < 0) {
+                            this.loader.dirtyTime = System.currentTimeMillis();
+                        }
+                    }
+                } else {
+                    Log.e(LOGPRAEFIX + "UNEXPECTED ERROR" + logParams, e);
+                    setState(LoadState.STOPPED, Collections.singletonMap("Overall",
+                        new ConnectorState("Overall", StatusCode.UNKNOWN_ERROR, null, 0, 0, 0, -1, "Exception: " + e.getMessage())));
+                }
             }
             //if we have just done an online request, ensure that there's a grace period for the next
             synchronized (loader) {
@@ -262,6 +280,22 @@ public class LiveMapGeocacheLoader {
 
         private void setState(final LoadState newState) {
             setState(newState, null);
+        }
+
+        /**
+         * Checks whether the given Exception (or one of its causes) indicates that the current thread was
+         * interrupted, e.g. because the {@link LiveMapGeocacheLoader} was destroyed while an online request
+         * was still running (see {@link #destroy()}). Such cases should not be treated as "real" errors.
+         */
+        private static boolean isInterruptionException(final Throwable t) {
+            Throwable cur = t;
+            while (cur != null) {
+                if (cur instanceof InterruptedException) {
+                    return true;
+                }
+                cur = cur.getCause();
+            }
+            return Thread.currentThread().isInterrupted();
         }
 
         private void setState(final LoadState newState, final Map<String, ConnectorState> connStates) {
