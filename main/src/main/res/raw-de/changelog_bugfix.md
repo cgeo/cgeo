@@ -87,4 +87,4 @@
 ##
 - Korrektur: Der Upload von Feldnotizen auf geocaching.com ist fehlgeschlagen, wenn die erste Notiz für Opencaching bestimmt ist (#14935) (#18947)
 - Korrektur: Einige Abstürze (#18973) (#18975)
-- Fix: Image scaling issues in cache listings (#18970)
+- Korrektur: Fehler beim Skalieren von Bildern in Caches (#18970)
