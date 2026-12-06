@@ -74,7 +74,7 @@ public class OCConnector extends OCBaseConnector implements SmileyCapability {
         }
 
         if (geocache.isOwner()) {
-            logTypes.add(LogType.OWNER_MAINTENANCE);
+            // no OWNER_MAINTENANCE: OKAPI has no such log type (it's a comment with needs_maintenance2=false)
             if (geocache.isDisabled()) {
                 logTypes.add(LogType.ENABLE_LISTING);
             } else {

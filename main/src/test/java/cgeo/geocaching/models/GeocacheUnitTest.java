@@ -72,7 +72,7 @@ public class GeocacheUnitTest {
         ocCache.setIsOwner(true);
         final List<LogType> ocOnlineLogTypes = ocCache.getPossibleLogTypes();
         assertThat(ocOnlineLogTypes).as("OC cache online-possible log-types").contains(LogType.ARCHIVE);
-        assertThat(ocOnlineLogTypes).as("OC cache online-possible log-types").contains(LogType.OWNER_MAINTENANCE);
+        assertThat(ocOnlineLogTypes).as("OC cache online-possible log-types").doesNotContain(LogType.OWNER_MAINTENANCE);
         assertThat(ocOnlineLogTypes).as("OC cache online-possible log-types").contains(LogType.TEMP_DISABLE_LISTING);
     }
 }

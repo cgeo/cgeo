@@ -198,6 +198,6 @@ public class OkapiClientTest {
         ocCache.setGeocode("OC1234");
         ocCache.setType(CacheType.TRADITIONAL);
         ocCache.setOwnerDisplayName(ownerUserName);
-        assertThat(ocCache.getPossibleLogTypes()).as("Owner log types").contains(LogType.OWNER_MAINTENANCE);
+        assertThat(ocCache.getPossibleLogTypes()).as("Owner log types").contains(LogType.ARCHIVE);
     }
 }
