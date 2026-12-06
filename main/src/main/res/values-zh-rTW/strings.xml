@@ -641,8 +641,6 @@
     <string name="init_signature_template_type">類型</string>
     <string name="init_signature_template_location">位置</string>
     <string name="init_signature_template_geocode">地理藏寶編號</string>
-    <string name="init_friends_and_own_logs_wanted">顯示朋友擁有的</string>
-    <string name="init_summary_friends_and_own_logs_wanted">對於朋友寫的或是自己的日誌，顯示額外的日誌頁</string>
     <string name="init_openlastdetailspage">最後的詳細資訊頁面</string>
     <string name="init_summary_openlastdetailspage">使用上次使用頁面的資料</string>
     <string name="init_address">顯示地址</string>
