@@ -433,8 +433,6 @@
     <string name="init_signature_template_log">текст журналу</string>
     <string name="init_signature_template_size">Розмір</string>
     <string name="init_signature_template_type">Тип</string>
-    <string name="init_friends_and_own_logs_wanted">Показати друзів</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Відображати додаткову сторінку логів для друзів і власних журналів</string>
     <string name="init_openlastdetailspage">Сторінка останніх деталей</string>
     <string name="init_summary_openlastdetailspage">Відкрити деталі зі останній використаний сторінкою</string>
     <string name="init_address">Показати адресу</string>
