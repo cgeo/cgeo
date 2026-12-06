@@ -1,11 +1,7 @@
 package cgeo.geocaching.utils.offlinetranslate;
 
-import cgeo.geocaching.R;
-import cgeo.geocaching.ui.TextParam;
-import cgeo.geocaching.ui.ViewUtils;
 import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.ListenerHelper;
-import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
 
 import java.util.Collections;
@@ -140,11 +136,10 @@ public class TranslationModelManager {
             pendingLanguages.add(language);
             startPendingRefresh();
         }
-        final String languageString = LocalizationUtils.getLocaleDisplayName(language, true, true);
         Log.iForce(LOGPRAEFIX + "Starting download for language " + language);
-        TranslateAccessor.get().downloadLanguage(language, () -> {
+        // success and failure are reported to the user by the notification
+        TranslateAccessor.get().downloadLanguage(language, new TranslationModelDownloadNotification(), () -> {
             Log.iForce(LOGPRAEFIX + "Download of language " + language + " successful");
-            ViewUtils.showToast(null, TextParam.id(R.string.translator_model_download_success, languageString), true);
             synchronized (mutex) {
                 availableLanguages.add(language);
                 pendingLanguages.remove(language);
@@ -153,7 +148,6 @@ public class TranslationModelManager {
             }
         }, ex -> {
             Log.e(LOGPRAEFIX + "Download of language '" + language + "' failed", ex);
-            ViewUtils.showToast(null, TextParam.id(R.string.translator_model_download_error, languageString, ex == null ? "-" : ex.getMessage()), true);
             synchronized (mutex) {
                 // without this the language would stay pending forever: isAvailableOrPending() would keep
                 // reporting a download in progress, and the periodic refresh would never stop running

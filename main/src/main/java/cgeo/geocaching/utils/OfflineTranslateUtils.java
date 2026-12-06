@@ -9,6 +9,7 @@ import cgeo.geocaching.ui.TextParam;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.utils.offlinetranslate.ITranslatorImpl;
 import cgeo.geocaching.utils.offlinetranslate.TranslateAccessor;
+import cgeo.geocaching.utils.offlinetranslate.TranslationModelDownloadNotification;
 import cgeo.geocaching.utils.offlinetranslate.TranslationModelManager;
 
 import android.app.Activity;
@@ -180,7 +181,7 @@ public class OfflineTranslateUtils {
             return;
         }
 
-        TranslateAccessor.get().getTranslatorWithDownload(lng, targetLng, translator -> {
+        TranslateAccessor.get().getTranslatorWithDownload(lng, targetLng, new TranslationModelDownloadNotification(), translator -> {
             // the models may have been downloaded just now, past TranslationModelManager; without this it
             // would keep reporting them as missing (and ask to download them again) until the app restarts
             TranslationModelManager.get().refreshAvailableLanguages();
