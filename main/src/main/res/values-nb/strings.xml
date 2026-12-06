@@ -858,8 +858,6 @@
     <string name="init_signature_template_type">Type</string>
     <string name="init_signature_template_location">Sted</string>
     <string name="init_signature_template_geocode">GC-kode</string>
-    <string name="init_friends_and_own_logs_wanted">Vis venners / egne</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Vis ekstra loggbokside for venners og egne logger</string>
     <string name="init_openlastdetailspage">Sist brukte fane</string>
     <string name="init_summary_openlastdetailspage">Åpne detaljsiden til cacher på den siste brukte fanen</string>
     <string name="init_address">Vis adressen i menyen</string>
