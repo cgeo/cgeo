@@ -502,8 +502,6 @@
     <string name="init_signature_template_log">Log szöveg</string>
     <string name="init_signature_template_size">Méret</string>
     <string name="init_signature_template_type">Típus</string>
-    <string name="init_friends_and_own_logs_wanted">Barátok/saját logok megjelenítése</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Barátok/saját logok megjelenítése kiegészítő oldalon</string>
     <string name="init_openlastdetailspage">Utoljára használt oldaltípus</string>
     <string name="init_summary_openlastdetailspage">Utoljára használt oldaltípus megnyitása belépéskor</string>
     <string name="init_address">Cím mutatása a főablakban</string>
