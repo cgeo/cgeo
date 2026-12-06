@@ -404,8 +404,6 @@
     <string name="init_signature_template_owner">Proprietar</string>
     <string name="init_signature_template_name">Nume</string>
     <string name="init_signature_template_log">Text însemnare</string>
-    <string name="init_friends_and_own_logs_wanted">Arată ale mele/ale prietenilor</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Afişează pagină de jurnal separată pentru însemnările proprii şi ale prietenilor</string>
     <string name="init_openlastdetailspage">Ultima pagină cu detalii</string>
     <string name="init_summary_openlastdetailspage">Arată detaliile de pe ultima pagină afişată</string>
     <string name="init_address">Arată adresa</string>
