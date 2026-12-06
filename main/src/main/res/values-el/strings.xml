@@ -709,8 +709,6 @@
     <string name="init_signature_template_type">Τύπος</string>
     <string name="init_signature_template_location">Τοποθεσία</string>
     <string name="init_signature_template_geocode">Γεωκωδικός</string>
-    <string name="init_friends_and_own_logs_wanted">Εμφάνιση φίλων / δικών μου</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Εμφάνιση επιπλέον σελίδας ημερολογίου για αρχεία καταγραφής φίλων και δικών μου</string>
     <string name="init_openlastdetailspage">Τελευταία καταχώρηση</string>
     <string name="init_summary_openlastdetailspage">Λεπτομέρειες τελευταίας σελίδας που χρησιμοποιήσατε</string>
     <string name="init_address">Προβολή διεύθυνσης</string>
