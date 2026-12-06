@@ -992,8 +992,6 @@
     <string name="init_signature_template_tblocation_geocache_name">追踪物 - 藏点名称</string>
     <string name="init_signature_template_tblocation_user">追踪物 - 用户</string>
     <string name="init_summary_bettercacher">从 BetterCacher.org 载入藏点等级和类别</string>
-    <string name="init_friends_and_own_logs_wanted">显示好友和自己的日志</string>
-    <string name="init_summary_friends_and_own_logs_wanted">额外显示好友及自己的日志页面</string>
     <string name="init_openlastdetailspage">上次详细信息页</string>
     <string name="init_summary_openlastdetailspage">打开藏点详情时显示上次使用的页面</string>
     <string name="init_address">显示地址</string>
@@ -1532,9 +1530,9 @@
     <string name="cache_hint">提示</string>
     <string name="cache_hint_not_available">没有可用的提示</string>
     <string name="cache_logs">日志本</string>
+    <string name="cache_logs_friends">好友</string>
     <string name="cache_latest_logs">近期日志</string>
     <string name="cache_logs_friends_and_own">朋友/自己的日志</string>
-    <string name="cache_logs_friends">好友</string>
     <string name="cache_dialog_loading_details">正在加载藏点详细信息……</string>
     <string name="cache_dialog_loading_details_status_loadpage">加载页面</string>
     <string name="cache_dialog_loading_details_status_details">正在处理详细信息</string>
