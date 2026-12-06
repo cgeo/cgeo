@@ -61,6 +61,7 @@ import java.util.List;
 import java.util.Locale;
 
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
+import io.reactivex.rxjava3.disposables.SerialDisposable;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.IterableUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -106,6 +107,7 @@ public class TrackableActivity extends TabbedViewPagerActivity {
     private ImageGalleryView imageGallery = null;
     private String fallbackKeywordSearch = null;
     private final CompositeDisposable createDisposables = new CompositeDisposable();
+    private final SerialDisposable loadTrackableDisposable = new SerialDisposable();
     private final CompositeDisposable geoDataDisposable = new CompositeDisposable();
     private static final GeoDirHandler locationUpdater = new GeoDirHandler() {
         @SuppressWarnings("EmptyMethod")
@@ -196,15 +198,6 @@ public class TrackableActivity extends TabbedViewPagerActivity {
             return;
         }
 
-        final String message;
-        if (StringUtils.isNotBlank(name)) {
-            message = TextUtils.stripHtml(name);
-        } else if (StringUtils.isNotBlank(geocode)) {
-            message = geocode;
-        } else {
-            message = LocalizationUtils.getString(R.string.trackable);
-        }
-
         if (savedInstanceState != null) {
             if (savedInstanceState.containsKey(STATE_TRANSLATION_LANGUAGE_SOURCE)) {
                 final OfflineTranslateUtils.Language newLanguage = new OfflineTranslateUtils.Language(savedInstanceState.getString(STATE_TRANSLATION_LANGUAGE_SOURCE));
@@ -217,7 +210,16 @@ public class TrackableActivity extends TabbedViewPagerActivity {
 
         createViewPager(Page.DETAILS.id, getOrderedPages(), null, true);
 
-        refreshTrackable(message);
+        refreshTrackable();
+    }
+
+    @NonNull
+    private String getTrackableTitle() {
+        final String tbName = TextUtils.stripHtml(trackable != null ? trackable.getName() : name);
+        if (StringUtils.isNotBlank(tbName)) {
+            return tbName;
+        }
+        return StringUtils.defaultIfBlank(trackable != null ? trackable.getGeocode() : geocode, LocalizationUtils.getString(R.string.trackable));
     }
 
     @Override
@@ -248,9 +250,11 @@ public class TrackableActivity extends TabbedViewPagerActivity {
         imageGallery = null;
     }
 
-    private void refreshTrackable(final String message) {
-        waitDialog = ProgressDialog.show(this, message, LocalizationUtils.getString(R.string.trackable_details_loading), true, true);
-        createDisposables.add(AndroidRxUtils.bindActivity(this, ConnectorFactory.loadTrackable(geocode, guid, id, brand)).subscribe(
+    private void refreshTrackable() {
+        // a still running load (e.g. the initial one when returning from logging after activity recreation) is replaced by the new one
+        Dialogs.dismiss(waitDialog);
+        waitDialog = ProgressDialog.show(this, getTrackableTitle(), LocalizationUtils.getString(R.string.trackable_details_loading), true, true);
+        loadTrackableDisposable.set(AndroidRxUtils.bindActivity(this, ConnectorFactory.loadTrackable(geocode, guid, id, brand)).subscribe(
                 newTrackable -> {
                     if (trackingCode != null) {
                         newTrackable.setTrackingcode(trackingCode);
@@ -277,10 +281,10 @@ public class TrackableActivity extends TabbedViewPagerActivity {
         } else if (itemId == R.id.menu_browser_trackable) {
             ShareUtils.openUrl(this, trackable.getUrl(), true);
         } else if (itemId == R.id.menu_refresh_trackable) {
-            refreshTrackable(StringUtils.defaultIfBlank(trackable.getName(), trackable.getGeocode()));
+            refreshTrackable();
         } else if (itemId == R.id.menu_translate) {
             TranslationUtils.translate(this, getTranslationText(trackable));
-            refreshTrackable(StringUtils.defaultIfBlank(trackable.getName(), trackable.getGeocode()));
+            refreshTrackable();
         } else {
             return super.onOptionsItemSelected(item);
         }
@@ -302,7 +306,7 @@ public class TrackableActivity extends TabbedViewPagerActivity {
 
     @Override
     public void pullToRefreshActionTrigger() {
-        refreshTrackable(StringUtils.defaultIfBlank(trackable.getName(), trackable.getGeocode()));
+        refreshTrackable();
     }
 
     public void displayTrackable() {
@@ -326,11 +330,7 @@ public class TrackableActivity extends TabbedViewPagerActivity {
         try {
             geocode = trackable.getGeocode();
 
-            if (StringUtils.isNotBlank(trackable.getName())) {
-                setTitle(TextUtils.stripHtml(trackable.getName()));
-            } else {
-                setTitle(trackable.getName());
-            }
+            setTitle(getTrackableTitle());
 
             invalidateOptionsMenuCompatible();
             setOrderedPages(getOrderedPages());
@@ -702,7 +702,7 @@ public class TrackableActivity extends TabbedViewPagerActivity {
         super.onActivityResult(requestCode, resultCode, data);  // call super to make lint happy
         // Refresh the logs view after coming back from logging a trackable
         if (requestCode == LogTrackableActivity.LOG_TRACKABLE && resultCode == RESULT_OK) {
-            refreshTrackable(StringUtils.defaultIfBlank(trackable.getName(), trackable.getGeocode()));
+            refreshTrackable();
         } else if (imageGallery != null) {
             imageGallery.onActivityResult(requestCode, resultCode, data);
         }
@@ -711,6 +711,8 @@ public class TrackableActivity extends TabbedViewPagerActivity {
     @Override
     protected void onDestroy() {
         createDisposables.clear();
+        loadTrackableDisposable.dispose();
+        Dialogs.dismiss(waitDialog);
         if (imageGallery != null) {
             imageGallery.clear();
         }
