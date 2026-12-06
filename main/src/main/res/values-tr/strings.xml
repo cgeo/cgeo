@@ -726,8 +726,6 @@
     <string name="init_signature_template_size">Boyut</string>
     <string name="init_signature_template_type">Tür</string>
     <string name="init_signature_template_location">Konum</string>
-    <string name="init_friends_and_own_logs_wanted">Arkadaşının/Kendi Kaydını Göster</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Arkadaşlarınızın ve kendinizin kayıt sayfasını görüntüle</string>
     <string name="init_openlastdetailspage">Son Ayrıntılar Sayfası</string>
     <string name="init_summary_openlastdetailspage">Ayrıntıları son kullanılan sayfa ile açın</string>
     <string name="init_address">Adres Göster</string>
