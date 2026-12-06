@@ -360,8 +360,6 @@
     <string name="init_signature_template_owner">مالك</string>
     <string name="init_signature_template_name">الاسم</string>
     <string name="init_signature_template_log">نص تسجيل الزيارة</string>
-    <string name="init_friends_and_own_logs_wanted">إظهار زياراتك/ زيارات الأصدقاء</string>
-    <string name="init_summary_friends_and_own_logs_wanted">عرض صفحة السجل الإضافي الخاص بتسجيل الزيارات الخاصة بك و بأصدقائك</string>
     <string name="init_openlastdetailspage">صفحة التفاصيل الأخيرة</string>
     <string name="init_summary_openlastdetailspage">افتح التفاصيل باستخدام آخر صفحة مستخدمة</string>
     <string name="init_address">عرض العنوان</string>
