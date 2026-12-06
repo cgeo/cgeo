@@ -485,7 +485,8 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
                     viewport3.set(DataStore.getBounds(searchResult.getGeocodes(), Settings.getZoomIncludingWaypoints()));
                     replaceSearchResultByGeocaches(searchResult);
                 }, () -> {
-                    if (viewport3.get() != null) {
+                    // map fragment may have been destroyed meanwhile (e.g. by opening another map)
+                    if (mapFragment != null && viewport3.get() != null) {
                         if (setDefaultCenterAndZoom) {
                             restoreOrSetViewport(viewport3.get());
                         }
@@ -500,7 +501,8 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
                     viewport2.set(DataStore.getBounds(mapType.searchResult.getGeocodes(), Settings.getZoomIncludingWaypoints()));
                     replaceSearchResultByGeocaches(mapType.searchResult);
                 }, () -> {
-                    if (viewport2.get() != null) {
+                    // map fragment may have been destroyed meanwhile (e.g. by opening another map)
+                    if (mapFragment != null && viewport2.get() != null) {
                         if (setDefaultCenterAndZoom) {
                             restoreOrSetViewport(viewport2.get());
                         }
