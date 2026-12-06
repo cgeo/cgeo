@@ -828,8 +828,6 @@
     <string name="init_signature_template_location">위치</string>
     <string name="init_signature_template_geocode">지오코드</string>
     <string name="init_summary_bettercacher">BetterCacher.org에서 캐시 계층 및 분류를 로드하세요.</string>
-    <string name="init_friends_and_own_logs_wanted">친구/나의 로그 보기</string>
-    <string name="init_summary_friends_and_own_logs_wanted">친구와 내 로그를 별도의 페이지에 표시합니다.</string>
     <string name="init_openlastdetailspage">마지막 상세내용 페이지</string>
     <string name="init_summary_openlastdetailspage">마지막으로 사용된 상세내용을 엽니다.</string>
     <string name="init_address">주소 보기</string>
