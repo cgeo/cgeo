@@ -650,8 +650,6 @@
     <string name="init_signature_template_type">Vrsta</string>
     <string name="init_signature_template_location">Lokacija</string>
     <string name="init_signature_template_geocode">Geokoda</string>
-    <string name="init_friends_and_own_logs_wanted">Prikaže svoje/prijateljeve</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Prikaži dodaten zavihek s svojimi/prijateljevimi zapisi</string>
     <string name="init_openlastdetailspage">Odpri nazadnje odprto stran</string>
     <string name="init_summary_openlastdetailspage">Pri podrobnostih zaklada vedno odpri zadnjo uporabljeno stran</string>
     <string name="init_address">Pokaži naslov</string>
