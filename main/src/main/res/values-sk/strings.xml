@@ -961,8 +961,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Trackable – Názov kešky</string>
     <string name="init_signature_template_tblocation_user">Trackable – Používateľ</string>
     <string name="init_summary_bettercacher">Načítať úroveň kešky a kategórie z BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Logy priateľov a vlastné</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Zobraziť ďalšiu stránku pre logy priateľov a vlastné logy</string>
     <string name="init_openlastdetailspage">Detaily na posledne použitej stránke</string>
     <string name="init_summary_openlastdetailspage">Otvoriť detaily na posledne použitej stránke</string>
     <string name="init_address">Ukázať adresu</string>
@@ -1501,9 +1499,9 @@
     <string name="cache_hint">Nápoveda</string>
     <string name="cache_hint_not_available">Žiadna nápoveda</string>
     <string name="cache_logs">Logbook</string>
+    <string name="cache_logs_friends">Priatelia</string>
     <string name="cache_latest_logs">Posledné logy</string>
     <string name="cache_logs_friends_and_own">Logy priateľov/vlastné</string>
-    <string name="cache_logs_friends">Priatelia</string>
     <string name="cache_dialog_loading_details">Načítanie detailov skrýše…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Načítanie stránky</string>
     <string name="cache_dialog_loading_details_status_details">Spracovanie detailov</string>
