@@ -133,6 +133,7 @@ After **every** code change, without being asked, always run all three of these 
 - After every code change, automatically run all three quality gates (compile, unit tests, checkstyle) and fix any failures — do this without being asked
 - Do not run instrumented tests or PMD checks automatically; only run them when the user explicitly asks
 - Think things through; do not take shortcuts
+- Do not apply any changes to any of the changelog_xxx.md files. Do not add or change strings in any other than the default language.
 
 **Should:**
 - Respond to follow-up questions in the pull request conversation when a PR exists

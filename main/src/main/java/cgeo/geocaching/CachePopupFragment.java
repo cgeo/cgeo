@@ -141,8 +141,9 @@ public class CachePopupFragment extends AbstractDialogFragmentWithProximityNotif
                 if (cache.isOffline()) {
                     EmojiUtils.selectEmojiPopup(CachePopupFragment.this.requireContext(), cache.getAssignedEmoji(), false, cache, newCacheIcon -> {
                         cache.setAssignedEmoji(newCacheIcon);
-                        toolbar.setLogo(MapMarkerUtils.getCacheMarker(getResources(), cache, CacheListType.MAP, Settings.getIconScaleEverywhere()).getDrawable());
                         DataStore.saveCache(cache, LoadFlags.SAVE_ALL);
+                        // fragment may already be detached when the picker returns, so use the toolbar's resources
+                        toolbar.setLogo(MapMarkerUtils.getCacheMarker(toolbar.getResources(), cache, CacheListType.MAP, Settings.getIconScaleEverywhere()).getDrawable());
                     });
                 }
             });
