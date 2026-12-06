@@ -1,0 +1,6 @@
+<p>2026.12.06 Bugfix Release</p>
+<p>Fixes image scaling issues in cache listings, some crashes and field notes upload</p>
+><p>
+   For a detailed changelog see our
+   <a href="https://github.com/cgeo/cgeo/blob/release/main/src/main/res/raw/changelog_bugfix.md">detailed release changelog</a>.
+ </p>

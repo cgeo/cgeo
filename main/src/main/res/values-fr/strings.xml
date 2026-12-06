@@ -1623,6 +1623,8 @@
     <string name="cache_log_menu_popup_title">Log de %s</string>
     <string name="cache_log_delete_reason_default">Le journal a été supprimé en utilisant c:geo</string>
     <string name="ignore_confirm_title">Soyez prudent</string>
+    <string name="ignore_confirm_message">Ignorer une cache signifie que cette cache n\'apparaitra plus jamais lors du chargement des données depuis geocaching.com. Vous ne pourrez revoir la cache qu\'en la supprimant des caches ignorées sur le site web. Toutes vos données locales liées à cette cache seront également supprimées.</string>
+    <string name="ignore_confirm_toast">La cache %s sera désormais ignorée.</string>
     <string name="cache_status">Statut</string>
     <string name="cache_status_offline_log">Visite enregistrée hors-ligne</string>
     <string name="cache_status_attended">A participé</string>
@@ -2633,6 +2635,7 @@
     <!-- Download map preference and menu entry -->
     <string name="downloadmap_title">Télécharger des cartes hors ligne</string>
     <string name="downloadbackground_title">Télécharger la carte d\'arrière plan</string>
+    <string name="error_opening_backgroundmap">Erreur lors de l\'ouverture de la carte de fond</string>
     <string name="download_title">Télécharger le fichier</string>
     <string name="downloadmap_info">Sélectionnez un fichier de carte pour votre région en appuyant sur l\'icône \"Enregistrer\".\n\nLe téléchargement est effectué en arrière-plan. Lorsque le transfert est terminé, le fichier est copié dans le dossier des cartes c:geo et défini comme la carte actuelle.\n\nAttention : Le téléchargement d\'une carte peut causer un trafic réseau élevé !</string>
     <string name="downloadmap_filename">Téléchargement de %s</string>
