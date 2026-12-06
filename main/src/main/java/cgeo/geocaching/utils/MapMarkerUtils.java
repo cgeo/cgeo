@@ -34,7 +34,6 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.util.Pair;
-import android.util.SparseArray;
 import android.view.Gravity;
 
 import androidx.annotation.NonNull;
@@ -64,11 +63,16 @@ public final class MapMarkerUtils {
 
     private static final int MAX_MARKERS = 2;
 
+    // upper limit for overlaysCache. Markers are shared between caches/waypoints looking alike, so the number of distinct
+    // markers needed for one map update (up to 5000 caches plus waypoints) is usually much lower. Evicted markers are not
+    // recycled, as map and lists may still use them. Also used as limit for caches depending on these marker bitmaps.
+    public static final int MAX_CACHED_OVERLAYS = 1000;
+
     private static final Map<Integer, String> list2marker = new TreeMap<>();
     private static Boolean listsRead = false;
 
     // the following vars depend on cache/wp scaling factor and need to be part of resetCache()
-    private static final SparseArray<CacheMarker> overlaysCache = new SparseArray<>();
+    private static final Map<Integer, CacheMarker> overlaysCache = new LeastRecentlyUsedMap.LruCache<>(MAX_CACHED_OVERLAYS);
     private static final Map<String, EmojiUtils.EmojiPaint> emojiPaintMap = new HashMap<>();
     private static float scalingFactorCacheIcons;
     private static float scalingFactorWpIcons;
@@ -85,7 +89,7 @@ public final class MapMarkerUtils {
      * clear all caches and reset scaling-related variables
      */
     public static synchronized void resetAllCaches() {
-        overlaysCache.clear();
+        clearCachedItems();
         emojiPaintMap.clear();
         scalingFactorCacheIcons = Settings.getInt(R.string.pref_mapCacheScaling, 100) / 100.0f;
         scalingFactorWpIcons = Settings.getInt(R.string.pref_mapWpScaling, 100) / 100.0f;
@@ -126,7 +130,7 @@ public final class MapMarkerUtils {
                 .append(cache.hasWillAttendForFutureEvent())
                 .append(cache.hasUserModifiedCoords())
                 .append(cache.hasFinalDefined())
-                .append(cache.getPersonalNote())
+                .append(cache.getPersonalNote() != null)
                 .append(cache.hasLogOffline())
                 .append(cache.getLists().isEmpty())
                 .append(cache.getOfflineLogType())
