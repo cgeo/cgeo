@@ -660,8 +660,6 @@
     <string name="init_signature_template_size">Størrelse</string>
     <string name="init_signature_template_type">Type</string>
     <string name="init_signature_template_geocode">Geokode</string>
-    <string name="init_friends_and_own_logs_wanted">Vis venners/egne</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Vis en særskilt logbogsside med venners og egne logbeskeder</string>
     <string name="init_openlastdetailspage">Åbn sidste detaljeside</string>
     <string name="init_summary_openlastdetailspage">Åbn detaljesiden med de sidst indlæste oplysninger</string>
     <string name="init_address">Vis adresse på hovedskærm</string>
