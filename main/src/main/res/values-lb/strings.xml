@@ -432,8 +432,6 @@
     <string name="init_signature_template_log">Log Text</string>
     <string name="init_signature_template_size">Gréisst</string>
     <string name="init_signature_template_type">Typ</string>
-    <string name="init_friends_and_own_logs_wanted">Eegen Logs a Logs vu Frënn uweisen</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Zousätzlech Logbuchsäite fir Logs vun dir an denge Frënn uweisen</string>
     <string name="init_openlastdetailspage">Detailer uweisen vun der leschter Säit déi besicht gouf</string>
     <string name="init_summary_openlastdetailspage">Detailer opmaachen un der leschter Säit déi besicht gouf</string>
     <string name="init_address">Adress uweisen</string>
