@@ -356,8 +356,6 @@
     <string name="init_signature_template_owner">Ang may-ari</string>
     <string name="init_signature_template_name">Pangalan</string>
     <string name="init_signature_template_log">Ang teksto ng log</string>
-    <string name="init_friends_and_own_logs_wanted">Tingnan ang mga Kaibigan/pagmamay-ari</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Magpakita ang karagdagang pahina ng talaan para sa mga kaibigan at sariling mga log</string>
     <string name="init_openlastdetailspage">Ang huling detalye ng pahina</string>
     <string name="init_summary_openlastdetailspage">Buksan ang mga detalye sa huling ginamit na pahina</string>
     <string name="init_address">Ipakita ang address</string>
