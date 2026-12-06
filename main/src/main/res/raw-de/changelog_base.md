@@ -19,6 +19,11 @@
 - Korrektur: Anzeigeprobleme bei Listen in Cachebeschreibungen und Logs (#11992) (#12527)
 - Neu: Unterstützung für Hochladen von Feldnotizen nach opencaching.de (#14908)
 - Neu: Modifizierte Koordinaten auf opencaching.de hochladen (#14907)
+- Korrektur: "Rot"-Formel fehlerhaft bei Verschiebungen größer als 26 (#18972)
+- Neu: Optional alle Logs auf einem Tab anzeigen (#18741)
+- Neu: Laden von Logs von Besitzern und/oder Freunden kann separat aktiviert werden (#18741)
+- New: Offline translation of waypoint descriptions (#18401)
+- Fix: New list, keyboard hides entries (#18581)
 
 ### Wherigo Player
 -
