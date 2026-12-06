@@ -340,8 +340,6 @@
     <string name="init_signature_template_owner">Tag-iya</string>
     <string name="init_signature_template_name">Pangalan</string>
     <string name="init_signature_template_log">Ang teksto sa log</string>
-    <string name="init_friends_and_own_logs_wanted">Ang pagpakita sa mga Higala/Kaugalingon</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Ang pagpakita sa dugang nga panid sa logbook nga alang sa mga higala ug kaugalingong mga log</string>
     <string name="init_openlastdetailspage">Ang katapusang detalye nga panid</string>
     <string name="init_summary_openlastdetailspage">Ablihi ang mga detalye sa katapusang gigamit nga panid</string>
     <string name="init_address">Pagpakita sa Address</string>
