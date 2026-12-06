@@ -433,8 +433,6 @@
     <string name="init_signature_template_log">Ieraksta teksts</string>
     <string name="init_signature_template_size">Izmērs</string>
     <string name="init_signature_template_type">Pēc tipa</string>
-    <string name="init_friends_and_own_logs_wanted">Rādīt draugu / savus</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Rādīt papildu lapu ar draugu un saviem apmeklējuma ierakstiem</string>
     <string name="init_openlastdetailspage">Pēdējā atvērtā sadaļa</string>
     <string name="init_summary_openlastdetailspage">Atvērt datus ar pēdējo izmantoto sadaļu</string>
     <string name="init_address">Rādīt adresi</string>
