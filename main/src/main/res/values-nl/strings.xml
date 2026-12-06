@@ -924,8 +924,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Trackable - Geocache naam</string>
     <string name="init_signature_template_tblocation_user">Trackable - Gebruiker</string>
     <string name="init_summary_bettercacher">Laad cache niveau en categorieën van BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Toon eigen/van vrienden</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Toon additionele logboek pagina voor eigen en vrienden logs</string>
     <string name="init_openlastdetailspage">Laad details met laatst gebruikte pagina</string>
     <string name="init_summary_openlastdetailspage">Laad details met laatst gebruikte pagina</string>
     <string name="init_address">Toon adres</string>
@@ -1459,9 +1457,9 @@
     <string name="cache_hint">Hint</string>
     <string name="cache_hint_not_available">Geen hint beschikbaar</string>
     <string name="cache_logs">Logboek</string>
+    <string name="cache_logs_friends">Vrienden</string>
     <string name="cache_latest_logs">Recente logs</string>
     <string name="cache_logs_friends_and_own">Vrienden/Eigen Logs</string>
-    <string name="cache_logs_friends">Vrienden</string>
     <string name="cache_dialog_loading_details">Cache details laden…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Pagina laden</string>
     <string name="cache_dialog_loading_details_status_details">Verwerken details</string>
