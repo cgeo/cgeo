@@ -857,8 +857,6 @@
     <string name="init_signature_template_location">Vieta</string>
     <string name="init_signature_template_geocode">Geokodas</string>
     <string name="init_summary_bettercacher">Įkelkite slėptuvės pakopą ir kategorijas iš BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Rodyti draugų/nuosavas</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Rodyti draugų ir asmeninių įrašų žurnalo papildomą puslapį</string>
     <string name="init_openlastdetailspage">Paskutinis informacijos puslapis</string>
     <string name="init_summary_openlastdetailspage">Atidaryti informaciją iš paskutinio naudoto puslapio</string>
     <string name="init_address">Rodyti adresą</string>
