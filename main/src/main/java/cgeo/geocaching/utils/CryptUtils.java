@@ -1,5 +1,6 @@
 package cgeo.geocaching.utils;
 
+import android.text.NoCopySpan;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 
@@ -111,16 +112,14 @@ public final class CryptUtils {
 
     @NonNull
     public static CharSequence rot13(final Spannable span) {
-        // I needed to re-implement the rot13(String) encryption here because we must work on
-        // a SpannableStringBuilder instead of the pure text and we must replace each character inline.
-        // Otherwise we loose all the images, colors and so on...
-        final SpannableStringBuilder buffer = new SpannableStringBuilder(span);
-        final Rot13Encryption rot13 = new Rot13Encryption();
-
-        final int length = span.length();
-        for (int index = 0; index < length; index++) {
-            final char c = span.charAt(index);
-            buffer.replace(index, index + 1, String.valueOf(rot13.getNextEncryptedCharacter(c)));
+        // rot13 keeps the length, so the spans (images, colors, lists, ...) are copied to the same positions
+        // (skipping NoCopySpans like the SpannableStringBuilder copy constructor does). Replacing the characters
+        // inline instead would move paragraph spans like bullets or quotes to the end of the text.
+        final SpannableStringBuilder buffer = new SpannableStringBuilder(rot13(span.toString()));
+        for (final Object style : span.getSpans(0, span.length(), Object.class)) {
+            if (!(style instanceof NoCopySpan)) {
+                buffer.setSpan(style, span.getSpanStart(style), span.getSpanEnd(style), span.getSpanFlags(style));
+            }
         }
         return buffer;
     }
