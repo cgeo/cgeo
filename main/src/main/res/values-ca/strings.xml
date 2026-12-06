@@ -1046,8 +1046,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Traçable - Nom del geoamagatall</string>
     <string name="init_signature_template_tblocation_user">Traçable - Usuari</string>
     <string name="init_summary_bettercacher">Carregueu el nivell de catxé i les categories des de BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Mostra els dels amics i els propis</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Visualitza una pàgina addicional del llibre de registre pels registres dels amics i els propis</string>
     <string name="init_openlastdetailspage">Obre l\'última pàgina de detalls</string>
     <string name="init_summary_openlastdetailspage">Obre els detalls amb l\'última pàgina utilitzada</string>
     <string name="init_address">Mostra l\'adreça</string>
@@ -1599,9 +1597,9 @@
     <string name="cache_hint">Pista</string>
     <string name="cache_hint_not_available">No hi ha cap pista disponible</string>
     <string name="cache_logs">Llibre de registre</string>
+    <string name="cache_logs_friends">Amics</string>
     <string name="cache_latest_logs">Registres recents</string>
     <string name="cache_logs_friends_and_own">Registres dels amics o propis</string>
-    <string name="cache_logs_friends">Amics</string>
     <string name="cache_dialog_loading_details">S\'està carregant els detalls del catxé…</string>
     <string name="cache_dialog_loading_details_status_loadpage">S\'està carregant la pàgina</string>
     <string name="cache_dialog_loading_details_status_details">S\'està processant els detalls</string>
