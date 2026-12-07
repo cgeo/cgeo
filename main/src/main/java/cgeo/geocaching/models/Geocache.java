@@ -1052,12 +1052,12 @@ public class Geocache implements INamedGeoCoordinate {
             return Collections.emptyList();
         }
         final Set<String> listingUrls = new HashSet<>();
-        ImageUtils.forEachImageUrlInHtml(s -> listingUrls.add(ImageUtils.imageUrlForSpoilerCompare(s)), getShortDescription(), getDescription());
+        ImageUtils.forEachImageUrlInHtml(s -> listingUrls.add(ImageUtils.getImageBaseName(s)), getShortDescription(), getDescription());
         final List<Image> result = new ArrayList<>();
         for (Image spoilerCandidate : getSpoilers()) {
             final boolean spoilerInTitle = spoilerCandidate.getTitle() != null &&
                     spoilerCandidate.getTitle().toLowerCase(Locale.US).contains("spoiler");
-            final boolean containedInListing = listingUrls.contains(ImageUtils.imageUrlForSpoilerCompare(spoilerCandidate.getUrl()));
+            final boolean containedInListing = listingUrls.contains(ImageUtils.getImageBaseName(spoilerCandidate.getUrl()));
             if (spoilerInTitle || !containedInListing) {
                 result.add(spoilerCandidate);
             }
@@ -2200,6 +2200,7 @@ public class Geocache implements INamedGeoCoordinate {
             }
 
             final HtmlImage imgGetter = new HtmlImage(cache.getGeocode(), false, true, forceRedownload);
+            imgGetter.setListingImageUrls(cache.getShortDescription(), cache.getDescription());
 
             // store images from description
             if (StringUtils.isNotBlank(cache.getDescription())) {
