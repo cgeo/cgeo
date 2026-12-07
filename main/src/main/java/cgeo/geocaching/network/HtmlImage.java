@@ -299,7 +299,7 @@ public class HtmlImage implements Html.ImageGetter {
 
             private InternalImageData loadFromDisk() {
                 final InternalImageData loadResult = loadImageFromStorage(url, pseudoGeocode, shared);
-                loadResult.bitmapDrawable =  new BitmapDrawable(resources, loadResult.bitmap);
+                loadResult.bitmapDrawable = loadResult.bitmap == null ? null : new BitmapDrawable(resources, loadResult.bitmap);
                 return loadResult;
             }
 
