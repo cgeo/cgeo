@@ -88,3 +88,8 @@
 - Fix: Field notes upload to geocaching.com fails, if first item is for opencaching (#14935) (#18947)
 - Fix: Some crashes (#18973) (#18975)
 - Fix: Image scaling issues in cache listings (#18970)
+
+##
+- Fix some crashes (#18994) (#19002) (#19004)
+- Fix: Double tap on map quick settings could lead to data corruption (#10843)
+- Fix: Wrong colors when c:geo and system use different light/dark mode settings (#18978) (#18991))
