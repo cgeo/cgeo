@@ -2739,6 +2739,10 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 title += " (" + this.imageGallery.getImageCount() + ")";
             }
             return  title;
+        } else if (pageId == Page.LOGS.id) {
+            final boolean hasSpecialLogs = !friendLogsSeparateTab && CacheLogsViewCreator.hasLogsForSeparateTab(cache);
+            final String addOn = hasSpecialLogs ? " (*)" : "";
+            return LocalizationUtils.getString(Page.LOGS.titleStringId) + addOn;
         } else if (pageId == Page.LOGSFRIENDS.id) {
             final int logCount = cache == null ? 0 : CacheLogsViewCreator.getLogCountOfSeparateTab(cache);
             return LocalizationUtils.getString(Page.LOGSFRIENDS.titleStringId) + " (" + logCount + ")";
