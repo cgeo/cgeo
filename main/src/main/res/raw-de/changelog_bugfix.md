@@ -88,3 +88,8 @@
 - Korrektur: Der Upload von Feldnotizen auf geocaching.com ist fehlgeschlagen, wenn die erste Notiz für Opencaching bestimmt ist (#14935) (#18947)
 - Korrektur: Einige Abstürze (#18973) (#18975)
 - Korrektur: Fehler beim Skalieren von Bildern in Caches (#18970)
+
+##
+- Fix some crashes (#18994) (#19002) (#19004)
+- Fix: Double tap on map quick settings could lead to data corruption (#10843)
+- Fix: Wrong colors when c:geo and system use different light/dark mode settings (#18978) (#18991))
