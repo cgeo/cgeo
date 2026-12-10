@@ -55,7 +55,7 @@ public class IndividualRouteExport {
                     final String temp = StringUtils.trim(editFilename.getText().toString());
                     filename = (StringUtils.isNotBlank(temp) ? temp : filename) + FileUtils.GPX_FILE_EXTENSION;
                     dialog.dismiss();
-                    new IndividualRouteExportTask(activity, filename, exportAsTrack).execute(route.getSegments());
+                    IndividualRouteExportTask.start(activity, new IndividualRouteExportTask.Input(route.getSegments(), filename, exportAsTrack));
                 })
                 .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
                 .create()
