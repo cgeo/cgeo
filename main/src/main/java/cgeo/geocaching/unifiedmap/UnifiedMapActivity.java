@@ -11,6 +11,7 @@ import cgeo.geocaching.activity.ActivityMixin;
 import cgeo.geocaching.activity.FilteredActivity;
 import cgeo.geocaching.downloader.DownloaderUtils;
 import cgeo.geocaching.enumerations.LoadFlags;
+import cgeo.geocaching.export.IndividualRouteExportTask;
 import cgeo.geocaching.export.TrailHistoryExportTask;
 import cgeo.geocaching.filters.FilterUtils;
 import cgeo.geocaching.filters.NamedFilter;
@@ -208,6 +209,7 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
 
         viewModel = new ViewModelProvider(this).get(UnifiedMapViewModel.class);
         TrailHistoryExportTask.attach(this, this::clearTrailHistory);
+        IndividualRouteExportTask.attach(this);
 
         // get data from intent
         final Bundle extras = getIntent().getExtras();
