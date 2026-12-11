@@ -90,6 +90,6 @@
 - Fix: Image scaling issues in cache listings (#18970)
 
 ##
-- Fix some crashes (#18994) (#19002) (#19004)
-- Fix: Double tap on map quick settings could lead to data corruption (#10843)
-- Fix: Wrong colors when c:geo and system use different light/dark mode settings (#18978) (#18991))
+- Fixa några krascher (#18994) (#19002) (#19004)
+- Fix: Dubbeltryck på snabbinställningarna för karta kan leda till datakorruption (#10843)
+- Fix: Fel färger när c:geo och systemet använder olika inställningar för ljus/mörkt läge (#18978) (#18991))
