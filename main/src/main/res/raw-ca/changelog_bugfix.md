@@ -87,4 +87,9 @@
 ##
 - Correcció: La càrrega de notes de camp a geocaching.com falla si el primer element correspon a opencaching (#14935) (#18947)
 - Correcció: Alguns bloquejos (#18973) (#18975)
-- Fix: Image scaling issues in cache listings (#18970)
+- Correcció: Problemes d'escalat d'imatges als llistats de catxés (#18970)
+
+##
+- Es corregeixen alguns bloquejos (#18994) (#19002) (#19004)
+- Correcció: Fer un doble toc a la configuració ràpida del mapa podia provocar la corrupció de dades (#10843)
+- Correcció: Colors incorrectes quan c:geo i el sistema utilitzen configuracions diferents per al mode clar/fosc (#18978) (#18991))
