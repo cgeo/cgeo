@@ -1,7 +1,7 @@
 package cgeo.geocaching.log;
 
 import cgeo.geocaching.R;
-import cgeo.geocaching.connector.gc.GCConnector;
+import cgeo.geocaching.connector.ILoggingManager;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
@@ -91,23 +91,20 @@ public final class LoggingUI {
     }
 
     private static void showOfflineMenu(final Geocache cache, final Activity activity, final DialogInterface.OnDismissListener listener) {
-        final List<LogType> logTypes = cache.getPossibleLogTypes();
-        // manually add NM/NA log types for GC connector, as those are no longer part of default log types, but need to be selectable for quick offline log
-        if (GCConnector.getInstance().canHandle(cache.getGeocode()) && !cache.isOwner()) {
-            logTypes.add(LogType.NEEDS_MAINTENANCE);
-            logTypes.add(LogType.NEEDS_ARCHIVE);
-        }
-        final LogType currentLogType = getQuickOfflineLogType(DataStore.loadLogOffline(cache.getGeocode()), logTypes);
+        // no server request here: the quick offline log must work offline. For OC caches the list is
+        // only restricted by the site's capabilities if they were fetched before (online log screen).
+        final List<LogType> offlineLogTypes = cache.getPossibleOfflineLogTypes();
+        final LogType currentLogType = getQuickOfflineLogType(DataStore.loadLogOffline(cache.getGeocode()), offlineLogTypes);
 
         final ArrayList<LogTypeEntry> list = new ArrayList<>();
-        for (final LogType logType : logTypes) {
+        for (final LogType logType : offlineLogTypes) {
             list.add(new LogTypeEntry(logType, null, logType == currentLogType));
         }
         if (cache.hasLogOffline()) {
             list.add(new LogTypeEntry(null, SpecialLogType.CLEAR_LOG, false));
         }
         list.add(new LogTypeEntry(null, SpecialLogType.LOG_CACHE, false));
-        if (!Settings.getLogTemplates().isEmpty() && logTypes.contains(LogType.FOUND_IT)) {
+        if (!Settings.getLogTemplates().isEmpty() && offlineLogTypes.contains(LogType.FOUND_IT)) {
             list.add(1, new LogTypeEntry(null, SpecialLogType.TEMPLATES, false));
         }
 
@@ -133,20 +130,14 @@ public final class LoggingUI {
                         break;
                 }
             } else {
-                final ReportProblemType reportProblem;
+                final List<LogType> onlineLogTypes = cache.getPossibleLogTypes();
+                final ILoggingManager loggingManager = cache.getLoggingManager();
+                final ReportProblemType reportProblem = loggingManager.getDefaultReportProblemType(logTypeEntry.logType);
                 final LogType logType;
-                switch (logTypeEntry.logType) {
-                    case NEEDS_MAINTENANCE:
-                        logType = LogType.NOTE;
-                        reportProblem = ReportProblemType.OTHER;
-                        break;
-                    case NEEDS_ARCHIVE:
-                        logType = LogType.NOTE;
-                        reportProblem = ReportProblemType.ARCHIVE;
-                        break;
-                    default:
-                        logType = logTypeEntry.logType;
-                        reportProblem = ReportProblemType.NO_PROBLEM;
+                if (!onlineLogTypes.contains(logTypeEntry.logType)) {
+                    logType = LogType.NOTE;
+                } else {
+                    logType = logTypeEntry.logType;
                 }
                 cache.logOffline(activity, logType, reportProblem);
             }
