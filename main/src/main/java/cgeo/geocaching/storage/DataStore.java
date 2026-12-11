@@ -271,7 +271,7 @@ public class DataStore {
     private static final CacheCache cacheCache = new CacheCache();
     private static volatile SQLiteDatabase database = null;
     private static final ReentrantReadWriteLock databaseLock = new ReentrantReadWriteLock();
-    private static final int dbVersion = 112;
+    private static final int dbVersion = 113;
     public static final int customListIdOffset = 10;
 
     /**
@@ -319,7 +319,8 @@ public class DataStore {
             109,  // add favorite column to cg_logs
             110,  // migrate markers/emojis datatype from int to string
             111, // correct a problem in name filter migration: reference by id instead of name
-            112  // add diacritic-normalized shadow columns to cg_caches/cg_trackables (nullable, re-runnable)
+            112, // add diacritic-normalized shadow columns to cg_caches/cg_trackables (nullable, re-runnable)
+            113  // add table cg_note_images for images attached to personal notes
             ));
 
     @NonNull private static final String dbTableCaches = "cg_caches";
@@ -350,6 +351,7 @@ public class DataStore {
     @NonNull public static final String dbTableCategories = "cg_categories";
     @NonNull public static final String dbFieldCategories_Category = "category";
     @NonNull private static final String dbTableSpoilers = "cg_spoilers";
+    @NonNull private static final String dbTableNoteImages = "cg_note_images";
     @NonNull public static final String dbTableLogs = "cg_logs";
     @NonNull public static final String dbFieldLogs_Type = "type";
     @NonNull public static final String dbFieldLogs_author = "author";
@@ -376,7 +378,7 @@ public class DataStore {
             dbTableLogImages, dbTableLogsOffline, dbTableLogsOfflineImages,
             dbTableLogsOfflineTrackables, dbTableTrackables,
             dbTableSearchDestinationHistory, dbTableTrailHistory, dbTableRoute,
-            dbTableExtension, dbTableFilters
+            dbTableExtension, dbTableFilters, dbTableNoteImages
     };
 
     @NonNull private static final String dbTableSequences = "sqlite_sequence";
@@ -508,6 +510,13 @@ public class DataStore {
             + "url TEXT, "
             + "title TEXT, "
             + "description TEXT "
+            + "); ";
+    private static final String dbCreateNoteImages = "CREATE TABLE IF NOT EXISTS " + dbTableNoteImages + " ("
+            + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
+            + "geocode TEXT NOT NULL, "
+            + "updated LONG NOT NULL, " // date of save
+            + "service_image_id TEXT, "
+            + "url TEXT NOT NULL"
             + "); ";
     private static final String dbCreateLogs = "CREATE TABLE IF NOT EXISTS " + dbTableLogs + " ("
             + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -1225,6 +1234,7 @@ public class DataStore {
             db.execSQL(dbCreateVariables);
             db.execSQL(dbCreateCategories);
             db.execSQL(dbCreateSpoilers);
+            db.execSQL(dbCreateNoteImages);
             db.execSQL(dbCreateLogs);
             db.execSQL(dbCreateLogCount);
             db.execSQL(dbCreateLogImages);
@@ -1261,6 +1271,9 @@ public class DataStore {
             db.execSQL("CREATE INDEX IF NOT EXISTS in_wpts_geo ON " + dbTableWaypoints + " (geocode)");
             db.execSQL("CREATE INDEX IF NOT EXISTS in_wpts_geo_type ON " + dbTableWaypoints + " (geocode, type)");
             db.execSQL("CREATE INDEX IF NOT EXISTS in_spoil_geo ON " + dbTableSpoilers + " (geocode)");
+            if (currentVersion >= 113) {
+                db.execSQL("CREATE INDEX IF NOT EXISTS in_noteimg_geo ON " + dbTableNoteImages + " (geocode)");
+            }
             db.execSQL("CREATE INDEX IF NOT EXISTS in_logs_geo ON " + dbTableLogs + " (geocode, date desc)");
             if (currentVersion >= 54) {
                 db.execSQL("CREATE INDEX IF NOT EXISTS in_logimagess_logid ON " + dbTableLogImages + " (log_id)");
@@ -2089,6 +2102,16 @@ public class DataStore {
                         }
                     }
 
+                    // add table for images attached to personal notes
+                    if (oldVersion < 113) {
+                        try {
+                            db.execSQL(dbCreateNoteImages);
+                            db.execSQL("CREATE INDEX IF NOT EXISTS in_noteimg_geo ON " + dbTableNoteImages + " (geocode)");
+                        } catch (final SQLException e) {
+                            onUpgradeError(e, 113);
+                        }
+                    }
+
                 }
 
                 //at the very end of onUpgrade: rewrite downgradeable versions in database
@@ -2299,6 +2322,7 @@ public class DataStore {
             db.execSQL("DROP TABLE IF EXISTS " + dbTableVariables);
             db.execSQL("DROP TABLE IF EXISTS " + dbTableCategories);
             db.execSQL("DROP TABLE IF EXISTS " + dbTableSpoilers);
+            db.execSQL("DROP TABLE IF EXISTS " + dbTableNoteImages);
             db.execSQL("DROP TABLE IF EXISTS " + dbTableLogs);
             db.execSQL("DROP TABLE IF EXISTS " + dbTableLogCount);
             db.execSQL("DROP TABLE IF EXISTS " + dbTableLogImages);
@@ -2786,6 +2810,7 @@ public class DataStore {
                 saveCategoriesWithoutTransaction(cache);
                 saveWaypointsWithoutTransaction(cache);
                 saveSpoilersWithoutTransaction(cache);
+                saveNoteImagesWithoutTransaction(cache);
                 saveLogCountsWithoutTransaction(cache);
                 saveInventoryWithoutTransaction(cache.getGeocode(), cache.getInventory());
                 saveListsWithoutTransaction(cache);
@@ -3074,6 +3099,30 @@ public class DataStore {
                 }
                 insertSpoiler.executeInsert();
             }
+        }
+    }
+
+    private static void saveNoteImagesWithoutTransaction(final Geocache cache) {
+        if (!cache.hasPersonalNoteImagesSet()) {
+            return;
+        }
+        final String geocode = cache.getGeocode();
+        final SQLiteStatement remove = PreparedStatement.REMOVE_NOTE_IMAGES.getStatement();
+        remove.bindString(1, geocode);
+        remove.execute();
+
+        final SQLiteStatement insert = PreparedStatement.INSERT_NOTE_IMAGE.getStatement();
+        final long timestamp = System.currentTimeMillis();
+        for (final Image image : cache.getPersonalNoteImages()) {
+            insert.bindString(1, geocode);
+            insert.bindLong(2, timestamp);
+            if (StringUtils.isNotBlank(image.serviceImageId)) {
+                insert.bindString(3, image.serviceImageId);
+            } else {
+                insert.bindNull(3);
+            }
+            insert.bindString(4, image.getUrl());
+            insert.executeInsert();
         }
     }
 
@@ -3470,6 +3519,7 @@ public class DataStore {
                     if (loadFlags.contains(LoadFlag.SPOILERS)) {
                         final List<Image> spoilers = loadSpoilers(cache.getGeocode());
                         cache.setSpoilers(spoilers);
+                        cache.setPersonalNoteImages(loadNoteImages(cache.getGeocode()));
                     }
 
                     if (loadFlags.contains(LoadFlag.LOGS)) {
@@ -3879,6 +3929,26 @@ public class DataStore {
                         .setTitle(cursor.getString(1))
                         .setDescription(cursor.getString(2))
                         .setCategory(Image.ImageCategory.LISTING)
+                        .build());
+    }
+
+    @Nullable
+    private static List<Image> loadNoteImages(final String geocode) {
+        if (StringUtils.isBlank(geocode)) {
+            return null;
+        }
+
+        return queryToColl(dbTableNoteImages,
+                new String[]{"service_image_id", "url"},
+                "geocode = ?",
+                new String[]{geocode},
+                "_id",
+                "100",
+                new ArrayList<>(),
+                cursor -> new Image.Builder()
+                        .setServiceImageId(cursor.getString(0))
+                        .setUrl(cursor.getString(1))
+                        .setCategory(Image.ImageCategory.NOTE)
                         .build());
     }
 
@@ -4798,6 +4868,9 @@ public class DataStore {
         Log.d("Database clean: removing non-existing caches from spoilers");
         database.delete(dbTableSpoilers, "geocode NOT IN (SELECT geocode FROM " + dbTableCaches + ")", null);
 
+        Log.d("Database clean: removing non-existing caches from personal note images");
+        database.delete(dbTableNoteImages, "geocode NOT IN (SELECT geocode FROM " + dbTableCaches + ")", null);
+
         Log.d("Database clean: removing non-existing caches from lists");
         database.delete(dbTableCachesLists, "geocode NOT IN (SELECT geocode FROM " + dbTableCaches + ")", null);
 
@@ -4993,6 +5066,7 @@ public class DataStore {
                     database.delete(dbTableCaches, baseWhereClause, null);
                     database.delete(dbTableAttributes, baseWhereClause, null);
                     database.delete(dbTableSpoilers, baseWhereClause, null);
+                    database.delete(dbTableNoteImages, baseWhereClause, null);
                     database.delete(dbTableLogImages, "log_id IN (SELECT _id FROM " + dbTableLogs + " WHERE " + baseWhereClause + ")", null);
                     database.delete(dbTableLogs, baseWhereClause, null);
                     database.delete(dbTableLogCount, baseWhereClause, null);
@@ -5735,6 +5809,8 @@ public class DataStore {
         INSERT_LOG_COUNTS("INSERT INTO " + dbTableLogCount + " (geocode, updated, type, count) VALUES (?, ?, ?, ?)"),
         INSERT_SPOILER("INSERT INTO " + dbTableSpoilers + " (geocode, updated, url, title, description) VALUES (?, ?, ?, ?, ?)"),
         REMOVE_SPOILERS("DELETE FROM " + dbTableSpoilers + " WHERE geocode = ?"),
+        INSERT_NOTE_IMAGE("INSERT INTO " + dbTableNoteImages + " (geocode, updated, service_image_id, url) VALUES (?, ?, ?, ?)"),
+        REMOVE_NOTE_IMAGES("DELETE FROM " + dbTableNoteImages + " WHERE geocode = ?"),
         OFFLINE_LOG_ID_OF_GEOCODE("SELECT _id FROM " + dbTableLogsOffline + " WHERE geocode = ?"),
         COUNT_CACHES_ON_STANDARD_LIST("SELECT COUNT(geocode) FROM " + dbTableCachesLists + " WHERE list_id = " + StoredList.STANDARD_LIST_ID),
         COUNT_ALL_CACHES("SELECT COUNT(DISTINCT(geocode)) FROM " + dbTableCachesLists + " WHERE list_id >= " + StoredList.STANDARD_LIST_ID),
