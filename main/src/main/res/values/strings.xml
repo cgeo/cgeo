@@ -3386,4 +3386,6 @@
     <string name="grid_operator_not_ends_with">ends not with</string>
     <string name="grid_operator_contains">contains</string>
     <string name="grid_operator_not_contains">does not contain</string>
+    <string name="imageview_load_original">Load high quality</string>
+    <string name="imageview_loading_original">Loading HQ…</string>
 </resources>

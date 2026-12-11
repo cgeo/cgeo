@@ -31,6 +31,21 @@ public class ImageUtilsTest {
     }
 
     @Test
+    public void testImageUrlForSpoilerCompare() {
+        final String filename = "33cee358-f692-4f90-ace0-80c5a2c60a5c.jpg";
+        assertThat(ImageUtils.getImageBaseName(null)).isEmpty();
+        assertThat(ImageUtils.getImageBaseName("https://example.com/image_d.jpg")).isEqualTo("image_d.jpg");
+        assertThat(ImageUtils.getImageBaseName("https://img.geocaching.com/" + filename)).isEqualTo(filename);
+        for (final String size : new String[] {"large", "display", "small", "thumb"}) {
+            assertThat(ImageUtils.getImageBaseName("https://imgcdn.geocaching.com/" + size + "/" + filename)).isEqualTo(filename);
+        }
+        for (final String suffix : new String[] {"", "_l", "_d", "_sm", "_t"}) {
+            assertThat(ImageUtils.getImageBaseName("https://s3.amazonaws.com/gs-geo-images/33cee358-f692-4f90-ace0-80c5a2c60a5c" + suffix + ".jpg"))
+                    .isEqualTo(filename);
+        }
+    }
+
+    @Test
     public void forEachImageUrl() {
         assertThat(getImageUrls(null)).isEmpty();
         assertThat(getImageUrls("<img src=\"test\">")).containsExactly("test");

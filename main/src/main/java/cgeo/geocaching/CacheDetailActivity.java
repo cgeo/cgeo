@@ -2165,6 +2165,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 }
                 //Format to HTML. This takes time on long listings or those with e.g. many images...
                 final HtmlImage imageGetter = new HtmlImage(cache.getGeocode(), true, false, descriptionView, false);
+                imageGetter.setListingImageUrls(descriptionText);
                 final Pair<Spannable, Boolean> renderedHtml = descriptionStyle.render(activity, descriptionText, imageGetter::getDrawable);
                 final SpannableStringBuilder description = new SpannableStringBuilder(renderedHtml.first);
                 final boolean renderError = renderedHtml.second;
@@ -2207,7 +2208,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 final List<Image> listingImages = cache.getNonStaticImages();
                 CollectionUtils.filter(listingImages, i -> i.category == Image.ImageCategory.LISTING);
 
-                final int pos = IterableUtils.indexOf(listingImages, i -> ImageUtils.imageUrlForSpoilerCompare(imageUrl).equals(ImageUtils.imageUrlForSpoilerCompare(i.getUrl())));
+                final int pos = IterableUtils.indexOf(listingImages, i -> ImageUtils.getImageBaseName(imageUrl).equals(ImageUtils.getImageBaseName(i.getUrl())));
                 ImageViewActivity.openImageView(activity, cache.getGeocode(), listingImages, pos, null);
             });
         }

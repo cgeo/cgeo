@@ -92,6 +92,7 @@ public class HtmlImage implements Html.ImageGetter {
     private boolean loadMetadata = false;
 
     private final Map<String, BitmapDrawable> cache = new HashMap<>();
+    private final Map<String, String> listingImageUrls = new HashMap<>();
 
     private final ObservableCache<String, ImageData> observableCache = new ObservableCache<>(this::fetchDrawableUncached);
 
@@ -106,8 +107,14 @@ public class HtmlImage implements Html.ImageGetter {
         public final BitmapDrawable bitmapDrawable;
         public final Metadata metadata;
         public final Uri localUri;
+        public final String sourceUrl;
 
         private ImageData(final BitmapDrawable bitmapDrawable, final Metadata metadata, final Uri localUri) {
+            this(bitmapDrawable, metadata, localUri, null);
+        }
+
+        private ImageData(final BitmapDrawable bitmapDrawable, final Metadata metadata, final Uri localUri, final String sourceUrl) {
+            this.sourceUrl = sourceUrl;
             this.bitmapDrawable = bitmapDrawable;
             this.metadata = metadata;
             this.localUri = localUri;
@@ -192,7 +199,8 @@ public class HtmlImage implements Html.ImageGetter {
      */
     @Nullable
     @Override
-    public BitmapDrawable getDrawable(final String url) {
+    public BitmapDrawable getDrawable(final String source) {
+        final String url = getListingImageUrl(source);
 
         if (cache.containsKey(url)) {
             return cache.get(url);
@@ -231,8 +239,62 @@ public class HtmlImage implements Html.ImageGetter {
         return fetchDrawableWithMetadata(url).map(p -> p.bitmapDrawable == null ? getErrorImage() : ImageUtils.scaleBitmapDrawableToDisplay(p.bitmapDrawable));
     }
 
+    /** Select listing variants before starting any loads, so HTML order cannot cause smaller downloads. */
+    public void setListingImageUrls(final String... html) {
+        listingImageUrls.clear();
+        ImageUtils.forEachImageUrlInHtml(url -> {
+            if (ImageUtils.getGCImageSize(url) != ImageUtils.GCImageSize.UNCHANGED) {
+                final String key = ImageUtils.getGCImageUrl(url, ImageUtils.GCImageSize.ORIGINAL);
+                listingImageUrls.merge(key, url, ImageUtils::getHigherQualityGCImageUrl);
+            }
+        }, html);
+    }
+
+    private String getListingImageUrl(final String url) {
+        return StringUtils.isBlank(url) ? url : listingImageUrls.getOrDefault(ImageUtils.getGCImageUrl(url, ImageUtils.GCImageSize.ORIGINAL), url);
+    }
+
     public Observable<ImageData> fetchDrawableWithMetadata(final String url) {
-        return observableCache.get(url);
+        return fetchDrawableWithMetadata(url, false);
+    }
+
+    /** Requests the original GC image explicitly, or prefers a cached original over the selected size. */
+    public Observable<ImageData> fetchDrawableWithMetadata(final String url, final boolean original) {
+        if (StringUtils.isBlank(url)) {
+            return observableCache.get(url);
+        }
+        final String originalUrl = ImageUtils.getGCImageUrl(url, ImageUtils.GCImageSize.ORIGINAL);
+        final String preferredUrl = ImageUtils.getGCFullScaleImageUrl(getListingImageUrl(url));
+        // Disk inspection must also happen off the UI thread when called by the image viewer.
+        return Observable.defer(() -> {
+            final boolean useOriginal = original || (!originalUrl.equals(preferredUrl) && hasCachedOriginal(originalUrl));
+            final String resolvedUrl = useOriginal ? originalUrl : preferredUrl;
+            return observableCache.get(resolvedUrl).flatMap(data -> {
+                if (!original && useOriginal && data.localUri == null && !originalUrl.equals(preferredUrl)) {
+                    return observableCache.get(preferredUrl).map(fallback -> withSourceUrl(fallback, preferredUrl));
+                }
+                return Observable.just(withSourceUrl(data, resolvedUrl));
+            });
+        }).subscribeOn(AndroidRxUtils.computationScheduler);
+    }
+
+    private static ImageData withSourceUrl(final ImageData data, final String url) {
+        return new ImageData(data.bitmapDrawable, data.metadata, data.localUri, url);
+    }
+
+    private boolean hasCachedOriginal(final String url) {
+        // Non-GC URLs have no quality variants.
+        if (!url.startsWith("https://img.geocaching.com/")) {
+            return false;
+        }
+        final File file = LocalStorage.getGeocacheDataFile(geocode, url, true, false);
+        if (!file.isFile()) {
+            return false;
+        }
+        final BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(file.getAbsolutePath(), options);
+        return options.outWidth > 0 && options.outHeight > 0;
     }
 
     /**
