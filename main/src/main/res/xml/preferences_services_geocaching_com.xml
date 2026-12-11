@@ -36,7 +36,7 @@
             app:iconSpaceReserved="false" />
 
         <ListPreference
-            android:defaultValue="@string/pref_value_gc_imagesize_unchanged"
+            android:defaultValue="@string/pref_value_gc_imagesize_default"
             android:key="@string/pref_gc_imagesize"
             android:title="@string/settings_gc_imagesize_title"
             android:summary="@string/settings_gc_imagesize_summary"
