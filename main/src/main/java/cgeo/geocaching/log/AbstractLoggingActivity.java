@@ -47,6 +47,10 @@ public abstract class AbstractLoggingActivity extends AbstractActionBarActivity 
         for (final Smiley smiley : getSmileys()) {
             menuSmileys.add(Menu.NONE, smiley.getItemId(), Menu.NONE, smiley.emoji + "  [" + smiley.symbol + "]  " + LocalizationUtils.getString(smiley.meaning));
         }
+        final SubMenu menuFormatting = menu.findItem(R.id.menu_formatting).getSubMenu();
+        for (final LogMarkdownFormat format : LogMarkdownFormat.values()) {
+            menuFormatting.add(Menu.NONE, format.label, Menu.NONE, format.label);
+        }
         menu.findItem(R.id.menu_sort_trackables_by).setVisible(false);
 
         return true;
@@ -92,6 +96,14 @@ public abstract class AbstractLoggingActivity extends AbstractActionBarActivity 
         if (id == R.id.menu_repeat_last) {
             replaceLog(getLastLog());
             return true;
+        }
+
+        for (final LogMarkdownFormat format : LogMarkdownFormat.values()) {
+            if (id == format.label) {
+                final EditText log = findViewById(R.id.log);
+                format.insert(log);
+                return true;
+            }
         }
 
         final LogTemplate template = LogTemplateProvider.getTemplate(id);

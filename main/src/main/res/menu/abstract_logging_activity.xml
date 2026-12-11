@@ -21,6 +21,13 @@
         <menu /> <!-- filled dynamically -->
     </item>
     <item
+        android:id="@+id/menu_formatting"
+        android:icon="@drawable/ic_menu_textstyle"
+        android:title="@string/log_formatting"
+        app:showAsAction="ifRoom|withText">
+        <menu /> <!-- filled dynamically -->
+    </item>
+    <item
         android:id="@+id/save"
         android:icon="@drawable/ic_menu_save"
         android:title="@string/log_save"
