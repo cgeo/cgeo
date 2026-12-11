@@ -1202,7 +1202,7 @@ public final class GCParser {
         return TextUtils.getMatch(page, GCConstants.PATTERN_USERTOKEN, "");
     }
 
-    private static String getRequestVerificationToken(@NonNull final Geocache cache) {
+    static String getRequestVerificationToken(@NonNull final Geocache cache) {
         return parseRequestVerificationToken(requestHtmlPage(cache.getGeocode(), null));
     }
 

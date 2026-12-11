@@ -15,11 +15,13 @@ import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.models.Image;
 import cgeo.geocaching.models.Trackable;
 import cgeo.geocaching.network.HttpRequest;
+import cgeo.geocaching.network.HttpResponse;
 import cgeo.geocaching.network.Parameters;
 import cgeo.geocaching.sensors.LocationDataProvider;
 import cgeo.geocaching.sorting.GeocacheSort;
 import cgeo.geocaching.utils.CollectionStream;
 import cgeo.geocaching.utils.EnumValueMapper;
+import cgeo.geocaching.utils.JsonUtils;
 import cgeo.geocaching.utils.Log;
 import static cgeo.geocaching.connector.gc.GCAuthAPI.apiProxyReq;
 
@@ -28,6 +30,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 
+import java.io.File;
 import java.math.BigDecimal;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -985,6 +988,66 @@ public class GCWebAPI {
             Log.w("Problems getting personal note images for " + geocode + ": " + e.getMessage());
             return null;
         }
+    }
+
+    /**
+     * Attaches an image to the user's personal note of a cache.
+     *
+     * @return the attached image, or {@code null} on failure
+     */
+    @Nullable
+    @WorkerThread
+    static Image addPersonalNoteImage(@NonNull final String geocode, @NonNull final File imageFile, @NonNull final String verificationToken) {
+        try (HttpResponse response = personalNoteImageWriteReq(verificationToken)
+                .uri("/web/v1/geocaches/" + geocode + "/notes/images")
+                .method(HttpRequest.Method.POST)
+                .bodyForm(null, "image", "image/jpeg", imageFile)
+                .request().blockingGet()) {
+            if (!response.isSuccessful()) {
+                Log.w("Problems adding personal note image for " + geocode + ": " + response);
+                return null;
+            }
+            final PersonalNoteImage noteImage = JsonUtils.mapper.readValue(response.getBodyString(), PersonalNoteImage.class);
+            final List<Image> images = convertPersonalNoteImages(new PersonalNoteImage[]{noteImage});
+            if (images == null || images.isEmpty() || StringUtils.isBlank(images.get(0).serviceImageId)) {
+                Log.w("Unexpected response adding personal note image for " + geocode + ": " + response);
+                return null;
+            }
+            return images.get(0);
+        } catch (final Exception e) {
+            Log.w("Problems adding personal note image for " + geocode + ": " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Removes an image from the user's personal note of a cache.
+     *
+     * @return success
+     */
+    @WorkerThread
+    static boolean deletePersonalNoteImage(@NonNull final String geocode, @NonNull final String imageGuid, @NonNull final String verificationToken) {
+        try (HttpResponse response = personalNoteImageWriteReq(verificationToken)
+                .uri("/web/v1/geocaches/" + geocode + "/notes/images/" + imageGuid)
+                .method(HttpRequest.Method.DELETE)
+                .request().blockingGet()) {
+            if (!response.isSuccessful()) {
+                Log.w("Problems deleting personal note image for " + geocode + ": " + response);
+                return false;
+            }
+            return true;
+        } catch (final Exception e) {
+            Log.w("Problems deleting personal note image for " + geocode + ": " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Changing personal note images is authorized like on the website: session cookie plus the request verification
+     * token of the cache page, no bearer token (the website does the same; with the bearer token the server answers 403)
+     */
+    private static HttpRequest personalNoteImageWriteReq(@NonNull final String verificationToken) {
+        return new HttpRequest().uriBase(GCAuthAPI.API_PROXY_URL).headers("X-Verification-Token", verificationToken);
     }
 
     /** converts the API response into images; returns null if the response is invalid */
