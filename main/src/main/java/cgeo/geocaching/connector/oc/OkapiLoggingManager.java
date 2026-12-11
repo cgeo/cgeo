@@ -58,11 +58,12 @@ public class OkapiLoggingManager extends AbstractLoggingManager {
         info.setAvailableFavoritePoints(getConnector().getRemainingFavoritePoints());
 
         // Restrict the static client-side list to what the OKAPI server actually accepts for this
-        // cache and user. On error (e.g. offline) leave the list empty so the static list is kept.
+        // cache and user. On error (e.g. offline) leave the list empty, the log screen then uses the static list.
         final EnumSet<LogType> serverTypes = OkapiClient.getSubmittableLogTypes(getConnector(), getCache());
+        // stash on the cache so synchronous callers (e.g. LoggingUI quick menu) can filter too;
+        // on error (e.g. offline) this resets it, so the static list is used instead of a stale one
+        getCache().setSubmittableLogTypes(serverTypes);
         if (serverTypes != null) {
-            // stash on the cache so synchronous callers (e.g. LoggingUI quick menu) can filter too
-            getCache().setSubmittableLogTypes(serverTypes);
             final List<LogType> filtered = new ArrayList<>();
             for (final LogType lt : getCache().getPossibleLogTypes()) {
                 if (serverTypes.contains(lt)) {
