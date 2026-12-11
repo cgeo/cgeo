@@ -10,6 +10,7 @@ import android.util.DisplayMetrics;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
@@ -215,6 +216,13 @@ public abstract class TabbedViewPagerActivity extends AbstractActionBarActivity 
     public void unregisterFragment(final long pageId, final TabbedViewPagerFragment fragment) {
         // only remove if still mapped to this instance (a newer fragment may already be registered)
         fragmentMap.remove(pageId, fragment);
+    }
+
+    /** the fragment currently registered for the page, or null if it is not created (yet) */
+    @SuppressWarnings("rawtypes")
+    @Nullable
+    protected TabbedViewPagerFragment getPageFragment(final long pageId) {
+        return fragmentMap.get(pageId);
     }
 
     @SuppressWarnings("rawtypes")
