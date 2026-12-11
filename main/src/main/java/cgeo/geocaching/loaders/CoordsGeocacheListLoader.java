@@ -28,11 +28,10 @@ public class CoordsGeocacheListLoader extends LiveFilterGeocacheListLoader {
 
     @Override
     public IGeocacheFilter getAdditionalFilterParameter() {
-        final DistanceGeocacheFilter distanceFilter = GeocacheFilterType.DISTANCE.create();
         final int searchLimit = applyNearbySearchLimit ? Settings.getNearbySearchLimit() : Settings.getCoordinateSearchLimit();
-        if (searchLimit > 0) {
-            distanceFilter.setMinMaxRange(0.0f, (float) searchLimit);
-        }
+        final DistanceGeocacheFilter distanceFilter = searchLimit > 0
+                ? DistanceGeocacheFilter.create(0.0f, (float) searchLimit)
+                : DistanceGeocacheFilter.create(null, null);
         distanceFilter.setCoordinate(coords);
         return distanceFilter;
     }

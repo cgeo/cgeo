@@ -10,9 +10,11 @@ import cgeo.geocaching.utils.LocalizationUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -20,6 +22,18 @@ import java.util.stream.Collectors;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class NamedFilterGeocacheFilter extends BaseGeocacheFilter {
+
+    public static NamedFilterGeocacheFilter create(final Collection<NamedFilter> namedFilters) {
+        namedFilters.forEach(value -> Objects.requireNonNull(value, "filter value must not be null"));
+        final NamedFilterGeocacheFilter filter = GeocacheFilterType.NAMED_FILTER.create();
+        filter.setNamedFilters(namedFilters);
+        return filter;
+    }
+
+    public static NamedFilterGeocacheFilter create(final NamedFilter... namedFilters) {
+        // Arrays.asList instead of List.of: List.of would throw on null before create(Collection) can reject it with a clear message
+        return create(Arrays.asList(namedFilters));
+    }
 
     private final Set<Integer> namedFilterIds = new HashSet<>();
 
@@ -182,8 +196,7 @@ public class NamedFilterGeocacheFilter extends BaseGeocacheFilter {
         if (namedFilterList.size() == 1) {
             return namedFilterList.get(0).simplify(criterion);
         }
-        final OrGeocacheFilter orFilter = new OrGeocacheFilter();
-        orFilter.getChildren().addAll(namedFilterList);
+        final OrGeocacheFilter orFilter = OrGeocacheFilter.create(namedFilterList);
         return orFilter.simplify(criterion);
     }
 }

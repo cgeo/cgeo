@@ -11,7 +11,6 @@ import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.enumerations.StatusCode;
 import cgeo.geocaching.filters.core.DistanceGeocacheFilter;
 import cgeo.geocaching.filters.core.GeocacheFilter;
-import cgeo.geocaching.filters.core.GeocacheFilterType;
 import cgeo.geocaching.filters.core.LogEntryGeocacheFilter;
 import cgeo.geocaching.filters.core.OwnerGeocacheFilter;
 import cgeo.geocaching.location.Geopoint;
@@ -273,7 +272,7 @@ public class CgeoApplicationTest {
     @Test
     public void testSearchByCoords() {
 
-        final DistanceGeocacheFilter distanceFilter = (DistanceGeocacheFilter) GeocacheFilterType.DISTANCE.create();
+        final DistanceGeocacheFilter distanceFilter = DistanceGeocacheFilter.create(null, null);
         distanceFilter.setCoordinate(new Geopoint("N 50° 06.654 E 008° 39.777"));
 
         final GeocacheFilter filter = GeocacheFilter.createEmpty().and(distanceFilter);
@@ -289,8 +288,7 @@ public class CgeoApplicationTest {
     @Test
     public void testSearchByOwner() {
 
-        final OwnerGeocacheFilter ownerFilter = (OwnerGeocacheFilter) GeocacheFilterType.OWNER.create();
-        ownerFilter.getStringFilter().setTextValue("Lineflyer");
+        final OwnerGeocacheFilter ownerFilter = OwnerGeocacheFilter.create("Lineflyer");
 
         final GeocacheFilter filter = GeocacheFilter.createEmpty().and(ownerFilter);
         final SearchResult search = GCMap.searchByFilter(GCConnector.getInstance(), filter, new GeocacheSort());
@@ -305,8 +303,7 @@ public class CgeoApplicationTest {
     @Test
     public void testSearchByUsername() {
 
-        final LogEntryGeocacheFilter foundByFilter = (LogEntryGeocacheFilter) GeocacheFilterType.LOG_ENTRY.create();
-        foundByFilter.setFoundByUser("blafoo");
+        final LogEntryGeocacheFilter foundByFilter = LogEntryGeocacheFilter.create(null, "blafoo");
 
         final GeocacheFilter filter = GeocacheFilter.createEmpty().and(foundByFilter);
         final SearchResult search = GCMap.searchByFilter(GCConnector.getInstance(), filter, new GeocacheSort());
