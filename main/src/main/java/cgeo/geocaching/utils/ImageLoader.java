@@ -23,14 +23,21 @@ public class ImageLoader {
     private final LeastRecentlyUsedMap<String, HtmlImage.ImageData> imageCache;
     private final Map<String, List<Action1<HtmlImage.ImageData>>> imageCacheListeners = new HashMap<>();
     private final CompositeDisposable imageCacheDisposable = new CompositeDisposable();
+    private final int maxImageDimension;
 
     public ImageLoader() {
         this(2);
     }
 
     public ImageLoader(final int cacheSize) {
+        this(cacheSize, ImageUtils.MAX_IMG_DIMEN);
+    }
+
+    /** @param maxImageDimension max width/height images are decoded with, e.g. for thumbnails */
+    public ImageLoader(final int cacheSize, final int maxImageDimension) {
         this.htmlImageCode = HtmlImage.SHARED;
         this.imageCache = new LeastRecentlyUsedMap.LruCache<>(cacheSize);
+        this.maxImageDimension = maxImageDimension;
     }
 
     /** set the code BEFORE starting to use the imageloader */
@@ -63,10 +70,25 @@ public class ImageLoader {
             imageCacheListeners.put(imageUrl, new ArrayList<>(Collections.singletonList(action)));
             final HtmlImage imgGetter = new HtmlImage(this.htmlImageCode, true, false, false);
             imgGetter.setLoadMetadata(true);
+            imgGetter.setMaxImageDimension(maxImageDimension);
 
             final DisposableObserver<HtmlImage.ImageData> observer = new DisposableObserver<HtmlImage.ImageData>() {
+                /** an empty first result (image not yet on disk), passed on only if nothing better follows */
+                private HtmlImage.ImageData emptyResult = null;
+
                 @Override
                 public void onNext(final HtmlImage.ImageData imgData) {
+                    // HtmlImage emits an empty drawable before downloading an image it doesn't have yet.
+                    // Delivering that would serve the listeners a blank image and drop them before the download arrives.
+                    if (isEmpty(imgData)) {
+                        emptyResult = imgData;
+                        return;
+                    }
+                    emptyResult = null;
+                    deliver(imgData);
+                }
+
+                private void deliver(final HtmlImage.ImageData imgData) {
                     synchronized (imageCacheMutex) {
                         imageCache.put(imageUrl, imgData);
                         if (imageCacheListeners.containsKey(imageUrl)) {
@@ -91,6 +113,9 @@ public class ImageLoader {
 
                 @Override
                 public void onComplete() {
+                    if (emptyResult != null) {
+                        deliver(emptyResult);
+                    }
                     removeFromContainer();
                 }
 
@@ -103,6 +128,10 @@ public class ImageLoader {
             imageCacheDisposable.add(observer);
             imgGetter.fetchDrawableWithMetadata(imageUrl).observeOn(AndroidSchedulers.mainThread()).subscribe(observer);
         }
+    }
+
+    private static boolean isEmpty(final HtmlImage.ImageData imgData) {
+        return imgData.bitmapDrawable != null && imgData.bitmapDrawable.getBitmap() == null;
     }
 
     public void clear() {
