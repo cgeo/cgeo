@@ -22,8 +22,8 @@
 - Fix: Rot formula wraps shifts greater than 26 (#18972)
 - New: Optionally display all logs on single log tab (#18741)
 - New: Loading of owner and/or friends logs can be configured separately (#18741)
-- New: Offline translation of waypoint descriptions (#18401)
-- Fix: New list, keyboard hides entries (#18581)
+- Nytt: Offline-översättning av vägpunkt-beskrivningar (#18401)
+- Fix: Ny lista, tangentbord gömmer poster (#18581)
 
 ### Wherigo-spelare
 -
