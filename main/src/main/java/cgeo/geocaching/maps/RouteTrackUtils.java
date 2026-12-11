@@ -62,6 +62,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import io.reactivex.rxjava3.schedulers.Schedulers;
@@ -80,6 +81,10 @@ public class RouteTrackUtils {
     private View popup = null;
     private Tracks tracks = null;
     private BottomSheetDialog dialog = null;
+    // elevation chart action of the currently shown dialog, needed when its track list gets rebuilt
+    private Action2<Route, Boolean> popupShowElevationChart = null;
+    // number of track imports/reloads still running; the dialog's track list gets rebuilt once all of them have finished
+    private final AtomicInteger pendingTrackLoads = new AtomicInteger(0);
 
     private final Runnable reloadIndividualRoute;
     private final Runnable clearIndividualRoute;
@@ -115,13 +120,17 @@ public class RouteTrackUtils {
         if (uris != null && this.updateTrack != null) {
             for (Uri uri : uris) {
                 Log.d("[RouteTrackDebug] Start import of track " + uri);
+                pendingTrackLoads.incrementAndGet();
                 GPXTrackOrRouteImporter.doImport(activity, uri, UriUtils.getLastPathSegment(uri), (route) -> {
                     Log.d("[RouteTrackDebug] Finished import of track " + uri + ": " + (route == null ? "null returned" : "updating map"));
-                    if (route != null) {
-                        final String key = tracks.add(activity, uri, updateTrack);
-                        tracks.setRoute(key, route);
-                        updateTrack.updateRoute(key, route, tracks.getColor(key), tracks.getWidth(key));
-                        updateDialogTracks(popup, tracks, null);
+                    try {
+                        if (route != null) {
+                            final String key = tracks.add(activity, uri, updateTrack);
+                            tracks.setRoute(key, route);
+                            updateTrack.updateRoute(key, route, tracks.getColor(key), tracks.getWidth(key));
+                        }
+                    } finally {
+                        onTrackLoadFinished();
                     }
                 });
             }
@@ -137,10 +146,14 @@ public class RouteTrackUtils {
      */
     public void showPopup(final IndividualRoute individualRoute, final Action2<Geopoint, String> setTarget, @Nullable final Action2<Route, Boolean> showElevationChart) {
         popup = activity.getLayoutInflater().inflate(R.layout.routes_tracks_dialog, null);
+        popupShowElevationChart = showElevationChart;
         updateDialogIndividualRoute(popup, individualRoute, setTarget, showElevationChart);
         updateDialogTracks(popup, tracks, showElevationChart);
         dialog = Dialogs.bottomSheetDialogWithActionbar(activity, popup, R.string.routes_tracks_dialog_title);
-        dialog.setOnDismissListener(dialog1 -> popup = null);
+        dialog.setOnDismissListener(dialog1 -> {
+            popup = null;
+            popupShowElevationChart = null;
+        });
         dialog.show();
     }
 
@@ -216,7 +229,7 @@ public class RouteTrackUtils {
                     .input(new SimpleDialog.InputOptions().setInitialValue(tracks.getDisplayname(key)), newName -> {
                         if (StringUtils.isNotBlank(newName)) {
                             tracks.setDisplayname(key, newName);
-                            updateDialogTracks(popup, tracks, null);
+                            updateDialogTracks(popup, tracks, popupShowElevationChart);
                         }
                     }));
         } else if (id == R.id.menu_visibility) {
@@ -402,16 +415,28 @@ public class RouteTrackUtils {
     public void reloadTrack(final Trackfiles trackfile, final Tracks.UpdateTrack updateTrack) {
         final Uri uri = Trackfiles.getUriFromKey(trackfile.getKey());
         Log.d("[RouteTrackDebug] Start reloading track from trackfile " + trackfile.getFilename());
+        pendingTrackLoads.incrementAndGet();
         GPXTrackOrRouteImporter.doImport(activity, uri, trackfile.getDisplayname(), (route) -> {
-            if (route != null) {
-                Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " finished, updating map");
-                route.setHidden(trackfile.isHidden());
-                updateDialogTracks(popup, tracks, null);
-                updateTrack.updateRoute(trackfile.getKey(), route, trackfile.getColor(), trackfile.getWidth());
-            } else {
-                Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " returned null");
+            try {
+                if (route != null) {
+                    Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " finished, updating map");
+                    route.setHidden(trackfile.isHidden());
+                    updateTrack.updateRoute(trackfile.getKey(), route, trackfile.getColor(), trackfile.getWidth());
+                } else {
+                    Log.d("[RouteTrackDebug] Reloading track from trackfile " + trackfile.getFilename() + " returned null");
+                }
+            } finally {
+                onTrackLoadFinished();
             }
         });
+    }
+
+    /** rebuilds the dialog's track list once the last pending track import/reload has finished */
+    private void onTrackLoadFinished() {
+        if (pendingTrackLoads.decrementAndGet() <= 0) {
+            pendingTrackLoads.set(0);
+            updateDialogTracks(popup, tracks, popupShowElevationChart);
+        }
     }
 
     public void updateRouteTrackButtonVisibility(final View button, final IndividualRoute route) {

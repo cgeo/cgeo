@@ -48,8 +48,9 @@ public class GPXTrackOrRouteImporter {
                         }
                     });
                 }
-            } catch (final Exception e) {
-                Log.e("Exception on doImport", e);
+            } catch (final Throwable t) {
+                // also catch errors like OutOfMemoryError, so that the callback still gets called (with null)
+                Log.e("Error on doImport", t);
             }
         }, () -> {
             if (!success.get()) {
