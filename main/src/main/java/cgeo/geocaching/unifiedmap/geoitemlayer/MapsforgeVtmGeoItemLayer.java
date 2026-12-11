@@ -12,7 +12,9 @@ import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.ui.ViewUtils;
 import cgeo.geocaching.utils.ContextLogger;
 import cgeo.geocaching.utils.GroupedList;
+import cgeo.geocaching.utils.LeastRecentlyUsedMap;
 import cgeo.geocaching.utils.Log;
+import cgeo.geocaching.utils.MapMarkerUtils;
 
 import android.graphics.BitmapFactory;
 import android.util.Pair;
@@ -70,7 +72,10 @@ public class MapsforgeVtmGeoItemLayer implements IProviderGeoItemLayer<Pair<Draw
 
     private final Set<Integer> markerLayersForRefresh = new HashSet<>();
 
-    private final java.util.Map<MarkerSymbolCacheKey, MarkerSymbol> markerSymbolCache = new HashMap<>();
+    // markerSymbolCache uses the same limit as the marker cache in MapMarkerUtils. Its keys reference the marker bitmaps,
+    // so an unbounded cache would keep bitmaps alive which were evicted (and later recreated) there.
+    // Symbols evicted here stay valid for markers still using them.
+    private final java.util.Map<MarkerSymbolCacheKey, MarkerSymbol> markerSymbolCache = new LeastRecentlyUsedMap.LruCache<>(MapMarkerUtils.MAX_CACHED_OVERLAYS);
 
     public static class PopulateControlledItemizedLayer extends ItemizedLayer {
 
@@ -302,7 +307,11 @@ public class MapsforgeVtmGeoItemLayer implements IProviderGeoItemLayer<Pair<Draw
 
         //make sure map is redrawn. See e.g. #14787
         map.updateMap(true);
-        return "l:" + layersSize + ",s:" + markerSymbolCache.size();
+        final int symbolCacheSize;
+        synchronized (markerSymbolCache) {
+            symbolCacheSize = markerSymbolCache.size();
+        }
+        return "l:" + layersSize + ",s:" + symbolCacheSize;
     }
 
     private final BitmapPacker markerPacker = new BitmapPacker(2048, 2048, 2, new BitmapPacker.SkylineStrategy(), false);

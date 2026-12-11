@@ -175,6 +175,7 @@ public final class SystemInformation {
                 .append(", Threshold: ").append(Formatter.formatBytes(memoryInfo.threshold))
                 .append(", low:").append(memoryInfo.lowMemory);
         }
+        body.append("\n  - Map marker cache: ").append(MapMarkerUtils.getOverlaysCacheInfo());
     }
 
     private static void appendDatabase(@NonNull final StringBuilder body) {

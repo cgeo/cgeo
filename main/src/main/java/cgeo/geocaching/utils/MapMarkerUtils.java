@@ -34,7 +34,6 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.util.Pair;
-import android.util.SparseArray;
 import android.view.Gravity;
 
 import androidx.annotation.NonNull;
@@ -64,11 +63,18 @@ public final class MapMarkerUtils {
 
     private static final int MAX_MARKERS = 2;
 
+    // upper limit for overlaysCache. Markers are shared between caches/waypoints looking alike, so the number of distinct
+    // markers needed for one map update (up to 5000 caches plus waypoints) is usually much lower. Evicted markers are not
+    // recycled, as map and lists may still use them. Also used as limit for caches depending on these marker bitmaps.
+    public static final int MAX_CACHED_OVERLAYS = 1000;
+
     private static final Map<Integer, String> list2marker = new TreeMap<>();
     private static Boolean listsRead = false;
 
+    private static final MarkerUsage markerUsage = new MarkerUsage();
+
     // the following vars depend on cache/wp scaling factor and need to be part of resetCache()
-    private static final SparseArray<CacheMarker> overlaysCache = new SparseArray<>();
+    private static final Map<Integer, CacheMarker> overlaysCache = new LeastRecentlyUsedMap.LruCache<>(MAX_CACHED_OVERLAYS);
     private static final Map<String, EmojiUtils.EmojiPaint> emojiPaintMap = new HashMap<>();
     private static float scalingFactorCacheIcons;
     private static float scalingFactorWpIcons;
@@ -85,7 +91,7 @@ public final class MapMarkerUtils {
      * clear all caches and reset scaling-related variables
      */
     public static synchronized void resetAllCaches() {
-        overlaysCache.clear();
+        clearCachedItems();
         emojiPaintMap.clear();
         scalingFactorCacheIcons = Settings.getInt(R.string.pref_mapCacheScaling, 100) / 100.0f;
         scalingFactorWpIcons = Settings.getInt(R.string.pref_mapWpScaling, 100) / 100.0f;
@@ -98,6 +104,32 @@ public final class MapMarkerUtils {
         synchronized (overlaysCache) {
             overlaysCache.clear();
         }
+    }
+
+    /**
+     * Report the number of distinct markers used by one map update of caches or waypoints (for the statistics only).
+     * Caches and waypoints are shown at the same time, so their markers are needed at once.
+     * Logs once (independent of the log level) if the map needs more distinct markers than the cache can hold.
+     */
+    public static void onMapMarkersUpdated(final boolean waypoints, final int distinctMarkers) {
+        markerUsage.update(waypoints, distinctMarkers);
+    }
+
+    /**
+     * Statistics of the marker cache: max. number of markers needed at once by the map compared to the limit, and bitmap memory
+     */
+    @NonNull
+    public static String getOverlaysCacheInfo() {
+        long bitmapBytes = 0;
+        synchronized (overlaysCache) {
+            for (CacheMarker marker : overlaysCache.values()) {
+                if (marker.getBitmap() != null) {
+                    bitmapBytes += marker.getBitmap().getAllocationByteCount();
+                }
+            }
+        }
+        return "max. " + markerUsage.getMaxNeeded() + " of " + MAX_CACHED_OVERLAYS + " markers needed at once, "
+                + Formatter.formatBytes(bitmapBytes) + " bitmaps";
     }
 
     /**
@@ -120,16 +152,11 @@ public final class MapMarkerUtils {
                 .append(cache.isDisabled())
                 .append(cache.isArchived())
                 .append(cache.getMapMarkerId())
-                .append(cache.isOwner())
-                .append(cache.isFound())
-                .append(cache.isDNF())
-                .append(cache.hasWillAttendForFutureEvent())
+                .append(getMarkerIdIfLogged(cache)) // log status as shown on the marker (incl. offline log type / reported problem)
                 .append(cache.hasUserModifiedCoords())
                 .append(cache.hasFinalDefined())
-                .append(cache.getPersonalNote())
-                .append(cache.hasLogOffline())
+                .append(cache.getPersonalNote() != null)
                 .append(cache.getLists().isEmpty())
-                .append(cache.getOfflineLogType())
                 .append(showPin(cacheListType))
                 .append(showFloppyOverlay(cacheListType))
                 .append(assignedMarkers)
@@ -955,5 +982,34 @@ public final class MapMarkerUtils {
     public static void removeHighlighting(final GeoItemLayer<String> nonClickableItemsLayer) {
         nonClickableItemsLayer.remove(CACHE_WAYPOINT_HIGHLIGHTER_GEOITEM);
         nonClickableItemsLayer.remove(CACHE_WAYPOINT_HIGHLIGHTER_BACKGROUND);
+    }
+
+    /**
+     * Max. number of distinct markers needed at once by the unified map (caches and waypoints), for support.
+     * Not reset by resetAllCaches().
+     */
+    private static final class MarkerUsage {
+        private int lastCacheMarkers = 0;
+        private int lastWaypointMarkers = 0;
+        private int maxNeeded = 0;
+        private boolean limitTooSmallLogged = false;
+
+        synchronized void update(final boolean waypoints, final int distinctMarkers) {
+            if (waypoints) {
+                lastWaypointMarkers = distinctMarkers;
+            } else {
+                lastCacheMarkers = distinctMarkers;
+            }
+            final int needed = lastCacheMarkers + lastWaypointMarkers;
+            maxNeeded = Math.max(maxNeeded, needed);
+            if (needed > MAX_CACHED_OVERLAYS && !limitTooSmallLogged) {
+                limitTooSmallLogged = true;
+                Log.iForce("MapMarkerUtils marker cache: " + needed + " of " + MAX_CACHED_OVERLAYS + " markers needed at once");
+            }
+        }
+
+        synchronized int getMaxNeeded() {
+            return maxNeeded;
+        }
     }
 }
