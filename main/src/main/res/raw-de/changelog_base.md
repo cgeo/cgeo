@@ -14,7 +14,16 @@
 - Korrektur: Farben unter bestimmten Bedingungen nicht lesbar (#17479)
 - Neu: Neue Attribute für Opencaching (#18584)
 - Korrektur: Offline-Log-Marker nicht korrekt aktualisiert (#15398)
-- New: Option to show personal note / waypoint user notes in monospace font (#18895)
+- Neu: Option zum Anzeigen persönlicher Notizen / Wegpunkt-Benutzernotizen in Monospace-Schrift (#18895)
+- Neu: Leere Variablen aus Notizen erstellen (#18469)
+- Korrektur: Anzeigeprobleme bei Listen in Cachebeschreibungen und Logs (#11992) (#12527)
+- Neu: Unterstützung für Hochladen von Feldnotizen nach opencaching.de (#14908)
+- Neu: Modifizierte Koordinaten auf opencaching.de hochladen (#14907)
+- Korrektur: "Rot"-Formel fehlerhaft bei Verschiebungen größer als 26 (#18972)
+- Neu: Optional alle Logs auf einem Tab anzeigen (#18741)
+- Neu: Laden von Logs von Besitzern und/oder Freunden kann separat aktiviert werden (#18741)
+- Neu: Offline-Übersetzung von Wegpunktbeschreibungen (#18401)
+- Korrektur: Beim Anlegen einer neuen Liste verdeckt Tastatur die Auswahlliste (#18581)
 
 ### Wherigo Player
 -

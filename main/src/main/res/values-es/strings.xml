@@ -244,6 +244,7 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">Aceptar</string>
     <string name="err_parse">Error procesando la página de acceso</string>
+    <string name="err_captcha">El servicio requiere resolver un Captcha. Por favor, abre la web de geocaching.com con tu navegador y resuelve el Captcha mostrado mientras inicias sesión allí. Luego vuelve a intentar iniciar sesión con c:geo.</string>
     <string name="err_server_general">No es posible conectar con el servidor de geocaching. El sitio web puede estar caído o bien tu conexión a internet no está funcionando.</string>
     <string name="err_server_gc">No es posible conectar con geocaching.com. El sitio web puede estar caído o bien tu conexión a internet no está funcionando.</string>
     <string name="err_server_ec">Imposible conectar a Extremcaching.com. La página web puede estar caída o su conexión a Internet no funciona.</string>
@@ -421,6 +422,11 @@
     <string name="any_button">Ir a</string>
     <string name="unknown_scan">No se ha encontrado ningún geocódigo en la imagen.</string>
     <!-- Store waypoints -->
+    <string name="cache_menu_personal_note_artefacts">Almacenar waypoints en la nota personal</string>
+    <string name="caches_personal_note_store_artefacts_all">Almacenar waypoints en las notas personales para todos los cachés</string>
+    <string name="caches_personal_note_store_artefacts_selected">Almacenar waypoints en las notas personales para los cachés seleccionados</string>
+    <string name="command_personal_note_store_artefact_progress">Almacenando waypoints en la nota personal…</string>
+    <string name="command_personal_note_store_artefact_result">Notas personales actualizadas: %1$d </string>
     <!-- caches -->
     <string name="caches_no_cache">Ningún caché</string>
     <string name="caches_more_caches">Cargar más cachés</string>
@@ -435,6 +441,7 @@
     <string name="caches_store_offline_map">Almacenar cachés en el dispositivo</string>
     <string name="caches_store_selected">Almacenamiento seleccionado</string>
     <string name="caches_store_background_title">Descargar cachés</string>
+    <string name="caches_store_background_already_stored">Algunos cachés ya estaban almacenados. ¿Qué quieres hacer con ellos?</string>
     <string name="caches_store_background_option_nothing">No hacer nada</string>
     <string name="caches_store_background_option_add_to_list">Añadir a la lista</string>
     <string name="caches_store_background_option_refresh_and_add">Actualizar y añadir a la lista</string>
@@ -512,6 +519,7 @@
     <string name="caches_upload_modifiedcoords_warning">¿Quieres subir las coordenadas modificadas para todos los cachés (seleccionados) y sobreescribir las coordenadas existentes en el servidor? Esto no se puede deshacer.</string>
     <string name="caches_upload_allcoords">Subir coordenadas para todos los cachés</string>
     <string name="caches_upload_allcoords_dialogtitle">ADVERTENCIA - Subiendo todas las coordenadas</string>
+    <string name="caches_upload_allcoords_warning">¡Esto sobrescribirá las coordenadas existentes en el servidor para todos los cachés (seleccionados) de tu lista con las coordenadas actuales de c:geo! Esto sólo se debe utilizar en casos especiales, p. ej. al importar un archivo GPX que contiene coordenadas corregidas como coordenadas listadas. Esto no se puede deshacer y sólo debería usarlo si sabe lo que está haciendo. En casos normales puede preferir usar la función \"Subir coordenadas modificadas\" en el mismo menú.</string>
     <string name="caches_share_geocodes">Compartir lista de geocódigos</string>
     <string name="caches_refresh_selected">Actualizar seleccionados</string>
     <string name="caches_refresh_all">Actualizar todos</string>
@@ -536,6 +544,10 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Esta acción eliminará todos los cachés (%d) de tu dispositivo.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Eliminar otros</string>
+    <plurals name="caches_warning_remove_caches_from_single_list">
+        <item quantity="one">El caché %1$d/%2$d solo está en esta lista. Eliminar este caché de la lista lo borrará de tu dispositivo.</item>
+        <item quantity="other">Los caches %1$d/%2$d solo están en esta lista. Eliminar estos cachés de la lista los borrará de tu dispositivo.</item>
+    </plurals>
     <string name="caches_show_attributes_all">Mostrar resumen de atributos para todos los cachés</string>
     <string name="caches_show_attributes_selected">Mostrar resumen de atributos para los cachés seleccionados</string>
     <string name="caches_set_cache_icon">Establecer icono del caché</string>
@@ -543,10 +555,16 @@
     <string name="caches_set_cache_icon_selected">Establecer icono para los cachés seleccionados</string>
     <string name="caches_set_final_wp_as_corrected_coords_all">Establecer finales como coordenadas</string>
     <string name="caches_set_final_wp_as_corrected_coords_selected">Establecer finales como coordenadas (seleccionadas)</string>
+    <plurals name="caches_set_final_wp_as_corrected_coords_info">
+        <item quantity="one">Aplicar el waypoint final como coordenadas corregidas en %1$d caché.</item>
+        <item quantity="other">Aplicar el waypoint final como coordenadas corregidas en %1$d caches.</item>
+    </plurals>
     <string name="caches_set_final_wp_as_corrected_coords_none_found">No se encontraron cachés con waypoint final.</string>
     <string name="caches_reset_cache_icons_title">Resetear icono de caché</string>
     <string name="caches_make_list_unique">Hacer la lista exclusiva</string>
     <string name="caches_set_listmarker">Marcar lista</string>
+    <string name="caches_recalculate_health_score_all">Recalcular los puntos de salud del caché para todos los cachés</string>
+    <string name="caches_recalculate_health_score_selected">Recalcular los puntos de salud del caché para todos los cachés seleccionados</string>
     <string name="caches_askdeletion">Solicitar borrado si está vacío</string>
     <string name="select_icon">Seleccionar icono</string>
     <string name="onetime_missing_unicode_info">Tu versión de Android no es compatible con la detección automática de iconos - puede que falten algunos caracteres</string>
@@ -657,6 +675,7 @@
     <string name="cache_filter_storage_select_title">Seleccionar filtro</string>
     <string name="cache_filter_stringfilter_matchcase">Coincidir Mayus/minus</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Buscar texto</string>
+    <string name="cache_filter_stringfilter_info">Con la opción \'Patrón\', usa comodines * y ?. * representa cero, uno o multiples caracteres; ? representa un solo carácter. Por ejemplo, el patrón \"H?mburg*\" coincidirá, por ejemplo, \"Homburg\" o \"Hamburg por la noche\", pero no \"Un día en Hamburg\" o \"Hahmburg\"</string>
     <string name="cache_filter_stringfilter_type_is_not_present">No está presente</string>
     <string name="cache_filter_stringfilter_type_is_present">Está presente</string>
     <string name="cache_filter_stringfilter_type_contains">Contiene</string>
@@ -673,6 +692,7 @@
     <string name="cache_filter_checkboxlist_add_items">Añadir más elementos</string>
     <string name="cache_filter_checkboxlist_add_all_items">Añadir todos los elementos</string>
     <string name="cache_filter_checkboxlist_add_items_dialog_title">Añadir elementos</string>
+    <string name="cache_filter_cache_icon">Icono de caché personalizado</string>
     <string name="cache_filter_favorites_absolute">Absoluto</string>
     <string name="cache_filter_favorites_percentage">Porcentaje</string>
     <string name="cache_filter_distance_coordinates">Coordenadas</string>
@@ -833,6 +853,7 @@
     <string name="contribution_projectleader">líder del proyecto de código abierto</string>
     <string name="contribution_graphics">gráficos</string>
     <string name="debug_user_error_report_title">Reportar un problema</string>
+    <string name="debug_user_error_errortext">Ha ocurrido un problema inesperado que nos gustaría que nos reporte:</string>
     <string name="debug_user_error_explain_options">Ayúdanos a solucionar los problemas de c:geo informándolos por correo electrónico con información del sistema e incluyendo el archivo de registro de c:geo.\nPor favor, ¡incluya siempre una descripción de error detallada con su correo!\n\nAntes de enviar un correo, por favor consulte nuestras preguntas frecuentes y/o la presencia en las redes sociales sobre problemas conocidos.\nOtras opciones de contacto se pueden encontrar en \'Acerca de c:geo\'</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Descargas actuales</string>
@@ -846,6 +867,10 @@
     <string name="downloader_retry_download_details">¿Quieres reintentar la descarga del siguiente archivo?</string>
     <string name="downloader_delete_all_pending">Eliminar todo</string>
     <string name="downloader_delete_all_confirmation">¿Eliminar todas las descargas pendientes?</string>
+    <plurals name="downloader_delete_all_message">
+        <item quantity="one">Esto cancelará la descarga pendiente (%d) y eliminará las partes descargadas. Esta acción no se puede deshacer.</item>
+        <item quantity="other">Esto cancelará todas las descargas pendientes (%d) y eliminará las partes descargadas. Esta acción no se puede deshacer.</item>
+    </plurals>
     <string name="downloader_deleted_all">Eliminadas todas las descargas pendientes</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">La descarga ha fallado (y no se reintentará)</string>
@@ -913,6 +938,7 @@
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">Nombre</string>
     <string name="settings_tileUrl_uri">Uri</string>
+    <string name="settings_tileUrl_invalid">Por favor, introduzca el http(s) Uri que contenga {X}, {Y} y {Z}</string>
     <string name="settings_tileUrl_test">Test</string>
     <string name="settings_tileUrl_testing">Comprobando\u2026</string>
     <string name="settings_tileUrl_testok">Se recibió una tesela</string>
@@ -970,6 +996,7 @@
     <string name="err_vote_send_rating">Error al enviar la calificación.</string>
     <string name="init_login_popup">Acceso</string>
     <string name="init_login_popup_working">Accediendo a Geocaching.com…</string>
+    <string name="init_login_popup_ok">Sesión iniciada</string>
     <string name="init_login_popup_failed">Error en el acceso.</string>
     <string name="init_login_popup_failed_reason">Error al iniciar sesión: %s</string>
     <string name="init_login_popup_not_authorized">No autorizado</string>
@@ -990,6 +1017,8 @@
     <string name="init_template_text">Texto de plantilla</string>
     <string name="init_log_template">Plantilla de registro</string>
     <string name="init_log_template_addnew">Añadir una nueva plantilla</string>
+    <string name="init_log_templates_manage">Administrar plantillas de registro</string>
+    <string name="init_log_templates_none">No hay plantillas de registro definidas</string>
     <string name="init_log_template_remove_confirm">¿Seguro que quieres eliminar la plantilla?</string>
     <string name="init_log_templates">Plantillas de registro</string>
     <string name="init_log_template_prefix">Plantilla:\u0020</string>
@@ -1016,8 +1045,12 @@
     <string name="init_signature_template_tblocation_geocache_name">Rastreable - Nombre del caché</string>
     <string name="init_signature_template_tblocation_user">Rastreable - Usuario</string>
     <string name="init_summary_bettercacher">Cargar nivel y categoría de caché desde BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Mostrar amigos / propios</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Mostrar una página adicional para los registros de amigos y propios</string>
+    <string name="init_friend_logs_wanted">Cargar registros de amigos</string>
+    <string name="init_summary_friend_logs_wanted">Adicionalmente carga los registros de tus amigos</string>
+    <string name="init_load_owner_logs">Cargar registros del dueño</string>
+    <string name="init_summary_load_owner_logs">Adicionalmente cargar los registros del propietario de la caché, incluyendo los antiguos</string>
+    <string name="init_friendlogs_separate_tab">Pestaña separada para los registros propios/de amigos</string>
+    <string name="init_summary_friendlogs_separate_tab">Mostrar registros de amigos, propios y propietarios en una pestaña adicional en lugar de filtrarlos dentro de los registros</string>
     <string name="init_openlastdetailspage">Recordar última página</string>
     <string name="init_summary_openlastdetailspage">Mostrar última página vista al consultar los detalles del caché</string>
     <string name="init_address">Mostrar dirección</string>
@@ -1032,6 +1065,7 @@
     <string name="init_translator_external_description">Aplicación de traductor externa a usar</string>
     <string name="system_default">Predeterminado del sistema</string>
     <string name="init_showwaypoints">Mostrar waypoints</string>
+    <string name="init_showwaypoint_description">Mostrar adicionalmente los waypoints de los cachés si en el mapa se muestran menos cachés que el número seleccionado.</string>
     <string name="init_zoomincludingwaypoints">El zoom incluye waypoints</string>
     <string name="init_zoomincludingwaypoints_description">Si se mapea un solo caché: ¿Debe ajustarse el zoom para incluir todos sus waypoints?</string>
     <string name="init_visitedWaypointsSemiTransparent">Waypoints visitados semitransparentes</string>
@@ -1055,6 +1089,7 @@
     <string name="init_bigSmileysOnMap">Iconos grandes</string>
     <string name="init_summary_bigSmileysOnMap">Si está activado, se mostrarán en el mapa símbolos como la \"sonrisa encontrada\" o el marcador de \"coordenadas corregidas\" en lugar del icono del tipo de caché.</string>
     <string name="init_dtMarkerOnCacheIcon">Valoración D/T en iconos de caché</string>
+    <string name="init_summary_dtMarkerOnCacheIcon">Mostrar un marcador para las valoraciones de Dificultad (izquierda) y Terreno (derecha) en los marcadores de caché en la esquina superior derecha (el marcador \"almacenado\" se mueve al medio).</string>
     <string name="init_showElevation">Mostrar la elevación</string>
     <string name="init_summary_showElevation">Mostrar información de elevación para la posición actual, tomada de datos de enrutamiento o GNSS (si está disponible)</string>
     <string name="init_elevation_notAvailable">"No hay datos de elevación disponibles"</string>
@@ -1068,6 +1103,8 @@
     <string name="init_summary_global_wp_extraction_disable">Deshabilita la extracción global de waypoints de las notas personales de caché. Todavía se puede habilitar para cachés individuales desactivando la casilla de verificación debajo de la nota personal de caché.</string>
     <string name="init_prevent_cache_note_merge">Sobrescribir nota de caché personal</string>
     <string name="init_summary_prevent_cache_note_merge">Si esta opción está activada, c:geo eliminará permanentemente la nota almacenada localmente y la reemplazará por la nota personal en el servidor. No se hará ninguna fusión.</string>
+    <string name="init_notes_monospace">Fuente mono-espacio para notas</string>
+    <string name="init_summary_notes_monospace">Mostrar y editar tus propias notas (nota personal de caché, notas de waypoints, en la calculadora de coordenadas) en una fuente con anchos de caracteres iguales, de modo que las columnas, las tablas y las coordenadas se alineen.</string>
     <string name="init_customtabs_as_browser">Usar Chrome WebView</string>
     <string name="init_summary_customtabs_as_browser">Los sitios web externos se mostrarán sin salir de c:geo (sólo es posible si Chrome está instalado)</string>
     <string name="init_rot13_hint">Encriptar pista</string>
@@ -1565,9 +1602,11 @@
     <string name="cache_hint">Pista</string>
     <string name="cache_hint_not_available">No hay pista disponible</string>
     <string name="cache_logs">Registros</string>
+    <string name="cache_logs_friends">Amigos</string>
+    <string name="cache_logs_own">Propio</string>
+    <string name="cache_logs_owner">Dueño</string>
     <string name="cache_latest_logs">Registros recientes</string>
     <string name="cache_logs_friends_and_own">Amigos/propios</string>
-    <string name="cache_logs_friends">Amigos</string>
     <string name="cache_dialog_loading_details">Cargando detalles del caché…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Cargando página</string>
     <string name="cache_dialog_loading_details_status_details">Procesando detalles</string>
@@ -1640,6 +1679,7 @@
     <string name="cache_log_menu_popup_title">Registro de %s</string>
     <string name="cache_log_delete_reason_default">Registro eliminado usando c:geo</string>
     <string name="ignore_confirm_title">Ten cuidado</string>
+    <string name="ignore_confirm_message">Ignorar un caché significa que este caché no aparecerá más cuando cargues datos de geocaching.com. Solo podrás verlo de nuevo si dejas de ignorarlo desde la página web. Adicionalmente, los datos locales relacionados con el caché serán eliminados.</string>
     <string name="cache_status">Estado</string>
     <string name="cache_status_offline_log">Registro guardado</string>
     <string name="cache_status_attended">Asistí</string>
@@ -2116,9 +2156,7 @@
     <string name="export_fieldnotes">Exportar notas de campo</string>
     <string name="fieldnotes">notas de campo</string>
     <string name="export_fieldnotes_info">Las notas de campo seran exportadas a /sdcard/field-notes con la fecha y hora actuales como nombre de archivo.</string>
-    <string name="export_fieldnotes_upload">Subir a geocaching.com</string>
     <string name="export_fieldnotes_uploading">Subiendo…</string>
-    <string name="export_fieldnotes_upload_success">Subido con éxito a geocaching.com</string>
     <string name="export_fieldnotes_onlynew">Solo desde la última exportación</string>
     <string name="export_fieldnotes_creating">Creando notas de campo…</string>
     <string name="export_gpx_info">El archivo GPX será exportado a %1$s con la fecha y hora actual como su nombre de archivo.</string>
@@ -2921,5 +2959,7 @@ Nombre de archivo:%2$s</string>
     <string name="dbi_edit_error">Error al actualizar el campo</string>
     <string name="dbi_sort_reset">Resetear orden</string>
     <string name="dbi_sorted_by">Ordenado por %1$s</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

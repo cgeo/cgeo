@@ -994,8 +994,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Трекабл - Название тайника</string>
     <string name="init_signature_template_tblocation_user">Трекабл - Пользователь</string>
     <string name="init_summary_bettercacher">Загрузить уровень тайника и категории с BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Свои записи и записи друзей</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Отображать дополнительную страницу блокнота для своих записей и записей друзей</string>
     <string name="init_openlastdetailspage">Запоминать страницу</string>
     <string name="init_summary_openlastdetailspage">Открывать последнюю использованную страницу (блокнот, детали, описание)</string>
     <string name="init_address">Показывать адрес</string>
@@ -1561,9 +1559,9 @@
     <string name="cache_hint">Подсказка</string>
     <string name="cache_hint_not_available">Нет подсказок</string>
     <string name="cache_logs">Блокнот</string>
+    <string name="cache_logs_friends">Друзья</string>
     <string name="cache_latest_logs">Блокнот</string>
     <string name="cache_logs_friends_and_own">Свои записи и записи друзей</string>
-    <string name="cache_logs_friends">Друзья</string>
     <string name="cache_dialog_loading_details">Загрузка детальной информации о тайнике…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Загрузка страницы</string>
     <string name="cache_dialog_loading_details_status_details">Обработка деталей</string>
@@ -2106,9 +2104,7 @@
     <string name="export_fieldnotes">Экспорт полевых заметок</string>
     <string name="fieldnotes">заметки</string>
     <string name="export_fieldnotes_info">Полевые заметки будут экспортированы в /sdcard/field-notes с текущей датой и временем в имени файла.</string>
-    <string name="export_fieldnotes_upload">Загрузить на geocaching.com</string>
     <string name="export_fieldnotes_uploading">Загрузка…</string>
-    <string name="export_fieldnotes_upload_success">Успешно загружено на geocaching.com</string>
     <string name="export_fieldnotes_onlynew">Только с момента последнего экспорта</string>
     <string name="export_fieldnotes_creating">Создание полевых заметок…</string>
     <string name="export_gpx_info">GPX файл будет экспортирован в %1$s в файл с текущей датой и временем в имени.</string>
@@ -2936,6 +2932,8 @@
     <string name="dbi_edit_error">Ошибка при обновлении поля</string>
     <string name="dbi_select_table">Выберите таблицу</string>
     <string name="dbi_sql_editor">SQL редактор</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Поиск</string>
     <string name="grid_search_reset">Сброс</string>
