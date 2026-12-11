@@ -254,6 +254,8 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
     private Intent imageGalleryData;
     private Bundle imageGalleryState = null;
     private ImageActivityHelper personalNoteImageHelper = null;
+    /** images picked for the personal note before the cache was loaded (e.g. after the activity was recreated) */
+    private List<Uri> pendingPersonalNoteImageUris = null;
 
     private final CompositeDisposable createDisposables = new CompositeDisposable();
     /**
@@ -1115,6 +1117,12 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         progress.dismiss();
 
         Settings.addCacheToHistory(cache.getGeocode());
+
+        if (pendingPersonalNoteImageUris != null) {
+            final List<Uri> imageUris = pendingPersonalNoteImageUris;
+            pendingPersonalNoteImageUris = null;
+            addPersonalNoteImages(imageUris);
+        }
 
         if (CacheDetailActivity.this.restartSpeechService) {
             SpeechService.toggleService(this, cache.getCoords());
@@ -2335,9 +2343,17 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
 
     /** scales the given images (like log images) and attaches them to the personal note on the website */
     private void addPersonalNoteImages(@Nullable final List<Uri> imageUris) {
+        if (imageUris == null || imageUris.isEmpty()) {
+            return;
+        }
         final Geocache noteCache = cache;
-        final PersonalNoteCapability connector = noteCache == null ? null : ConnectorFactory.getConnectorAs(noteCache, PersonalNoteCapability.class);
-        if (connector == null || imageUris == null || imageUris.isEmpty()) {
+        if (noteCache == null) {
+            // the picker result can arrive before the cache is loaded: upload once it is there
+            pendingPersonalNoteImageUris = new ArrayList<>(imageUris);
+            return;
+        }
+        final PersonalNoteCapability connector = ConnectorFactory.getConnectorAs(noteCache, PersonalNoteCapability.class);
+        if (connector == null) {
             return;
         }
         showToast(LocalizationUtils.getString(R.string.cache_personal_note_image_adding));
@@ -2375,6 +2391,21 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
      */
     @MainThread
     private void updatePersonalNoteImages(@NonNull final String geocode, @NonNull final Consumer<List<Image>> change) {
+        if (isFinishing() || isDestroyed()) {
+            // this activity was replaced (e.g. on rotation) while the request ran: change the stored cache instead
+            // and notify, so the activity showing the cache now reloads it
+            final Context appContext = getApplicationContext();
+            Schedulers.io().scheduleDirect(() -> {
+                final Geocache stored = DataStore.loadCache(geocode, LoadFlags.LOAD_ALL_DB_ONLY);
+                if (stored != null) {
+                    final List<Image> images = new ArrayList<>(stored.getPersonalNoteImages());
+                    change.accept(images);
+                    stored.setPersonalNoteImages(images);
+                    saveAndNotify(appContext, stored);
+                }
+            });
+            return;
+        }
         final Geocache current = cache;
         if (current == null || !geocode.equals(current.getGeocode())) {
             return;
@@ -2386,6 +2417,16 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         final TabbedViewPagerFragment<?> page = getPageFragment(Page.DESCRIPTION.id);
         if (page instanceof DescriptionViewCreator) {
             ((DescriptionViewCreator) page).refreshPersonalNoteImages();
+        }
+        // the image gallery holds its own list: let it load again (keeping its state); a load still running is outdated then
+        if (imageGallery != null) {
+            imageGalleryState = imageGallery.getState();
+        }
+        imageGallery = null;
+        imageGalleryLoading = null;
+        final TabbedViewPagerFragment<?> galleryPage = getPageFragment(Page.IMAGEGALLERY.id);
+        if (galleryPage != null && galleryPage.getView() != null) {
+            galleryPage.notifyDataSetChanged();
         }
         // save without "cache changed" broadcast: it would reload the cache and rebuild all pages, and other views don't show note images
         Schedulers.io().scheduleDirect(() -> DataStore.saveCache(current, EnumSet.of(SaveFlag.DB)));
