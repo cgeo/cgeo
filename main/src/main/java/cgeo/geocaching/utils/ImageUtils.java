@@ -595,7 +595,7 @@ public final class ImageUtils {
     @NonNull
     public static String getGCFullScaleImageUrl(@NonNull final String imageUrl) {
         final GCImageSize preferredSize = EnumUtils.getEnum(ImageUtils.GCImageSize.class,
-                Settings.getString(R.string.pref_gc_imagesize, null), GCImageSize.ORIGINAL);
+                Settings.getString(R.string.pref_gc_imagesize, null), GCImageSize.LARGE);
         return getGCImageUrl(imageUrl, preferredSize);
     }
 
