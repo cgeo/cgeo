@@ -37,6 +37,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.app.ActivityOptionsCompat;
 import androidx.viewpager.widget.PagerAdapter;
 
@@ -57,6 +58,8 @@ public class ImageViewActivity extends AbstractActionBarActivity {
     private static final int ACTIVITY_RESULT_CODE = 1509450356;
 
     public static final String EXTRA_IMAGEVIEW_POS = "imageview_pos";
+    /** result extra: the image the user asked to delete (only if the viewer was opened with "deletable") */
+    private static final String EXTRA_IMAGEVIEW_DELETE = "imageview_delete";
 
     private static final String TRANSITION_ID_ENTER = "image_enter_transition_id";
     private static final String TRANSITION_ID_EXIT = "image_exit_transition_id_";
@@ -69,6 +72,7 @@ public class ImageViewActivity extends AbstractActionBarActivity {
     private static final String PARAM_IMAGE_CONTEXT_CODE = "param_image_context_code";
     private static final String PARAM_FULLIMAGEVIEW = "param_full_image_view";
     private static final String PARAM_SHOWIMAGEINFO = "param_show_image_information";
+    private static final String PARAM_DELETABLE = "param_deletable";
 
     private static final  AtomicInteger IMAGE_LIST_CACHE_ID = new AtomicInteger(0);
     private static final  List<Image> IMAGE_LIST_CACHE = new ArrayList<>();
@@ -83,6 +87,8 @@ public class ImageViewActivity extends AbstractActionBarActivity {
     private String imageContextCode = "shared";
     private boolean fullImageView = false;
     private boolean showImageInformation = true;
+    /** whether a delete action is offered; the caller does the deleting (see {@link #getImageToDelete}) */
+    private boolean deletable = false;
     private boolean transactionEnterActive = false;
 
     private class ImageAdapter extends PagerAdapter {
@@ -293,6 +299,18 @@ public class ImageViewActivity extends AbstractActionBarActivity {
                 ShareUtils.openUrl(ImageViewActivity.this, imageList.get(imagePos).getUrl(), true));
         mainBinding.imageShare.setOnClickListener(v ->
                 ShareUtils.shareImage(ImageViewActivity.this, imageList.get(imagePos).getUri(), imageContextCode, R.string.about_system_info_send_chooser));
+        mainBinding.imageDelete.setVisibility(deletable ? View.VISIBLE : View.GONE);
+        mainBinding.imageDelete.setOnClickListener(v -> {
+            final Image img = imageList.get(imagePos);
+            if (img == null) {
+                return;
+            }
+            final Intent intent = new Intent();
+            intent.putExtra(EXTRA_IMAGEVIEW_POS, imagePos);
+            intent.putExtra(EXTRA_IMAGEVIEW_DELETE, img);
+            setResult(RESULT_OK, intent);
+            finish();
+        });
 
     }
 
@@ -468,9 +486,18 @@ public class ImageViewActivity extends AbstractActionBarActivity {
     }
 
     public static void openImageView(final Activity activity, final String contextCode, final List<Image> images, final int pos, final Func1<Integer, View> getImageView) {
+        openImageView(activity, contextCode, images, pos, getImageView, false);
+    }
+
+    /**
+     * opens the image viewer. If deletable, it offers a delete action, which closes the viewer;
+     * the calling activity gets the image to delete from {@link #getImageToDelete} in its onActivityResult.
+     */
+    public static void openImageView(final Activity activity, final String contextCode, final List<Image> images, final int pos, final Func1<Integer, View> getImageView, final boolean deletable) {
         final Intent intent = new Intent(activity, ImageViewActivity.class);
         final Bundle options = new Bundle();
         createState(options, images, pos, contextCode);
+        options.putBoolean(PARAM_DELETABLE, deletable);
         intent.putExtras(options);
 
         activity.overridePendingTransition(0, 0);
@@ -519,6 +546,15 @@ public class ImageViewActivity extends AbstractActionBarActivity {
         setResult(RESULT_OK, intent);
     }
 
+    /** the image the user asked to delete in a viewer opened as "deletable", or null if this is no such result */
+    @Nullable
+    public static Image getImageToDelete(final int requestCode, final int resultCode, @Nullable final Intent data) {
+        if (requestCode != ACTIVITY_RESULT_CODE || resultCode != RESULT_OK || data == null) {
+            return null;
+        }
+        return data.getParcelableExtra(EXTRA_IMAGEVIEW_DELETE);
+    }
+
     private void restoreState(final Bundle bundle) {
         //restore imageList
         imageList.clear();
@@ -555,12 +591,14 @@ public class ImageViewActivity extends AbstractActionBarActivity {
         imageContextCode = bundle.getString(PARAM_IMAGE_CONTEXT_CODE);
         fullImageView = bundle.getBoolean(PARAM_FULLIMAGEVIEW, false);
         showImageInformation = bundle.getBoolean(PARAM_SHOWIMAGEINFO, true);
+        deletable = bundle.getBoolean(PARAM_DELETABLE, false);
     }
 
     private void saveState(final Bundle state) {
         createState(state, imageList, imagePos, imageContextCode);
         state.putBoolean(PARAM_FULLIMAGEVIEW, fullImageView);
         state.putBoolean(PARAM_SHOWIMAGEINFO, showImageInformation);
+        state.putBoolean(PARAM_DELETABLE, deletable);
     }
 
     private static void createState(final Bundle state, final List<Image> images, final int pos, final String imageContextCode) {

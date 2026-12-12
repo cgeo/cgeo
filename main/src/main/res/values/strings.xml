@@ -1767,9 +1767,8 @@
     <string name="cache_personal_note_upload_done">Personal note uploaded</string>
     <string name="cache_personal_note_upload_error">Error uploading personal note</string>
     <string name="cache_personal_note_save_and_upload">Save and upload</string>
-    <string name="cache_personal_note_image_add">Add image to personal note</string>
-    <string name="cache_personal_note_image_from_camera">Take photo</string>
-    <string name="cache_personal_note_image_from_storage">Select images</string>
+    <string name="cache_personal_note_image_from_camera">Take photo for the personal note</string>
+    <string name="cache_personal_note_image_from_storage">Add images to the personal note</string>
     <string name="cache_personal_note_image_adding">Adding image to personal note…</string>
     <string name="cache_personal_note_image_add_error">Image could not be added to the personal note</string>
     <string name="cache_personal_note_image_delete_title">Delete image</string>
