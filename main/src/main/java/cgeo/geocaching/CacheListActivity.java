@@ -905,7 +905,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             deletePastEvents(adapter.getCheckedOrAllCaches());
             invalidateOptionsMenuCompatible();
         } else if (menuItem == R.id.menu_create_internal_cache) {
-            InternalConnector.interactiveCreateCache(this, coords, StoredList.getConcreteList(listId), false);
+            InternalConnector.interactiveCreateCache(this, LocationDataProvider.getInstance().currentGeo().getCoords(), StoredList.getConcreteList(listId), false);
         } else if (menuItem == R.id.menu_clear_offline_logs) {
             clearOfflineLogs(adapter.getCheckedOrAllCaches());
             invalidateOptionsMenuCompatible();
