@@ -944,6 +944,30 @@ public class Geocache implements INamedGeoCoordinate {
         return this.personalNote.getNote();
     }
 
+    /**
+     * the personal note with the URLs of the images attached to it on the service appended as plain text, one per line
+     * (for export and sharing, where the images can't be attached). Images whose URL is already contained in the note (in any size) are not repeated.
+     * Null if there is neither a note nor a note image.
+     */
+    @Nullable
+    public String getPersonalNoteWithImageUrls() {
+        final String note = getPersonalNote();
+        final StringBuilder result = new StringBuilder(StringUtils.defaultString(note));
+        for (final Image image : getPersonalNoteImages()) {
+            final String url = image.getUrl();
+            // compare by file name (on gc.com a GUID): the note may contain the URL of another size of the same image
+            final String fileName = StringUtils.substringAfterLast(url, "/");
+            if (StringUtils.isBlank(fileName) || result.indexOf(fileName) >= 0) {
+                continue;
+            }
+            if (result.length() > 0) {
+                result.append('\n');
+            }
+            result.append(url);
+        }
+        return note == null && result.length() == 0 ? null : result.toString();
+    }
+
     public boolean supportsNamechange() {
         return getConnector().supportsNamechange();
     }

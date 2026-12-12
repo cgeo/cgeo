@@ -271,7 +271,7 @@ public class DataStore {
     private static final CacheCache cacheCache = new CacheCache();
     private static volatile SQLiteDatabase database = null;
     private static final ReentrantReadWriteLock databaseLock = new ReentrantReadWriteLock();
-    private static final int dbVersion = 113;
+    private static final int dbVersion = 114;
     public static final int customListIdOffset = 10;
 
     /**
@@ -320,7 +320,8 @@ public class DataStore {
             110,  // migrate markers/emojis datatype from int to string
             111, // correct a problem in name filter migration: reference by id instead of name
             112, // add diacritic-normalized shadow columns to cg_caches/cg_trackables (nullable, re-runnable)
-            113  // add table cg_note_images for images attached to personal notes
+            113, // no change here: kept free for a parallel change (waypoint emojis), avoids a clash in test builds
+            114  // add table cg_note_images for images attached to personal notes
             ));
 
     @NonNull private static final String dbTableCaches = "cg_caches";
@@ -1271,7 +1272,7 @@ public class DataStore {
             db.execSQL("CREATE INDEX IF NOT EXISTS in_wpts_geo ON " + dbTableWaypoints + " (geocode)");
             db.execSQL("CREATE INDEX IF NOT EXISTS in_wpts_geo_type ON " + dbTableWaypoints + " (geocode, type)");
             db.execSQL("CREATE INDEX IF NOT EXISTS in_spoil_geo ON " + dbTableSpoilers + " (geocode)");
-            if (currentVersion >= 113) {
+            if (currentVersion >= 114) {
                 db.execSQL("CREATE INDEX IF NOT EXISTS in_noteimg_geo ON " + dbTableNoteImages + " (geocode)");
             }
             db.execSQL("CREATE INDEX IF NOT EXISTS in_logs_geo ON " + dbTableLogs + " (geocode, date desc)");
@@ -2103,12 +2104,12 @@ public class DataStore {
                     }
 
                     // add table for images attached to personal notes
-                    if (oldVersion < 113) {
+                    if (oldVersion < 114) {
                         try {
                             db.execSQL(dbCreateNoteImages);
                             db.execSQL("CREATE INDEX IF NOT EXISTS in_noteimg_geo ON " + dbTableNoteImages + " (geocode)");
                         } catch (final SQLException e) {
-                            onUpgradeError(e, 113);
+                            onUpgradeError(e, 114);
                         }
                     }
 

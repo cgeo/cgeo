@@ -112,8 +112,9 @@ public final class CacheMenuHandler {
                     shareCoords = cache.getCoords();
                 }
                 shareText.append(LocalizationUtils.getString(shareCoordText)).append(": ").append(GeopointFormatter.format(GeopointFormatter.Format.LAT_LON_DECMINUTE, shareCoords));
-                if (null != cache.getPersonalNote()) {
-                    shareText.append("\n").append(LocalizationUtils.getString(R.string.cache_personal_note)).append(": ").append(cache.getPersonalNote());
+                final String personalNote = cache.getPersonalNoteWithImageUrls();
+                if (null != personalNote) {
+                    shareText.append("\n").append(LocalizationUtils.getString(R.string.cache_personal_note)).append(": ").append(personalNote);
                 }
                 ShareUtils.sharePlainText(activity, shareText.toString());
             }
@@ -177,7 +178,7 @@ public final class CacheMenuHandler {
         menu.findItem(R.id.menu_calendar).setVisible(cache.canBeAddedToCalendar());
         menu.findItem(fromPopup ? R.id.menu_caches_around_from_popup : R.id.menu_caches_around).setVisible(hasCoords);
         menu.findItem(R.id.menu_upload_bookmarklist).setVisible(Settings.isGCConnectorActive() && Settings.isGCPremiumMember() && ConnectorFactory.getConnector(cache) instanceof GCConnector);
-        menu.findItem(R.id.menu_share_with_data).setVisible(cache.hasUserModifiedCoords() || cache.hasFinalDefined() || null != cache.getPersonalNote());
+        menu.findItem(R.id.menu_share_with_data).setVisible(cache.hasUserModifiedCoords() || cache.hasFinalDefined() || null != cache.getPersonalNoteWithImageUrls());
     }
 
     public static void addMenuItems(final MenuInflater inflater, final Menu menu, final Geocache cache, final boolean fromPopup) {
