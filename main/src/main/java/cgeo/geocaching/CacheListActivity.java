@@ -768,18 +768,18 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
     }
 
     private void setCacheIconsHelper(final String newCacheIcon) {
-        new SetCacheIconCommand(this, adapter.getCheckedOrAllCaches(), newCacheIcon) {
+        withCheckedOrAllCaches(caches -> new SetCacheIconCommand(this, caches, newCacheIcon) {
             @Override
             protected void onFinished() {
                 adapter.setSelectMode(false);
                 refreshCurrentList(AfterLoadAction.CHECK_IF_EMPTY);
             }
-        }.execute();
+        }.execute());
     }
 
-    private void setFinalWpAsCorrectedCoords() {
+    private void setFinalWpAsCorrectedCoords(final List<Geocache> caches) {
         final List<Geocache> matching = new ArrayList<>();
-        for (final Geocache cache : adapter.getCheckedOrAllCaches()) {
+        for (final Geocache cache : caches) {
             int count = 0;
             for (final Waypoint wp : cache.getWaypoints()) {
                 if (wp.isFinalWithCoords()) {
@@ -815,6 +815,25 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         refreshCurrentList(AfterLoadAction.CHECK_IF_EMPTY);
     }
 
+    /** Retrieve action targets, confirming the limited scope before passing them to the action. */
+    private void withCheckedOrAllCaches(final Consumer<List<Geocache>> action) {
+        final List<Geocache> caches = adapter.getCheckedOrAllCaches();
+        final Runnable executeAction = () -> {
+            action.accept(caches);
+            invalidateOptionsMenuCompatible();
+        };
+        if (resultIsOfflineAndLimited() && adapter.getCheckedCount() == 0) {
+            final int count = caches.size();
+            SimpleDialog.of(this)
+                    .setTitle(R.string.caches_loaded_only_title)
+                    .setMessage(R.string.caches_loaded_only_message, count)
+                    .setPositiveButton(TextParam.id(R.string.caches_loaded_only_continue, count))
+                    .confirm(executeAction);
+        } else {
+            executeAction.run();
+        }
+    }
+
     @Override
     public boolean onOptionsItemSelected(final MenuItem item) {
         final int menuItem = item.getItemId();
@@ -827,17 +846,13 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             updateSelectSwitchMenuItem(item);
             invalidateOptionsMenuCompatible();
         } else if (menuItem == R.id.menu_refresh_stored) {
-            refreshInBackground(adapter.getCheckedOrAllCaches());
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(this::refreshInBackground);
         } else if (menuItem == R.id.menu_add_to_route) {
-            appendInBackground(adapter.getCheckedOrAllCaches());
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(this::appendInBackground);
         } else if (menuItem == R.id.menu_drop_caches) {
-            deleteCaches(adapter.getCheckedOrAllCaches(), false);
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(caches -> deleteCaches(caches, false));
         } else if (menuItem == R.id.menu_drop_caches_all_lists) {
-            deleteCaches(adapter.getCheckedOrAllCaches(), true);
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(caches -> deleteCaches(caches, true));
         } else if (menuItem == R.id.menu_import_pq) {
             checkForEmtpyList = false;
             startListSelection(REQUEST_CODE_IMPORT_PQ);
@@ -879,75 +894,79 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         } else if (menuItem == R.id.menu_import_web) {
             importWeb();
         } else if (menuItem == R.id.menu_export_gpx) {
-            new GpxExport().export(adapter.getCheckedOrAllCaches(), this, title);
+            withCheckedOrAllCaches(caches -> new GpxExport().export(caches, this, title));
         } else if (menuItem == R.id.menu_export_fieldnotes) {
-            new FieldNoteExport().export(adapter.getCheckedOrAllCaches(), this);
+            withCheckedOrAllCaches(caches -> new FieldNoteExport().export(caches, this));
         } else if (menuItem == R.id.menu_export_persnotes) {
-            new PersonalNoteExport().export(adapter.getCheckedOrAllCaches(), this);
+            withCheckedOrAllCaches(caches -> new PersonalNoteExport().export(caches, this));
         } else if (menuItem == R.id.menu_upload_modifiedcoords) {
             final Activity that = this;
-            SimpleDialog.of(this).setTitle(R.string.caches_upload_modifiedcoords).setMessage(R.string.caches_upload_modifiedcoords_warning).confirm(() -> new BatchUploadModifiedCoordinates(true).export(adapter.getCheckedOrAllCaches(), that));
+            SimpleDialog.of(this).setTitle(R.string.caches_upload_modifiedcoords).setMessage(R.string.caches_upload_modifiedcoords_warning).confirm(() -> withCheckedOrAllCaches(caches -> new BatchUploadModifiedCoordinates(true).export(caches, that)));
         } else if (menuItem == R.id.menu_upload_allcoords) {
             final Activity that2 = this;
-            SimpleDialog.of(this).setTitle(R.string.caches_upload_allcoords_dialogtitle).setMessage(R.string.caches_upload_allcoords_warning).confirm(() -> new BatchUploadModifiedCoordinates(false).export(adapter.getCheckedOrAllCaches(), that2));
+            SimpleDialog.of(this).setTitle(R.string.caches_upload_allcoords_dialogtitle).setMessage(R.string.caches_upload_allcoords_warning).confirm(() -> withCheckedOrAllCaches(caches -> new BatchUploadModifiedCoordinates(false).export(caches, that2)));
         } else if (menuItem == R.id.menu_share_geocodes) {
-            shareGeocodes(adapter.getCheckedOrAllCaches());
+            withCheckedOrAllCaches(this::shareGeocodes);
         } else if (menuItem == R.id.menu_remove_from_history) {
             removeFromHistoryCheck();
             invalidateOptionsMenuCompatible();
         } else if (menuItem == R.id.menu_move_to_list) {
-            moveCachesToOtherList(adapter.getCheckedOrAllCaches());
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(this::moveCachesToOtherList);
         } else if (menuItem == R.id.menu_copy_to_list) {
-            copyCachesToOtherList(adapter.getCheckedOrAllCaches());
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(this::copyCachesToOtherList);
         } else if (menuItem == R.id.menu_delete_events) {
-            deletePastEvents(adapter.getCheckedOrAllCaches());
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(this::deletePastEvents);
         } else if (menuItem == R.id.menu_create_internal_cache) {
             InternalConnector.interactiveCreateCache(this, LocationDataProvider.getInstance().currentGeo().getCoords(), StoredList.getConcreteList(listId), false);
         } else if (menuItem == R.id.menu_clear_offline_logs) {
-            clearOfflineLogs(adapter.getCheckedOrAllCaches());
-            invalidateOptionsMenuCompatible();
+            withCheckedOrAllCaches(this::clearOfflineLogs);
         } else if (menuItem == R.id.menu_show_attributes) {
-            adapter.showAttributes(adapter.getCheckedOrAllCaches());
+            withCheckedOrAllCaches(adapter::showAttributes);
         } else if (menuItem == R.id.menu_make_list_unique || menuItem == R.id.menu_remove_from_other_lists) {
-            new MakeListUniqueCommand(this, listId, Geocache.getGeocodes(menuItem == R.id.menu_remove_from_other_lists ? adapter.getCheckedOrAllCaches() : new ArrayList<>())) {
-
-                @Override
-                protected void onFinished() {
-                    refreshActionBarTitle();
-                }
-
-                @Override
-                protected void onFinishedUndo() {
-                    refreshActionBarTitle();
-                }
-
-            }.execute();
+            if (menuItem == R.id.menu_remove_from_other_lists) {
+                withCheckedOrAllCaches(this::makeListUnique);
+            } else {
+                makeListUnique(Collections.emptyList());
+            }
             invalidateOptionsMenuCompatible();
         } else if (menuItem == R.id.menu_recalculate_health_score) {
-            new RecalculateHealthScoreCommand(this, adapter.getCheckedOrAllCaches()).execute();
+            withCheckedOrAllCaches(caches -> new RecalculateHealthScoreCommand(this, caches).execute());
         } else if (menuItem == R.id.menu_personal_note_store_artefacts) {
-            new PersonalNoteStoreArtefactCommand(this, adapter.getCheckedOrAllCaches(), () -> refreshCurrentList()).execute();
+            withCheckedOrAllCaches(caches -> new PersonalNoteStoreArtefactCommand(this, caches, () -> refreshCurrentList()).execute());
         } else if (menuItem == R.id.menu_upload_bookmarklist) {
-            BookmarkUtils.askAndUploadCachesToBookmarkList(this, adapter.getCheckedOrAllCaches());
+            withCheckedOrAllCaches(caches -> BookmarkUtils.askAndUploadCachesToBookmarkList(this, caches));
         } else if (menuItem == R.id.menu_watch_all) {
-            WatchListUtils.watchAll(this, adapter.getCheckedOrAllCaches());
+            withCheckedOrAllCaches(caches -> WatchListUtils.watchAll(this, caches));
         } else if (menuItem == R.id.menu_unwatch_all) {
-            WatchListUtils.unwatchAll(this, adapter.getCheckedOrAllCaches());
+            withCheckedOrAllCaches(caches -> WatchListUtils.unwatchAll(this, caches));
         } else if (menuItem == R.id.menu_set_listmarker) {
             EmojiUtils.selectEmojiPopup(this, markerId, false, null, this::setListMarker);
         } else if (menuItem == R.id.menu_set_cache_icon) {
             EmojiUtils.selectEmojiPopup(this, null, true, null, this::setCacheIcons);
         } else if (menuItem == R.id.menu_set_final_wp_as_corrected_coords) {
-            setFinalWpAsCorrectedCoords();
+            withCheckedOrAllCaches(this::setFinalWpAsCorrectedCoords);
         } else if (menuItem == R.id.menu_set_askfordeletion) {
             setPreventAskForDeletion(false);
         } else {
             return super.onOptionsItemSelected(item);
         }
         return true;
+    }
+
+    private void makeListUnique(final List<Geocache> caches) {
+        new MakeListUniqueCommand(this, listId, Geocache.getGeocodes(caches)) {
+
+            @Override
+            protected void onFinished() {
+                refreshActionBarTitle();
+            }
+
+            @Override
+            protected void onFinishedUndo() {
+                refreshActionBarTitle();
+            }
+
+        }.execute();
     }
 
     public void startListSelection(final int requestCode) {
@@ -1398,7 +1417,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
     public void removeFromHistoryCheck() {
         final int message = (adapter != null && adapter.getCheckedCount() > 0) ? R.string.cache_remove_from_history
                 : R.string.cache_clear_history;
-        SimpleDialog.of(this).setTitle(R.string.caches_removing_from_history).setMessage(message).setButtons(SimpleDialog.ButtonTextSet.YES_NO).confirm(() -> removeFromHistory(adapter.getCheckedOrAllCaches()));
+        SimpleDialog.of(this).setTitle(R.string.caches_removing_from_history).setMessage(message).setButtons(SimpleDialog.ButtonTextSet.YES_NO).confirm(() -> withCheckedOrAllCaches(this::removeFromHistory));
     }
 
     private void removeFromHistory(final Collection<Geocache> caches) {
