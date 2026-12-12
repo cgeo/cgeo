@@ -66,13 +66,14 @@ public final class MapMarkerUtils {
     private static final Map<Integer, String> list2marker = new TreeMap<>();
     private static Boolean listsRead = false;
 
-    // the following vars depend on cache/wp scaling factor and need to be part of resetCache()
+    // Marker options and their dependent caches are refreshed together in resetAllCaches().
     private static final SparseArray<CacheMarker> overlaysCache = new SparseArray<>();
     // Submarkers are composed as drawables; they never need an intermediate bitmap.
     private static final SparseArray<Drawable> badgeCache = new SparseArray<>();
     private static final Map<String, EmojiUtils.EmojiPaint> emojiPaintMap = new HashMap<>();
     private static float scalingFactorCacheIcons;
     private static float scalingFactorWpIcons;
+    private static volatile boolean dtMarkerEnabled;
 
     static {
         resetAllCaches();
@@ -83,7 +84,7 @@ public final class MapMarkerUtils {
     }
 
     /**
-     * clear all caches and reset scaling-related variables
+     * Clear all caches and reload marker appearance options.
      */
     public static synchronized void resetAllCaches() {
         synchronized (overlaysCache) {
@@ -92,6 +93,7 @@ public final class MapMarkerUtils {
             emojiPaintMap.clear();
             scalingFactorCacheIcons = Settings.getInt(R.string.pref_mapCacheScaling, 100) / 100.0f;
             scalingFactorWpIcons = Settings.getInt(R.string.pref_mapWpScaling, 100) / 100.0f;
+            dtMarkerEnabled = Settings.isDTMarkerEnabled();
         }
     }
 
@@ -119,7 +121,6 @@ public final class MapMarkerUtils {
     @NonNull
     public static CacheMarker getCacheMarker(final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final boolean applyScaling) {
         final List<String> assignedMarkers = getAssignedMarkers(cache);
-        final boolean dtMarkerEnabled = Settings.isDTMarkerEnabled();
         final int hashcode = new HashCodeBuilder()
                 .append(cache.getAssignedEmoji())
                 .append(cache.getType().id)
@@ -172,7 +173,6 @@ public final class MapMarkerUtils {
     @SuppressWarnings("PMD.NPathComplexity")
     static Drawable createCacheMarker(final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final List<String> assignedMarkers, final boolean applyScaling) {
         final String useEmoji = cache.getAssignedEmoji();
-        final boolean dtMarkerEnabled = Settings.isDTMarkerEnabled();
 
         // marker shape
         final Drawable marker = ResourcesCompat.getDrawable(res, cache.getMapMarkerId(), null);
