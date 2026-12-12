@@ -35,6 +35,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.text.HtmlCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -104,7 +105,15 @@ public abstract class LogsViewCreator extends TabbedViewPagerFragment<LogsPageBi
         binding.getRoot().setVisibility(View.VISIBLE);
 
         addHeaderView();
-        binding.logsItems.setLayoutManager(new LinearLayoutManager(getContext()));
+        binding.logsItems.setLayoutManager(new LinearLayoutManager(getContext()) {
+            @Override
+            public boolean onRequestChildFocus(@NonNull final RecyclerView parent, @NonNull final RecyclerView.State state,
+                    @NonNull final View child, @Nullable final View focused) {
+                // Selectable log text needs focus on touch-down, but must not move the log into view.
+                // Keep the default scrolling behavior for keyboard navigation.
+                return parent.isInTouchMode() || super.onRequestChildFocus(parent, state, child, focused);
+            }
+        });
         binding.logsItems.setAdapter(new LogEntryAdapter(getLogs()));
         // @todo binding.logsItems.setOnScrollListener(new FastScrollListener(binding.logsItems));
     }
