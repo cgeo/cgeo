@@ -193,6 +193,8 @@ public class Geocache implements INamedGeoCoordinate {
     private final LazyInitializedSet<Category> categories = new LazyInitializedSet<>(() ->
             inDatabase() ? DataStore.loadCategories(geocode) : null);
     private List<Image> spoilers = null;
+    /** images attached to the personal note on the cache's service (e.g. gc.com); null means "unknown" */
+    private List<Image> personalNoteImages = null;
 
     private List<Trackable> inventory = null;
     @NonNull
@@ -386,6 +388,9 @@ public class Geocache implements INamedGeoCoordinate {
         if (spoilers == null) {
             spoilers = other.spoilers;
         }
+        if (personalNoteImages == null) {
+            personalNoteImages = other.personalNoteImages;
+        }
         if (inventory == null) {
             // If inventoryItems is 0, it can mean both
             // "don't know" or "0 items". Since we cannot distinguish
@@ -511,6 +516,7 @@ public class Geocache implements INamedGeoCoordinate {
                 attributes.equals(other.attributes) &&
                 waypoints.equals(other.waypoints) &&
                 Objects.equals(spoilers, other.spoilers) &&
+                Objects.equals(personalNoteImages, other.personalNoteImages) &&
                 Objects.equals(inventory, other.inventory) &&
                 Objects.equals(logCounts, other.logCounts) &&
                 Objects.equals(hasLogOffline, other.hasLogOffline) &&
@@ -936,6 +942,30 @@ public class Geocache implements INamedGeoCoordinate {
     @Nullable
     public String getPersonalNote() {
         return this.personalNote.getNote();
+    }
+
+    /**
+     * the personal note with the URLs of the images attached to it on the service appended as plain text, one per line
+     * (for export and sharing, where the images can't be attached). Images whose URL is already contained in the note (in any size) are not repeated.
+     * Null if there is neither a note nor a note image.
+     */
+    @Nullable
+    public String getPersonalNoteWithImageUrls() {
+        final String note = getPersonalNote();
+        final StringBuilder result = new StringBuilder(StringUtils.defaultString(note));
+        for (final Image image : getPersonalNoteImages()) {
+            final String url = image.getUrl();
+            // compare by file name (on gc.com a GUID): the note may contain the URL of another size of the same image
+            final String fileName = StringUtils.substringAfterLast(url, "/");
+            if (StringUtils.isBlank(fileName) || result.indexOf(fileName) >= 0) {
+                continue;
+            }
+            if (result.length() > 0) {
+                result.append('\n');
+            }
+            result.append(url);
+        }
+        return note == null && result.length() == 0 ? null : result.toString();
     }
 
     public boolean supportsNamechange() {
@@ -1588,6 +1618,21 @@ public class Geocache implements INamedGeoCoordinate {
         return this.spoilers != null;
     }
 
+    /** images attached to the personal note on the cache's service, not including images referenced by URL in the note text */
+    @NonNull
+    public List<Image> getPersonalNoteImages() {
+        return ListUtils.unmodifiableList(ListUtils.emptyIfNull(personalNoteImages));
+    }
+
+    /** sets the images attached to the personal note on the cache's service; null means "unknown" and keeps stored data on save */
+    public void setPersonalNoteImages(@Nullable final List<Image> personalNoteImages) {
+        this.personalNoteImages = personalNoteImages;
+    }
+
+    public boolean hasPersonalNoteImagesSet() {
+        return this.personalNoteImages != null;
+    }
+
     public void setLogCounts(@NonNull final Map<LogType, Integer> logCounts) {
         this.logCounts = logCounts;
     }
@@ -2217,6 +2262,11 @@ public class Geocache implements INamedGeoCoordinate {
                 }
             }
 
+            // store images attached to the personal note
+            for (final Image noteImage : cache.getPersonalNoteImages()) {
+                imgGetter.getDrawable(noteImage.getUrl());
+            }
+
             if (DisposableHandler.isDisposed(handler)) {
                 return false;
             }
@@ -2330,6 +2380,7 @@ public class Geocache implements INamedGeoCoordinate {
         for (final LogEntry log : getLogs()) {
             images.addAll(log.logImages);
         }
+        images.addAll(getPersonalNoteImages());
         images.addAll(ImageUtils.getImagesFromText(
                 (url, imgBuilder) -> imgBuilder.setCategory(Image.ImageCategory.NOTE),
                 getPersonalNote()));

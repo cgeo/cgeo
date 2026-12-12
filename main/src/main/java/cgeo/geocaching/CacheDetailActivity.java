@@ -95,6 +95,7 @@ import cgeo.geocaching.utils.CryptUtils;
 import cgeo.geocaching.utils.DisposableHandler;
 import cgeo.geocaching.utils.EmojiUtils;
 import cgeo.geocaching.utils.Formatter;
+import cgeo.geocaching.utils.ImageLoader;
 import cgeo.geocaching.utils.ImageUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
@@ -108,6 +109,7 @@ import cgeo.geocaching.utils.ShareUtils;
 import cgeo.geocaching.utils.SimpleDisposableHandler;
 import cgeo.geocaching.utils.TextUtils;
 import cgeo.geocaching.utils.TranslationUtils;
+import cgeo.geocaching.utils.ViewOrientation;
 import cgeo.geocaching.utils.formulas.VariableList;
 import cgeo.geocaching.utils.functions.Action1;
 import cgeo.geocaching.utils.html.HtmlStyle;
@@ -147,6 +149,7 @@ import android.view.View.OnLongClickListener;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -1771,8 +1774,11 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
     public static class DescriptionViewCreator extends TabbedViewPagerFragment<CachedetailDescriptionPageBinding> {
 
         private static final int DESCRIPTION_MAX_SAFE_LENGTH = 50000;
+        private static final int PERSONAL_NOTE_THUMBNAIL_SIZE_DP = 64;
 
         private Geocache cache;
+        // decode thumbnails with limited size (but some reserve for sharpness); full size stays available for viewer and offline storage
+        private final ImageLoader personalNoteImageLoader = new ImageLoader(10, ViewUtils.dpToPixel(PERSONAL_NOTE_THUMBNAIL_SIZE_DP) * 2);
 
         @Override
         public CachedetailDescriptionPageBinding createView(@NonNull final LayoutInflater inflater, final ViewGroup container, final Bundle savedInstanceState) {
@@ -1782,6 +1788,46 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         @Override
         public long getPageId() {
             return Page.DESCRIPTION.id;
+        }
+
+        @Override
+        public void onDestroyView() {
+            personalNoteImageLoader.clear();
+            super.onDestroyView();
+        }
+
+        /** shows the images attached to the personal note as a strip of thumbnails below the note text */
+        private void setPersonalNoteImages(@NonNull final Activity activity) {
+            final List<Image> images = cache.getPersonalNoteImages();
+            binding.personalnoteImages.removeAllViews();
+            if (images.isEmpty()) {
+                binding.personalnoteImagesScroll.setVisibility(View.GONE);
+                return;
+            }
+            binding.personalnoteImagesScroll.setVisibility(View.VISIBLE);
+
+            personalNoteImageLoader.setCode(cache.getGeocode());
+            final int size = ViewUtils.dpToPixel(PERSONAL_NOTE_THUMBNAIL_SIZE_DP);
+            final int margin = ViewUtils.dpToPixel(4);
+            for (int i = 0; i < images.size(); i++) {
+                final Image image = images.get(i);
+                final ImageView thumbnail = new ImageView(activity);
+                final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+                params.setMarginEnd(margin);
+                thumbnail.setLayoutParams(params);
+                thumbnail.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                thumbnail.setContentDescription(LocalizationUtils.getString(R.string.cache_personal_note));
+                final int pos = i;
+                thumbnail.setOnClickListener(v -> ImageViewActivity.openImageView(activity, cache.getGeocode(), images, pos, null));
+                binding.personalnoteImages.addView(thumbnail);
+                personalNoteImageLoader.loadImage(image.getUrl(), data -> {
+                    if (data.bitmapDrawable != null) {
+                        thumbnail.setImageDrawable(data.bitmapDrawable);
+                        // camera photos may carry rotation/mirroring in their metadata, like in the image gallery
+                        ViewOrientation.ofMetadata(data.metadata).applyToView(thumbnail);
+                    }
+                });
+            }
         }
 
         @SuppressLint("ClickableViewAccessibility") // for binding.hint onTouchListener
@@ -1826,7 +1872,8 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             binding.extraDescriptionBox.setVisibility(hasExtraDescription ? View.VISIBLE : View.GONE);
 
             // cache personal note
-            setPersonalNote(binding.personalnote, binding.personalnoteButtonSeparator, cache.getPersonalNote());
+            setPersonalNote(binding.personalnote, binding.personalnoteButtonSeparator, cache.getPersonalNote(), !cache.getPersonalNoteImages().isEmpty());
+            setPersonalNoteImages(activity);
             binding.personalnote.setMovementMethod(AnchorAwareLinkMovementMethod.getInstance());
             CacheDetailsCreator.addShareAction(activity, binding.personalnote);
             TooltipCompat.setTooltipText(binding.editPersonalnote, LocalizationUtils.getString(R.string.cache_personal_note_edit));
@@ -3082,7 +3129,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         final TextView personalNoteView = findViewById(R.id.personalnote);
         final View separator = findViewById(R.id.personalnote_button_separator);
         if (personalNoteView != null) {
-            setPersonalNote(personalNoteView, separator, trimmedNote);
+            setPersonalNote(personalNoteView, separator, trimmedNote, !cache.getPersonalNoteImages().isEmpty());
         } else {
             reinitializePage(Page.DESCRIPTION.id);
         }
@@ -3104,18 +3151,17 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         personalNotOutOfSync.setText(LocalizationUtils.getString(R.string.cache_personal_note_vars_out_of_sync, varsOutOfSync.size()));
     }
 
-    private static void setPersonalNote(final TextView personalNoteView, final View separator, final String personalNote) {
+    private static void setPersonalNote(final TextView personalNoteView, final View separator, final String personalNote, final boolean hasPersonalNoteImages) {
         personalNoteView.setText(personalNote, TextView.BufferType.SPANNABLE);
         ViewUtils.setNoteFont(personalNoteView, R.dimen.textSize_detailsPrimary, R.dimen.textSize_detailsSecondary);
         if (StringUtils.isNotBlank(personalNote)) {
             personalNoteView.setVisibility(View.VISIBLE);
-            separator.setVisibility(View.VISIBLE);
             ViewUtils.safeAddLinks(personalNoteView, Linkify.MAP_ADDRESSES | Linkify.WEB_URLS);
             ViewUtils.fixWebLinkEnds(personalNoteView);
         } else {
             personalNoteView.setVisibility(View.GONE);
-            separator.setVisibility(View.GONE);
         }
+        separator.setVisibility(StringUtils.isNotBlank(personalNote) || hasPersonalNoteImages ? View.VISIBLE : View.GONE);
     }
 
     @Override
