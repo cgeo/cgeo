@@ -35,7 +35,8 @@ public class PreferenceMapContentBehaviorFragment extends BasePreferenceFragment
 
         // Clear icon cache when modifying settings that influence icon appearance
         PreferenceUtils.setOnPreferenceChangeListener(findPreference(getString(R.string.pref_dtMarkerOnCacheIcon)), (preference, newValue) -> {
-            MapMarkerUtils.clearCachedItems();
+            Settings.putBooleanDirect(preference.getKey(), (Boolean) newValue);
+            MapMarkerUtils.resetAllCaches();
             return true;
         });
         PreferenceUtils.setOnPreferenceChangeListener(findPreference(getString(R.string.pref_bigSmileysOnMap)), (preference, newValue) -> {
