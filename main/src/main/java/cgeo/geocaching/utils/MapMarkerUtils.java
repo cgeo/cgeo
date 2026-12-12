@@ -121,30 +121,25 @@ public final class MapMarkerUtils {
     @NonNull
     public static CacheMarker getCacheMarker(final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final boolean applyScaling) {
         final List<String> assignedMarkers = getAssignedMarkers(cache);
+        final Integer loggedMarkerId = getMarkerIdIfLogged(cache);
         final int hashcode = new HashCodeBuilder()
-                .append(cache.getAssignedEmoji())
+                .append(cache.getAssignedEmoji()) // center
                 .append(cache.getType().id)
                 .append(cache.isDisabled())
                 .append(cache.isArchived())
                 .append(cache.getMapMarkerId())
-                .append(cache.isOwner())
-                .append(cache.isFound())
-                .append(cache.isDNF())
-                .append(cache.hasWillAttendForFutureEvent())
-                .append(cache.hasUserModifiedCoords())
+                .append(loggedMarkerId) // top left
+                .append(cache.hasUserModifiedCoords()) // bottom right
                 .append(cache.hasFinalDefined())
-                .append(cache.getPersonalNote())
-                .append(cache.hasLogOffline())
-                .append(cache.getLists().isEmpty())
-                .append(cache.getOfflineLogType())
-                .append(getOfflineLogReportProblem(cache))
-                .append(showPin(cacheListType))
-                .append(showFloppyOverlay(cacheListType))
-                .append(assignedMarkers)
-                .append(dtMarkerEnabled ? cache.getTerrain() : false)
+                .append(cache.getPersonalNote() != null) // bottom left
+                .append(dtMarkerEnabled ? cache.getTerrain() : false) // top right
                 .append(dtMarkerEnabled ? cache.getDifficulty() : false)
+                .append(showFloppyOverlay(cacheListType)) // top center/right
                 .append(CacheDownloaderService.isDownloadPending(cache))
-                .append(applyScaling)
+                .append(showPin(cacheListType)) // map vs others
+                .append(cache.getLists().isEmpty()) // left/right
+                .append(assignedMarkers)
+                .append(applyScaling) // global
                 .toHashCode();
 
 
@@ -152,7 +147,7 @@ public final class MapMarkerUtils {
             CacheMarker marker = overlaysCache.get(hashcode);
             if (marker == null) {
                 final int id = ID_GIVER.incrementAndGet();
-                final Drawable dr = createCacheMarker(res, cache, cacheListType, assignedMarkers, applyScaling);
+                final Drawable dr = createCacheMarker(res, cache, cacheListType, assignedMarkers, applyScaling, loggedMarkerId);
                 marker = new CacheMarker(hashcode, id, dr);
                 overlaysCache.put(hashcode, marker);
             }
@@ -169,10 +164,16 @@ public final class MapMarkerUtils {
      * @return a drawable representing the current cache status
      */
     @NonNull
+    static Drawable createCacheMarker(final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final List<String> assignedMarkers, final boolean applyScaling) {
+        return createCacheMarker(res, cache, cacheListType, assignedMarkers, applyScaling, getMarkerIdIfLogged(cache));
+    }
+
+    @NonNull
     // method readability will not improve by splitting it up
     @SuppressWarnings("PMD.NPathComplexity")
-    static Drawable createCacheMarker(final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final List<String> assignedMarkers, final boolean applyScaling) {
+    private static Drawable createCacheMarker(final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final List<String> assignedMarkers, final boolean applyScaling, @Nullable final Integer loggedMarkerId) {
         final String useEmoji = cache.getAssignedEmoji();
+        final boolean bigSmileys = showBigSmileys(cacheListType);
 
         // marker shape
         final Drawable marker = ResourcesCompat.getDrawable(res, cache.getMapMarkerId(), null);
@@ -183,10 +184,11 @@ public final class MapMarkerUtils {
         builder.addOwned(marker);
 
         // marker foreground
-        final int mainMarkerId = getMainMarkerId(cache, cacheListType);
+        final int mainMarkerId = getMainMarkerId(cache, bigSmileys, loggedMarkerId);
+        final boolean mainIconIsTypeIcon = mainMarkerId == cache.getType().iconId;
 
         // Main icon
-        if (showBigSmileys(cacheListType) && !mainIconIsTypeIcon(cache, cacheListType)) {
+        if (bigSmileys && !mainIconIsTypeIcon) {
             // log icon in bigSmiley mode
             builder.addOwned(ViewUtils.getDrawable(mainMarkerId, true), Gravity.CENTER, DisplayUtils.getPxFromDp(res, SIZE_CACHE_MARKER_DP, 1.0f), DisplayUtils.getPxFromDp(res, SIZE_CACHE_MARKER_DP, 1.0f));
         } else if (StringUtils.isNotBlank(cache.getAssignedEmoji())) {
@@ -224,14 +226,13 @@ public final class MapMarkerUtils {
             builder.addOwned(ViewUtils.getDrawable(R.drawable.marker_stored, true), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
         }
         // top-left: will attend / found / not found / offline-logs - if not logged and custom emoji assigned or bigSmileyMode - show icon
-        if (!showBigSmileys(cacheListType)) {
-            final Integer loggedMarkerId = getMarkerIdIfLogged(cache);
+        if (!bigSmileys) {
             if (loggedMarkerId != null) {
                 builder.addOwned(ViewUtils.getDrawable(loggedMarkerId, true), Gravity.TOP | Gravity.LEFT);
             } else if (StringUtils.isNotBlank(cache.getAssignedEmoji())) {
                 builder.add(getTypeMarker(res, cache, true, false, true), Gravity.TOP | Gravity.LEFT);
             }
-        } else if (!mainIconIsTypeIcon(cache, cacheListType) || StringUtils.isNotBlank(cache.getAssignedEmoji())) {
+        } else if (!mainIconIsTypeIcon || StringUtils.isNotBlank(cache.getAssignedEmoji())) {
             builder.add(getTypeMarker(res, cache, true, false, true), Gravity.TOP | Gravity.LEFT);
         }
 
@@ -274,9 +275,10 @@ public final class MapMarkerUtils {
                 .append(applyScaling);
         final Geocache cache = waypoint.getParentGeocache();
         final List<String> assignedMarkers = cache == null ? Collections.emptyList() : getAssignedMarkers(cache);
+        final Integer loggedMarkerId = cache == null ? null : getMarkerIdIfLogged(cache);
         if (null != cache) {
             hcb.append(assignedMarkers)
-                    .append(getMarkerIdIfLogged(cache))
+                    .append(loggedMarkerId)
                     .append(cache.isDisabled())
                     .append(cache.isArchived())
                     .append(cache.isLinearAlc() ? waypoint.getPrefix() : false)
@@ -289,7 +291,7 @@ public final class MapMarkerUtils {
         synchronized (overlaysCache) {
             CacheMarker marker = overlaysCache.get(hashcode);
             if (marker == null) {
-                marker = new CacheMarker(hashcode, createWaypointMarker(res, waypoint, cache, assignedMarkers, showPin, applyScaling));
+                marker = new CacheMarker(hashcode, createWaypointMarker(res, waypoint, cache, assignedMarkers, showPin, applyScaling, loggedMarkerId));
                 overlaysCache.put(hashcode, marker);
             }
             return marker;
@@ -306,7 +308,7 @@ public final class MapMarkerUtils {
     @NonNull
     // method readability will not improve by splitting it up
     @SuppressWarnings("PMD.NPathComplexity")
-    private static Drawable createWaypointMarker(final Resources res, final Waypoint waypoint, @Nullable final Geocache cache, final List<String> assignedMarkers, final boolean forMap, final boolean applyScaling) {
+    private static Drawable createWaypointMarker(final Resources res, final Waypoint waypoint, @Nullable final Geocache cache, final List<String> assignedMarkers, final boolean forMap, final boolean applyScaling, @Nullable final Integer loggedMarkerId) {
         final WaypointType waypointType = waypoint.getWaypointType();
 
         final Drawable marker = ResourcesCompat.getDrawable(res, waypoint.getMapMarkerId(), null);
@@ -349,9 +351,8 @@ public final class MapMarkerUtils {
 
         // top-left: emoji
         if (cache != null) {
-            final Integer logMarker = getMarkerIdIfLogged(cache);
-            if (forMap && logMarker != null) {
-                builder.addOwned(ViewUtils.getDrawable(logMarker, true), Gravity.TOP | Gravity.LEFT);
+            if (forMap && loggedMarkerId != null) {
+                builder.addOwned(ViewUtils.getDrawable(loggedMarkerId, true), Gravity.TOP | Gravity.LEFT);
             } else if (forMap && StringUtils.isNotBlank(cache.getAssignedEmoji())) {
                 builder.addOwned(getEmojiMarker(res, cache.getAssignedEmoji()), Gravity.TOP | Gravity.LEFT);
             } else if (forMap) {
@@ -424,19 +425,18 @@ public final class MapMarkerUtils {
             dotIcon = R.drawable.dot_found;
             tintColor = R.color.dotBg_found;
         } else if (cache.hasLogOffline()) {
-            final LogType offlineLogType = cache.getOfflineLogType();
+            final LogEntry offlineLog = cache.getOfflineLog();
             // logs of type NOTE may have a NA/NM log attached to them
-            if (offlineLogType.isFoundLog()) {
+            if (offlineLog.logType.isFoundLog()) {
                 dotIcon = R.drawable.dot_found;
                 tintColor = R.color.dotBg_foundOffline;
-            } else if (offlineLogType == LogType.DIDNT_FIND_IT) {
+            } else if (offlineLog.logType == LogType.DIDNT_FIND_IT) {
                 dotIcon = R.drawable.dot_not_found_offline;
                 tintColor = R.color.dotBg_notFound;
             } else if (cache.hasWillAttendForFutureEvent()) {
                 dotIcon = R.drawable.dot_marker_calendar;
                 tintColor = R.color.dotBg_calendar;
-            } else if (offlineLogType == LogType.NOTE) {
-                final LogEntry offlineLog = cache.getOfflineLog();
+            } else if (offlineLog.logType == LogType.NOTE) {
                 if (offlineLog.reportProblem == ReportProblemType.NO_PROBLEM) {
                     dotIcon = R.drawable.dot_note_offline;
                     tintColor = R.color.dotBg_offlineLogNote;
@@ -590,11 +590,10 @@ public final class MapMarkerUtils {
                 .build();
     }
 
-    private static int getMainMarkerId(final Geocache cache, final CacheListType cacheListType) {
-        if (showBigSmileys(cacheListType)) {
-            final Integer offlineLogType = getMarkerIdIfLogged(cache);
-            if (offlineLogType != null) {
-                return offlineLogType;
+    private static int getMainMarkerId(final Geocache cache, final boolean bigSmileys, @Nullable final Integer loggedMarkerId) {
+        if (bigSmileys) {
+            if (loggedMarkerId != null) {
+                return loggedMarkerId;
             } else if (cache.hasUserModifiedCoords()) {
                 return R.drawable.marker_usermodifiedcoords;
             }
@@ -611,16 +610,17 @@ public final class MapMarkerUtils {
 
     @Nullable
     private static Integer getMarkerIdIfLogged(final Geocache cache) {
+        // Resolve unknown offline-log presence before choosing an icon or building its cache key.
         if (cache.isOwner() && !cache.hasLogOffline()) {
             return R.drawable.marker_own;
         } else if (cache.isFound()) {
             return R.drawable.marker_found;
             // if not, perhaps logged offline
         } else if (cache.hasLogOffline()) {
-            final LogType offlineLogType = cache.getOfflineLogType();
+            final LogEntry offlineLog = cache.getOfflineLog();
+            final LogType offlineLogType = offlineLog == null ? null : offlineLog.logType;
             // logs of type NOTE may have a NA/NM log attached to them
             if (offlineLogType == LogType.NOTE) {
-                final LogEntry offlineLog = cache.getOfflineLog();
                 if (offlineLog.reportProblem == ReportProblemType.ARCHIVE) {
                     return R.drawable.marker_archive;
                 } else if (offlineLog.reportProblem != ReportProblemType.NO_PROBLEM) {
@@ -834,11 +834,6 @@ public final class MapMarkerUtils {
 
     private static float getWaypointScalingFactor(final boolean applyScaling) {
         return applyScaling ? scalingFactorWpIcons : 1;
-    }
-
-    private static boolean mainIconIsTypeIcon(final Geocache cache, final CacheListType cacheListType) {
-        final int mainMarkerId = getMainMarkerId(cache, cacheListType);
-        return mainMarkerId == cache.getType().iconId;
     }
 
     private static Drawable getEmojiMarker(final Resources res, final String emoji) {

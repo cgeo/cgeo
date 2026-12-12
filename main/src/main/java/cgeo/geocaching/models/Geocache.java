@@ -590,7 +590,11 @@ public class Geocache implements INamedGeoCoordinate {
 
 
     public boolean hasLogOffline() {
-        return BooleanUtils.isTrue(hasLogOffline);
+        // ensure the cache has been loaded from db
+        if (hasLogOffline == null) {
+            getOfflineLog();
+        }
+        return hasLogOffline;
     }
 
     public void setHasLogOffline(final boolean hasLogOffline) {
