@@ -154,7 +154,7 @@ public final class MapMarkerUtils {
     }
 
     /**
-     * Build the drawable for penzlina given cache.
+     * Build the drawable for a given cache, scaling only after assembling all layers.
      *
      * @param res           the resources to use
      * @param cache         the cache to build the drawable for
@@ -164,15 +164,15 @@ public final class MapMarkerUtils {
     @NonNull
     // method readability will not improve by splitting it up
     @SuppressWarnings("PMD.NPathComplexity")
-    private static LayerDrawable createCacheMarker(final int hash, final int id, final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final ArrayList<String> assignedMarkers, final boolean applyScaling) {
+    static Drawable createCacheMarker(final int hash, final int id, final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final ArrayList<String> assignedMarkers, final boolean applyScaling) {
         final String useEmoji = cache.getAssignedEmoji();
 
         // marker shape
-        final Drawable marker = new ScalableDrawable(ResourcesCompat.getDrawable(res, cache.getMapMarkerId(), null), getCacheScalingFactor(applyScaling));
+        final Drawable marker = ResourcesCompat.getDrawable(res, cache.getMapMarkerId(), null);
         final InsetsBuilder insetsBuilder = new InsetsBuilder(res, true);
         //checkStep(hash,id,  "1");
         if (showPin(cacheListType)) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_pin, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_pin));
         }
         insetsBuilder.withInset(new InsetBuilder(marker));
 
@@ -183,10 +183,10 @@ public final class MapMarkerUtils {
         // Main icon
         if (showBigSmileys(cacheListType) && !mainIconIsTypeIcon(cache, cacheListType)) {
             // log icon in bigSmiley mode
-            insetsBuilder.withInset(new InsetBuilder(mainMarkerId, Gravity.CENTER, getCacheScalingFactor(applyScaling), true));
+            insetsBuilder.withInset(new InsetBuilder(mainMarkerId, Gravity.CENTER, true));
         } else if (StringUtils.isNotBlank(cache.getAssignedEmoji())) {
             // custom icon
-            insetsBuilder.withInset(new InsetBuilder(getScaledEmojiDrawable(res, useEmoji, "mainIconForCache", applyScaling), Gravity.CENTER));
+            insetsBuilder.withInset(new InsetBuilder(getEmojiDrawable(res, useEmoji, "mainIconForCache")));
         } else {
             // type icon
             // cache type background color
@@ -194,59 +194,59 @@ public final class MapMarkerUtils {
             // make drawable mutatable, as setting tint will otherwise change the background for all markers (on Android 7-9)!
             final Drawable backgroundTemp = ViewUtils.getDrawable(cache.getMapMarkerBackgroundId(), true);
             DrawableCompat.setTint(backgroundTemp, ResourcesCompat.getColor(res, tintColor, null));
-            insetsBuilder.withInset(new InsetBuilder(new ScalableDrawable(backgroundTemp, getCacheScalingFactor(applyScaling)), Gravity.CENTER));
+            insetsBuilder.withInset(new InsetBuilder(backgroundTemp));
             // main icon (type icon / custom cache icon)
-            insetsBuilder.withInset(new InsetBuilder(mainMarkerId, Gravity.CENTER, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(mainMarkerId));
         }
         //checkStep(hash, id, "3");
 
         // overlays
         // center: archived
         if (cache.isArchived()) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.type_overlay_archived, Gravity.CENTER, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.type_overlay_archived));
         }
         // top-right: DT marker / sync / stored
         if (Settings.isDTMarkerEnabled()) {
-            insetsBuilder.withInset(new InsetBuilder(getDTRatingMarker(res, cache.supportsDifficultyTerrain(), cache.getDifficulty(), cache.getTerrain(), applyScaling), Gravity.TOP | Gravity.RIGHT));
+            insetsBuilder.withInset(new InsetBuilder(getDTRatingMarker(res, cache.supportsDifficultyTerrain(), cache.getDifficulty(), cache.getTerrain()), Gravity.TOP | Gravity.RIGHT));
         } else if (CacheDownloaderService.isDownloadPending(cache)) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_storing, Gravity.TOP | Gravity.RIGHT, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_storing, Gravity.TOP | Gravity.RIGHT));
         } else if (!cache.getLists().isEmpty() && showFloppyOverlay(cacheListType)) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_stored, Gravity.TOP | Gravity.RIGHT, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_stored, Gravity.TOP | Gravity.RIGHT));
         }
         // top-center: sync / stored (if DT marker enabled)
         if (Settings.isDTMarkerEnabled() && CacheDownloaderService.isDownloadPending(cache)) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_storing, Gravity.TOP | Gravity.CENTER_HORIZONTAL, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_storing, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
         } else if (Settings.isDTMarkerEnabled() && !cache.getLists().isEmpty() && showFloppyOverlay(cacheListType)) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_stored, Gravity.TOP | Gravity.CENTER_HORIZONTAL, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_stored, Gravity.TOP | Gravity.CENTER_HORIZONTAL));
         }
         // top-left: will attend / found / not found / offline-logs - if not logged and custom emoji assigned or bigSmileyMode - show icon
         if (!showBigSmileys(cacheListType)) {
             final Integer loggedMarkerId = getMarkerIdIfLogged(cache);
             if (loggedMarkerId != null) {
-                insetsBuilder.withInset(new InsetBuilder(loggedMarkerId, Gravity.TOP | Gravity.LEFT, getCacheScalingFactor(applyScaling)));
+                insetsBuilder.withInset(new InsetBuilder(loggedMarkerId, Gravity.TOP | Gravity.LEFT));
             } else if (StringUtils.isNotBlank(cache.getAssignedEmoji())) {
-                insetsBuilder.withInset(new InsetBuilder(getTypeMarker(res, cache, true, applyScaling, true), Gravity.TOP | Gravity.LEFT));
+                insetsBuilder.withInset(new InsetBuilder(getTypeMarker(res, cache, true, false, true), Gravity.TOP | Gravity.LEFT));
             }
         } else if (!mainIconIsTypeIcon(cache, cacheListType) || StringUtils.isNotBlank(cache.getAssignedEmoji())) {
-            insetsBuilder.withInset(new InsetBuilder(getTypeMarker(res, cache, true, applyScaling, true), Gravity.TOP | Gravity.LEFT));
+            insetsBuilder.withInset(new InsetBuilder(getTypeMarker(res, cache, true, false, true), Gravity.TOP | Gravity.LEFT));
         }
 
         // bottom-right: user modified coords / final waypoint defined
         if (cache.hasUserModifiedCoords() && mainMarkerId != R.drawable.marker_usermodifiedcoords) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_usermodifiedcoords, Gravity.BOTTOM | Gravity.RIGHT, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_usermodifiedcoords, Gravity.BOTTOM | Gravity.RIGHT));
         } else if (cache.hasFinalDefined() && !cache.hasUserModifiedCoords()) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_hasfinal, Gravity.BOTTOM | Gravity.RIGHT, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_hasfinal, Gravity.BOTTOM | Gravity.RIGHT));
         }
         // bottom-left: personal note
         if (cache.getPersonalNote() != null) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_personalnote, Gravity.BOTTOM | Gravity.LEFT, getCacheScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_personalnote, Gravity.BOTTOM | Gravity.LEFT));
         }
         //checkStep(hash, id, "4");
 
         // center-left/center-right: list markers
-        addListMarkers(hash, id, res, insetsBuilder, assignedMarkers, true, applyScaling);
+        addListMarkers(hash, id, res, insetsBuilder, assignedMarkers, true);
 
-        return buildLayerDrawable(hash, id, insetsBuilder, 12, 13);
+        return scaleDrawable(buildLayerDrawable(hash, id, insetsBuilder, 12, 13), getCacheScalingFactor(applyScaling));
     }
 
     /**
@@ -302,14 +302,14 @@ public final class MapMarkerUtils {
     @NonNull
     // method readability will not improve by splitting it up
     @SuppressWarnings("PMD.NPathComplexity")
-    private static LayerDrawable createWaypointMarker(final Resources res, final Waypoint waypoint, @Nullable final Geocache cache, final boolean forMap, final boolean applyScaling) {
+    private static Drawable createWaypointMarker(final Resources res, final Waypoint waypoint, @Nullable final Geocache cache, final boolean forMap, final boolean applyScaling) {
         final WaypointType waypointType = waypoint.getWaypointType();
 
-        final Drawable marker = new ScalableDrawable(ResourcesCompat.getDrawable(res, waypoint.getMapMarkerId(), null), getWaypointScalingFactor(applyScaling));
+        final Drawable marker = ResourcesCompat.getDrawable(res, waypoint.getMapMarkerId(), null);
 
         final InsetsBuilder insetsBuilder = new InsetsBuilder(res, true);
         if (forMap) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_pin, getWaypointScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_pin));
         }
         insetsBuilder.withInset(new InsetBuilder(marker));
 
@@ -325,7 +325,7 @@ public final class MapMarkerUtils {
         if (!StringUtils.isBlank(waypoint.getAssignedEmoji())) {
             waypointTypeIcon = EmojiUtils.getEmojiDrawable(DisplayUtils.getPxFromDp(res, 19f, 1), waypoint.getAssignedEmoji());
         } else if (stagenum > 0) {
-            waypointTypeIcon = getStageNumberMarker(res, stagenum, getWaypointScalingFactor(applyScaling));
+            waypointTypeIcon = getStageNumberMarker(res, stagenum);
         } else {
             // make drawable mutatable before setting a tint, as otherwise it will change the background for all markers (on Android 7-9)!
             waypointTypeIcon = ViewUtils.getDrawable(waypointType.markerId, true);
@@ -333,14 +333,14 @@ public final class MapMarkerUtils {
                 DrawableCompat.setTint(waypointTypeIcon, ResourcesCompat.getColor(res, R.color.cacheType_disabled, null));
             }
         }
-        insetsBuilder.withInset(new InsetBuilder(new ScalableDrawable(waypointTypeIcon, getWaypointScalingFactor(applyScaling)), Gravity.CENTER));
+        insetsBuilder.withInset(new InsetBuilder(waypointTypeIcon));
 
         if (cache != null && cache.isArchived()) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.type_overlay_archived, Gravity.CENTER, getWaypointScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.type_overlay_archived));
         }
         // bottom-right: visited
         if (waypoint.isVisited()) {
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_visited, Gravity.BOTTOM | Gravity.RIGHT, getWaypointScalingFactor(applyScaling)));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_visited, Gravity.BOTTOM | Gravity.RIGHT));
         }
 
         // top-left: emoji
@@ -349,17 +349,17 @@ public final class MapMarkerUtils {
             if (forMap && logMarker != null) {
                 insetsBuilder.withInset(new InsetBuilder(logMarker, Gravity.TOP | Gravity.LEFT));
             } else if (forMap && StringUtils.isNotBlank(cache.getAssignedEmoji())) {
-                insetsBuilder.withInset(new InsetBuilder(getEmojiMarker(res, cache.getAssignedEmoji(), applyScaling), Gravity.TOP | Gravity.LEFT));
+                insetsBuilder.withInset(new InsetBuilder(getEmojiMarker(res, cache.getAssignedEmoji()), Gravity.TOP | Gravity.LEFT));
             } else if (forMap) {
-                insetsBuilder.withInset(new InsetBuilder(getTypeMarker(res, cache, true, applyScaling, false), Gravity.TOP | Gravity.LEFT));
+                insetsBuilder.withInset(new InsetBuilder(getTypeMarker(res, cache, true, false, false), Gravity.TOP | Gravity.LEFT));
             }
-            addListMarkers(0, 0, res, insetsBuilder, getAssignedMarkers(cache), false, applyScaling);
+            addListMarkers(0, 0, res, insetsBuilder, getAssignedMarkers(cache), false);
         }
         final LayerDrawable ld = buildLayerDrawable(insetsBuilder, 8, 8);
         if ((waypoint.isVisited() || (cache != null && cache.isFound())) && Settings.getVisitedWaypointsSemiTransparent()) {
             ld.setAlpha(144);
         }
-        return ld;
+        return scaleDrawable(ld, getWaypointScalingFactor(applyScaling));
     }
 
     /**
@@ -457,9 +457,9 @@ public final class MapMarkerUtils {
 
         final InsetsBuilder insetsBuilder = new InsetsBuilder(res, true);
         insetsBuilder.withInset(new InsetBuilder(dotMarker));
-        insetsBuilder.withInset(new InsetBuilder(dotBackground, Gravity.CENTER));
+        insetsBuilder.withInset(new InsetBuilder(dotBackground));
         if (dotIcon != -1) {
-            insetsBuilder.withInset(new InsetBuilder(dotIcon, Gravity.CENTER));
+            insetsBuilder.withInset(new InsetBuilder(dotIcon));
         }
         return buildLayerDrawable(insetsBuilder, 3, 3);
     }
@@ -528,8 +528,8 @@ public final class MapMarkerUtils {
 
         final InsetsBuilder insetsBuilder = new InsetsBuilder(res, true);
         insetsBuilder.withInset(new InsetBuilder(dotMarker));
-        insetsBuilder.withInset(new InsetBuilder(dotBackground, Gravity.CENTER));
-        insetsBuilder.withInset(new InsetBuilder(dotIcon, Gravity.CENTER));
+        insetsBuilder.withInset(new InsetBuilder(dotBackground));
+        insetsBuilder.withInset(new InsetBuilder(dotIcon));
         return buildLayerDrawable(insetsBuilder, 3, 3);
     }
 
@@ -664,11 +664,11 @@ public final class MapMarkerUtils {
     /**
      * adds list markers to drawable given by insetsBuilder
      */
-    private static void addListMarkers(final int hash, final int id, final Resources res, final InsetsBuilder insetsBuilder, final ArrayList<String> assignedMarkers, final boolean forCaches, final boolean applyScaling) {
+    private static void addListMarkers(final int hash, final int id, final Resources res, final InsetsBuilder insetsBuilder, final ArrayList<String> assignedMarkers, final boolean forCaches) {
         if (!assignedMarkers.isEmpty()) {
-            insetsBuilder.withInset(new InsetBuilder(getScaledEmojiDrawable(res, assignedMarkers.get(0), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint", applyScaling), Gravity.CENTER_VERTICAL | Gravity.LEFT));
+            insetsBuilder.withInset(new InsetBuilder(getEmojiDrawable(res, assignedMarkers.get(0), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint"), Gravity.CENTER_VERTICAL | Gravity.LEFT));
             if (assignedMarkers.size() > 1) {
-                insetsBuilder.withInset(new InsetBuilder(getScaledEmojiDrawable(res, assignedMarkers.get(1), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint", applyScaling), Gravity.CENTER_VERTICAL | Gravity.RIGHT));
+                insetsBuilder.withInset(new InsetBuilder(getEmojiDrawable(res, assignedMarkers.get(1), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint"), Gravity.CENTER_VERTICAL | Gravity.RIGHT));
             }
         }
     }
@@ -737,13 +737,13 @@ public final class MapMarkerUtils {
         return result;
     }
 
-    private static Drawable getDTRatingMarker(final Resources res, final boolean supportsRating, final float difficulty, final float terrain, final boolean applyScaling) {
-        final int hashcode = new HashCodeBuilder().append(difficulty + "" + terrain).append(applyScaling).append(supportsRating).toHashCode(); // due to -1*-1 being the same as 1*1 this needs to be a string
+    private static Drawable getDTRatingMarker(final Resources res, final boolean supportsRating, final float difficulty, final float terrain) {
+        final int hashcode = new HashCodeBuilder().append(difficulty + "" + terrain).append(supportsRating).toHashCode(); // due to -1*-1 being the same as 1*1 this needs to be a string
 
         synchronized (overlaysCache) {
             CacheMarker marker = overlaysCache.get(hashcode);
             if (marker == null) {
-                marker = new CacheMarker(hashcode, createDTRatingMarker(res, supportsRating, difficulty, terrain, applyScaling));
+                marker = new CacheMarker(hashcode, createDTRatingMarker(res, supportsRating, difficulty, terrain, 1.0f));
                 overlaysCache.put(hashcode, marker);
             }
             return marker.getDrawable();
@@ -751,102 +751,102 @@ public final class MapMarkerUtils {
     }
 
     /**
-     * Create a LayerDrawable showing the caches difficulty and terrain rating. If the connector doesn't support D/T show a "-" instead, if the info is missing (not loaded) a "?"
+     * Create a drawable showing the caches difficulty and terrain rating. If the connector doesn't support D/T show a "-" instead, if the info is missing (not loaded) a "?"
      * @param res           Resources bundle
      * @param difficulty    Difficulty rating
      * @param terrain       Terrain rating
-     * @return              LayerDrawable composed of round background and foreground showing the ratings
+     * @return              Drawable composed of round background and foreground showing the ratings
      */
-    private static LayerDrawable createDTRatingMarker(final Resources res, final boolean supportsRating, final float difficulty, final float terrain, final boolean applyScaling) {
-        return createDTRatingMarker(res, supportsRating, difficulty, terrain, getCacheScalingFactor(applyScaling));
-    }
-
-    public static LayerDrawable createDTRatingMarker(final Resources res, final boolean supportsRating, final float difficulty, final float terrain, final float scaling) {
-        final Drawable background = new ScalableDrawable(ViewUtils.getDrawable(R.drawable.marker_empty, true), scaling);
+    public static Drawable createDTRatingMarker(final Resources res, final boolean supportsRating, final float difficulty, final float terrain, final float scaling) {
+        final Drawable background = ViewUtils.getDrawable(R.drawable.marker_empty, true);
         final InsetsBuilder insetsBuilder = new InsetsBuilder(res, true);
         insetsBuilder.withInset(new InsetBuilder(background));
         int layers = 4;
 
         if (!supportsRating) {
             layers = 2;
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_rating_notsupported, scaling));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_rating_notsupported));
         } else if (difficulty < 0.5 && terrain < 0.5) {
             layers = 2;
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_rating_notavailable, scaling));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_rating_notavailable));
         } else {
             final String packageName = CgeoApplication.getInstance().getPackageName();
-            insetsBuilder.withInset(new InsetBuilder(getDTRatingMarkerSection(res, packageName, "d", difficulty, scaling)));
-            insetsBuilder.withInset(new InsetBuilder(getDTRatingMarkerSection(res, packageName, "t", terrain, scaling)));
+            insetsBuilder.withInset(new InsetBuilder(getDTRatingMarkerSection(res, packageName, "d", difficulty)));
+            insetsBuilder.withInset(new InsetBuilder(getDTRatingMarkerSection(res, packageName, "t", terrain)));
 
-            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_rating_fg, scaling));
+            insetsBuilder.withInset(new InsetBuilder(R.drawable.marker_rating_fg));
         }
 
-        return buildLayerDrawable(insetsBuilder, layers, 0);
+        return scaleDrawable(buildLayerDrawable(insetsBuilder, layers, 0), scaling);
     }
 
     @SuppressWarnings("DiscouragedApi")
-    private static Drawable getDTRatingMarkerSection(final Resources res, final String packageName, final String ratingLetter, final float rating, final float scaling) {
+    private static Drawable getDTRatingMarkerSection(final Resources res, final String packageName, final String ratingLetter, final float rating) {
         // ensure that rating is an integer between 0 and 50 in steps of 5
         final int r = Math.max(0, Math.min(Math.round(rating * 2) * 5, 50));
         if (StringUtils.containsNone(ratingLetter, 'd', 't') || r < 5) {
-            return new ScalableDrawable(ResourcesCompat.getDrawable(res, R.drawable.marker_rating_notavailable, null), scaling);
+            return ResourcesCompat.getDrawable(res, R.drawable.marker_rating_notavailable, null);
         }
-        return new ScalableDrawable(ResourcesCompat.getDrawable(res, res.getIdentifier("marker_rating_" + ratingLetter + "_" + r, "drawable", packageName), null), scaling);
+        return ResourcesCompat.getDrawable(res, res.getIdentifier("marker_rating_" + ratingLetter + "_" + r, "drawable", packageName), null);
     }
 
     @SuppressWarnings("DiscouragedApi")
-    private static Drawable getStageNumberMarker(final Resources res, final int stageNum, final float scaling) {
+    private static Drawable getStageNumberMarker(final Resources res, final int stageNum) {
         int counter = Math.max(stageNum, 1); // safeguard for stageNum == 0
         while (counter > 10) {
             counter = counter - 10;
         }
         final String packageName = CgeoApplication.getInstance().getPackageName();
         // if we are ever going to remove this feature, the corresponding drawables must be removed manually (as they have set tools:ignore="UnusedResources" to avoid false warnings)
-        return new ScalableDrawable(ResourcesCompat.getDrawable(res, res.getIdentifier("marker_stagenum_" + counter, "drawable", packageName), null), scaling);
+        return ResourcesCompat.getDrawable(res, res.getIdentifier("marker_stagenum_" + counter, "drawable", packageName), null);
     }
 
-    private static BitmapDrawable getScaledEmojiDrawable(final Resources res, final String emoji, final String wantedSize, final boolean applyScaling) {
+    private static BitmapDrawable getEmojiDrawable(final Resources res, final String emoji, final String wantedSize) {
         final EmojiUtils.EmojiPaint paint;
-        if (emojiPaintMap.containsKey(wantedSize + applyScaling)) {
-            paint = emojiPaintMap.get(wantedSize + applyScaling);
+        if (emojiPaintMap.containsKey(wantedSize)) {
+            paint = emojiPaintMap.get(wantedSize);
         } else {
             final float scalingFactor;
             final float size;
             switch (wantedSize) {
                 case "listMarkerForCache":
-                    scalingFactor = 1.2f * getCacheScalingFactor(applyScaling);
+                    scalingFactor = 1.2f;
                     size = SIZE_LIST_MARKER_DP;
                     break;
                 case "listMarkerForWaypoint":
-                    scalingFactor = 1.2f * getWaypointScalingFactor(applyScaling);
+                    scalingFactor = 1.2f;
                     size = SIZE_LIST_MARKER_DP;
                     break;
                 case "iconMarkerForWaypoint":
-                    scalingFactor = 0.6f * getWaypointScalingFactor(applyScaling);
+                    scalingFactor = 0.6f;
                     size = SIZE_LIST_MARKER_DP;
                     break;
                 case "iconMarkerForCache":
-                    scalingFactor = 0.6f * getCacheScalingFactor(applyScaling);
+                    scalingFactor = 0.6f;
                     size = SIZE_LIST_MARKER_DP;
                     break;
                 case "mainIconForCache":
-                    scalingFactor = (float) (Math.sqrt(0.5) * 1.15 * getCacheScalingFactor(applyScaling));
+                    scalingFactor = (float) (Math.sqrt(0.5) * 1.15);
                     size = SIZE_CACHE_MARKER_DP;
                     break;
                 case "mainIconForWaypoint":
-                    scalingFactor = (float) (Math.sqrt(0.5) * 1.15 * getWaypointScalingFactor(applyScaling));
+                    scalingFactor = (float) (Math.sqrt(0.5) * 1.15);
                     size = SIZE_CACHE_MARKER_DP;
                     break;
                 default:
-                    scalingFactor = 1.2f * getCacheScalingFactor(applyScaling);
+                    scalingFactor = 1.2f;
                     size = SIZE_CACHE_MARKER_DP;
             }
 
             final int availableSize = DisplayUtils.getPxFromDp(res, size, scalingFactor);
             paint = new EmojiUtils.EmojiPaint(res, new Pair<>(availableSize, availableSize), availableSize, 0, DisplayUtils.calculateMaxFontsize(10, 1, 1000, availableSize));
-            emojiPaintMap.put(wantedSize + applyScaling, paint);
+            emojiPaintMap.put(wantedSize, paint);
         }
         return EmojiUtils.getEmojiDrawable(paint, emoji);
+    }
+
+    private static Drawable scaleDrawable(final Drawable drawable, final float scaling) {
+        return new CanvasScaledDrawable(drawable, scaling);
     }
 
     private static float getCacheScalingFactor(final boolean applyScaling) {
@@ -862,11 +862,11 @@ public final class MapMarkerUtils {
         return mainMarkerId == cache.getType().iconId;
     }
 
-    private static Drawable getEmojiMarker(final Resources res, final String emoji, final boolean applyScaling) {
-        final Drawable markerBg = new ScalableDrawable(ViewUtils.getDrawable(R.drawable.marker_empty, true), getWaypointScalingFactor(applyScaling));
+    private static Drawable getEmojiMarker(final Resources res, final String emoji) {
+        final Drawable markerBg = ViewUtils.getDrawable(R.drawable.marker_empty, true);
         final InsetsBuilder markerBuilder = new InsetsBuilder(res, true);
         markerBuilder.withInset(new InsetBuilder(markerBg));
-        markerBuilder.withInset(new InsetBuilder(getScaledEmojiDrawable(res, emoji, "iconMarkerForWaypoint", applyScaling)));
+        markerBuilder.withInset(new InsetBuilder(getEmojiDrawable(res, emoji, "iconMarkerForWaypoint")));
         return buildLayerDrawable(markerBuilder, 2, 2);
     }
 
@@ -922,9 +922,9 @@ public final class MapMarkerUtils {
         }
         final Drawable markerBg;
         if (withBorder) {
-            markerBg = ViewUtils.getDrawable(R.drawable.marker_empty, scalingFactor, true);
+            markerBg = ViewUtils.getDrawable(R.drawable.marker_empty, true);
         } else {
-            markerBg = ViewUtils.getDrawable(R.drawable.marker_background, scalingFactor, true);
+            markerBg = ViewUtils.getDrawable(R.drawable.marker_background, true);
         }
         final InsetsBuilder markerBuilder = new InsetsBuilder(res, true);
         markerBuilder.withInset(new InsetBuilder(markerBg));
@@ -938,9 +938,9 @@ public final class MapMarkerUtils {
             backgroundTemp = ViewUtils.getDrawable(R.drawable.dot_marker_other, true);
         }
         DrawableCompat.setTint(backgroundTemp, ResourcesCompat.getColor(res, tintColor, null));
-        markerBuilder.withInset(new InsetBuilder(new ScalableDrawable(backgroundTemp, scalingFactor), Gravity.CENTER));
-        markerBuilder.withInset(new InsetBuilder(cache.getType().markerId, Gravity.CENTER, scalingFactor));
-        return buildLayerDrawable(markerBuilder, 3, 3);
+        markerBuilder.withInset(new InsetBuilder(backgroundTemp));
+        markerBuilder.withInset(new InsetBuilder(cache.getType().markerId));
+        return scaleDrawable(buildLayerDrawable(markerBuilder, 3, 3), scalingFactor);
     }
 
     // ------------------------------------------------------------------------
@@ -957,7 +957,7 @@ public final class MapMarkerUtils {
             scalingFactor = scalingFactorWpIcons;
         }
         if (b1 != null) {
-            final Bitmap b = ViewUtils.drawableToBitmap(new ScalableDrawable(ResourcesCompat.getDrawable(res, R.drawable.background_gc_hightlighted, null), scalingFactor));
+            final Bitmap b = ViewUtils.drawableToBitmap(scaleDrawable(ResourcesCompat.getDrawable(res, R.drawable.background_gc_hightlighted, null), scalingFactor));
             final GeoPrimitive gp = GeoPrimitive.createMarker(geoitem.getCoords(), GeoIcon.builder().setBitmap(b).setHotspot(GeoIcon.Hotspot.BOTTOM_CENTER).build()).buildUpon().setZLevel(LayerHelper.ZINDEX_CACHE_WAYPOINT_HIGHLIGHTER_MARKER).build();
             nonClickableItemsLayer.put(CACHE_WAYPOINT_HIGHLIGHTER_BACKGROUND, gp);
             final GeoPrimitive gp1 = GeoPrimitive.createMarker(geoitem.getCoords(), GeoIcon.builder().setBitmap(b1).setHotspot(GeoIcon.Hotspot.BOTTOM_CENTER).build()).buildUpon().setZLevel(LayerHelper.ZINDEX_CACHE_WAYPOINT_HIGHLIGHTER_GEOITEM).build();
