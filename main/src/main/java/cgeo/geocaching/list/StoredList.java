@@ -2,15 +2,13 @@ package cgeo.geocaching.list;
 
 import cgeo.geocaching.R;
 import cgeo.geocaching.activity.ActivityMixin;
-import cgeo.geocaching.activity.Keyboard;
-import cgeo.geocaching.databinding.InputWithParentDialogBinding;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.ui.ImageParam;
 import cgeo.geocaching.ui.SimpleItemListModel;
 import cgeo.geocaching.ui.TextParam;
-import cgeo.geocaching.ui.ViewUtils;
 import cgeo.geocaching.ui.dialog.InputWithParentDialog;
+import cgeo.geocaching.ui.dialog.RenameParentDialog;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.utils.CommonUtils;
 import cgeo.geocaching.utils.EmojiUtils;
@@ -19,14 +17,9 @@ import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.functions.Action1;
 
 import android.app.Activity;
-import android.text.InputType;
-import android.view.LayoutInflater;
-import android.widget.ArrayAdapter;
-import android.widget.AutoCompleteTextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 
 import java.lang.ref.WeakReference;
 import java.text.Collator;
@@ -41,7 +34,6 @@ import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import com.google.android.material.textfield.TextInputEditText;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 
@@ -402,61 +394,11 @@ public final class StoredList extends AbstractList {
                 return;
             }
 
-            final List<String> hierarchies = DataStore.getListHierarchy();
-            if (hierarchies.isEmpty()) {
-                return;
-            }
-
-            if (StringUtils.isEmpty(hierarchies.get(0))) {
-                hierarchies.remove(0);
-            }
-
-            final StoredList list = DataStore.getList(listId);
-            final String parentName = StringUtils.defaultIfEmpty(getGroupFromList(list, null), hierarchies.get(0));
-
-            final InputWithParentDialogBinding viewBinding = InputWithParentDialogBinding.inflate(LayoutInflater.from(activity));
-            final AutoCompleteTextView fromView = viewBinding.inputParentView;
-            final TextInputEditText toView = viewBinding.inputNameView;
-
-            fromView.setInputType(InputType.TYPE_NULL);
-            fromView.setAdapter(new ArrayAdapter<>(activity, android.R.layout.simple_dropdown_item_1line, hierarchies));
-            fromView.setText(parentName, false);
-
-            viewBinding.inputNameLayout.setHint(activity.getString(R.string.rename_to));
-            toView.setText(parentName);
-
-            final SimpleDialog sd = SimpleDialog.of(activity)
-                    .setTitle(TextParam.id(R.string.list_menu_rename_parent_lists))
-                    .setCustomView(viewBinding);
-
-            fromView.addTextChangedListener(ViewUtils.createSimpleWatcher(s -> {
-                toView.setText(s);
-                if (sd.getDialog() != null) {
-                    sd.getDialog().getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
-                }
-            }));
-
-            toView.addTextChangedListener(ViewUtils.createSimpleWatcher(s -> {
-                if (sd.getDialog() != null) {
-                    sd.getDialog().getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(s.length() > 0 && !fromView.getText().toString().equals(s.toString()));
-                }
-            }));
-
-            Keyboard.show(activity, toView);
-            sd.confirm(() -> {
-                final String from = fromView.getText().toString();
-                final String to = InputWithParentDialog.composeWithParent("", ViewUtils.getEditableText(toView.getText()));
-                if (!Strings.CS.equals(from, to)) {
-                    SimpleDialog.of(activity).setTitle(R.string.list_menu_rename_parent_lists).setMessage(TextParam.text(
-                            LocalizationUtils.getString(R.string.list_confirm_rename, from, to, to.isEmpty() ? LocalizationUtils.getString(R.string.list_confirm_no_hierarchy) : ""))
-                        ).confirm(() -> {
-                            DataStore.renameListPrefix(from + GROUP_SEPARATOR, to + (to.isEmpty() ? "" : GROUP_SEPARATOR));
-                            runAfterRename.run();
-                        });
-                }
-            });
-
-            sd.getDialog().getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(false);
+            RenameParentDialog.show(activity, R.string.list_menu_rename_parent_lists, DataStore.getListHierarchy(),
+                    getGroupFromList(DataStore.getList(listId), null), (from, to) -> {
+                        DataStore.renameListPrefix(from + GROUP_SEPARATOR, to + (to.isEmpty() ? "" : GROUP_SEPARATOR));
+                        runAfterRename.run();
+                    });
         }
     }
 

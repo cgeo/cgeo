@@ -943,6 +943,7 @@
     <string name="named_filter_reorder">Priority</string>
     <string name="named_filter_activity_title">Marker priority</string>
     <string name="named_filter_enable_markers">Select markers</string>
+    <string name="named_filter_rename_parent">Rename parent</string>
 
     <!-- dialog to create element with parent -->
     <string name="dialog_parent">Parent</string>

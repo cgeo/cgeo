@@ -22,6 +22,7 @@ import cgeo.geocaching.ui.TextParam;
 import cgeo.geocaching.ui.TextSpinner;
 import cgeo.geocaching.ui.ViewUtils;
 import cgeo.geocaching.ui.dialog.InputWithParentDialog;
+import cgeo.geocaching.ui.dialog.RenameParentDialog;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.ui.recyclerview.ManagedListAdapter;
 import cgeo.geocaching.utils.CollectionStream;
@@ -220,7 +221,25 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
             return true;
         });
 
+        m.findItem(R.id.menu_filter_rename_parent).setEnabled(!FilterUtils.getNamedFilterGroups().isEmpty())
+                .setOnMenuItemClickListener(item -> {
+                    renameFilterParent(filter);
+                    return true;
+                });
         menu.show();
+    }
+
+    private void renameFilterParent(final NamedFilter referenced) {
+        final List<String> groups = FilterUtils.getNamedFilterGroups();
+        if (groups.isEmpty()) {
+            return;
+        }
+        final int separator = referenced.getName().lastIndexOf(':');
+        final String parent = separator > 0 ? referenced.getName().substring(0, separator) : groups.get(0);
+        RenameParentDialog.show(this, R.string.named_filter_rename_parent, groups, parent, (from, to) -> {
+            NamedFilter.renamePrefix(from + ":", to + (to.isEmpty() ? "" : ":"));
+            adjustNamedFilterReferenceViewFor(NamedFilter.getById(referenced.getId()));
+        });
     }
 
     private void openSaveFilterDialog(@Nullable final String prefillName, @Nullable final String prefillMarker) {

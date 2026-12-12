@@ -10,4 +10,8 @@
         android:title="@string/rename"
         android:icon="@drawable/settings_pen"/>
 
+    <item
+        android:id="@+id/menu_filter_rename_parent"
+        android:title="@string/named_filter_rename_parent" />
+
 </menu>
