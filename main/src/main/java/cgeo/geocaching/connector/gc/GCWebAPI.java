@@ -12,13 +12,16 @@ import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.Units;
 import cgeo.geocaching.location.Viewport;
 import cgeo.geocaching.models.Geocache;
+import cgeo.geocaching.models.Image;
 import cgeo.geocaching.models.Trackable;
 import cgeo.geocaching.network.HttpRequest;
+import cgeo.geocaching.network.HttpResponse;
 import cgeo.geocaching.network.Parameters;
 import cgeo.geocaching.sensors.LocationDataProvider;
 import cgeo.geocaching.sorting.GeocacheSort;
 import cgeo.geocaching.utils.CollectionStream;
 import cgeo.geocaching.utils.EnumValueMapper;
+import cgeo.geocaching.utils.JsonUtils;
 import cgeo.geocaching.utils.Log;
 import static cgeo.geocaching.connector.gc.GCAuthAPI.apiProxyReq;
 
@@ -27,6 +30,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 
+import java.io.File;
 import java.math.BigDecimal;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -635,6 +639,16 @@ public class GCWebAPI {
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
+    static final class PersonalNoteImage {
+        @JsonProperty("guid")
+        String guid;
+        @JsonProperty("url")
+        String url;
+        @JsonProperty("thumbnailUrl")
+        String thumbnailUrl;
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
     static final class TrackableInventoryEntryList {
         @JsonProperty("total")
         int total;
@@ -955,6 +969,106 @@ public class GCWebAPI {
             skip += MAX_TAKE;
         } while (trackableInventoryEntries.size() < totalTrackables);
         return trackableInventoryEntries;
+    }
+
+    /**
+     * Retrieves the images attached to the user's personal note of a cache
+     * (website feature "Personal cache note images", experimental on gc.com as of 12/2026).
+     *
+     * @return the images (empty if none are attached), or {@code null} if they could not be retrieved
+     */
+    @Nullable
+    @WorkerThread
+    static List<Image> getPersonalNoteImages(@NonNull final String geocode) {
+        try {
+            return convertPersonalNoteImages(apiProxyReq()
+                    .uri("/web/v1/geocaches/" + geocode + "/notes/images")
+                    .requestJson(PersonalNoteImage[].class).blockingGet());
+        } catch (final Exception e) {
+            Log.w("Problems getting personal note images for " + geocode + ": " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Attaches an image to the user's personal note of a cache.
+     *
+     * @return the attached image, or {@code null} on failure
+     */
+    @Nullable
+    @WorkerThread
+    static Image addPersonalNoteImage(@NonNull final String geocode, @NonNull final File imageFile, @NonNull final String verificationToken) {
+        try (HttpResponse response = personalNoteImageWriteReq(verificationToken)
+                .uri("/web/v1/geocaches/" + geocode + "/notes/images")
+                .method(HttpRequest.Method.POST)
+                .bodyForm(null, "image", "image/jpeg", imageFile)
+                .request().blockingGet()) {
+            if (!response.isSuccessful()) {
+                Log.w("Problems adding personal note image for " + geocode + ": " + response);
+                return null;
+            }
+            final PersonalNoteImage noteImage = JsonUtils.mapper.readValue(response.getBodyString(), PersonalNoteImage.class);
+            final List<Image> images = convertPersonalNoteImages(new PersonalNoteImage[]{noteImage});
+            if (images == null || images.isEmpty() || StringUtils.isBlank(images.get(0).serviceImageId)) {
+                Log.w("Unexpected response adding personal note image for " + geocode + ": " + response);
+                return null;
+            }
+            return images.get(0);
+        } catch (final Exception e) {
+            Log.w("Problems adding personal note image for " + geocode + ": " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * Removes an image from the user's personal note of a cache.
+     *
+     * @return success
+     */
+    @WorkerThread
+    static boolean deletePersonalNoteImage(@NonNull final String geocode, @NonNull final String imageGuid, @NonNull final String verificationToken) {
+        try (HttpResponse response = personalNoteImageWriteReq(verificationToken)
+                .uri("/web/v1/geocaches/" + geocode + "/notes/images/" + imageGuid)
+                .method(HttpRequest.Method.DELETE)
+                .request().blockingGet()) {
+            if (!response.isSuccessful()) {
+                Log.w("Problems deleting personal note image for " + geocode + ": " + response);
+                return false;
+            }
+            return true;
+        } catch (final Exception e) {
+            Log.w("Problems deleting personal note image for " + geocode + ": " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Changing personal note images is authorized like on the website: session cookie plus the request verification
+     * token of the cache page, no bearer token (the website does the same; with the bearer token the server answers 403)
+     */
+    private static HttpRequest personalNoteImageWriteReq(@NonNull final String verificationToken) {
+        return new HttpRequest().uriBase(GCAuthAPI.API_PROXY_URL).headers("X-Verification-Token", verificationToken);
+    }
+
+    /** converts the API response into images; returns null if the response is invalid */
+    @Nullable
+    @VisibleForTesting
+    static List<Image> convertPersonalNoteImages(@Nullable final PersonalNoteImage[] noteImages) {
+        if (noteImages == null) {
+            return null;
+        }
+        final List<Image> images = new ArrayList<>();
+        for (final PersonalNoteImage noteImage : noteImages) {
+            if (noteImage == null || StringUtils.isBlank(noteImage.url)) {
+                continue;
+            }
+            images.add(new Image.Builder()
+                    .setServiceImageId(noteImage.guid)
+                    .setUrl(noteImage.url)
+                    .setCategory(Image.ImageCategory.NOTE)
+                    .build());
+        }
+        return images;
     }
 
     /**

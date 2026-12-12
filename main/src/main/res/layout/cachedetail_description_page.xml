@@ -261,6 +261,23 @@
                 android:textColor="@color/colorText"
                 tools:text="Personal note text\nline 2\nline 3" />
 
+            <!-- images attached to the personal note on the cache's service, filled in code -->
+            <HorizontalScrollView
+                android:id="@+id/personalnote_images_scroll"
+                android:layout_width="fill_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:scrollbars="none"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:id="@+id/personalnote_images"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
             <View style="@style/flat_separator_horizontal_heading_line"
                 android:id="@+id/personalnote_button_separator" />
 
@@ -281,6 +298,22 @@
                     android:layout_alignParentRight="true"
                     android:gravity="right"
                     android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/add_personalnote_image"
+                        style="@style/button_icon"
+                        android:tooltipText="@string/cache_personal_note_image_from_storage"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        app:icon="@drawable/ic_menu_image_multi" />
+
+                    <Button
+                        android:id="@+id/add_personalnote_photo"
+                        style="@style/button_icon"
+                        android:tooltipText="@string/cache_personal_note_image_from_camera"
+                        android:visibility="gone"
+                        tools:visibility="visible"
+                        app:icon="@drawable/ic_menu_camera" />
 
                     <Button
                         android:id="@+id/upload_personalnote"

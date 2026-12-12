@@ -1202,7 +1202,7 @@ public final class GCParser {
         return TextUtils.getMatch(page, GCConstants.PATTERN_USERTOKEN, "");
     }
 
-    private static String getRequestVerificationToken(@NonNull final Geocache cache) {
+    static String getRequestVerificationToken(@NonNull final Geocache cache) {
         return parseRequestVerificationToken(requestHtmlPage(cache.getGeocode(), null));
     }
 
@@ -1718,6 +1718,9 @@ public final class GCParser {
 
         //add gallery images if wanted
         addImagesFromGallery(cache, handler);
+
+        // images attached to the personal note; if they can't be retrieved, keep the ones stored before (null = unknown)
+        cache.setPersonalNoteImages(GCWebAPI.getPersonalNoteImages(cache.getGeocode()));
 
         // retrieve trackables
         final List<GCWebAPI.TrackableInventoryEntry> cacheInventory = GCWebAPI.getTrackablesOfCache(cache.getGeocode());

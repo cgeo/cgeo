@@ -70,6 +70,7 @@ import cgeo.geocaching.ui.CompassMiniView;
 import cgeo.geocaching.ui.CoordinatesFormatSwitcher;
 import cgeo.geocaching.ui.DecryptTextClickListener;
 import cgeo.geocaching.ui.FastScrollListener;
+import cgeo.geocaching.ui.ImageActivityHelper;
 import cgeo.geocaching.ui.ImageGalleryView;
 import cgeo.geocaching.ui.SimpleItemListModel;
 import cgeo.geocaching.ui.TextParam;
@@ -95,6 +96,7 @@ import cgeo.geocaching.utils.CryptUtils;
 import cgeo.geocaching.utils.DisposableHandler;
 import cgeo.geocaching.utils.EmojiUtils;
 import cgeo.geocaching.utils.Formatter;
+import cgeo.geocaching.utils.ImageLoader;
 import cgeo.geocaching.utils.ImageUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
@@ -108,6 +110,7 @@ import cgeo.geocaching.utils.ShareUtils;
 import cgeo.geocaching.utils.SimpleDisposableHandler;
 import cgeo.geocaching.utils.TextUtils;
 import cgeo.geocaching.utils.TranslationUtils;
+import cgeo.geocaching.utils.ViewOrientation;
 import cgeo.geocaching.utils.formulas.VariableList;
 import cgeo.geocaching.utils.functions.Action1;
 import cgeo.geocaching.utils.html.HtmlStyle;
@@ -139,6 +142,7 @@ import android.text.style.StyleSpan;
 import android.text.util.Linkify;
 import android.util.Pair;
 import android.view.ContextMenu;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -147,8 +151,11 @@ import android.view.View.OnLongClickListener;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.TextView.BufferType;
 
@@ -161,17 +168,20 @@ import androidx.appcompat.widget.TooltipCompat;
 import androidx.core.text.HtmlCompat;
 import androidx.fragment.app.FragmentManager;
 
+import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Consumer;
 
@@ -205,6 +215,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
 
     public static final String STATE_PAGE_INDEX = "cgeo.geocaching.pageIndex";
     public static final String STATE_IMAGE_GALLERY = "cgeo.geocaching.imageGallery";
+    private static final String STATE_PERSONAL_NOTE_IMAGE_HELPER = "cgeo.geocaching.personalNoteImageHelper";
     public static final String STATE_DESCRIPTION_STYLE = "cgeo.geocaching.descriptionStyle";
     public static final String STATE_SPEECHSERVICE_RUNNING = "cgeo.geocaching.speechServiceRunning";
     public static final String STATE_TRANSLATION_LANGUAGE_SOURCE = "cgeo.geocaching.translation.languageSource";
@@ -245,6 +256,25 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
     private int imageGalleryResultResultCode = -1;
     private Intent imageGalleryData;
     private Bundle imageGalleryState = null;
+    private ImageActivityHelper personalNoteImageHelper = null;
+    /** images picked for the personal note before the cache was loaded (e.g. after the activity was recreated) */
+    private List<Uri> pendingPersonalNoteImageUris = null;
+    /** images being attached to the personal note (shown with a progress indicator) or whose upload failed (shown with an X) */
+    private final List<NoteImageUpload> personalNoteImageUploads = new ArrayList<>();
+    /** service image ids of personal note images being deleted */
+    private final Set<String> personalNoteImagesDeleting = new HashSet<>();
+
+    /** an image being attached to the personal note on the website */
+    private static final class NoteImageUpload {
+        @NonNull final String geocode;
+        @NonNull final Uri uri;
+        boolean failed = false;
+
+        NoteImageUpload(@NonNull final String geocode, @NonNull final Uri uri) {
+            this.geocode = geocode;
+            this.uri = uri;
+        }
+    }
 
     private final CompositeDisposable createDisposables = new CompositeDisposable();
     /**
@@ -391,6 +421,12 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
 
         imageGalleryState = savedInstanceState == null ? null : savedInstanceState.getBundle(STATE_IMAGE_GALLERY);
 
+        personalNoteImageHelper = new ImageActivityHelper(this, (requestCode, imageUris, userKey) -> addPersonalNoteImages(imageUris));
+        final Bundle personalNoteImageHelperState = savedInstanceState == null ? null : savedInstanceState.getBundle(STATE_PERSONAL_NOTE_IMAGE_HELPER);
+        if (personalNoteImageHelperState != null) {
+            personalNoteImageHelper.setState(personalNoteImageHelperState);
+        }
+
         createViewPager(pageToOpen, getOrderedPages(), currentPageId -> {
             if (Settings.isOpenLastDetailsPage()) {
                 Settings.setLastDetailsPage((int) (long) currentPageId);
@@ -451,6 +487,9 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         super.onSaveInstanceState(outState);
         outState.putLong(STATE_PAGE_INDEX, getCurrentPageId());
         outState.putBundle(STATE_IMAGE_GALLERY, imageGallery == null ? imageGalleryState : imageGallery.getState());
+        if (personalNoteImageHelper != null) {
+            outState.putBundle(STATE_PERSONAL_NOTE_IMAGE_HELPER, personalNoteImageHelper.getState());
+        }
         outState.putInt(STATE_DESCRIPTION_STYLE, CommonUtils.enumToInt(this.descriptionStyle));
         outState.putInt(STATE_SPEECHSERVICE_RUNNING, SpeechService.isRunning() ? 1 : 0);
 
@@ -1097,6 +1136,12 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         progress.dismiss();
 
         Settings.addCacheToHistory(cache.getGeocode());
+
+        if (pendingPersonalNoteImageUris != null) {
+            final List<Uri> imageUris = pendingPersonalNoteImageUris;
+            pendingPersonalNoteImageUris = null;
+            addPersonalNoteImages(imageUris);
+        }
 
         if (CacheDetailActivity.this.restartSpeechService) {
             SpeechService.toggleService(this, cache.getCoords());
@@ -1771,8 +1816,13 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
     public static class DescriptionViewCreator extends TabbedViewPagerFragment<CachedetailDescriptionPageBinding> {
 
         private static final int DESCRIPTION_MAX_SAFE_LENGTH = 50000;
+        private static final int PERSONAL_NOTE_THUMBNAIL_SIZE_DP = 64;
+
+        private enum ThumbnailState { NORMAL, BUSY, FAILED }
 
         private Geocache cache;
+        // decode thumbnails with limited size (but some reserve for sharpness); full size stays available for viewer and offline storage
+        private final ImageLoader personalNoteImageLoader = new ImageLoader(10, ViewUtils.dpToPixel(PERSONAL_NOTE_THUMBNAIL_SIZE_DP) * 2);
 
         @Override
         public CachedetailDescriptionPageBinding createView(@NonNull final LayoutInflater inflater, final ViewGroup container, final Bundle savedInstanceState) {
@@ -1782,6 +1832,110 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         @Override
         public long getPageId() {
             return Page.DESCRIPTION.id;
+        }
+
+        @Override
+        public void onDestroyView() {
+            personalNoteImageLoader.clear();
+            super.onDestroyView();
+        }
+
+        /** rebuilds only the thumbnail strip, e.g. after an image was added or deleted */
+        public void refreshPersonalNoteImages() {
+            final CacheDetailActivity activity = (CacheDetailActivity) getActivity();
+            if (activity == null || binding == null || activity.getCache() == null) {
+                return;
+            }
+            cache = activity.getCache();
+            final boolean hasImages = setPersonalNoteImages(activity);
+            binding.personalnoteButtonSeparator.setVisibility(StringUtils.isNotBlank(cache.getPersonalNote()) || hasImages ? View.VISIBLE : View.GONE);
+        }
+
+        /**
+         * shows the images attached to the personal note as a strip of thumbnails below the note text,
+         * followed by images being attached. Returns whether the strip shows anything.
+         */
+        private boolean setPersonalNoteImages(@NonNull final CacheDetailActivity activity) {
+            final List<Image> images = cache.getPersonalNoteImages();
+            final List<NoteImageUpload> uploads = new ArrayList<>();
+            for (final NoteImageUpload upload : activity.personalNoteImageUploads) {
+                if (upload.geocode.equals(cache.getGeocode())) {
+                    uploads.add(upload);
+                }
+            }
+            binding.personalnoteImages.removeAllViews();
+            if (images.isEmpty() && uploads.isEmpty()) {
+                binding.personalnoteImagesScroll.setVisibility(View.GONE);
+                return false;
+            }
+            binding.personalnoteImagesScroll.setVisibility(View.VISIBLE);
+
+            final PersonalNoteCapability connector = ConnectorFactory.getConnectorAs(cache, PersonalNoteCapability.class);
+            final boolean canEdit = connector != null && connector.canAddPersonalNoteImages(cache);
+            personalNoteImageLoader.setCode(cache.getGeocode());
+            for (int i = 0; i < images.size(); i++) {
+                final Image image = images.get(i);
+                final boolean deletable = canEdit && StringUtils.isNotBlank(image.serviceImageId);
+                final boolean deleting = deletable && activity.personalNoteImagesDeleting.contains(image.serviceImageId);
+                final ImageView thumbnail = addPersonalNoteThumbnail(activity, deleting ? ThumbnailState.BUSY : ThumbnailState.NORMAL);
+                thumbnail.setContentDescription(LocalizationUtils.getString(R.string.cache_personal_note));
+                final int pos = i;
+                thumbnail.setOnClickListener(v -> ImageViewActivity.openImageView(activity, cache.getGeocode(), images, pos, null, deletable));
+                if (deletable && !deleting) {
+                    thumbnail.setOnLongClickListener(v -> {
+                        activity.deletePersonalNoteImage(image);
+                        return true;
+                    });
+                }
+                loadPersonalNoteThumbnail(thumbnail, image.getUrl());
+            }
+            for (final NoteImageUpload upload : uploads) {
+                final ImageView thumbnail = addPersonalNoteThumbnail(activity, upload.failed ? ThumbnailState.FAILED : ThumbnailState.BUSY);
+                thumbnail.setContentDescription(LocalizationUtils.getString(upload.failed ? R.string.cache_personal_note_image_add_error : R.string.cache_personal_note_image_adding));
+                if (upload.failed) {
+                    thumbnail.setOnClickListener(v -> activity.dismissPersonalNoteImageUpload(upload));
+                }
+                loadPersonalNoteThumbnail(thumbnail, upload.uri.toString());
+            }
+            return true;
+        }
+
+        /** adds a thumbnail to the strip; while busy it shows a progress indicator, on failure an X */
+        @NonNull
+        private ImageView addPersonalNoteThumbnail(@NonNull final Context context, @NonNull final ThumbnailState state) {
+            final int size = ViewUtils.dpToPixel(PERSONAL_NOTE_THUMBNAIL_SIZE_DP);
+            final FrameLayout tile = new FrameLayout(context);
+            final LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+            params.setMarginEnd(ViewUtils.dpToPixel(4));
+            tile.setLayoutParams(params);
+
+            final ImageView thumbnail = new ImageView(context);
+            thumbnail.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            tile.addView(thumbnail, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            if (state != ThumbnailState.NORMAL) {
+                thumbnail.setAlpha(0.4f);
+                final View indicator;
+                if (state == ThumbnailState.BUSY) {
+                    indicator = new ProgressBar(context);
+                } else {
+                    final ImageView failed = new ImageView(context);
+                    failed.setImageResource(R.drawable.ic_menu_cancel);
+                    indicator = failed;
+                }
+                tile.addView(indicator, new FrameLayout.LayoutParams(size / 2, size / 2, Gravity.CENTER));
+            }
+            binding.personalnoteImages.addView(tile);
+            return thumbnail;
+        }
+
+        private void loadPersonalNoteThumbnail(@NonNull final ImageView thumbnail, @NonNull final String url) {
+            personalNoteImageLoader.loadImage(url, data -> {
+                if (data.bitmapDrawable != null) {
+                    thumbnail.setImageDrawable(data.bitmapDrawable);
+                    // camera photos may carry rotation/mirroring in their metadata, like in the image gallery
+                    ViewOrientation.ofMetadata(data.metadata).applyToView(thumbnail);
+                }
+            });
         }
 
         @SuppressLint("ClickableViewAccessibility") // for binding.hint onTouchListener
@@ -1826,7 +1980,8 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             binding.extraDescriptionBox.setVisibility(hasExtraDescription ? View.VISIBLE : View.GONE);
 
             // cache personal note
-            setPersonalNote(binding.personalnote, binding.personalnoteButtonSeparator, cache.getPersonalNote());
+            final boolean hasPersonalNoteImages = setPersonalNoteImages(activity);
+            setPersonalNote(binding.personalnote, binding.personalnoteButtonSeparator, cache.getPersonalNote(), hasPersonalNoteImages);
             binding.personalnote.setMovementMethod(AnchorAwareLinkMovementMethod.getInstance());
             CacheDetailsCreator.addShareAction(activity, binding.personalnote);
             TooltipCompat.setTooltipText(binding.editPersonalnote, LocalizationUtils.getString(R.string.cache_personal_note_edit));
@@ -1843,6 +1998,17 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             binding.personalnoteVarsOutOfSync.setOnClickListener(v -> handleVariableOutOfSync());
             activity.adjustPersonalNoteVarsOutOfSyncButton(binding.personalnoteVarsOutOfSync);
             final PersonalNoteCapability connector = ConnectorFactory.getConnectorAs(cache, PersonalNoteCapability.class);
+            if (connector != null && connector.canAddPersonalNoteImages(cache)) {
+                binding.addPersonalnoteImage.setVisibility(View.VISIBLE);
+                TooltipCompat.setTooltipText(binding.addPersonalnoteImage, LocalizationUtils.getString(R.string.cache_personal_note_image_from_storage));
+                binding.addPersonalnoteImage.setOnClickListener(v -> activity.selectPersonalNoteImages(false));
+                binding.addPersonalnotePhoto.setVisibility(View.VISIBLE);
+                TooltipCompat.setTooltipText(binding.addPersonalnotePhoto, LocalizationUtils.getString(R.string.cache_personal_note_image_from_camera));
+                binding.addPersonalnotePhoto.setOnClickListener(v -> activity.selectPersonalNoteImages(true));
+            } else {
+                binding.addPersonalnoteImage.setVisibility(View.GONE);
+                binding.addPersonalnotePhoto.setVisibility(View.GONE);
+            }
             if (connector != null && connector.canAddPersonalNote(cache)) {
                 binding.uploadPersonalnote.setVisibility(View.VISIBLE);
                 TooltipCompat.setTooltipText(binding.uploadPersonalnote, LocalizationUtils.getString(R.string.cache_personal_note_upload));
@@ -2229,6 +2395,162 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
 
     protected void saveAndNotify() {
         saveAndNotify(CacheDetailActivity.this, cache);
+    }
+
+    /** lets the user take a photo or select images to attach to the personal note on the website */
+    private void selectPersonalNoteImages(final boolean fromCamera) {
+        if (cache == null || personalNoteImageHelper == null) {
+            return;
+        }
+        if (fromCamera) {
+            personalNoteImageHelper.getImageFromCamera(cache.getGeocode(), false, null);
+        } else {
+            personalNoteImageHelper.getMultipleImagesFromStorage(cache.getGeocode(), false, null, null);
+        }
+    }
+
+    /** scales the given images (like log images) and attaches them to the personal note on the website */
+    private void addPersonalNoteImages(@Nullable final List<Uri> imageUris) {
+        if (imageUris == null || imageUris.isEmpty()) {
+            return;
+        }
+        final Geocache noteCache = cache;
+        if (noteCache == null) {
+            // the picker result can arrive before the cache is loaded: upload once it is there
+            pendingPersonalNoteImageUris = new ArrayList<>(imageUris);
+            return;
+        }
+        final PersonalNoteCapability connector = ConnectorFactory.getConnectorAs(noteCache, PersonalNoteCapability.class);
+        if (connector == null) {
+            return;
+        }
+        // show the images in the strip right away, each with a progress indicator until its upload is done
+        final List<NoteImageUpload> uploads = new ArrayList<>();
+        for (final Uri imageUri : imageUris) {
+            uploads.add(new NoteImageUpload(noteCache.getGeocode(), imageUri));
+        }
+        personalNoteImageUploads.addAll(uploads);
+        refreshPersonalNoteImageStrip();
+        // one after the other: each upload first loads the cache page for its verification token
+        Schedulers.io().scheduleDirect(() -> {
+            for (final NoteImageUpload upload : uploads) {
+                final Image image = uploadPersonalNoteImage(connector, noteCache, upload.uri);
+                AndroidRxUtils.runOnUi(() -> onPersonalNoteImageUploaded(upload, image));
+            }
+        });
+    }
+
+    /** scales the image like log images and attaches it to the personal note on the website; null on failure */
+    @WorkerThread
+    @Nullable
+    private static Image uploadPersonalNoteImage(@NonNull final PersonalNoteCapability connector, @NonNull final Geocache noteCache, @NonNull final Uri imageUri) {
+        // the uploader needs a file; scale/compress into a temporary one like for log images
+        final File imageFile = ImageUtils.scaleAndCompressImageToTemporaryFile(imageUri, Settings.getLogImageScale(), 75);
+        if (imageFile == null) {
+            Log.w("Could not prepare image for personal note upload: " + imageUri);
+            return null;
+        }
+        final Image image = connector.addPersonalNoteImage(noteCache, imageFile);
+        if (!imageFile.delete()) {
+            Log.i("Temporary image not deleted: " + imageFile);
+        }
+        return image;
+    }
+
+    @MainThread
+    private void onPersonalNoteImageUploaded(@NonNull final NoteImageUpload upload, @Nullable final Image image) {
+        if (image == null) {
+            upload.failed = true; // stays in the strip with an X until tapped
+            if (!isFinishing() && !isDestroyed()) {
+                refreshPersonalNoteImageStrip();
+                showToast(LocalizationUtils.getString(R.string.cache_personal_note_image_add_error));
+            }
+            return;
+        }
+        personalNoteImageUploads.remove(upload);
+        updatePersonalNoteImages(upload.geocode, images -> images.add(image));
+    }
+
+    /** removes a failed upload from the strip */
+    private void dismissPersonalNoteImageUpload(@NonNull final NoteImageUpload upload) {
+        personalNoteImageUploads.remove(upload);
+        refreshPersonalNoteImageStrip();
+    }
+
+    /** refreshes only the thumbnails: rebuilding the whole page would be slow and lose the scroll position */
+    private void refreshPersonalNoteImageStrip() {
+        final TabbedViewPagerFragment<?> page = getPageFragment(Page.DESCRIPTION.id);
+        if (page instanceof DescriptionViewCreator) {
+            ((DescriptionViewCreator) page).refreshPersonalNoteImages();
+        }
+    }
+
+    /**
+     * Applies a change of the personal note images to the cache currently shown, refreshes the display and saves the cache.
+     * Runs on the UI thread: the activity may have loaded a new cache instance meanwhile (e.g. after returning from the image picker).
+     */
+    @MainThread
+    private void updatePersonalNoteImages(@NonNull final String geocode, @NonNull final Consumer<List<Image>> change) {
+        if (isFinishing() || isDestroyed()) {
+            // this activity was replaced (e.g. on rotation) while the request ran: change the stored cache instead
+            // and notify, so the activity showing the cache now reloads it
+            final Context appContext = getApplicationContext();
+            Schedulers.io().scheduleDirect(() -> {
+                final Geocache stored = DataStore.loadCache(geocode, LoadFlags.LOAD_ALL_DB_ONLY);
+                if (stored != null) {
+                    final List<Image> images = new ArrayList<>(stored.getPersonalNoteImages());
+                    change.accept(images);
+                    stored.setPersonalNoteImages(images);
+                    saveAndNotify(appContext, stored);
+                }
+            });
+            return;
+        }
+        final Geocache current = cache;
+        if (current == null || !geocode.equals(current.getGeocode())) {
+            return;
+        }
+        final List<Image> images = new ArrayList<>(current.getPersonalNoteImages());
+        change.accept(images);
+        current.setPersonalNoteImages(images);
+        refreshPersonalNoteImageStrip();
+        // the image gallery holds its own list: let it load again (keeping its state); a load still running is outdated then
+        if (imageGallery != null) {
+            imageGalleryState = imageGallery.getState();
+        }
+        imageGallery = null;
+        imageGalleryLoading = null;
+        final TabbedViewPagerFragment<?> galleryPage = getPageFragment(Page.IMAGEGALLERY.id);
+        if (galleryPage != null && galleryPage.getView() != null) {
+            galleryPage.notifyDataSetChanged();
+        }
+        // save without "cache changed" broadcast: it would reload the cache and rebuild all pages, and other views don't show note images
+        Schedulers.io().scheduleDirect(() -> DataStore.saveCache(current, EnumSet.of(SaveFlag.DB)));
+    }
+
+    /** asks for confirmation, then removes the image from the personal note on the website */
+    private void deletePersonalNoteImage(@NonNull final Image image) {
+        final Geocache noteCache = cache;
+        final PersonalNoteCapability connector = noteCache == null ? null : ConnectorFactory.getConnectorAs(noteCache, PersonalNoteCapability.class);
+        final String imageId = image.serviceImageId;
+        if (connector == null || StringUtils.isBlank(imageId) || personalNoteImagesDeleting.contains(imageId)) {
+            return;
+        }
+        SimpleDialog.of(this).setTitle(R.string.cache_personal_note_image_delete_title).setMessage(R.string.cache_personal_note_image_delete_message).confirm(() -> {
+            // immediate feedback, deleting may take a few seconds
+            personalNoteImagesDeleting.add(imageId);
+            refreshPersonalNoteImageStrip();
+            AndroidRxUtils.andThenOnUi(Schedulers.io(), () -> connector.deletePersonalNoteImage(noteCache, image), deleted -> {
+                personalNoteImagesDeleting.remove(imageId);
+                if (deleted) {
+                    // compare by service image id: the cache shown may be a newer instance than the one the image came from
+                    updatePersonalNoteImages(noteCache.getGeocode(), images -> images.removeIf(i -> Objects.equals(i.serviceImageId, imageId)));
+                } else if (!isFinishing() && !isDestroyed()) {
+                    refreshPersonalNoteImageStrip();
+                    showToast(LocalizationUtils.getString(R.string.cache_personal_note_image_delete_error));
+                }
+            });
+        });
     }
 
     protected void saveAndNotify(final Set<SaveFlag> flags) {
@@ -2691,6 +3013,15 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
     @Override
     protected void onActivityResult(final int requestCode, final int resultCode, @Nullable final Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (personalNoteImageHelper != null && personalNoteImageHelper.onActivityResult(requestCode, resultCode, data)) {
+            return;
+        }
+        final Image noteImageToDelete = ImageViewActivity.getImageToDelete(requestCode, resultCode, data);
+        if (noteImageToDelete != null) {
+            // only the personal note strip opens the viewer with a delete action
+            deletePersonalNoteImage(noteImageToDelete);
+            return;
+        }
         if (imageGallery != null) {
             imageGallery.onActivityResult(requestCode, resultCode, data);
         } else {
@@ -3082,7 +3413,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         final TextView personalNoteView = findViewById(R.id.personalnote);
         final View separator = findViewById(R.id.personalnote_button_separator);
         if (personalNoteView != null) {
-            setPersonalNote(personalNoteView, separator, trimmedNote);
+            setPersonalNote(personalNoteView, separator, trimmedNote, !cache.getPersonalNoteImages().isEmpty());
         } else {
             reinitializePage(Page.DESCRIPTION.id);
         }
@@ -3104,18 +3435,17 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         personalNotOutOfSync.setText(LocalizationUtils.getString(R.string.cache_personal_note_vars_out_of_sync, varsOutOfSync.size()));
     }
 
-    private static void setPersonalNote(final TextView personalNoteView, final View separator, final String personalNote) {
+    private static void setPersonalNote(final TextView personalNoteView, final View separator, final String personalNote, final boolean hasPersonalNoteImages) {
         personalNoteView.setText(personalNote, TextView.BufferType.SPANNABLE);
         ViewUtils.setNoteFont(personalNoteView, R.dimen.textSize_detailsPrimary, R.dimen.textSize_detailsSecondary);
         if (StringUtils.isNotBlank(personalNote)) {
             personalNoteView.setVisibility(View.VISIBLE);
-            separator.setVisibility(View.VISIBLE);
             ViewUtils.safeAddLinks(personalNoteView, Linkify.MAP_ADDRESSES | Linkify.WEB_URLS);
             ViewUtils.fixWebLinkEnds(personalNoteView);
         } else {
             personalNoteView.setVisibility(View.GONE);
-            separator.setVisibility(View.GONE);
         }
+        separator.setVisibility(StringUtils.isNotBlank(personalNote) || hasPersonalNoteImages ? View.VISIBLE : View.GONE);
     }
 
     @Override

@@ -32,6 +32,7 @@ import cgeo.geocaching.location.Viewport;
 import cgeo.geocaching.log.LogEntry;
 import cgeo.geocaching.log.LogType;
 import cgeo.geocaching.models.Geocache;
+import cgeo.geocaching.models.Image;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.network.Parameters;
 import cgeo.geocaching.settings.Credentials;
@@ -145,6 +146,37 @@ public class GCConnector extends AbstractConnector implements ISearchByGeocode, 
     @Override
     public boolean canAddPersonalNote(@NonNull final Geocache cache) {
         return Settings.isGCPremiumMember();
+    }
+
+    @Override
+    public boolean canAddPersonalNoteImages(@NonNull final Geocache cache) {
+        return canAddPersonalNote(cache);
+    }
+
+    @Override
+    @Nullable
+    @WorkerThread
+    public Image addPersonalNoteImage(@NonNull final Geocache cache, @NonNull final File imageFile) {
+        final String verificationToken = GCParser.getRequestVerificationToken(cache);
+        if (StringUtils.isBlank(verificationToken)) {
+            Log.w("No request verification token found, cannot add personal note image for " + cache.getGeocode());
+            return null;
+        }
+        return GCWebAPI.addPersonalNoteImage(cache.getGeocode(), imageFile, verificationToken);
+    }
+
+    @Override
+    @WorkerThread
+    public boolean deletePersonalNoteImage(@NonNull final Geocache cache, @NonNull final Image image) {
+        if (StringUtils.isBlank(image.serviceImageId)) {
+            return false;
+        }
+        final String verificationToken = GCParser.getRequestVerificationToken(cache);
+        if (StringUtils.isBlank(verificationToken)) {
+            Log.w("No request verification token found, cannot delete personal note image for " + cache.getGeocode());
+            return false;
+        }
+        return GCWebAPI.deletePersonalNoteImage(cache.getGeocode(), image.serviceImageId, verificationToken);
     }
 
     @Override
