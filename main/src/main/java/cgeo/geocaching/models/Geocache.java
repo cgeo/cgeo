@@ -625,12 +625,17 @@ public class Geocache implements INamedGeoCoordinate {
     }
 
     public void storeLogOffline(@NonNull final Activity fromActivity, @NonNull final OfflineLogEntry logEntry) {
+        storeLogOffline(fromActivity, logEntry, true);
+    }
+
+    /** Saves an offline draft, optionally storing the cache as well. */
+    public void storeLogOffline(@NonNull final Activity fromActivity, @NonNull final OfflineLogEntry logEntry, final boolean storeCache) {
 
         if (logEntry.logType == LogType.UNKNOWN) {
             return;
         }
 
-        if (!isOffline()) {
+        if (storeCache && !isOffline()) {
             getLists().add(StoredList.STANDARD_LIST_ID);
             DataStore.saveCache(this, LoadFlags.SAVE_ALL);
         }
