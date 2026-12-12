@@ -815,7 +815,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         refreshCurrentList(AfterLoadAction.CHECK_IF_EMPTY);
     }
 
-    /** Retrieve action targets, confirming the limited scope before passing them to the action. */
+    /** Retrieve action targets, letting the user choose the scope of a limited list. */
     private void withCheckedOrAllCaches(final Consumer<List<Geocache>> action) {
         final List<Geocache> caches = adapter.getCheckedOrAllCaches();
         final Runnable executeAction = () -> {
@@ -827,11 +827,34 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             SimpleDialog.of(this)
                     .setTitle(R.string.caches_loaded_only_title)
                     .setMessage(R.string.caches_loaded_only_message, count)
-                    .setPositiveButton(TextParam.id(R.string.caches_loaded_only_continue, count))
-                    .confirm(executeAction);
+                    .setPositiveButton(TextParam.id(R.string.caches_loaded_only_continue))
+                    .setNeutralButton(TextParam.id(R.string.caches_loaded_only_all))
+                    .setNeutralAction(() -> withAllListCaches(action))
+                    .show(executeAction);
         } else {
             executeAction.run();
         }
+    }
+
+    private void withAllListCaches(final Consumer<List<Geocache>> action) {
+        GeocacheFilter filter = currentCacheFilterContext.get();
+        if (type == CacheListType.HISTORY) {
+            final String connectorName = typeParameters.getString(Intents.EXTRA_CONNECTOR);
+            if (connectorName != null) {
+                final OriginGeocacheFilter connectorFilter = GeocacheFilterType.ORIGIN.create();
+                connectorFilter.setValues(Collections.singletonList(ConnectorFactory.getConnectorByName(connectorName)));
+                filter = GeocacheFilter.createEmpty().and(connectorFilter);
+            }
+        }
+        final OfflineGeocacheListLoader loader = new OfflineGeocacheListLoader(this, coords, listId,
+                type == CacheListType.HISTORY ? -1 : namedFilterId, filter,
+                sortContext.getSort().getComparator(), sortContext.getSort().isInverse(), 0);
+        AndroidRxUtils.andThenOnUi(Schedulers.io(),
+                () -> new ArrayList<>(loader.runSearch().getCachesFromSearchResult()),
+                caches -> {
+                    action.accept(caches);
+                    invalidateOptionsMenuCompatible();
+                });
     }
 
     @Override
