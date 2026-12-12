@@ -133,7 +133,10 @@ After **every** code change, without being asked, always run all three of these 
 - After every code change, automatically run all three quality gates (compile, unit tests, checkstyle) and fix any failures — do this without being asked
 - Do not run instrumented tests or PMD checks automatically; only run them when the user explicitly asks
 - Think things through; do not take shortcuts
-- Do not apply any changes to any of the changelog_xxx.md files. Do not add or change strings in any other than the default language.
+- Never modify changelog files.
+- Never modify localized `strings.xml` files (`main/src/main/res/values-*/strings.xml`). String changes belong only in the default `main/src/main/res/values/strings.xml` file.
+- Do not introduce new dependencies unless explicitly requested.
+- Prefer existing c:geo helpers in `cgeo.geocaching.utils` (for example, `ImageUtils`) over standard library implementations where suitable helpers are available.
 
 **Should:**
 - Respond to follow-up questions in the pull request conversation when a PR exists
