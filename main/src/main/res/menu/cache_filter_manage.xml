@@ -14,4 +14,14 @@
         android:id="@+id/menu_filter_rename_parent"
         android:title="@string/named_filter_rename_parent" />
 
+    <item
+        android:id="@+id/menu_filter_share"
+        android:title="@string/share_export"
+        android:icon="@drawable/ic_menu_share" />
+
+    <item
+        android:id="@+id/menu_filter_import"
+        android:title="@string/list_menu_import"
+        android:icon="@drawable/ic_menu_import" />
+
 </menu>
