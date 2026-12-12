@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <item
-        android:id="@+id/menu_set_cache_icon"
-        android:title="@string/cache_menu_set_cache_icon"
-        android:icon="@drawable/ic_menu_emoticons"
-        app:showAsAction="never"/>
-    <item
-        android:id="@+id/menu_waypoint_geofence"
-        android:title="@string/waypoint_geofence"
-        android:icon="@drawable/map_circle"
-        app:showAsAction="never"/>
+        android:id="@+id/menu_waypoint_options"
+        android:title="@string/cache_advanced"
+        android:icon="@drawable/ic_menu_more_vertical"
+        app:showAsAction="always"
+        tools:ignore="AlwaysShowAction">
+        <menu>
+            <item
+                android:id="@+id/menu_set_cache_icon"
+                android:title="@string/cache_menu_set_cache_icon"
+                android:icon="@drawable/downloader_theme"
+                app:showAsAction="never"/>
+            <item
+                android:id="@+id/menu_waypoint_geofence"
+                android:title="@string/waypoint_geofence"
+                android:icon="@drawable/map_circle"
+                app:showAsAction="never"/>
+        </menu>
+    </item>
 
 </menu>

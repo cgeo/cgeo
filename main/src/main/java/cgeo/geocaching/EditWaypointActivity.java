@@ -352,15 +352,15 @@ public class EditWaypointActivity extends AbstractActionBarActivity implements C
 
     @Override
     public boolean onCreateOptionsMenu(final Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_ok_cancel, menu);
         getMenuInflater().inflate(R.menu.edit_waypoint_options, menu);
+        getMenuInflater().inflate(R.menu.menu_ok_cancel, menu);
         return true;
     }
 
     @Override
     public boolean onPrepareOptionsMenu(final Menu menu) {
         menu.findItem(R.id.menu_waypoint_geofence).setVisible(waypoint == null || waypoint.canChangeGeofence());
-        MenuUtils.enableIconsInOverflowMenu(menu);
+        MenuUtils.enableIconsInOverflowMenu(menu.findItem(R.id.menu_waypoint_options).getSubMenu());
         MenuUtils.tintToolbarAndOverflowIconsAndTitles(menu);
         return super.onPrepareOptionsMenu(menu);
     }
