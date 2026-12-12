@@ -3407,4 +3407,9 @@
     <string name="grid_operator_not_ends_with">ends not with</string>
     <string name="grid_operator_contains">contains</string>
     <string name="grid_operator_not_contains">does not contain</string>
+    <string name="named_filter_import_invalid">Invalid filter JSON. Paste a filter exported using Share / Export.</string>
+    <string name="named_filter_export_references">ERROR: Filters referring to other saved filters or lists cannot be exported.</string>
+    <string name="named_filter_export_unsaved">The current filter has unsaved changes. Which configuration do you want to export?</string>
+    <string name="named_filter_export_current">Current</string>
+    <string name="named_filter_export_saved">Saved</string>
 </resources>
