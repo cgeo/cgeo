@@ -44,6 +44,7 @@ import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.text.ParseException;
@@ -190,19 +191,43 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
         });
         ViewUtils.setTooltip(binding.filterSaveAsNamed, TextParam.id(R.string.named_filter_save_as));
 
-        // Delete Named Filter button
-        binding.filterStorageDelete.setOnClickListener(v -> {
-            final String filterName = binding.filterDisplayName.getText().toString();
+        binding.filterStorageMenu.setOnClickListener(this::showNamedFilterMenu);
+    }
+
+    private void showNamedFilterMenu(final View anchor) {
+        final int refId = NumberUtils.toInt(binding.filterReferenceNamedFilterId.getText().toString(), -1);
+        final NamedFilter filter = NamedFilter.getById(refId);
+        if (filter == null) {
+            return;
+        }
+        final PopupMenu menu = new PopupMenu(this, anchor);
+        menu.inflate(R.menu.cache_filter_manage);
+        menu.setForceShowIcon(true);
+        final Menu m = menu.getMenu();
+
+        // initialize menu items
+        m.findItem(R.id.menu_filter_delete).setOnMenuItemClickListener(item -> {
             SimpleDialog.of(this).setTitle(R.string.named_filter_delete)
-                    .setMessage(R.string.named_filter_storage_delete_message, filterName)
+                    .setMessage(R.string.named_filter_storage_delete_message, filter.getNameAndMarker())
                     .confirm(() -> {
-                        NamedFilter.delete(binding.filterStorageName.getText().toString());
+                        NamedFilter.delete(filter.getName());
                         adjustNamedFilterReferenceViewFor(null);
                     });
+            return true;
         });
+        m.findItem(R.id.menu_filter_rename).setOnMenuItemClickListener(item -> {
+            openSaveFilterDialog(filter.getName(), filter.getMarkerId(), true);
+            return true;
+        });
+
+        menu.show();
     }
 
     private void openSaveFilterDialog(@Nullable final String prefillName, @Nullable final String prefillMarker) {
+        openSaveFilterDialog(prefillName, prefillMarker, false);
+    }
+
+    private void openSaveFilterDialog(@Nullable final String prefillName, @Nullable final String prefillMarker, final boolean rename) {
         String initialName = null;
         String initialParent = null;
         if (prefillName != null) {
@@ -222,8 +247,21 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
             opts.setInitialParentPrefill(initialParent);
         }
         InputWithParentDialog.of(this)
-                .setTitle(R.string.named_filter_save_as)
-                .show(opts, FilterUtils.getNamedFilterGroups(), this::handleFilterSave);
+                .setTitle(rename ? R.string.rename : R.string.named_filter_save_as)
+                .show(opts, FilterUtils.getNamedFilterGroups(), (name, marker) -> {
+                    if (!rename) {
+                        handleFilterSave(name, marker);
+                        return;
+                    }
+                    final Runnable save = () -> renameNamedFilter(prefillName, name, marker);
+                    if (NamedFilter.nameExists(name) && !name.equalsIgnoreCase(prefillName)) {
+                        SimpleDialog.of(this).setTitle(R.string.named_filter_name_exists_title)
+                                .setMessage(R.string.named_filter_name_exists_message, name)
+                                .confirm(save, () -> openSaveFilterDialog(prefillName, marker, true));
+                    } else {
+                        save.run();
+                    }
+                });
     }
 
     private void handleFilterSave(final String name, final String marker) {
@@ -410,7 +448,7 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
         binding.filterDisplayName.setTypeface(null, unsavedFilter ? Typeface.ITALIC : Typeface.NORMAL);
         binding.filterSaveAsNamed.setIconResource(unsavedFilter ? R.drawable.ic_menu_unsaved : R.drawable.ic_menu_save);
         binding.filterReferenceNamedFilterId.setText(filter == null ? "-1" : "" + filter.getId());
-        binding.filterStorageDelete.setVisibility(filter == null ? View.GONE : View.VISIBLE);
+        binding.filterStorageMenu.setVisibility(filter == null ? View.GONE : View.VISIBLE);
     }
 
     private void finishWithResult() {

@@ -63,10 +63,10 @@
                 app:icon="@drawable/ic_menu_save" />
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/filter_storage_delete"
+                android:id="@+id/filter_storage_menu"
                 style="@style/button_icon"
-                android:tooltipText="@string/named_filter_delete"
-                app:icon="@drawable/ic_menu_delete" />
+                android:tooltipText="@string/named_filter_manage_filter"
+                app:icon="@drawable/ic_menu_more_vertical" />
 
         </LinearLayout>
 
