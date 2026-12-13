@@ -24,6 +24,12 @@
 - New: Loading of owner and/or friends logs can be configured separately (#18741)
 - Nytt: Offline-översättning av vägpunkt-beskrivningar (#18401)
 - Fix: Ny lista, tangentbord gömmer poster (#18581)
+- Fix: List and quote formatting may be lost when decrypting a text (#19006)
+- New: Add owner-log-types for Opencaching (#4134)
+- Change: Updated smiley emojis to match latest geocaching.com references (#19030)
+- Change: User-defined cache created from list gets current coordinates as default (#18883)
+- New: Custom icon support for waypoints (#18804) (#18825)
+- New: Formatting toolbar for log/personal note editor (#19022)
 
 ### Wherigo-spelare
 -
@@ -39,3 +45,5 @@
 - New: Support trackable code from clipboard in trackable search (#17101)
 - Förändring: Begränsa valt datumintervall till "2000-nästa år" (#18790)
 - Nytt: Gör loggmallar sorterbara via dra & släpp (#15880)
+- New: Show notification while downloading translation models (#19000)
+- Change: Hide rating filter if no connector supports it (#18819)
