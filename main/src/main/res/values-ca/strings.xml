@@ -1590,7 +1590,7 @@
     <string name="cache_menu_set_DNF">Definiu com no trobat</string>
     <string name="cache_menu_reset_foundstate">Restableix l\'estat trobat</string>
     <string name="cache_foundstate_updated">Estat trobat actualitzat</string>
-    <string name="cache_menu_set_cache_icon">Definiu la icona dels catxés</string>
+    <string name="cache_menu_set_cache_icon">Estableix la icona de catxé</string>
     <string name="cache_menu_change_description_style">Canvia l\'estil de descripció</string>
     <string name="cache_icon_updated">S\'ha actualitzat la icona de catxé</string>
     <string name="cache_menu_details">Detalls</string>

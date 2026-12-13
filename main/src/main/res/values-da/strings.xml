@@ -998,7 +998,7 @@
     <string name="cache_menu_scan_calculated_waypoints">Søg efter waypoint-formler</string>
     <string name="cache_menu_set_found">Markér som fundet</string>
     <string name="cache_menu_set_DNF">Markér som ikke fundet</string>
-    <string name="cache_menu_set_cache_icon">Skift cache-ikon</string>
+    <string name="cache_menu_set_cache_icon">Sæt cache-ikon</string>
     <string name="cache_menu_details">Detaljer</string>
     <string name="cache_menu_refresh">Genindlæs</string>
     <string name="cache_menu_share">Del cache</string>
