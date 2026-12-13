@@ -1007,7 +1007,7 @@
     <string name="cache_menu_set_DNF">設定成未找到</string>
     <string name="cache_menu_reset_foundstate">重置尋找狀態</string>
     <string name="cache_foundstate_updated">更新尋找狀態</string>
-    <string name="cache_menu_set_cache_icon">設定cache圖示</string>
+    <string name="cache_menu_set_cache_icon">設定藏寶點圖示</string>
     <string name="cache_icon_updated">藏寶圖示更新</string>
     <string name="cache_menu_details">詳細資料</string>
     <string name="cache_menu_refresh">重新整理</string>
