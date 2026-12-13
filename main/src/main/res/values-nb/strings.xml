@@ -858,8 +858,6 @@
     <string name="init_signature_template_type">Type</string>
     <string name="init_signature_template_location">Sted</string>
     <string name="init_signature_template_geocode">GC-kode</string>
-    <string name="init_friends_and_own_logs_wanted">Vis venners / egne</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Vis ekstra loggbokside for venners og egne logger</string>
     <string name="init_openlastdetailspage">Sist brukte fane</string>
     <string name="init_summary_openlastdetailspage">Åpne detaljsiden til cacher på den siste brukte fanen</string>
     <string name="init_address">Vis adressen i menyen</string>
@@ -1346,7 +1344,6 @@
     <string name="cache_menu_set_DNF">Sett som ikke funnet</string>
     <string name="cache_menu_reset_foundstate">Tilbakestill funnetstatus</string>
     <string name="cache_foundstate_updated">Funnstatus oppdatert</string>
-    <string name="cache_menu_set_cache_icon">Angi cacheikon</string>
     <string name="cache_icon_updated">Cacheikon er oppdatert</string>
     <string name="cache_menu_details">Detaljer</string>
     <string name="cache_menu_refresh">Oppdater</string>
@@ -1754,9 +1751,7 @@
     <string name="export_exportedto">eksportert til</string>
     <string name="export_failed">Eksporteringen mislyktes</string>
     <string name="export_fieldnotes_info">Feltnotater vil bli eksportert til /sdcard/field-notes med dato og tidspunkt som filnavn.</string>
-    <string name="export_fieldnotes_upload">Last opp til geocaching.com</string>
     <string name="export_fieldnotes_uploading">Laster opp…</string>
-    <string name="export_fieldnotes_upload_success">Opplasting til geocaching.com er fullført</string>
     <string name="export_fieldnotes_onlynew">Bare siden forrige eksportering</string>
     <string name="export_fieldnotes_creating">Lager feltnotater…</string>
     <string name="export_gpx_info">GPX-filen blir eksportert til %1$s med dato og tidspunkt som filnavn.</string>
@@ -2351,5 +2346,7 @@
     <!-- GC image size conversion -->
     <string name="settings_gc_imagesize_title">Foretrukket bildestørrelse</string>
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
