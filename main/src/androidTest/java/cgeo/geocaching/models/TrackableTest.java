@@ -85,6 +85,8 @@ public class TrackableTest  {
         trackable2.setGoal("goal");
         trackable2.setDetails("details");
         trackable2.setImage("image");
+        trackable2.addAdditionalImage(new Image.Builder().setUrl("https://geokrety.org/obrazki/base1.jpg").setTitle("base1").setCategory(Image.ImageCategory.LISTING).build());
+        trackable2.addAdditionalImage(new Image.Builder().setUrl("https://geokrety.org/obrazki/base2.jpg").setTitle("base2").setCategory(Image.ImageCategory.LISTING).build());
         final AbstractList<LogEntry> logEntryList2 = new ArrayList<>(1);
         final LogEntry logEntry2 = new LogEntry.Builder()
                 .setAuthor("author")
@@ -118,6 +120,8 @@ public class TrackableTest  {
         assertThat(trackable1.getGoal()).isEqualTo(trackable2.getGoal());
         assertThat(trackable1.getDetails()).isEqualTo(trackable2.getDetails());
         assertThat(trackable1.getImage()).isEqualTo(trackable2.getImage());
+        assertThat(trackable1.getAdditionalImages()).containsExactlyElementsOf(trackable2.getAdditionalImages());
+        assertThat(trackable1.getImages()).hasSize(3);
         assertThat(trackable1.getTrackingcode()).isEqualTo(trackable2.getTrackingcode());
         assertThat(trackable1.getBrand()).isEqualTo(trackable2.getBrand());
         assertThat(trackable1.isMissing()).isEqualTo(trackable2.isMissing());
