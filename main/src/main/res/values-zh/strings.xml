@@ -992,8 +992,6 @@
     <string name="init_signature_template_tblocation_geocache_name">追踪物 - 藏点名称</string>
     <string name="init_signature_template_tblocation_user">追踪物 - 用户</string>
     <string name="init_summary_bettercacher">从 BetterCacher.org 载入藏点等级和类别</string>
-    <string name="init_friends_and_own_logs_wanted">显示好友和自己的日志</string>
-    <string name="init_summary_friends_and_own_logs_wanted">额外显示好友及自己的日志页面</string>
     <string name="init_openlastdetailspage">上次详细信息页</string>
     <string name="init_summary_openlastdetailspage">打开藏点详情时显示上次使用的页面</string>
     <string name="init_address">显示地址</string>
@@ -1532,9 +1530,9 @@
     <string name="cache_hint">提示</string>
     <string name="cache_hint_not_available">没有可用的提示</string>
     <string name="cache_logs">日志本</string>
+    <string name="cache_logs_friends">好友</string>
     <string name="cache_latest_logs">近期日志</string>
     <string name="cache_logs_friends_and_own">朋友/自己的日志</string>
-    <string name="cache_logs_friends">好友</string>
     <string name="cache_dialog_loading_details">正在加载藏点详细信息……</string>
     <string name="cache_dialog_loading_details_status_loadpage">加载页面</string>
     <string name="cache_dialog_loading_details_status_details">正在处理详细信息</string>
@@ -1585,7 +1583,6 @@
     <string name="cache_menu_set_DNF">设置为未找到</string>
     <string name="cache_menu_reset_foundstate">重置寻获状态</string>
     <string name="cache_foundstate_updated">寻获状态已更新</string>
-    <string name="cache_menu_set_cache_icon">设置藏点图标</string>
     <string name="cache_menu_change_description_style">更改描述样式</string>
     <string name="cache_icon_updated">藏点图标已更新</string>
     <string name="cache_menu_details">详细资料</string>
@@ -2080,9 +2077,7 @@
     <string name="export_fieldnotes">导出野外笔记 (Field Notes)</string>
     <string name="fieldnotes">野外笔记</string>
     <string name="export_fieldnotes_info">野外笔记将导出到 /sdcard/field-notes，并以当前日期和时间作为文件名。</string>
-    <string name="export_fieldnotes_upload">上传到 geocaching.com</string>
     <string name="export_fieldnotes_uploading">正在上传…</string>
-    <string name="export_fieldnotes_upload_success">上传到 geocaching.com 成功</string>
     <string name="export_fieldnotes_onlynew">仅限上次导出后的内容</string>
     <string name="export_fieldnotes_creating">正在创建野外笔记…</string>
     <string name="export_gpx_info">GPX 文件将导出到 %1$s，并以当前日期和时间作为文件名。</string>
@@ -2871,6 +2866,8 @@
     <string name="dbi_sqleditor_snippet_saved">SQL 语句已保存</string>
     <string name="dbi_sqleditor_no_snippets">尚未保存 SQL 语句</string>
     <string name="dbi_sqleditor_warning">SQL 编辑器是一项实验性功能，可能导致数据丢失。使用风险由您自行承担！</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">搜索</string>
     <string name="grid_search_reset">重置</string>
