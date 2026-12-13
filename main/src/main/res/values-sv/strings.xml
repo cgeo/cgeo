@@ -974,6 +974,8 @@
     <string name="init_template_text">Malltext</string>
     <string name="init_log_template">Loggmall</string>
     <string name="init_log_template_addnew">Lägg till en ny mall</string>
+    <string name="init_log_templates_manage">Hantera loggmallar</string>
+    <string name="init_log_templates_none">Inga loggmallar har definierats</string>
     <string name="init_log_template_remove_confirm">Vill du verkligen ta bort mallen?</string>
     <string name="init_log_templates">Loggmallar</string>
     <string name="init_log_template_prefix">Mall:\u0020</string>
@@ -1000,8 +1002,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Spårbar - Geocache-namn</string>
     <string name="init_signature_template_tblocation_user">Spårbar - Användare</string>
     <string name="init_summary_bettercacher">Ladda cache-nivåer och kategorier från BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Visa vänners/egna</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Visa en extra loggbok med dina vänners och egna loggar</string>
     <string name="init_openlastdetailspage">Visning av cachedetaljer</string>
     <string name="init_summary_openlastdetailspage">Visa senaste använda delsidan när detaljer öppnas</string>
     <string name="init_address">Adress/koordinater</string>
@@ -1052,6 +1052,8 @@
     <string name="init_summary_global_wp_extraction_disable">Inaktivera extrahering av data från vägpunkter i personliga anteckningar globalt. Det kan fortfarande aktiveras för enskilda cacher genom att inaktivera kryssrutan under den personliga anteckningen på cachen.</string>
     <string name="init_prevent_cache_note_merge">Skriv över personlig cacheanteckning</string>
     <string name="init_summary_prevent_cache_note_merge">Om denna inställning är aktiverad kommer c:geo att ta bort den lokalt lagrade anteckningen permanent och ersätta den med den personliga anteckningen på servern. Ingen sammanslagning kommer att göras.</string>
+    <string name="init_notes_monospace">Fastbreddstypsnitt för anteckningar</string>
+    <string name="init_summary_notes_monospace">Visa och redigera dina egna anteckningar (personlig cache-anteckning, vägpunkt-anteckningar, anteckningar i koordinatkalkylatorn) i ett typsnitt med samma teckenbredd, så att kolumner, tabeller och koordinater linjerar.</string>
     <string name="init_customtabs_as_browser">Använd Chrome WebView</string>
     <string name="init_summary_customtabs_as_browser">Externa webbplatser kommer att visas utan att lämna c:geo (endast möjligt om Chrome är installerad)</string>
     <string name="init_rot13_hint">Kryptera ledtråd</string>
@@ -1549,9 +1551,9 @@
     <string name="cache_hint">Tips</string>
     <string name="cache_hint_not_available">Ingen ledtråd tillgänglig</string>
     <string name="cache_logs">Loggbok</string>
+    <string name="cache_logs_friends">Vänner</string>
     <string name="cache_latest_logs">Senaste loggarna</string>
     <string name="cache_logs_friends_and_own">Vänners/egna loggar</string>
-    <string name="cache_logs_friends">Vänner</string>
     <string name="cache_dialog_loading_details">Laddar detaljer om cachen…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Hämtar från gc.com</string>
     <string name="cache_dialog_loading_details_status_details">Analyserar cacheinformation</string>
@@ -1602,7 +1604,6 @@
     <string name="cache_menu_set_DNF">Ange som inte hittad</string>
     <string name="cache_menu_reset_foundstate">Återställ hittad-status</string>
     <string name="cache_foundstate_updated">Hittad-status uppdaterad</string>
-    <string name="cache_menu_set_cache_icon">Ange cache-ikon</string>
     <string name="cache_menu_change_description_style">Ändra beskrivningsstil</string>
     <string name="cache_icon_updated">Cache-ikonen uppdaterad</string>
     <string name="cache_menu_details">Detaljer</string>
@@ -2099,9 +2100,7 @@
     <string name="export_fieldnotes">Exportera fältanteckningar</string>
     <string name="fieldnotes">Fältanteckningar</string>
     <string name="export_fieldnotes_info">Field Notes kommer att exporteras till /sdcard/field-notes med aktuellt datum och tid som filnamn.</string>
-    <string name="export_fieldnotes_upload">Ladda upp till geocaching.com</string>
     <string name="export_fieldnotes_uploading">Laddar upp…</string>
-    <string name="export_fieldnotes_upload_success">Uppladdningen till geocaching.com slutförd</string>
     <string name="export_fieldnotes_onlynew">Bara sedan senaste exporteringen</string>
     <string name="export_fieldnotes_creating">Skapar Field Notes…</string>
     <string name="export_gpx_info">GPX filen kommer att exporteras till %1$s med datum och tid i filnamnet.</string>
@@ -2910,6 +2909,8 @@
     <string name="dbi_sqleditor_snippet_saved">Sats sparad</string>
     <string name="dbi_sqleditor_no_snippets">Ingen sats sparad ännu</string>
     <string name="dbi_sqleditor_warning">SQL-redigerare är en experimentell funktion. Dataförlust kan förekomma. Använd på egen risk!</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Sök</string>
     <string name="grid_search_reset">Återställ</string>
