@@ -1612,7 +1612,6 @@
     <string name="cache_menu_set_DNF">Установить как не найденный</string>
     <string name="cache_menu_reset_foundstate">Сбросить состояние \"найден\"</string>
     <string name="cache_foundstate_updated">Состояние \"найден\" обновлено</string>
-    <string name="cache_menu_set_cache_icon">Установить иконку тайника</string>
     <string name="cache_menu_change_description_style">Изменить стиль описания</string>
     <string name="cache_icon_updated">Иконка тайника обновлена</string>
     <string name="cache_menu_details">Детали</string>
