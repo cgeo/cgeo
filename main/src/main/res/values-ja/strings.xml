@@ -646,8 +646,6 @@
     <string name="init_signature_template_log">ログの本文</string>
     <string name="init_signature_template_size">サイズ</string>
     <string name="init_signature_template_type">タイプ</string>
-    <string name="init_friends_and_own_logs_wanted">ジオ友達/自分のログを表示</string>
-    <string name="init_summary_friends_and_own_logs_wanted">ジオ友達/自分のログの追加のページを表示</string>
     <string name="init_openlastdetailspage">最後に表示したページ</string>
     <string name="init_summary_openlastdetailspage">キャッシュ情報の表示では最後に表示したページを開く</string>
     <string name="init_address">地名表示</string>
@@ -1082,7 +1080,6 @@
     <string name="cache_menu_set_DNF">「未発見」に設定</string>
     <string name="cache_menu_reset_foundstate">「発見」状態をリセット</string>
     <string name="cache_foundstate_updated">「発見」状態が更新されました</string>
-    <string name="cache_menu_set_cache_icon">キャッシュアイコン設定</string>
     <string name="cache_icon_updated">キャッシュアイコンを変更しました</string>
     <string name="cache_menu_details">詳細</string>
     <string name="cache_menu_refresh">更新</string>
@@ -1440,9 +1437,7 @@ Google翻訳アプリで各言語の辞書をダウンロードしておけば�
     <string name="export_exportedto">にエクスポートしました</string>
     <string name="export_failed">エクスポートに失敗しました</string>
     <string name="export_fieldnotes_info">フィールドノートは/sdcard/field-notesフォルダに保存され、ファイル名は現在の日時になります</string>
-    <string name="export_fieldnotes_upload">geocaching.comにアップロード</string>
     <string name="export_fieldnotes_uploading">アップロード中…</string>
-    <string name="export_fieldnotes_upload_success">geocaching.comにアップロードしました</string>
     <string name="export_fieldnotes_onlynew">最後にエクスポートした時から更新がある場合のみ</string>
     <string name="export_fieldnotes_creating">フィールドノートを作成中…</string>
     <string name="export_gpx_info">GPXファイルは%1$sフォルダに保存され、ファイル名は現在の日時になります</string>
@@ -1984,5 +1979,7 @@ Google翻訳アプリで各言語の辞書をダウンロードしておけば�
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
