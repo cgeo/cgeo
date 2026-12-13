@@ -24,6 +24,12 @@
 - Neu: Laden von Logs von Besitzern und/oder Freunden kann separat aktiviert werden (#18741)
 - Neu: Offline-Übersetzung von Wegpunktbeschreibungen (#18401)
 - Korrektur: Beim Anlegen einer neuen Liste verdeckt Tastatur die Auswahlliste (#18581)
+- Korrektur: Die Formatierung von Listen und Zitaten kann beim Entschlüsseln eines Textes verloren gehen (#19006)
+- Neu: Log-Typen für Cacheeigentümer für Opencaching (#4134)
+- Änderung: Smiley-Emojis an geocaching.com angepasst (#19030)
+- Änderung: Aus Cacheliste erstellter benutzerdefinierter Cache erhält standardmäßig aktuelle Koordinaten (#18883)
+- Neu: Benutzerdefinierte Icons für Wegpunkte (#18804) (#18825)
+- Neu: Formatierungsoptionen für Logs/persönliche Notizen (#19022)
 
 ### Wherigo Player
 -
@@ -39,3 +45,5 @@
 - Neu: Unterstütze Trackable Code aus der Zwischenablage in der Trackable Suche (#17101)
 - Änderung: Begrenze Datumsauswahl für "Versteckt-Datum" auf "2000-nächstes Jahr" (#18790)
 - Neu: Log-Vorlagen sortierbar per drag & drop (#15880)
+- Neu: Benachrichtigung beim Herunterladen von Übersetzungsmodellen (#19000)
+- Änderung: Bewertungsfilter ausblenden, wenn kein aktiver Dienst ihn unterstützt (#18819)
