@@ -1426,7 +1426,7 @@
     <string name="cache_menu_set_DNF">Pažymėti kaip nerastą</string>
     <string name="cache_menu_reset_foundstate">Iš naujo nustatyti suradimo būseną</string>
     <string name="cache_foundstate_updated">Suradimo būsena atnaujinta</string>
-    <string name="cache_menu_set_cache_icon">Nustatyti slėptuvės piktogramą</string>
+    <string name="cache_menu_set_cache_icon">Nustatykite slėptuvės piktogramą</string>
     <string name="cache_menu_change_description_style">Keisti aprašymo stilių</string>
     <string name="cache_icon_updated">Slėptuvės piktograma atnaujinta</string>
     <string name="cache_menu_details">Informacija</string>
