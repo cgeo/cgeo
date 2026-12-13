@@ -48,7 +48,6 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.BitmapCompat;
-import androidx.core.util.Predicate;
 import androidx.core.util.Supplier;
 import androidx.exifinterface.media.ExifInterface;
 
@@ -63,17 +62,16 @@ import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.HashSet;
-import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.BiConsumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import com.caverock.androidsvg.SVG;
 import com.igreenwood.loupe.Loupe;
@@ -100,7 +98,7 @@ public final class ImageUtils {
     private static final Pattern IMG_TAG = Pattern.compile(Pattern.quote("<img") + "\\s[^>]*?" + Pattern.quote("src=\"") + "(.+?)" + Pattern.quote("\""));
     private static final Pattern IMG_URL = Pattern.compile("(https?://\\S*\\.(jpeg|jpe|jpg|png|webp|gif|svg)((\\?|#|$|\\)|])\\S*)?)");
     static final Pattern PATTERN_GC_HOSTED_IMAGE = Pattern.compile("^https?://img(?:cdn)?\\.geocaching\\.com(?::443)?(?:/[a-z/]*)?/([^/]*)");
-    static final Pattern PATTERN_GC_HOSTED_IMAGE_S3 = Pattern.compile("^https?://s3\\.amazonaws\\.com(?::443)?/gs-geo-images/(.*?)(?:_l|_d|_sm|_t)?(\\.jpg|jpeg|png|gif|bmp|JPG|JPEG|PNG|GIF|BMP)");
+    static final Pattern PATTERN_GC_HOSTED_IMAGE_S3 = Pattern.compile("^https?://s3\\.amazonaws\\.com(?::443)?/gs-geo-images/([^/?#]+\\.(?i:jpg|jpeg|png|gif|bmp))");
 
     public static class ImageFolderCategoryHandler implements ImageGalleryView.EditableCategoryHandler {
 
@@ -437,17 +435,12 @@ public final class ImageUtils {
 
 
     @NonNull
-    public static String imageUrlForSpoilerCompare(@Nullable final String url) {
+    public static String getImageBaseName(@Nullable final String url) {
         if (url == null) {
             return "";
         }
-        return StringUtils.defaultString(Uri.parse(url).getLastPathSegment());
-    }
-
-    public static Predicate<String> getImageContainsPredicate(final Collection<Image> images) {
-        final Set<String> urls = images == null ? Collections.emptySet() :
-            images.stream().map(img -> img == null ? "" : imageUrlForSpoilerCompare(img.getUrl())).collect(Collectors.toSet());
-        return url -> urls.contains(imageUrlForSpoilerCompare(url));
+        // Compare GC image variants independently of the user's download size preference.
+        return StringUtils.defaultString(Uri.parse(getGCImageUrl(url, GCImageSize.ORIGINAL)).getLastPathSegment());
     }
 
     /**
@@ -506,16 +499,35 @@ public final class ImageUtils {
     }
 
     public static void deduplicateImageList(final Collection<Image> list) {
-        final Set<String> urls = new HashSet<>();
-        final Iterator<Image> it = list.iterator();
-        while (it.hasNext()) {
-            final Image img = it.next();
-            final String url = ImageUtils.imageUrlForSpoilerCompare(img.getUrl());
-            if (urls.contains(url)) {
-                it.remove();
+        final Map<String, Image> images = new LinkedHashMap<>();
+        for (final Image image : list) {
+            final String key = getImageBaseName(image.getUrl());
+            final Image previous = images.get(key);
+            if (previous == null) {
+                images.put(key, image);
+            } else {
+                final String bestUrl = getHigherQualityGCImageUrl(previous.getUrl(), image.getUrl());
+                if (!bestUrl.equals(previous.getUrl())) {
+                    // Preserve the first image's metadata and position, but use the best available version.
+                    images.put(key, previous.buildUpon().setUrl(bestUrl).build());
+                }
             }
-            urls.add(url);
         }
+        list.clear();
+        list.addAll(images.values());
+    }
+
+    /** Keep the highest quality version of the same GC image, using the enum's quality order. */
+    @NonNull
+    public static String getHigherQualityGCImageUrl(@NonNull final String first, @NonNull final String second) {
+        final GCImageSize firstSize = getGCImageSize(first);
+        final GCImageSize secondSize = getGCImageSize(second);
+        if (firstSize != GCImageSize.UNCHANGED && secondSize != GCImageSize.UNCHANGED
+                && getGCImageUrl(first, GCImageSize.ORIGINAL).equals(getGCImageUrl(second, GCImageSize.ORIGINAL))
+                && secondSize.ordinal() < firstSize.ordinal()) {
+            return second;
+        }
+        return first;
     }
 
     public static void forEachImageUrlInHtml(@Nullable final androidx.core.util.Consumer<String> callback, @Nullable final String ... htmlText) {
@@ -553,25 +565,79 @@ public final class ImageUtils {
         }
     }
 
+    /** Returns UNCHANGED for URLs which are not recognized GC images. */
+    @NonNull
+    public static GCImageSize getGCImageSize(@Nullable final String url) {
+        if (url == null || (!PATTERN_GC_HOSTED_IMAGE.matcher(url).find() && !PATTERN_GC_HOSTED_IMAGE_S3.matcher(url).find())) {
+            return GCImageSize.UNCHANGED;
+        }
+        final Uri uri = Uri.parse(url);
+        final String path = StringUtils.defaultString(uri.getPath());
+        final String filename = StringUtils.defaultString(uri.getLastPathSegment());
+        GCImageSize result = getGCImageSizeFromFilename(filename);
+        for (final GCImageSize size : GCImageSize.values()) {
+            if (size == GCImageSize.UNCHANGED || size == GCImageSize.ORIGINAL) {
+                continue;
+            }
+            if (path.contains("/" + size.getPathname()) && size.ordinal() > result.ordinal()) {
+                // Use the lower quality when both the path and filename specify a size.
+                result = size;
+            }
+        }
+        return result;
+    }
+
+    /** Whether a supported GC URL already refers to the original rather than a generated size. */
+    public static boolean isGCOriginalImageUrl(@Nullable final String url) {
+        return getGCImageSize(url) == GCImageSize.ORIGINAL;
+    }
+
     @NonNull
     public static String getGCFullScaleImageUrl(@NonNull final String imageUrl) {
+        final GCImageSize preferredSize = EnumUtils.getEnum(ImageUtils.GCImageSize.class,
+                Settings.getString(R.string.pref_gc_imagesize, null), GCImageSize.LARGE);
+        return getGCImageUrl(imageUrl, preferredSize);
+    }
+
+    @NonNull
+    public static String getGCImageUrl(@NonNull final String imageUrl, final GCImageSize preferredSize) {
         // Images from geocaching.com exist in original + 4 generated sizes: large, display, small, thumb
         // Manipulate the URL to load the requested size.
-        final GCImageSize preferredSize = EnumUtils.getEnum(ImageUtils.GCImageSize.class,
-                Settings.getString(R.string.pref_gc_imagesize, null), GCImageSize.ORIGINAL);
         if (preferredSize == GCImageSize.UNCHANGED) {
             return imageUrl;
         }
-        MatcherWrapper matcherViewstates = new MatcherWrapper(PATTERN_GC_HOSTED_IMAGE, imageUrl);
-        if (matcherViewstates.find()) {
-            return "https://img.geocaching.com/" + preferredSize.getPathname() + matcherViewstates.group(1);
+        MatcherWrapper matcher = new MatcherWrapper(PATTERN_GC_HOSTED_IMAGE, imageUrl);
+        if (!matcher.find()) {
+            matcher = new MatcherWrapper(PATTERN_GC_HOSTED_IMAGE_S3, imageUrl);
+            if (!matcher.find()) {
+                return imageUrl;
+            }
         }
-        matcherViewstates = new MatcherWrapper(PATTERN_GC_HOSTED_IMAGE_S3, imageUrl);
-        if (matcherViewstates.find()) {
-            return "https://img.geocaching.com/" + preferredSize.getPathname() + matcherViewstates.group(1) + matcherViewstates.group(2);
-            //return "https://s3.amazonaws.com/gs-geo-images/" + matcherViewstates.group(1) + preferredSize.getSuffix() + matcherViewstates.group(2);
+        final String filename = matcher.group(1);
+        final int queryOrFragment = StringUtils.indexOfAny(filename, '?', '#');
+        final String filenameWithoutQuery = queryOrFragment < 0 ? filename : filename.substring(0, queryOrFragment);
+        final GCImageSize sourceSize = getGCImageSizeFromFilename(filenameWithoutQuery);
+        final String originalFilename;
+        if (sourceSize == GCImageSize.ORIGINAL) {
+            originalFilename = filename;
+        } else {
+            final int extension = filenameWithoutQuery.lastIndexOf('.');
+            originalFilename = filename.substring(0, extension - sourceSize.getSuffix().length()) + filename.substring(extension);
         }
-        return imageUrl;
+        return "https://img.geocaching.com/" + preferredSize.getPathname() + originalFilename;
+    }
+
+    private static GCImageSize getGCImageSizeFromFilename(final String filename) {
+        final int extension = filename.lastIndexOf('.');
+        if (extension >= 0) {
+            final String stem = filename.substring(0, extension);
+            for (final GCImageSize size : GCImageSize.values()) {
+                if (StringUtils.isNotEmpty(size.getSuffix()) && stem.endsWith(size.getSuffix())) {
+                    return size;
+                }
+            }
+        }
+        return GCImageSize.ORIGINAL;
     }
 
     public enum GCImageSize {

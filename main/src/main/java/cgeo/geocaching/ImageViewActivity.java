@@ -43,8 +43,10 @@ import androidx.viewpager.widget.PagerAdapter;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
@@ -74,6 +76,9 @@ public class ImageViewActivity extends AbstractActionBarActivity {
     private static final  List<Image> IMAGE_LIST_CACHE = new ArrayList<>();
 
     private final ImageLoader imageCache = new ImageLoader();
+    private final ImageLoader originalImageCache = new ImageLoader();
+    private final Map<String, String> loadedImageSources = new HashMap<>();
+    private final Set<String> upgradingImages = new HashSet<>();
     private ImageAdapter imageAdapter;
     private ImageviewActivityBinding mainBinding;
 
@@ -126,6 +131,9 @@ public class ImageViewActivity extends AbstractActionBarActivity {
             pd.isBrowseable = currentImage != null && !UriUtils.isFileUri(currentImage.getUri()) && !UriUtils.isContentUri(currentImage.getUri());
 
             cachedPages.put(pagerPos, pd);
+            if (mainBinding.imageviewActions.getHeight() > 0) {
+                binding.imageviewActionSpace.getLayoutParams().height = mainBinding.imageviewActions.getHeight();
+            }
             loadImageView(pagerPos, safeImagePos, binding);
             return binding.getRoot();
         }
@@ -149,6 +157,7 @@ public class ImageViewActivity extends AbstractActionBarActivity {
             mainBinding.imageOpenBrowser.setEnabled(hasImage && cachedPages.get(cachedPosition).isBrowseable);
             mainBinding.imageOpenFile.setEnabled(hasImage);
             mainBinding.imageShare.setEnabled(hasImage);
+            updateQualityButton();
         }
 
         @Override
@@ -267,10 +276,21 @@ public class ImageViewActivity extends AbstractActionBarActivity {
         imagePos = Math.max(0, Math.min(imageList.size() - 1, imagePos));
 
         imageCache.setCode(imageContextCode);
+        originalImageCache.setCode(imageContextCode);
 
         imageAdapter = new ImageAdapter(this);
 
         mainBinding = ImageviewActivityBinding.bind(findViewById(R.id.activity_content));
+        // Reserve the actual action bar height, including wrapped labels on narrow screens.
+        mainBinding.imageviewActions.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
+            for (final ImageAdapter.PageData page : imageAdapter.cachedPages.values()) {
+                final View space = page.binding.imageviewActionSpace;
+                if (space.getLayoutParams().height != bottom - top) {
+                    space.getLayoutParams().height = bottom - top;
+                    space.requestLayout();
+                }
+            }
+        });
         mainBinding.imageviewViewpager.setAdapter(imageAdapter);
         startPagerPos = imagePos + imageAdapter.getCount() / 2;
         mainBinding.imageviewViewpager.setCurrentItem(startPagerPos);
@@ -280,6 +300,7 @@ public class ImageViewActivity extends AbstractActionBarActivity {
             setFinishResult();
             finishAfterTransition();
         });
+        mainBinding.imageLoadOriginal.setOnClickListener(v -> loadOriginalImage());
         mainBinding.imageOpenFile.setOnClickListener(v -> {
             final Image img = imageList.get(imagePos);
 
@@ -294,6 +315,44 @@ public class ImageViewActivity extends AbstractActionBarActivity {
         mainBinding.imageShare.setOnClickListener(v ->
                 ShareUtils.shareImage(ImageViewActivity.this, imageList.get(imagePos).getUri(), imageContextCode, R.string.about_system_info_send_chooser));
 
+    }
+
+    private void updateQualityButton() {
+        final Image image = imageList.get(imagePos);
+        final String url = image == null ? null : image.getUrl();
+        final String originalUrl = url == null ? null : ImageUtils.getGCImageUrl(url, ImageUtils.GCImageSize.ORIGINAL);
+        final boolean canUpgrade = image != null && image.isImageOrUnknownUri()
+                && originalUrl.startsWith("https://img.geocaching.com/")
+                && !ImageUtils.isGCOriginalImageUrl(ImageUtils.getGCFullScaleImageUrl(url))
+                && loadedImageSources.containsKey(url) && !ImageUtils.isGCOriginalImageUrl(loadedImageSources.get(url));
+        mainBinding.imageLoadOriginal.setVisibility(canUpgrade ? View.VISIBLE : View.GONE);
+        final boolean upgrading = upgradingImages.contains(url);
+        mainBinding.imageLoadOriginal.setEnabled(!upgrading);
+        mainBinding.imageLoadOriginal.setText(upgrading ? R.string.imageview_loading_original : R.string.imageview_load_original);
+    }
+
+    private void loadOriginalImage() {
+        final Image image = imageList.get(imagePos);
+        if (image == null || !upgradingImages.add(image.getUrl())) {
+            return;
+        }
+        final String url = image.getUrl();
+        updateQualityButton();
+        originalImageCache.loadOriginalImage(url, data -> {
+            upgradingImages.remove(url);
+            if (data.bitmapDrawable == null || data.bitmapDrawable.getBitmap() == null || data.localUri == null) {
+                ViewUtils.showShortToast(this, R.string.imageview_error);
+            } else {
+                loadedImageSources.put(url, data.sourceUrl);
+                ImageLoader.invalidateQualityCaches();
+                // Cancel old reduced-quality requests before refreshing all instantiated viewer pages.
+                imageCache.clear();
+                for (Map.Entry<Integer, ImageAdapter.PageData> entry : imageAdapter.cachedPages.entrySet()) {
+                    loadImageView(entry.getKey(), entry.getKey() % imageList.size(), entry.getValue().binding);
+                }
+            }
+            updateQualityButton();
+        });
     }
 
     @Override
@@ -318,6 +377,7 @@ public class ImageViewActivity extends AbstractActionBarActivity {
     protected void onDestroy() {
         super.onDestroy();
         imageCache.clear();
+        originalImageCache.clear();
         if (imageAdapter != null) {
             imageAdapter.clear();
         }
@@ -372,6 +432,8 @@ public class ImageViewActivity extends AbstractActionBarActivity {
             showImage(pagerPos, binding);
         } else {
             imageCache.loadImage(currentImage.getUrl(), p -> {
+                loadedImageSources.put(currentImage.getUrl(), p.sourceUrl);
+                updateQualityButton();
 
                 if (p.bitmapDrawable == null) {
                     binding.imageFull.setImageDrawable(HtmlImage.getErrorImage(getResources(), true));
