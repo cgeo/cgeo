@@ -114,6 +114,7 @@ import cgeo.geocaching.utils.html.HtmlStyle;
 import cgeo.geocaching.utils.html.HtmlUtils;
 import cgeo.geocaching.utils.html.UnknownTagsHandler;
 import cgeo.geocaching.utils.offlinetranslate.ITranslatorImpl;
+import cgeo.geocaching.utils.offlinetranslate.TranslateAccessor;
 import cgeo.geocaching.wherigo.WherigoViewUtils;
 
 import android.annotation.SuppressLint;
@@ -122,6 +123,7 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -249,6 +251,8 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
      * waypoint selected in context menu. This variable will be gone when the waypoint context menu is a fragment.
      */
     private Waypoint selectedWaypoint;
+    /** temporary offline translations of waypoint descriptions, keyed by waypoint id */
+    private final Map<Integer, WaypointNoteTranslation> waypointNoteTranslations = new HashMap<>();
 
     private boolean requireGeodata;
     private final CompositeDisposable geoDataDisposable = new CompositeDisposable();
@@ -504,7 +508,6 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             final boolean isOriginalWaypoint = selectedWaypoint.getWaypointType() == WaypointType.ORIGINAL;
             menu.findItem(R.id.menu_waypoint_reset_cache_coords).setVisible(isOriginalWaypoint);
             menu.findItem(R.id.menu_waypoint_edit).setVisible(!isOriginalWaypoint);
-            menu.findItem(R.id.menu_waypoint_geofence).setVisible(selectedWaypoint.canChangeGeofence());
             menu.findItem(R.id.menu_waypoint_visited).setVisible(!selectedWaypoint.isVisited());
             menu.findItem(R.id.menu_waypoint_duplicate).setVisible(!isOriginalWaypoint);
             menu.findItem(R.id.menu_waypoint_delete).setVisible(!isOriginalWaypoint || selectedWaypoint.belongsToUserDefinedCache());
@@ -521,6 +524,8 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             menu.findItem(R.id.menu_waypoint_open_geochecker).setVisible(CheckerUtils.getCheckerUrl(cache) != null);
             menu.findItem(R.id.menu_waypoint_translate).setVisible(TranslationUtils.isEnabled());
             menu.findItem(R.id.menu_waypoint_translate).setTitle(TranslationUtils.getTranslationLabel());
+            menu.findItem(R.id.menu_waypoint_translate_offline).setVisible(StringUtils.isNotBlank(selectedWaypoint.getNote())
+                    && OfflineTranslateUtils.isTargetLanguageValid() && !TranslateAccessor.get().getSupportedLanguages().isEmpty());
         }
     }
 
@@ -533,27 +538,6 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 ensureSaved();
                 EditWaypointActivity.startActivityEditWaypoint(this, cache, selectedWaypoint.getId());
                 setNeedsRefresh();
-            }
-        } else if (itemId == R.id.menu_waypoint_geofence) {
-            if (selectedWaypoint != null) {
-                ensureSaved();
-                SimpleDialog.of(this)
-                        .setTitle(TextParam.id(R.string.waypoint_geofence))
-                        .setMessage(TextParam.id(R.string.waypoint_geofence_summary))
-                        .input(
-                                new SimpleDialog.InputOptions().setInitialValue(String.valueOf(selectedWaypoint.getGeofence())).setInputType(InputType.TYPE_CLASS_NUMBER),
-                                result -> {
-                                    float newValue = 0;
-                                    try {
-                                        newValue = Float.parseFloat(result);
-                                    } catch (NumberFormatException ignore) {
-                                        // ignore
-                                    }
-                                    selectedWaypoint.setGeofence(newValue);
-                                    saveAndNotify();
-                                }
-                );
-                refreshOnResume = true;
             }
         } else if (itemId == R.id.menu_waypoint_visited) {
             if (selectedWaypoint != null) {
@@ -657,10 +641,55 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             if (selectedWaypoint != null) {
                 TranslationUtils.translate(this, TranslationUtils.prepareForTranslation(selectedWaypoint.getName(), selectedWaypoint.getNote()));
             }
+        } else if (itemId == R.id.menu_waypoint_translate_offline) {
+            if (selectedWaypoint != null) {
+                toggleWaypointNoteTranslation(selectedWaypoint);
+            }
         } else if (itemId == R.id.menu_calendar) {
             CalendarAdder.addToCalendar(this, cache);
         }
         return true;
+    }
+
+    private void toggleWaypointNoteTranslation(final Waypoint waypoint) {
+        final int waypointId = waypoint.getId();
+        final WaypointNoteTranslation existing = waypointNoteTranslations.remove(waypointId);
+        if (existing != null && Strings.CS.equals(existing.originalNote, waypoint.getNote())) {
+            reinitializePage(Page.WAYPOINTS.id);
+            return;
+        }
+        final String note = waypoint.getNote();
+        // plain-text notes are converted to HTML so that line breaks survive the HTML-based translation
+        final String noteHtml = TextUtils.containsHtml(note) ? note : StringEscapeUtils.escapeHtml4(note).replace("\n", "<br>");
+        final OfflineTranslateUtils.Status status = new OfflineTranslateUtils.Status();
+        status.startTranslation(1, null, null);
+        OfflineTranslateUtils.translateTextAutoDetectLng(this, status, HtmlUtils.extractText(noteHtml),
+                unsupportedLng -> showToast(LocalizationUtils.getString(R.string.translator_language_unsupported, unsupportedLng)),
+                downloadingModel -> showShortToast(R.string.translator_model_download_notification),
+                translator -> {
+                    if (null == translator) {
+                        runOnUiThread(() -> showToast(LocalizationUtils.getString(R.string.translator_translation_initerror)));
+                        return;
+                    }
+                    OfflineTranslateUtils.translateParagraph(translator, status, noteHtml, translated -> runOnUiThread(() -> {
+                        waypointNoteTranslations.put(waypointId, new WaypointNoteTranslation(note, translated.toString(), new OfflineTranslateUtils.Language(translator.getSourceLanguage())));
+                        selectedWaypoint = waypoint;
+                        reinitializePage(Page.WAYPOINTS.id);
+                    }), e -> runOnUiThread(() -> showToast(LocalizationUtils.getString(R.string.translator_translation_error, e.getMessage()))));
+                });
+    }
+
+    private static final class WaypointNoteTranslation {
+        /** note the translation was made for, a changed note invalidates the translation */
+        private final String originalNote;
+        private final String translatedHtml;
+        private final OfflineTranslateUtils.Language sourceLanguage;
+
+        WaypointNoteTranslation(final String originalNote, final String translatedHtml, final OfflineTranslateUtils.Language sourceLanguage) {
+            this.originalNote = originalNote;
+            this.translatedHtml = translatedHtml;
+            this.sourceLanguage = sourceLanguage;
+        }
     }
 
     @Override
@@ -772,7 +801,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             // submenu advanced
             menu.findItem(R.id.menu_ignore).setVisible(connector instanceof IIgnoreCapability && ((IIgnoreCapability) connector).canIgnoreCache(cache));
             menu.findItem(R.id.menu_set_cache_icon).setVisible(true);
-            menu.findItem(R.id.menu_advanced).setVisible(cache.getCoords() != null);
+            menu.findItem(R.id.menu_advanced).setVisible(true);
             menu.findItem(R.id.menu_change_description_style).setVisible(!DescriptionViewCreator.useMarkdown(cache));
         }
 
@@ -837,7 +866,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             SpeechService.toggleService(this, cache.getCoords());
             ToggleItemType.TOGGLE_SPEECH.toggleMenuItem(item, SpeechService.isRunning());
         } else if (menuItem == R.id.menu_set_cache_icon) {
-            EmojiUtils.selectEmojiPopup(this, cache.getAssignedEmoji(), false, cache, this::setCacheIcon);
+            EmojiUtils.selectEmojiPopup(this, cache.getAssignedEmoji(), false, EmojiUtils.getTintedCacheIcon(this, cache), this::setCacheIcon);
         } else if (menuItem == R.id.menu_change_description_style) {
             changeDescriptionStyle();
         } else if (LoggingUI.onMenuItemSelected(item, this, cache, null)) {
@@ -1361,6 +1390,9 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             if (activity == null) {
                 return;
             }
+            // extra logging for #18991
+            Log.e("uiMode activity=" + (activity.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK));
+
             cache = activity.getCache();
             if (cache == null) {
                 return;
@@ -2470,16 +2502,27 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
 
             // note
             final TextView noteView = holder.binding.note;
+            final WaypointNoteTranslation translation = activity.waypointNoteTranslations.get(wpt.getId());
+            final boolean isTranslated = translation != null && Strings.CS.equals(translation.originalNote, wpt.getNote());
             if (StringUtils.isNotBlank(wpt.getNote())) {
                 noteView.setOnClickListener(new DecryptTextClickListener(noteView));
                 noteView.setVisibility(View.VISIBLE);
-                if (TextUtils.containsHtml(wpt.getNote())) {
-                    noteView.setText(HtmlCompat.fromHtml(wpt.getNote(), HtmlCompat.FROM_HTML_MODE_LEGACY, new HtmlImage(cache.getGeocode(), true, false, noteView, false), new UnknownTagsHandler()), TextView.BufferType.SPANNABLE);
+                final String note = isTranslated ? translation.translatedHtml : wpt.getNote();
+                if (isTranslated || TextUtils.containsHtml(note)) {
+                    noteView.setText(HtmlCompat.fromHtml(note, HtmlCompat.FROM_HTML_MODE_LEGACY, new HtmlImage(cache.getGeocode(), true, false, noteView, false), new UnknownTagsHandler()), TextView.BufferType.SPANNABLE);
                 } else {
-                    noteView.setText(wpt.getNote());
+                    noteView.setText(note);
                 }
             } else {
                 noteView.setVisibility(View.GONE);
+            }
+            holder.binding.noteTranslateHint.setVisibility(isTranslated ? View.VISIBLE : View.GONE);
+            if (isTranslated) {
+                holder.binding.noteTranslateNote.setText(LocalizationUtils.getString(R.string.translator_translation_success, translation.sourceLanguage));
+                holder.binding.noteTranslateButton.setOnClickListener(v -> {
+                    activity.selectedWaypoint = wpt;
+                    activity.toggleWaypointNoteTranslation(wpt);
+                });
             }
 
             // user note
@@ -2739,6 +2782,10 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 title += " (" + this.imageGallery.getImageCount() + ")";
             }
             return  title;
+        } else if (pageId == Page.LOGS.id) {
+            final boolean hasSpecialLogs = !friendLogsSeparateTab && CacheLogsViewCreator.hasLogsForSeparateTab(cache);
+            final String addOn = hasSpecialLogs ? " (*)" : "";
+            return LocalizationUtils.getString(Page.LOGS.titleStringId) + addOn;
         } else if (pageId == Page.LOGSFRIENDS.id) {
             final int logCount = cache == null ? 0 : CacheLogsViewCreator.getLogCountOfSeparateTab(cache);
             return LocalizationUtils.getString(Page.LOGSFRIENDS.titleStringId) + " (" + logCount + ")";
@@ -2856,6 +2903,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 if (cacheDetailActivity != null) {
                     dismissProgress(LocalizationUtils.getString(R.string.cachedetails_progress_refresh, cacheDetailActivity.geocode));
                     cacheDetailActivity.translationStatus.setNotTranslated();
+                    cacheDetailActivity.waypointNoteTranslations.clear();
                 }
                 notifyDataSetChanged(activityRef);
             }

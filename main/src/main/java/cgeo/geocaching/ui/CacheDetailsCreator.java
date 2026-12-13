@@ -14,6 +14,7 @@ import cgeo.geocaching.models.ICoordinate;
 import cgeo.geocaching.models.Waypoint;
 import cgeo.geocaching.models.bettercacher.Category;
 import cgeo.geocaching.models.bettercacher.Tier;
+import cgeo.geocaching.network.HtmlImage;
 import cgeo.geocaching.network.SmileyImage;
 import cgeo.geocaching.sensors.LocationDataProvider;
 import cgeo.geocaching.settings.Settings;
@@ -108,7 +109,7 @@ public final class CacheDetailsCreator {
         nameValue.layout.findViewById(R.id.name).setVisibility(GONE);
         final TextView valueView = nameValue.valueView;
         final String label = nameId > 0 ? LocalizationUtils.getString(nameId) + ": " : "";
-        valueView.setText(HtmlCompat.fromHtml(label + value.toString(), HtmlCompat.FROM_HTML_MODE_LEGACY, new SmileyImage(geocode, valueView), new UnknownTagsHandler()), TextView.BufferType.SPANNABLE);
+        valueView.setText(HtmlCompat.fromHtml(label + value.toString(), HtmlCompat.FROM_HTML_MODE_LEGACY, new HtmlImage(geocode, true, false, valueView, false), new UnknownTagsHandler()), TextView.BufferType.SPANNABLE);
     }
 
     @NonNull

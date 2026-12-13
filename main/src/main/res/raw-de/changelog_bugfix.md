@@ -83,3 +83,16 @@
 - Korrektur: Absturz bei der Suche (#18925)
 - Korrektur: Parsen von Koordinaten schlägt fehl, wenn Runden zu 60 Minuten führt (#18928)
 - Korrektur: Absturz beim Öffnen von Hintergrundkarten (#18964)
+
+##
+- Korrektur: Der Upload von Feldnotizen auf geocaching.com ist fehlgeschlagen, wenn die erste Notiz für Opencaching bestimmt ist (#14935) (#18947)
+- Korrektur: Einige Abstürze (#18973) (#18975)
+- Korrektur: Fehler beim Skalieren von Bildern in Caches (#18970)
+
+##
+- Korrektur: Abstürze (#18994) (#19002) (#19004) (#19009) (#19012)
+- Korrektur: Doppeltes Tippen auf die Schnelleinstellungen der Karte könnte zu Datenverlust führen (#10843)
+- Korrektur: Falsche Farben, wenn c:geo und System unterschiedliche Einstellungen für den hell/dunkel Modus verwenden (#18978) (#18991)
+- Korrektur: Gültige Autorisierungs-Cookies nicht verwerfen (#18664)
+- Korrektur: Trackdialog wird mehrfach neu aufgebaut, wenn mehrere Tracks gleichzeitig geladen werden (#19027)
+- Korrektur: Text auf Bildern bei Stationen von Lab Adventures (#19020)

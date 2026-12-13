@@ -55,6 +55,14 @@ public class Notifications {
     }
 
     public static void send(@Nullable final Context context, @Nullable final Integer id, @NonNull final NotificationCompat.Builder notificationBuilder) {
+        send(context, id, notificationBuilder, true);
+    }
+
+    /**
+     * @param toastFallback whether to show the notification text as toast if the notification cannot be shown.
+     *                      Should be false for frequently updated notifications (e.g. progress), to avoid a flood of toasts
+     */
+    public static void send(@Nullable final Context context, @Nullable final Integer id, @NonNull final NotificationCompat.Builder notificationBuilder, final boolean toastFallback) {
         final Notification notification = notificationBuilder.build();
         try {
             getNotificationManager(context).notify(id == null ? Settings.getUniqueNotificationId() : id, notification);
@@ -62,7 +70,7 @@ public class Notifications {
             //happens eg when user doesn't give notification permission to c:geo
             //-> try to issue a toast instead
             final CharSequence text = notification.extras.getCharSequence(Notification.EXTRA_TEXT);
-            if (text != null) {
+            if (toastFallback && text != null) {
                 ViewUtils.showToast(context, TextParam.text(text), false);
             }
         }

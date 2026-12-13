@@ -11,6 +11,7 @@ import cgeo.geocaching.activity.ActivityMixin;
 import cgeo.geocaching.activity.FilteredActivity;
 import cgeo.geocaching.downloader.DownloaderUtils;
 import cgeo.geocaching.enumerations.LoadFlags;
+import cgeo.geocaching.export.IndividualRouteExportTask;
 import cgeo.geocaching.export.TrailHistoryExportTask;
 import cgeo.geocaching.filters.FilterUtils;
 import cgeo.geocaching.filters.NamedFilter;
@@ -176,6 +177,7 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
     private RouteTrackUtils routeTrackUtils = null;
     private ElevationChart elevationChartUtils = null;
     private String lastElevationChartRoute = null; // null=none, empty=individual route, other=track
+    private Dialog mapSettingsPopup = null;
 
     //private boolean overridePositionAndZoom = false; // to preserve those on config changes in favour to mapType defaults
     private enum CacheReloadState { REFRESH, INITIALIZE, RESUME }
@@ -207,6 +209,7 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
 
         viewModel = new ViewModelProvider(this).get(UnifiedMapViewModel.class);
         TrailHistoryExportTask.attach(this, this::clearTrailHistory);
+        IndividualRouteExportTask.attach(this);
 
         // get data from intent
         final Bundle extras = getIntent().getExtras();
@@ -386,7 +389,13 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
         mapFragment.setTileSource(newSource, false);
         Settings.setTileProvider(newSource);
         // map settings popup
-        findViewById(R.id.map_settings_popup).setOnClickListener(v -> MapSettingsUtils.showSettingsPopup(this, viewModel.individualRoute.getValue(), this::refreshMapDataAfterSettingsChanged, this::routingModeChanged, this::compactIconModeChanged, () -> viewModel.configureProximityNotification(), viewModel.mapType.filterContext));
+        findViewById(R.id.map_settings_popup).setOnClickListener(v -> {
+            // a quick second tap must not open another popup on top of the first one
+            if (mapSettingsPopup != null && mapSettingsPopup.isShowing()) {
+                return;
+            }
+            mapSettingsPopup = MapSettingsUtils.showSettingsPopup(this, viewModel.individualRoute.getValue(), this::refreshMapDataAfterSettingsChanged, this::routingModeChanged, this::compactIconModeChanged, () -> viewModel.configureProximityNotification(), viewModel.mapType.filterContext);
+        });
 
         // routes / tracks popup
         findViewById(R.id.map_individualroute_popup).setOnClickListener(v -> routeTrackUtils.showPopup(viewModel.individualRoute.getValue(), viewModel::setTarget, this::showElevationChart));
@@ -501,7 +510,8 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
                     viewport3.set(DataStore.getBounds(searchResult.getGeocodes(), Settings.getZoomIncludingWaypoints()));
                     replaceSearchResultByGeocaches(searchResult);
                 }, () -> {
-                    if (viewport3.get() != null) {
+                    // map fragment may have been destroyed meanwhile (e.g. by opening another map)
+                    if (mapFragment != null && viewport3.get() != null) {
                         if (setDefaultCenterAndZoom) {
                             restoreOrSetViewport(viewport3.get());
                         }
@@ -516,7 +526,8 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
                     viewport2.set(DataStore.getBounds(mapType.searchResult.getGeocodes(), Settings.getZoomIncludingWaypoints()));
                     replaceSearchResultByGeocaches(mapType.searchResult);
                 }, () -> {
-                    if (viewport2.get() != null) {
+                    // map fragment may have been destroyed meanwhile (e.g. by opening another map)
+                    if (mapFragment != null && viewport2.get() != null) {
                         if (setDefaultCenterAndZoom) {
                             restoreOrSetViewport(viewport2.get());
                         }

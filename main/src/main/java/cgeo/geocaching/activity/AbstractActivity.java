@@ -157,6 +157,8 @@ public abstract class AbstractActivity extends AppCompatActivity implements IAbs
         // Resources$NotFoundException ("File res/xx.xml from xml type layout resource ID ...", see #18916)
         final Configuration override = new Configuration();
         override.setLocale(Settings.getApplicationLocale());
+        // keep the night mode AppCompat applied via its own wrapper context, otherwise it gets lost (see #18991)
+        override.uiMode = getBaseContext().getResources().getConfiguration().uiMode;
         applyOverrideConfiguration(override);
     }
 

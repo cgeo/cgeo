@@ -1,0 +1,6 @@
+<p>2026.12.06 Bugfix Release</p>
+<p>Behebt die Skalierung von Bildern in Cachelistings, zwei Abstürze und den Fieldnotes-Upload</p>
+<p>
+   Eine detaillierte Übersicht der Änderungen findest Du in unserem
+   <a href="https://github.com/cgeo/cgeo/blob/release/main/src/main/res/raw-de/changelog_bugfix.md">detaillierten Release-Changelog</a>.
+ </p>

@@ -76,10 +76,23 @@
 - Correcció: Una pulsació llarga a la navegació inferior s'afegeix a la pila d'activitats (#17179)
 
 ##
-- Fix: Memory leaks (#18934) (#18937) (#18940)
-- Fix: Crashes while downloading caches (#18931)
-- Fix: Coordinate box highlighted on opening (#16030)
-- Fix: Crash in Wherigo (#18984)
-- Fix: Crash in search (#18925)
-- Fix: Coordinate parsing fails when rounding leads to 60 minutes value (#18928)
-- Fix: Catch MBTiles database errors on opening (#18964)
+- Correcció: Fugues de memòria (#18934) (#18937) (#18940)
+- Correcció: Bloquejos durant la descàrrega de catxés (#18931)
+- Correcció: Casella de coordenades ressaltada en obrir (#16030)
+- Correcció: Bloqueig a Wherigo (#18984)
+- Correcció: Bloqueig a la cerca (#18925)
+- Correcció: L'anàlisi de coordenades falla quan l'arrodoniment dona lloc a un valor de 60 minuts (#18928)
+- Correcció: Capturar errors de la base de dades MBTiles en obrir-la (#18964)
+
+##
+- Correcció: La càrrega de notes de camp a geocaching.com falla si el primer element correspon a opencaching (#14935) (#18947)
+- Correcció: Alguns bloquejos (#18973) (#18975)
+- Correcció: Problemes d'escalat d'imatges als llistats de catxés (#18970)
+
+##
+- Fix some crashes (#18994) (#19002) (#19004) (#19009) (#19012)
+- Correcció: Fer un doble toc a la configuració ràpida del mapa podia provocar la corrupció de dades (#10843)
+- Correcció: Colors incorrectes quan c:geo i el sistema utilitzen configuracions diferents per al mode clar/fosc (#18978) (#18991))
+- Fix: Do not discard valid authorization cookies (#18664)
+- Fix: Track dialog rebuilt multiple times when loading multiple tracks at the same time (#19027)
+- Fix: Text ON pictures adventure stages (#19020)

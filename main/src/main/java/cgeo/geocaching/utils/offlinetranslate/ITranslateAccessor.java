@@ -1,6 +1,8 @@
 package cgeo.geocaching.utils.offlinetranslate;
 
 
+import androidx.annotation.Nullable;
+
 import java.util.Set;
 import java.util.function.Consumer;
 
@@ -18,6 +20,11 @@ public interface ITranslateAccessor {
 
     void downloadLanguage(String language, Runnable onSuccess, Consumer<Exception> onError);
 
+    /** like {@link #downloadLanguage(String, Runnable, Consumer)}, additionally reporting download progress to {@code listener} */
+    default void downloadLanguage(final String language, @Nullable final ITranslateDownloadListener listener, final Runnable onSuccess, final Consumer<Exception> onError) {
+        downloadLanguage(language, onSuccess, onError);
+    }
+
     void deleteLanguage(String language, Runnable onSuccess, Consumer<Exception> onError);
 
     void guessLanguage(String source, Consumer<String> onSuccess, Consumer<Exception> onError);
@@ -25,5 +32,10 @@ public interface ITranslateAccessor {
     ITranslatorImpl getTranslator(String sourceLanguage, String targetLanguage);
 
     void getTranslatorWithDownload(String sourceLanguage, String targetLanguage, Consumer<ITranslatorImpl> onSuccess, Consumer<Exception> onError);
+
+    /** like {@link #getTranslatorWithDownload(String, String, Consumer, Consumer)}, additionally reporting download progress to {@code listener} */
+    default void getTranslatorWithDownload(final String sourceLanguage, final String targetLanguage, @Nullable final ITranslateDownloadListener listener, final Consumer<ITranslatorImpl> onSuccess, final Consumer<Exception> onError) {
+        getTranslatorWithDownload(sourceLanguage, targetLanguage, onSuccess, onError);
+    }
 
 }

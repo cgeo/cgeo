@@ -191,6 +191,18 @@
     <string name="log_announcement">Announcement</string>
     <string name="log_today">Today</string>
     <string name="log_yesterday">Yesterday</string>
+    <string name="log_formatting">Formatting</string>
+    <string name="log_format_header_1">Heading 1</string>
+    <string name="log_format_header_2">Heading 2</string>
+    <string name="log_format_header_3">Heading 3</string>
+    <string name="log_format_italic">Italic</string>
+    <string name="log_format_bold">Bold</string>
+    <string name="log_format_quote">Quote</string>
+    <string name="log_format_link">Hyperlink</string>
+    <string name="log_format_link_title">Title</string>
+    <string name="log_format_rule">Horizontal rule</string>
+    <string name="log_format_unordered_list">Unordered list</string>
+    <string name="log_format_ordered_list">Ordered list</string>
     <string name="log_smilies">Smilies</string>
     <string name="log_image">Image</string>
     <string name="log_images">Images</string>
@@ -395,6 +407,12 @@
     <string name="translator_model_download_notification">Translation model download started</string>
     <string name="translator_model_download_success">Translation model for %s downloaded</string>
     <string name="translator_model_download_error">Failed to download translation model %1$s: %2$s</string>
+    <string name="translator_model_download_progress_title">Downloading translation model %s</string>
+    <plurals name="translator_model_download_progress_remaining">
+        <item quantity="one">%1$d of %2$d files remaining</item>
+        <item quantity="other">%1$d of %2$d files remaining</item>
+    </plurals>
+    <string name="translator_model_download_error_no_network">no internet connection</string>
     <string name="translator_model">Translation model</string>
     <string name="translator_tooltip">Offline translate</string>
     <string name="translator_language_select">Select source language</string>
@@ -1856,7 +1874,7 @@
     <string name="cache_menu_set_DNF">Set as did not find</string>
     <string name="cache_menu_reset_foundstate">Reset found state</string>
     <string name="cache_foundstate_updated">Found state updated</string>
-    <string name="cache_menu_set_cache_icon">Set cache icon</string>
+    <string name="cache_menu_set_cache_icon">Set custom icon</string>
     <string name="cache_menu_change_description_style">Change description style</string>
     <string name="cache_icon_updated">Cache icon updated</string>
     <string name="cache_menu_details">Details</string>
@@ -2919,6 +2937,8 @@
     <string name="notification_channel_cache_download_description">result notifications for caches background downloads</string>
     <string name="notification_channel_log_name">log posting</string>
     <string name="notification_channel_log_description">progress and error notifications for posting cache logs</string>
+    <string name="notification_channel_translation_model_name">translation model download</string>
+    <string name="notification_channel_translation_model_description">progress and result of downloading offline translation models</string>
     <string name="notification_download_receiver_title">Importing download</string>
 
     <!-- individual routes -->

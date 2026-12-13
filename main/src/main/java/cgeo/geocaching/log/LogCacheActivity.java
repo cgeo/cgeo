@@ -707,6 +707,9 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
         }
         if (!data.getAvailableLogTypes().isEmpty()) {
             setLogTypeValues(data.getAvailableLogTypes());
+        } else {
+            // e.g. offline: recompute, the log types the server reported before may have been reset meanwhile
+            setLogTypeValues(cache.getPossibleLogTypes());
         }
         if (!data.getAvailableTrackables().isEmpty()) {
             inventoryAdapter.setTrackables(data.getAvailableTrackables());
