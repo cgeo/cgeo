@@ -28,6 +28,7 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 
 import java.io.File;
@@ -356,7 +357,8 @@ public final class LogUtils {
 
     }
 
-    private static void adaptCacheCommonsAfterLogging(final Geocache cache, final ILoggingManager loggingManager, @Nullable final LogEntry oldLogEntry, final LogEntry newLogEntry) {
+    @VisibleForTesting
+    static void adaptCacheCommonsAfterLogging(final Geocache cache, final ILoggingManager loggingManager, @Nullable final LogEntry oldLogEntry, final LogEntry newLogEntry) {
 
         final IConnector cacheConnector = loggingManager.getConnector();
 
@@ -398,6 +400,9 @@ public final class LogUtils {
                 cache.setAttributes(attributes);
                 break;
         }
+
+        // the log may have changed the cache state, so log types the server reported for the old state are outdated
+        cache.setSubmittableLogTypes(null);
     }
 
     @WorkerThread
