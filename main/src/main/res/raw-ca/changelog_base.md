@@ -24,6 +24,12 @@
 - Nou: La càrrega dels registres del propietari i/o dels amics es pot configurar per separat (#18741)
 - Nou: Traducció fora de línia de les descripcions dels punts de referència (#18401)
 - Correcció: Llista nova, el teclat amaga les entrades (#18581)
+- Fix: List and quote formatting may be lost when decrypting a text (#19006)
+- New: Add owner-log-types for Opencaching (#4134)
+- Change: Updated smiley emojis to match latest geocaching.com references (#19030)
+- Change: User-defined cache created from list gets current coordinates as default (#18883)
+- New: Custom icon support for waypoints (#18804) (#18825)
+- New: Formatting toolbar for log/personal note editor (#19022)
 
 ### Wherigo Player
 -
@@ -39,3 +45,5 @@
 - Nou: Admet codis rastrejables des del porta-retalls a la cerca de codis rastrejables (#17101)
 - Canvi: Limitar el rang del selector de dates ocult a «2000 – any vinent» (#18790)
 - Nou: Fer que les plantilles de registre es puguin ordenar mitjançant arrossegar i deixar anar (#15880)
+- New: Show notification while downloading translation models (#19000)
+- Change: Hide rating filter if no connector supports it (#18819)
