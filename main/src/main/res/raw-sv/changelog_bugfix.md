@@ -90,6 +90,9 @@
 - Fix: Image scaling issues in cache listings (#18970)
 
 ##
-- Fixa några krascher (#18994) (#19002) (#19004)
+- Fix some crashes (#18994) (#19002) (#19004) (#19009) (#19012)
 - Fix: Dubbeltryck på snabbinställningarna för karta kan leda till datakorruption (#10843)
 - Fix: Fel färger när c:geo och systemet använder olika inställningar för ljus/mörkt läge (#18978) (#18991))
+- Fix: Do not discard valid authorization cookies (#18664)
+- Fix: Track dialog rebuilt multiple times when loading multiple tracks at the same time (#19027)
+- Fix: Text ON pictures adventure stages (#19020)
