@@ -360,8 +360,6 @@
     <string name="init_signature_template_owner">مالك</string>
     <string name="init_signature_template_name">الاسم</string>
     <string name="init_signature_template_log">نص تسجيل الزيارة</string>
-    <string name="init_friends_and_own_logs_wanted">إظهار زياراتك/ زيارات الأصدقاء</string>
-    <string name="init_summary_friends_and_own_logs_wanted">عرض صفحة السجل الإضافي الخاص بتسجيل الزيارات الخاصة بك و بأصدقائك</string>
     <string name="init_openlastdetailspage">صفحة التفاصيل الأخيرة</string>
     <string name="init_summary_openlastdetailspage">افتح التفاصيل باستخدام آخر صفحة مستخدمة</string>
     <string name="init_address">عرض العنوان</string>
@@ -732,9 +730,7 @@
     <string name="export_exportedto">تم التصدير إلى</string>
     <string name="export_failed">فشل التصدير</string>
     <string name="export_fieldnotes_info">سيتم تصدير حقل الملاحظات إلى بطاقة الذاكرة/حقل لملاحظات بالتاريخ الحالي و الوقت هو اسم الملف.</string>
-    <string name="export_fieldnotes_upload">الرفع إلى geocaching.com</string>
     <string name="export_fieldnotes_uploading">يتم الرفع&#8230;</string>
-    <string name="export_fieldnotes_upload_success">تم بنجاح الرفع إلى geocaching.com</string>
     <string name="export_fieldnotes_onlynew">فقد منذ آخر تصدير</string>
     <string name="export_fieldnotes_creating">إنشاء حقل ملاحظات&#8230;</string>
     <string name="export_gpx_info">سيتم تصدير ملف GPX إلى %1$s بواسطة التاريخ الحالي و الوقت هو اسم الملف.</string>
@@ -1023,5 +1019,7 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
