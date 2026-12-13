@@ -502,8 +502,6 @@
     <string name="init_signature_template_log">Log szöveg</string>
     <string name="init_signature_template_size">Méret</string>
     <string name="init_signature_template_type">Típus</string>
-    <string name="init_friends_and_own_logs_wanted">Barátok/saját logok megjelenítése</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Barátok/saját logok megjelenítése kiegészítő oldalon</string>
     <string name="init_openlastdetailspage">Utoljára használt oldaltípus</string>
     <string name="init_summary_openlastdetailspage">Utoljára használt oldaltípus megnyitása belépéskor</string>
     <string name="init_address">Cím mutatása a főablakban</string>
@@ -926,9 +924,7 @@
     <string name="export_exportedto">exportálva</string>
     <string name="export_failed">Sikertelen exportálás</string>
     <string name="export_fieldnotes_info">Az offline logok a /sdcard/field-notes mappába lesznek exportálva. A fájlnév a jelenlegi dátum és időpont lesz.</string>
-    <string name="export_fieldnotes_upload">Feltöltés a geocaching.com-ra</string>
     <string name="export_fieldnotes_uploading">Feltöltés…</string>
-    <string name="export_fieldnotes_upload_success">Sikeres feltöltés a geocaching.com-ra</string>
     <string name="export_fieldnotes_onlynew">Csak az utolsó export óta</string>
     <string name="export_fieldnotes_creating">Offline logok exportálása…</string>
     <string name="export_gpx_info">A GPX fájl ide lesz exportálva: %1$s a jelenlegi dátummal és időponttal a fájl nevében.</string>
@@ -1265,5 +1261,7 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
