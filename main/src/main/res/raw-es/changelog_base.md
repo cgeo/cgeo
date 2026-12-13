@@ -24,6 +24,12 @@
 - Nuevo: La carga de registros de propietario y/o amigos puede configurarse por separado (#18741)
 - Nuevo: Traducción sin conexión de las descripciones de los waypoints (#18401)
 - Corregido: Nueva lista, el teclado oculta entradas (#18581)
+- Fix: List and quote formatting may be lost when decrypting a text (#19006)
+- New: Add owner-log-types for Opencaching (#4134)
+- Change: Updated smiley emojis to match latest geocaching.com references (#19030)
+- Change: User-defined cache created from list gets current coordinates as default (#18883)
+- New: Custom icon support for waypoints (#18804) (#18825)
+- New: Formatting toolbar for log/personal note editor (#19022)
 
 ### Ejecutador de Wherigos
 -
@@ -39,3 +45,5 @@
 - Nuevo: Soporte para códigos rastreables desde el portapapeles en la búsqueda de rastreables (#17101)
 - Cambio: Limitar rango de selector de fecha oculta a "2000-próximo año" (#18790)
 - Nuevo: Plantillas de registro ordenables mediante arrastrar & soltar (#15880)
+- New: Show notification while downloading translation models (#19000)
+- Change: Hide rating filter if no connector supports it (#18819)
