@@ -1269,6 +1269,11 @@
     <string name="init_summary_log_offline">Enable Offline Logging (Won\'t show online log screen when logging, won\'t upload logs)</string>
     <string name="init_choose_list">Ask for List</string>
     <string name="init_summary_choose_list">Ask which list to store caches in</string>
+    <string name="caches_loaded_only_title">Choose caches to process</string>
+    <string name="caches_loaded_only_message">Not all caches of this list are loaded. Continue with the %1$d currently displayed caches or process all caches in this list?</string>
+    <string name="caches_loaded_only_continue">Continue with selection</string>
+    <string name="caches_loaded_only_all">All caches</string>
+
     <string name="init_list_initial_load_limit">List Load limit</string>
     <string name="init_summary_list_initial_load_limit">Maximum number of caches to load from database initially when displaying stored lists. Choose 0 for \'unlimited\'</string>
     <string name="init_title_cacheListInfo1">Configure list info lines</string>
