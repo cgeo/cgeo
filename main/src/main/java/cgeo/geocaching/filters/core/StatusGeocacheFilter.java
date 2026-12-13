@@ -100,7 +100,7 @@ public class StatusGeocacheFilter extends BaseGeocacheFilter {
             case SOLVED_MYSTERY: statusSolvedMystery = value; break;
             case CORRECTED_COORDINATES: statusCorrectedCoordinates = value; break;
             case HAS_USER_DEFINED_WAYPOINTS: statusHasUserDefinedWaypoints = value; break;
-            default: break;
+            default: throw new IllegalArgumentException("Unsupported status type: " + status);
         }
     }
 

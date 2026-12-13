@@ -36,7 +36,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
  */
 public abstract class ValueGroupGeocacheFilter<G, T> extends BaseGeocacheFilter {
 
-    protected static <G, F extends ValueGroupGeocacheFilter> F create(final GeocacheFilterType type, final Collection<G> values) {
+    protected static <G, F extends ValueGroupGeocacheFilter<G, ?>> F create(final GeocacheFilterType type, final Collection<G> values) {
         values.forEach(value -> Objects.requireNonNull(value, "filter value must not be null"));
         final F groupFilter = type.create();
         groupFilter.setValues(values);
