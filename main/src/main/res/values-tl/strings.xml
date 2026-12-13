@@ -356,8 +356,6 @@
     <string name="init_signature_template_owner">Ang may-ari</string>
     <string name="init_signature_template_name">Pangalan</string>
     <string name="init_signature_template_log">Ang teksto ng log</string>
-    <string name="init_friends_and_own_logs_wanted">Tingnan ang mga Kaibigan/pagmamay-ari</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Magpakita ang karagdagang pahina ng talaan para sa mga kaibigan at sariling mga log</string>
     <string name="init_openlastdetailspage">Ang huling detalye ng pahina</string>
     <string name="init_summary_openlastdetailspage">Buksan ang mga detalye sa huling ginamit na pahina</string>
     <string name="init_address">Ipakita ang address</string>
@@ -737,9 +735,7 @@
     <string name="export_exportedto">nai-luwas sa</string>
     <string name="export_failed">Bigo ang pag-luluwas</string>
     <string name="export_fieldnotes_info">Ang field ng mga sulat ay dapat ma-luwas sa/sd na kard/field-na sulat na nasa kasalukuyang petsa at oras ng kanilang pangalan ng file.</string>
-    <string name="export_fieldnotes_upload">Mag-upload sa geocaching.com</string>
     <string name="export_fieldnotes_uploading">Nag-uupload&#8230;</string>
-    <string name="export_fieldnotes_upload_success">Ang pag-upload sa geocaching.com ay matagumpay</string>
     <string name="export_fieldnotes_onlynew">Kailan lang nagsimula ang huling pag-luluwas</string>
     <string name="export_fieldnotes_creating">Ang paglikha ng sulat sa field&#8230;</string>
     <string name="export_gpx_info">Ang Gpx na file ay dapat mai-luwas sa %1$s namay kasalukuyang petsa at oras at ng kanyang pangalan sa file.</string>
@@ -1059,5 +1055,7 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
