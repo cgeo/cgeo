@@ -828,8 +828,6 @@
     <string name="init_signature_template_location">위치</string>
     <string name="init_signature_template_geocode">지오코드</string>
     <string name="init_summary_bettercacher">BetterCacher.org에서 캐시 계층 및 분류를 로드하세요.</string>
-    <string name="init_friends_and_own_logs_wanted">친구/나의 로그 보기</string>
-    <string name="init_summary_friends_and_own_logs_wanted">친구와 내 로그를 별도의 페이지에 표시합니다.</string>
     <string name="init_openlastdetailspage">마지막 상세내용 페이지</string>
     <string name="init_summary_openlastdetailspage">마지막으로 사용된 상세내용을 엽니다.</string>
     <string name="init_address">주소 보기</string>
@@ -1347,7 +1345,6 @@
     <string name="cache_menu_set_DNF">찾지 못한 것으로 설정</string>
     <string name="cache_menu_reset_foundstate">찾은 상태 재설정</string>
     <string name="cache_foundstate_updated">찾은 상태가 업데이트되었습니다.</string>
-    <string name="cache_menu_set_cache_icon">캐시 아이콘 설정</string>
     <string name="cache_menu_change_description_style">설명 스타일 변경</string>
     <string name="cache_icon_updated">캐시 아이콘 갱신</string>
     <string name="cache_menu_details">상세내용</string>
@@ -1779,9 +1776,7 @@
     <string name="export_exportedto">여기로 내보냄 :</string>
     <string name="export_failed">내보내기 실패</string>
     <string name="export_fieldnotes_info">현장 기록이 현재 날짜/시간과 함께 /sdcard/field-notes에 저장됩니다.</string>
-    <string name="export_fieldnotes_upload">Geocaching.com에 올리기</string>
     <string name="export_fieldnotes_uploading">올리는 중…</string>
-    <string name="export_fieldnotes_upload_success">Geocaching.com 에 올리기 성공</string>
     <string name="export_fieldnotes_onlynew">마지막 내보내기 이후만</string>
     <string name="export_fieldnotes_creating">현장 기록 생성 중…</string>
     <string name="export_gpx_info">GPX 파일이 현재 날짜, 시간과 함께 %1$s로 저장됩니다.</string>
@@ -2412,5 +2407,7 @@
     </plurals>
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
