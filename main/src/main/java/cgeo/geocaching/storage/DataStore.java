@@ -2094,7 +2094,7 @@ public class DataStore {
                     // add assigned emoji to waypoints
                     if (oldVersion < 113) {
                         try {
-                            createColumnIfNotExists(db, dbTableWaypoints, "emojiString TEXT");
+                            createColumnIfNotExists(db, dbTableWaypoints, "emojiString", "TEXT");
                         } catch (final SQLException e) {
                             onUpgradeError(e, 113);
                         }
