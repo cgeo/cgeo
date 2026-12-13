@@ -660,8 +660,6 @@
     <string name="init_signature_template_size">Størrelse</string>
     <string name="init_signature_template_type">Type</string>
     <string name="init_signature_template_geocode">Geokode</string>
-    <string name="init_friends_and_own_logs_wanted">Vis venners/egne</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Vis en særskilt logbogsside med venners og egne logbeskeder</string>
     <string name="init_openlastdetailspage">Åbn sidste detaljeside</string>
     <string name="init_summary_openlastdetailspage">Åbn detaljesiden med de sidst indlæste oplysninger</string>
     <string name="init_address">Vis adresse på hovedskærm</string>
@@ -993,7 +991,6 @@
     <string name="cache_menu_scan_calculated_waypoints">Søg efter waypoint-formler</string>
     <string name="cache_menu_set_found">Markér som fundet</string>
     <string name="cache_menu_set_DNF">Markér som ikke fundet</string>
-    <string name="cache_menu_set_cache_icon">Skift cache-ikon</string>
     <string name="cache_menu_details">Detaljer</string>
     <string name="cache_menu_refresh">Genindlæs</string>
     <string name="cache_menu_share">Del cache</string>
@@ -1257,9 +1254,7 @@
     <string name="export_exportedto">eksporteret til</string>
     <string name="export_failed">Eksport fejlede</string>
     <string name="export_fieldnotes_info">Feltnoter vil blive eksporteret til /sdcard/field-notes med den aktuelle dato og tidspunkt som filnavn.</string>
-    <string name="export_fieldnotes_upload">Upload til geocaching.com</string>
     <string name="export_fieldnotes_uploading">Uploader…</string>
-    <string name="export_fieldnotes_upload_success">Upload til geocaching.com afsluttet</string>
     <string name="export_fieldnotes_onlynew">Kun siden sidste eksport</string>
     <string name="export_fieldnotes_creating">Opret feltnoter…</string>
     <string name="export_gpx_info">GPX-filen vil blive eksporteret til %1$s med den aktuelle dato og tidspunkt som filnavn.</string>
@@ -1737,5 +1732,7 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
