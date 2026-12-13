@@ -1657,7 +1657,6 @@
     <string name="cache_menu_set_DNF">Establecer como no se encontró</string>
     <string name="cache_menu_reset_foundstate">Resetear estado encontrado</string>
     <string name="cache_foundstate_updated">Estado encontrado actualizado</string>
-    <string name="cache_menu_set_cache_icon">Establecer icono del caché</string>
     <string name="cache_menu_change_description_style">Cambiar estilo de descripción</string>
     <string name="cache_icon_updated">Icono del caché actualizado</string>
     <string name="cache_menu_details">Detalles</string>
