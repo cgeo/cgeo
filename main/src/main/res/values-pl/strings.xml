@@ -1042,8 +1042,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Przedmiot podróżny – nazwa skrytki</string>
     <string name="init_signature_template_tblocation_user">Przedmiot podróżny – użytkownik</string>
     <string name="init_summary_bettercacher">Wczytaj kategorie i poziom skrytek z BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Pokaż przyjaciół/własne</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Wyświetl dodatkowy dziennik dla wpisów własnych i przyjaciół</string>
     <string name="init_openlastdetailspage">Ostatnia strona ze szczegółami</string>
     <string name="init_summary_openlastdetailspage">Otwieraj szczegóły na ostatnio używanej stronie</string>
     <string name="init_address">Pokaż adres</string>
@@ -1609,9 +1607,9 @@
     <string name="cache_hint">Wskazówka</string>
     <string name="cache_hint_not_available">Brak wskazówki</string>
     <string name="cache_logs">Dziennik</string>
+    <string name="cache_logs_friends">Przyjaciele</string>
     <string name="cache_latest_logs">Ostatnie wpisy</string>
     <string name="cache_logs_friends_and_own">Wpisy przyjaciół/własne</string>
-    <string name="cache_logs_friends">Przyjaciele</string>
     <string name="cache_dialog_loading_details">Ładuję szczegóły skrytki…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Ładuję stronę</string>
     <string name="cache_dialog_loading_details_status_details">Przetwarzam szczegóły</string>
@@ -1662,7 +1660,6 @@
     <string name="cache_menu_set_DNF">Ustaw jako nie znaleziono</string>
     <string name="cache_menu_reset_foundstate">Resetuj stan znalezienia</string>
     <string name="cache_foundstate_updated">Zaktualizowano stan znalezienia</string>
-    <string name="cache_menu_set_cache_icon">Ustaw ikonę skrytki</string>
     <string name="cache_menu_change_description_style">Zmień styl opisu</string>
     <string name="cache_icon_updated">Zaktualizowano ikonę skrytki</string>
     <string name="cache_menu_details">Szczegóły</string>
@@ -2163,9 +2160,7 @@
     <string name="export_fieldnotes">Eksportuj notatki polowe</string>
     <string name="fieldnotes">notatki polowe</string>
     <string name="export_fieldnotes_info">Notatki będą wyeksportowane do /sdcard/field-notes z obecną datą i czasem jako nazwą pliku.</string>
-    <string name="export_fieldnotes_upload">Prześlij do geocaching.com</string>
     <string name="export_fieldnotes_uploading">Wysyłanie…</string>
-    <string name="export_fieldnotes_upload_success">Przesyłanie do geocaching.com zakończone powodzeniem</string>
     <string name="export_fieldnotes_onlynew">Tylko od ostatniego eksportu</string>
     <string name="export_fieldnotes_creating">Tworzenie notatek…</string>
     <string name="export_gpx_info">Plik GPX będzie wyeksportowany do %1$s z obecną datą i czasem jako nazwą pliku.</string>
@@ -3020,6 +3015,8 @@
     <string name="dbi_sqleditor_snippet_saved">Instrukcja zapisana</string>
     <string name="dbi_sqleditor_no_snippets">Nie zapisano jeszcze instrukcji</string>
     <string name="dbi_sqleditor_warning">Edytor SQL jest funkcją eksperymentalną. Może wystąpić utrata danych. Używaj na własne ryzyko!</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Szukaj</string>
     <string name="grid_search_reset">Resetuj</string>
