@@ -139,7 +139,7 @@ public class CachePopupFragment extends AbstractDialogFragmentWithProximityNotif
             toolbar.setLongClickable(true);
             toolbar.setOnClickListener(v -> {
                 if (cache.isOffline()) {
-                    EmojiUtils.selectEmojiPopup(CachePopupFragment.this.requireContext(), cache.getAssignedEmoji(), false, cache, newCacheIcon -> {
+                    EmojiUtils.selectEmojiPopup(CachePopupFragment.this.requireContext(), cache.getAssignedEmoji(), false, EmojiUtils.getTintedCacheIcon(getContext(), cache), newCacheIcon -> {
                         cache.setAssignedEmoji(newCacheIcon);
                         DataStore.saveCache(cache, LoadFlags.SAVE_ALL);
                         // fragment may already be detached when the picker returns, so use the toolbar's resources
