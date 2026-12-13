@@ -5,7 +5,6 @@ import cgeo.geocaching.R;
 import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.connector.gc.GCLogin;
 import cgeo.geocaching.network.Network;
-import cgeo.geocaching.network.Parameters;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.utils.functions.Action1;
 import static cgeo.geocaching.Intents.ACTION_MESSAGE_CENTER_UPDATE;
@@ -34,6 +33,7 @@ import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import okhttp3.Response;
+import org.apache.commons.lang3.StringUtils;
 
 public class MessageCenterUtils {
 
@@ -111,13 +111,22 @@ public class MessageCenterUtils {
         if (!GCConnector.getInstance().isLoggedIn()) {
             return null;
         }
-        final Response response = Network.getRequest("https://www.geocaching.com/api/communication-service/participant/" + GCLogin.getInstance().getPublicGuid() + "/summary/", new Parameters()).blockingGet();
+        final String publicGuid = GCLogin.getInstance().getPublicGuid();
+        if (StringUtils.isBlank(publicGuid) || "UNKNOWN".equals(publicGuid)) {
+            // server parameters not available (yet), skip this poll instead of sending a request bound to fail
+            return null;
+        }
+        // gc.com answers this request with a fresh "jwt" cookie - don't let background polling change the session state (#18732)
+        final Response response = Network.getRequestIgnoringReceivedCookies("https://www.geocaching.com/api/communication-service/participant/" + publicGuid + "/summary/").blockingGet();
         if (!response.isSuccessful()) {
+            response.close();
             return null;
         }
         final String jsonString = Network.getResponseData(response);
         try {
-            return JsonUtils.reader.readTree(jsonString);
+            final JsonNode data = JsonUtils.reader.readTree(jsonString);
+            // an incomplete answer (e.g. empty body) would make the subscriber fail and thereby end polling
+            return data != null && data.at("/lastConversationActivityDateUtc").isTextual() && data.at("/unreadConversationCount").isNumber() ? data : null;
         } catch (Exception ignore) {
             return null;
         }

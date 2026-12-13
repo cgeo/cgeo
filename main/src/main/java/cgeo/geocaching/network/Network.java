@@ -24,6 +24,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
@@ -35,6 +36,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.functions.Function;
+import okhttp3.Cookie;
+import okhttp3.CookieJar;
 import okhttp3.FormBody;
 import okhttp3.Headers;
 import okhttp3.HttpUrl;
@@ -65,6 +68,22 @@ public final class Network {
     private static final ObjectMapper mapper = new ObjectMapper();
 
     static final OkHttpClient OK_HTTP_CLIENT = getNewHttpClient();
+
+    /** same as {@link #OK_HTTP_CLIENT}, but cookies received are not stored, see {@link #getRequestIgnoringReceivedCookies(String)} */
+    private static final OkHttpClient OK_HTTP_CLIENT_IGNORING_RECEIVED_COOKIES = OK_HTTP_CLIENT.newBuilder()
+            .cookieJar(new CookieJar() {
+                @Override
+                public void saveFromResponse(@NonNull final HttpUrl url, @NonNull final List<Cookie> cookies) {
+                    // intentionally ignored
+                }
+
+                @Override
+                @NonNull
+                public List<Cookie> loadForRequest(@NonNull final HttpUrl url) {
+                    return Cookies.cookieJar.loadForRequest(url);
+                }
+            })
+            .build();
 
     static final MediaType MEDIA_TYPE_APPLICATION_JSON = MediaType.parse("application/json; charset=utf-8");
     static final MediaType MEDIA_TYPE_TEXT_PLAIN = MediaType.parse("text/plain; charset=utf-8");
@@ -503,6 +522,22 @@ public final class Network {
      */
     public static Single<Response> getRequest(final String uri) {
         return request("GET", uri, null, null, null);
+    }
+
+    /**
+     * GET HTTP request sending the stored cookies, but not storing any cookies received with the response.
+     * To be used for background requests which must not change the session state (see #18732).
+     *
+     * @param uri the URI to request
+     * @return a single with the HTTP response, or an IOException
+     */
+    @NonNull
+    public static Single<Response> getRequestIgnoringReceivedCookies(final String uri) {
+        final Request request = new Builder().url(uri).build();
+        if (Log.isDebug()) {
+            Log.d("HTTP-GET (ignoring received cookies): " + request.url());
+        }
+        return RxOkHttpUtils.request(OK_HTTP_CLIENT_IGNORING_RECEIVED_COOKIES, request);
     }
 
     /**
