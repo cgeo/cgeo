@@ -85,8 +85,8 @@ public class HtmlImage implements Html.ImageGetter {
     private final boolean returnErrorImage;
     private final boolean onlySave;
     private final boolean userInitiatedRefresh;
-    private final int maxWidth;
-    private final int maxHeight;
+    private int maxWidth;
+    private int maxHeight;
     private final Resources resources;
     final WeakReference<TextView> viewRef;
     private boolean loadMetadata = false;
@@ -357,6 +357,15 @@ public class HtmlImage implements Html.ImageGetter {
 
     public void setLoadMetadata(final boolean loadMetadata) {
         this.loadMetadata = loadMetadata;
+    }
+
+    /** limits the size images are decoded with (e.g. for thumbnails); the stored image file is not affected */
+    public void setMaxImageDimension(final int maxImageDimension) {
+        if (maxImageDimension <= 0) {
+            return; // keep default, avoids division by zero when calculating the sample size
+        }
+        this.maxWidth = maxImageDimension;
+        this.maxHeight = maxImageDimension;
     }
 
     /**
