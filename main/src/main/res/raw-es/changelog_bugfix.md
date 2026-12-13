@@ -90,6 +90,9 @@
 - Corregido: Problemas de escalado de imagen en la descripción de cachés (#18970)
 
 ##
-- Corregidos algunos errores (#18994) (#19002) (#19004)
+- Fix some crashes (#18994) (#19002) (#19004) (#19009) (#19012)
 - Corregido: Pulsar dos veces en la configuración rápida del mapa podía provocar corrupción de datos (#10843)
 - Corregido: Colores incorrectos cuando c:geo y el sistema usan diferentes ajustes de modo claro/oscuro (#18978) (#18991))
+- Fix: Do not discard valid authorization cookies (#18664)
+- Fix: Track dialog rebuilt multiple times when loading multiple tracks at the same time (#19027)
+- Fix: Text ON pictures adventure stages (#19020)
