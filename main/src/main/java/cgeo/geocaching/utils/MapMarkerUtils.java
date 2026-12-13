@@ -29,7 +29,6 @@ import static cgeo.geocaching.utils.DisplayUtils.SIZE_LIST_MARKER_DP;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.util.Pair;
 import android.util.SparseArray;
@@ -173,6 +172,7 @@ public final class MapMarkerUtils {
     @SuppressWarnings("PMD.NPathComplexity")
     private static Drawable createCacheMarker(final Resources res, final Geocache cache, @Nullable final CacheListType cacheListType, final List<String> assignedMarkers, final boolean applyScaling, @Nullable final Integer loggedMarkerId) {
         final String useEmoji = cache.getAssignedEmoji();
+        final float scaling = getCacheScalingFactor(applyScaling);
         final boolean bigSmileys = showBigSmileys(cacheListType);
 
         // marker shape
@@ -193,7 +193,7 @@ public final class MapMarkerUtils {
             builder.addOwned(ViewUtils.getDrawable(mainMarkerId, true), Gravity.CENTER, DisplayUtils.getPxFromDp(res, SIZE_CACHE_MARKER_DP, 1.0f), DisplayUtils.getPxFromDp(res, SIZE_CACHE_MARKER_DP, 1.0f));
         } else if (StringUtils.isNotBlank(cache.getAssignedEmoji())) {
             // custom icon
-            builder.addOwned(getEmojiDrawable(res, useEmoji, "mainIconForCache"));
+            builder.addOwned(getEmojiDrawable(res, useEmoji, "mainIconForCache", scaling));
         } else {
             // type icon
             // cache type background color
@@ -248,9 +248,9 @@ public final class MapMarkerUtils {
         }
 
         // center-left/center-right: list markers
-        addListMarkers(res, builder, assignedMarkers, true);
+        addListMarkers(res, builder, assignedMarkers, true, scaling);
 
-        return builder.build(getCacheScalingFactor(applyScaling));
+        return builder.build(scaling);
     }
 
     /**
@@ -310,6 +310,7 @@ public final class MapMarkerUtils {
     @SuppressWarnings("PMD.NPathComplexity")
     private static Drawable createWaypointMarker(final Resources res, final Waypoint waypoint, @Nullable final Geocache cache, final List<String> assignedMarkers, final boolean forMap, final boolean applyScaling, @Nullable final Integer loggedMarkerId) {
         final WaypointType waypointType = waypoint.getWaypointType();
+        final float scaling = getWaypointScalingFactor(applyScaling);
 
         final Drawable marker = ResourcesCompat.getDrawable(res, waypoint.getMapMarkerId(), null);
 
@@ -329,7 +330,8 @@ public final class MapMarkerUtils {
         }
         final Drawable waypointTypeIcon;
         if (!StringUtils.isBlank(waypoint.getAssignedEmoji())) {
-            waypointTypeIcon = EmojiUtils.getEmojiDrawable(DisplayUtils.getPxFromDp(res, 19f, 1), waypoint.getAssignedEmoji());
+            final int size = DisplayUtils.getPxFromDp(res, 19f, 1);
+            waypointTypeIcon = withLogicalEmojiSize(EmojiUtils.getEmojiDrawable(Math.max(1, (int) Math.ceil(size * scaling)), waypoint.getAssignedEmoji()), size);
         } else if (stagenum > 0) {
             waypointTypeIcon = getStageNumberMarker(res, stagenum);
         } else {
@@ -354,13 +356,13 @@ public final class MapMarkerUtils {
             if (forMap && loggedMarkerId != null) {
                 builder.addOwned(ViewUtils.getDrawable(loggedMarkerId, true), Gravity.TOP | Gravity.LEFT);
             } else if (forMap && StringUtils.isNotBlank(cache.getAssignedEmoji())) {
-                builder.addOwned(getEmojiMarker(res, cache.getAssignedEmoji()), Gravity.TOP | Gravity.LEFT);
+                builder.addOwned(getEmojiMarker(res, cache.getAssignedEmoji(), scaling), Gravity.TOP | Gravity.LEFT);
             } else if (forMap) {
                 builder.add(getTypeMarker(res, cache, true, false, false), Gravity.TOP | Gravity.LEFT);
             }
-            addListMarkers(res, builder, assignedMarkers, false);
+            addListMarkers(res, builder, assignedMarkers, false, scaling);
         }
-        final CompositeDrawable markerDrawable = builder.build(getWaypointScalingFactor(applyScaling));
+        final CompositeDrawable markerDrawable = builder.build(scaling);
         if ((waypoint.isVisited() || (cache != null && cache.isFound())) && Settings.getVisitedWaypointsSemiTransparent()) {
             markerDrawable.setAlpha(144);
         }
@@ -644,11 +646,11 @@ public final class MapMarkerUtils {
     /**
      * adds list markers to drawable given by builder
      */
-    private static void addListMarkers(final Resources res, final CompositeDrawable.Builder builder, final List<String> assignedMarkers, final boolean forCaches) {
+    private static void addListMarkers(final Resources res, final CompositeDrawable.Builder builder, final List<String> assignedMarkers, final boolean forCaches, final float scaling) {
         if (!assignedMarkers.isEmpty()) {
-            builder.addOwned(getEmojiDrawable(res, assignedMarkers.get(0), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint"), Gravity.CENTER_VERTICAL | Gravity.LEFT);
+            builder.addOwned(getEmojiDrawable(res, assignedMarkers.get(0), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint", scaling), Gravity.CENTER_VERTICAL | Gravity.LEFT);
             if (assignedMarkers.size() > 1) {
-                builder.addOwned(getEmojiDrawable(res, assignedMarkers.get(1), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint"), Gravity.CENTER_VERTICAL | Gravity.RIGHT);
+                builder.addOwned(getEmojiDrawable(res, assignedMarkers.get(1), forCaches ? "listMarkerForCache" : "listMarkerForWaypoint", scaling), Gravity.CENTER_VERTICAL | Gravity.RIGHT);
             }
         }
     }
@@ -784,48 +786,54 @@ public final class MapMarkerUtils {
         return ResourcesCompat.getDrawable(res, res.getIdentifier("marker_stagenum_" + counter, "drawable", packageName), null);
     }
 
-    private static BitmapDrawable getEmojiDrawable(final Resources res, final String emoji, final String wantedSize) {
-        final EmojiUtils.EmojiPaint paint;
-        if (emojiPaintMap.containsKey(wantedSize)) {
-            paint = emojiPaintMap.get(wantedSize);
-        } else {
-            final float scalingFactor;
-            final float size;
-            switch (wantedSize) {
-                case "listMarkerForCache":
-                    scalingFactor = 1.2f;
-                    size = SIZE_LIST_MARKER_DP;
-                    break;
-                case "listMarkerForWaypoint":
-                    scalingFactor = 1.2f;
-                    size = SIZE_LIST_MARKER_DP;
-                    break;
-                case "iconMarkerForWaypoint":
-                    scalingFactor = 0.6f;
-                    size = SIZE_LIST_MARKER_DP;
-                    break;
-                case "iconMarkerForCache":
-                    scalingFactor = 0.6f;
-                    size = SIZE_LIST_MARKER_DP;
-                    break;
-                case "mainIconForCache":
-                    scalingFactor = (float) (Math.sqrt(0.5) * 1.15);
-                    size = SIZE_CACHE_MARKER_DP;
-                    break;
-                case "mainIconForWaypoint":
-                    scalingFactor = (float) (Math.sqrt(0.5) * 1.15);
-                    size = SIZE_CACHE_MARKER_DP;
-                    break;
-                default:
-                    scalingFactor = 1.2f;
-                    size = SIZE_CACHE_MARKER_DP;
-            }
-
-            final int availableSize = DisplayUtils.getPxFromDp(res, size, scalingFactor);
-            paint = new EmojiUtils.EmojiPaint(res, new Pair<>(availableSize, availableSize), availableSize, 0, DisplayUtils.calculateMaxFontsize(10, 1, 1000, availableSize));
-            emojiPaintMap.put(wantedSize, paint);
+    private static Drawable getEmojiDrawable(final Resources res, final String emoji, final String wantedSize, final float scaling) {
+        final float scalingFactor;
+        final float size;
+        switch (wantedSize) {
+            case "listMarkerForCache":
+                scalingFactor = 1.2f;
+                size = SIZE_LIST_MARKER_DP;
+                break;
+            case "listMarkerForWaypoint":
+                scalingFactor = 1.2f;
+                size = SIZE_LIST_MARKER_DP;
+                break;
+            case "iconMarkerForWaypoint":
+                scalingFactor = 0.6f;
+                size = SIZE_LIST_MARKER_DP;
+                break;
+            case "iconMarkerForCache":
+                scalingFactor = 0.6f;
+                size = SIZE_LIST_MARKER_DP;
+                break;
+            case "mainIconForCache":
+                scalingFactor = (float) (Math.sqrt(0.5) * 1.15);
+                size = SIZE_CACHE_MARKER_DP;
+                break;
+            case "mainIconForWaypoint":
+                scalingFactor = (float) (Math.sqrt(0.5) * 1.15);
+                size = SIZE_CACHE_MARKER_DP;
+                break;
+            default:
+                scalingFactor = 1.2f;
+                size = SIZE_CACHE_MARKER_DP;
         }
-        return EmojiUtils.getEmojiDrawable(paint, emoji);
+        final int logicalSize = DisplayUtils.getPxFromDp(res, size, scalingFactor);
+        final int availableSize = Math.max(1, (int) Math.ceil(logicalSize * scaling));
+        final String paintKey = wantedSize + ":" + availableSize;
+        EmojiUtils.EmojiPaint paint = emojiPaintMap.get(paintKey);
+        if (paint == null) {
+            paint = new EmojiUtils.EmojiPaint(res, new Pair<>(availableSize, availableSize), availableSize, 0, DisplayUtils.calculateMaxFontsize(10, 1, 1000, availableSize));
+            emojiPaintMap.put(paintKey, paint);
+        }
+        return withLogicalEmojiSize(EmojiUtils.getEmojiDrawable(paint, emoji), logicalSize);
+    }
+
+    private static Drawable withLogicalEmojiSize(final Drawable emoji, final int size) {
+        // Rasterize at the final resolution, but retain unscaled layout dimensions in the composite.
+        return new CompositeDrawable.Builder(size, size)
+                .addOwned(emoji, Gravity.CENTER, size, size)
+                .build();
     }
 
     private static float getCacheScalingFactor(final boolean applyScaling) {
@@ -836,11 +844,11 @@ public final class MapMarkerUtils {
         return applyScaling ? scalingFactorWpIcons : 1;
     }
 
-    private static Drawable getEmojiMarker(final Resources res, final String emoji) {
+    private static Drawable getEmojiMarker(final Resources res, final String emoji, final float scaling) {
         final Drawable markerBg = ViewUtils.getDrawable(R.drawable.marker_empty, true);
         final CompositeDrawable.Builder markerBuilder = new CompositeDrawable.Builder();
         markerBuilder.addOwned(markerBg);
-        markerBuilder.addOwned(getEmojiDrawable(res, emoji, "iconMarkerForWaypoint"));
+        markerBuilder.addOwned(getEmojiDrawable(res, emoji, "iconMarkerForWaypoint", scaling));
         return markerBuilder.build();
     }
 
