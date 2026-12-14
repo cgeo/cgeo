@@ -5,7 +5,7 @@
 - Nyhet: Visa karta på låsskärmen som tillval (#18383)
 - New: Warning if not all caches of a list can be displayed on the map (#18506)
 - Förändring: Ladda endast aktiverade spår, GeoJSON etc. på kartan (#18236)
-- New: Route optimizer keeps stage order for linear lab adventures (#18908)
+- Nytt: Ruttoptimerare håller ordning på stegen för linjära labbäventyr (#18908)
 
 ### Cachedetaljer
 - Nytt: Växla lagrad-på-enhetens-datum mellan relativ och exakt (#18393)
@@ -14,7 +14,22 @@
 - Fix: Broken colors under certain conditions (#17479)
 - Nytt: Nya attribut för Opencaching (#18584)
 - Fix: Offline log marker not updated correctly (#15398)
-- New: Option to show personal note / waypoint user notes in monospace font (#18895)
+- Nyhet: Alternativ för att visa personlig anteckning / vägpunkt-anteckningar för användare i fastbredd-typsnitt (#18895)
+- New: Create empty variables from notes (#18469)
+- Fix: List display issues (#11992) (#12527)
+- New: Support upload of field notes to opencaching.de (#14908)
+- New: Upload modified coordinates to opencaching.de (#14907)
+- Fix: Rot formula wraps shifts greater than 26 (#18972)
+- New: Optionally display all logs on single log tab (#18741)
+- New: Loading of owner and/or friends logs can be configured separately (#18741)
+- Nytt: Offline-översättning av vägpunkt-beskrivningar (#18401)
+- Fix: Ny lista, tangentbord gömmer poster (#18581)
+- Fix: List and quote formatting may be lost when decrypting a text (#19006)
+- New: Add owner-log-types for Opencaching (#4134)
+- Change: Updated smiley emojis to match latest geocaching.com references (#19030)
+- Change: User-defined cache created from list gets current coordinates as default (#18883)
+- New: Custom icon support for waypoints (#18804) (#18825)
+- New: Formatting toolbar for log/personal note editor (#19022)
 
 ### Wherigo-spelare
 -
@@ -29,4 +44,6 @@
 - New: Batch operation for "store waypoints & variables in personal note" (#18783)
 - New: Support trackable code from clipboard in trackable search (#17101)
 - Förändring: Begränsa valt datumintervall till "2000-nästa år" (#18790)
-- New: Make log templates sortable via drag & drop (#15880)
+- Nytt: Gör loggmallar sorterbara via dra & släpp (#15880)
+- New: Show notification while downloading translation models (#19000)
+- Change: Hide rating filter if no connector supports it (#18819)
