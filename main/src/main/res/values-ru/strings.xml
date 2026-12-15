@@ -1644,6 +1644,8 @@
     <string name="cache_log_menu_popup_title">Запись %s</string>
     <string name="cache_log_delete_reason_default">Запись была удалена с помощью c:geo</string>
     <string name="ignore_confirm_title">Внимание</string>
+    <string name="ignore_confirm_message">Если проигнорировать тайник, то он больше не будет отображаться при загрузке данных с сайта geocaching.com. Вы сможете снова увидеть тайник, только если перестанете его игнорировать на сайте. Кроме того, все ваши локальные данные, связанные с этим тайником, будут удалены.</string>
+    <string name="ignore_confirm_toast">Тайник %s теперь будет игнорироваться.</string>
     <string name="cache_status">Статус</string>
     <string name="cache_status_offline_log">Сохранена запись</string>
     <string name="cache_status_attended">Участвовал</string>
@@ -2688,6 +2690,7 @@
     <!-- Download map preference and menu entry -->
     <string name="downloadmap_title">Скачать офлайн-карту</string>
     <string name="downloadbackground_title">Скачать фоновую карту</string>
+    <string name="error_opening_backgroundmap">Ошибка при открытии фоновой карты</string>
     <string name="download_title">Скачать файл</string>
     <string name="downloadmap_info">Выберите файл с картой для вашего региона, нажав на значок «Сохранить».\n\nЗагрузка производится в фоновом режиме. Когда передача будет завершена, файл скопируется в папку карт c:geo и устанавится в качестве текущей карты.\n\nБудьте осторожны: загрузка карты может использовать много сетевого трафика!</string>
     <string name="downloadmap_filename">Загрузка %s</string>
