@@ -179,6 +179,18 @@
     <string name="log_announcement">Объявление</string>
     <string name="log_today">Сегодня</string>
     <string name="log_yesterday">Вчера</string>
+    <string name="log_formatting">Форматирование</string>
+    <string name="log_format_header_1">Заголовок 1</string>
+    <string name="log_format_header_2">Заголовок 2</string>
+    <string name="log_format_header_3">Заголовок 3</string>
+    <string name="log_format_italic">Курсив</string>
+    <string name="log_format_bold">Жирный</string>
+    <string name="log_format_quote">Цитата</string>
+    <string name="log_format_link">Ссылка</string>
+    <string name="log_format_link_title">Заголовок</string>
+    <string name="log_format_rule">Горизонтальная линия</string>
+    <string name="log_format_unordered_list">Маркированный список</string>
+    <string name="log_format_ordered_list">Упорядоченный список</string>
     <string name="log_smilies">Смайлики</string>
     <string name="log_image">Добавить фото</string>
     <string name="log_images">Фото</string>
@@ -244,6 +256,7 @@
     <!-- errors, warnings, info toasts -->
     <string name="err_none">OK</string>
     <string name="err_parse">Не удалось разобрать страницу входа</string>
+    <string name="err_captcha">Для использования сервиса требуется пройти капчу. Пожалуйста, откройте в браузере сайт geocaching.com и решите капчу, которая отобразится при входе в систему. Затем попробуйте снова войти в систему с помощью c:geo.</string>
     <string name="err_server_general">Не удалось подключиться к серверу геокэшинга. Возможно, веб-сайт недоступен или ваше подключение к Интернет не работает.</string>
     <string name="err_server_gc">Не удалось установить соединение с Geocaching.com. Возможно, веб-сайт недоступен или ваше подключение к Интернет не работает.</string>
     <string name="err_server_ec">Не удалось соединиться с Extremcaching.com , возможно сайт не работает, или у вас отключено интернет соединение.</string>
@@ -372,6 +385,14 @@
     <string name="translator_model_download_notification">Загрузка модели перевода началась</string>
     <string name="translator_model_download_success">Модель перевода для %s загружена</string>
     <string name="translator_model_download_error">Не удалось загрузить модель перевода %1$s: %2$s</string>
+    <string name="translator_model_download_progress_title">Скачивание модели перевода %s</string>
+    <plurals name="translator_model_download_progress_remaining">
+        <item quantity="one">%1$d из %2$d файл остался</item>
+        <item quantity="few">%1$d из %2$d файла осталось</item>
+        <item quantity="many">%1$d из %2$d файлов осталось</item>
+        <item quantity="other">%1$d из %2$d файлов осталось</item>
+    </plurals>
+    <string name="translator_model_download_error_no_network">Нет интернета</string>
     <string name="translator_model">Модель перевода</string>
     <string name="translator_tooltip">Офлайн перевод</string>
     <string name="translator_language_select">Выберите исходный язык</string>
@@ -421,6 +442,11 @@
     <string name="any_button">Навигация</string>
     <string name="unknown_scan">Не найдено геокодов в процессе сканирования.</string>
     <!-- Store waypoints -->
+    <string name="cache_menu_personal_note_artefacts">Сохранить путевые точки в личной заметке</string>
+    <string name="caches_personal_note_store_artefacts_all">Сохранить путевые точки в личных заметках для всех тайников</string>
+    <string name="caches_personal_note_store_artefacts_selected">Сохранить путевые точки в личных заметках для выбранных тайников</string>
+    <string name="command_personal_note_store_artefact_progress">Сохранение путевых точек в личных заметках...</string>
+    <string name="command_personal_note_store_artefact_result">Личные заметки обновлены: %1$d </string>
     <!-- caches -->
     <string name="caches_no_cache">Здесь тайников нет</string>
     <string name="caches_more_caches">Загрузить больше тайников</string>
@@ -437,6 +463,7 @@
     <string name="caches_store_offline_map">Сохранить тайники офлайн</string>
     <string name="caches_store_selected">Сохранить выбранное</string>
     <string name="caches_store_background_title">Загрузить тайники</string>
+    <string name="caches_store_background_already_stored">Некоторые тайники уже сохранены. Что с ними делать?</string>
     <string name="caches_store_background_option_nothing">Ничего не делать</string>
     <string name="caches_store_background_option_add_to_list">Добавить в список</string>
     <string name="caches_store_background_option_refresh_and_add">Обновить и добавить в список</string>
@@ -498,10 +525,29 @@
     <string name="caches_watch_selected">Добавить выбранное в список наблюдения</string>
     <string name="caches_unwatch_selected">Удалить выбранное из списка наблюдения</string>
     <string name="watchlist_background_started">Обновление списка наблюдения началось в фоновом режиме</string>
+    <string name="watchlist_add_background_title">Добавление в отслеживаемые</string>
+    <string name="watchlist_add_background_canceled" tools:ignore="PluralsCandidate">Добавление в отслеживаемые отменено: %1$d/%2$d выполнено</string>
+    <string name="watchlist_add_background_failed" tools:ignore="PluralsCandidate">Не удалось добавить в список отслеживания: %1$d/%2$d выполнено</string>
+    <plurals name="watchlist_add_background_result">
+        <item quantity="one">%d тайник добавлен в отслеживаемые</item>
+        <item quantity="few">%d тайника добавлены в отслеживаемые</item>
+        <item quantity="many">%d тайников добавлены в отслеживаемые</item>
+        <item quantity="other">%d тайников добавлены в отслеживаемые</item>
+    </plurals>
+    <string name="watchlist_remove_background_title">Удаление из списка отслеживаемых</string>
+    <string name="watchlist_remove_background_canceled" tools:ignore="PluralsCandidate">Удаление из списка наблюдения отменено: %1$d/%2$d выполнено</string>
+    <string name="watchlist_remove_background_failed" tools:ignore="PluralsCandidate">Не удалось удалить из списка наблюдения: %1$d/%2$d выполнено</string>
+    <plurals name="watchlist_remove_background_result">
+        <item quantity="one">%d тайник удален из списка наблюдения</item>
+        <item quantity="few">%d тайника удалены из списка наблюдения</item>
+        <item quantity="many">%d тайников удалены из списка наблюдения</item>
+        <item quantity="other">%d тайник удален из списка наблюдения</item>
+    </plurals>
     <string name="caches_upload_modifiedcoords">Загрузить измененные координаты</string>
     <string name="caches_upload_modifiedcoords_warning">Вы точно хотите загрузить измененные координаты для всех выбранных тайников и перезаписать существующие координаты на сервисе. Это действие не может быть отменено.</string>
     <string name="caches_upload_allcoords">Загрузить координаты для всех тайников</string>
     <string name="caches_upload_allcoords_dialogtitle">ПРЕДУПРЕЖДЕНИЕ - Загрузка всех координат</string>
+    <string name="caches_upload_allcoords_warning">Это приведет к перезаписи существующих на сервере координат для всех (выбранных) тайников вашего списка текущими координатами из c:geo! Это следует использовать только в особых случаях, например, если вы импортировали файл GPX, содержащий исправленные координаты, в качестве координат для списка. Отменить это действие невозможно, поэтому используйте его только в том случае, если вы знаете, что делаете. В обычных случаях лучше воспользоваться функцией «Загрузить измененные координаты» в том же меню.</string>
     <string name="caches_share_geocodes">Поделиться списком геокодов</string>
     <string name="caches_refresh_selected">Обновить выбранные</string>
     <string name="caches_refresh_all">Обновить все</string>
@@ -528,14 +574,31 @@
     </plurals>
     <string name="caches_warning_delete_all_caches">Это действие приведет к удалению всех тайников (%d) с вашего устройства.</string>
     <string name="caches_warning_remove_from_list_user_data_others">Убрать другие</string>
+    <plurals name="caches_warning_remove_caches_from_single_list">
+        <item quantity="one">%1$d/%2$d тайник находится только в этом списке. Если удалить этот тайник из списка, он будет удален с вашего устройства.</item>
+        <item quantity="few">%1$d/%2$d тайника находятся только в этом списке. Если удалить эти тайники из списка, они будут удалены с вашего устройства.</item>
+        <item quantity="many">%1$d/%2$d тайников находятся только в этом списке. Если удалить эти тайники из списка, они будут удалены с вашего устройства.</item>
+        <item quantity="other">%1$d/%2$d тайников находятся только в этом списке. Если удалить их из списка, они будут удалены с вашего устройства.</item>
+    </plurals>
     <string name="caches_show_attributes_all">Показать обзор атрибутов для всех тайников</string>
     <string name="caches_show_attributes_selected">Показать обзор атрибутов для выбранных тайников</string>
     <string name="caches_set_cache_icon">Установить иконку тайника</string>
     <string name="caches_set_cache_icon_all">Установить иконку тайника для всех тайников</string>
     <string name="caches_set_cache_icon_selected">Установить иконку тайника для выбранных тайников</string>
+    <string name="caches_set_final_wp_as_corrected_coords_all">Установить финальные координаты в качестве координат</string>
+    <string name="caches_set_final_wp_as_corrected_coords_selected">Установить финальные координаты в качестве координат (отобранные)</string>
+    <plurals name="caches_set_final_wp_as_corrected_coords_info">
+        <item quantity="one">Применить финальную путевую точку как скорректированную координату в %1$d тайнике.</item>
+        <item quantity="few">Применить финальную путевую точку как скорректированную координату в %1$d тайниках.</item>
+        <item quantity="many">Применить финальную путевую точку как скорректированную координату в %1$d тайниках.</item>
+        <item quantity="other">Применить финальную путевую точку как скорректированную координату в %1$d тайниках.</item>
+    </plurals>
+    <string name="caches_set_final_wp_as_corrected_coords_none_found">Не найдены тайники с конечной путевой точкой.</string>
     <string name="caches_reset_cache_icons_title">Сбросить иконку тайника</string>
     <string name="caches_make_list_unique">Удалить эти тайники из других списков</string>
     <string name="caches_set_listmarker">Установить маркер списка</string>
+    <string name="caches_recalculate_health_score_all">Пересчитать показатели состояния тайников для всех тайников</string>
+    <string name="caches_recalculate_health_score_selected">Пересчитать показатели состояния тайников для выбранных тайников</string>
     <string name="caches_askdeletion">Спросить про удаление, если пусто</string>
     <string name="select_icon">Выбрать иконку</string>
     <string name="onetime_missing_unicode_info">Ваша версия Android не поддерживает автоматическое определение иконок - некоторые символы могут отсутствовать</string>
@@ -654,6 +717,7 @@
     <string name="cache_filter_storage_select_title">Выберите фильтр</string>
     <string name="cache_filter_stringfilter_matchcase">С учётом регистра</string>
     <string name="cache_filter_stringfilter_searchtext_hint">Искомый текст</string>
+    <string name="cache_filter_stringfilter_info">В опции «Шаблон» используйте подстановочные знаки * и ?. * обозначает ноль, один или несколько символов; ? обозначает один символ. Например, шаблон «H?mburg*» подойдет для слов «Homburg» или «Hamburg at Night», но не для «A day in Hamburg» или «Hahmburg»</string>
     <string name="cache_filter_stringfilter_type_is_not_present">Отсутствует</string>
     <string name="cache_filter_stringfilter_type_is_present">Имеется</string>
     <string name="cache_filter_stringfilter_type_contains">Содержит</string>
@@ -670,6 +734,7 @@
     <string name="cache_filter_checkboxlist_add_items">Добавить больше элементов</string>
     <string name="cache_filter_checkboxlist_add_all_items">Добавить все</string>
     <string name="cache_filter_checkboxlist_add_items_dialog_title">Добавить элементы</string>
+    <string name="cache_filter_cache_icon">Своя иконка тайника</string>
     <string name="cache_filter_favorites_absolute">Числа</string>
     <string name="cache_filter_favorites_percentage">Процент</string>
     <string name="cache_filter_distance_coordinates">Координаты</string>
@@ -789,6 +854,7 @@
     <string name="dialog_parent">Исходный элемент</string>
     <string name="dialog_parent_select">Выбрать исходный элемент</string>
     <string name="dialog_parent_new">Создать новый исходный элемент</string>
+    <string name="dialog_name">Название</string>
     <!-- about -->
     <string name="about_version">Версия</string>
     <string name="about_changelog">Изменения</string>
@@ -829,6 +895,7 @@
     <string name="contribution_projectleader">лидер проекта</string>
     <string name="contribution_graphics">графика</string>
     <string name="debug_user_error_report_title">Сообщить о проблеме</string>
+    <string name="debug_user_error_errortext">Возникла непредвиденная проблема, о которой мы просим вас сообщить нам:</string>
     <string name="debug_user_error_explain_options">Помогите нам исправить проблемы c:geo, сообщив об этом по электронной почте (не забудьте добавить системную информацию и логи c:geo).\nПожалуйста, также укажите подробное описание ошибки в вашем сообщении!\n\nПеред отправкой письма, пожалуйста, также проверьте раздел часто задаваемых вопросов (FAQ) и/или социальные сети на предмет описания уже обнаруженных проблем.\nДругие варианты контактов можно найти в разделе \"О c:geo\"</string>
     <!-- download manager -->
     <string name="debug_current_downloads">Текущие загрузки</string>
@@ -842,6 +909,12 @@
     <string name="downloader_retry_download_details">Вы хотите повторить загрузку файла?</string>
     <string name="downloader_delete_all_pending">Удалить все</string>
     <string name="downloader_delete_all_confirmation">Удалить все незавершенные загрузки?</string>
+    <plurals name="downloader_delete_all_message">
+        <item quantity="one">Это отменит %d ожидающую загрузку файлов и удалит загруженные части. Это действие нельзя отменить.</item>
+        <item quantity="few">Это отменит %d ожидающих загрузку файла и удалит загруженные части. Это действие нельзя отменить.</item>
+        <item quantity="many">Это отменит %d ожидающих загрузку файлов и удалит загруженные части. Это действие нельзя отменить.</item>
+        <item quantity="other">Это отменит %d ожидающих загрузку файлов и удалит загруженные части. Это действие нельзя отменить.</item>
+    </plurals>
     <string name="downloader_deleted_all">Удалить все незавершенные загрузки</string>
     <!-- Android system download manager status messages -->
     <string name="asdm_status_failed">Ошибка загрузки (попыток больше не будет)</string>
@@ -893,10 +966,29 @@
     <string name="settings_hide_tileproviders_summary">Исключить один или несколько источников карты из выбора источника карты</string>
     <string name="settings_unifiedMapVariants_title">Варианты ЕдинойКарты</string>
     <string name="settings_userDefinedTileProvider">Ваш поставщик карт</string>
+    <string name="settings_userDefinedTileProviders">Пользовательские провайдеры карт</string>
+    <string name="settings_userDefinedTileProviders_summary">Сервера с картами для использования в качестве дополнения к тем, что идут в комплекте с c:geo</string>
+    <string name="settings_userDefinedTileProvider_addnew">Добавить провайдеры карт</string>
+    <string name="settings_userDefinedTileProvider_edit">Редактировать провайдера карт</string>
+    <string name="settings_userDefinedTileProvider_remove_confirm">Вы действительно хотите удалить этого провайдера карт?</string>
     <string name="settings_userDefinedTileProviderUri">Введите полный URI-адрес (без косой черты) поставщика плиток карт или введите полный URI-адрес с параметрами (включая {X}, {Y} и {Z}). Убедитесь, что вы проверили условия использования этих карт и соблюдаете их.</string>
+    <string name="settings_tileOverlays">Пользовательские слои</string>
+    <string name="settings_tileOverlays_summary">Серверы карт, на которых поверх карт отображаются слои, например морские отметки или пешеходные маршруты</string>
+    <string name="settings_tileOverlays_add">Добавить слой</string>
+    <string name="settings_tileOverlays_edit">Редактировать слой</string>
+    <string name="settings_tileOverlays_url_hint">Введите полный URI (идентификатор ресурса), включая подстановки {X}, {Y} и {Z}. Плитки карт должны быть прозрачными, если на них нет данных. Убедитесь, что вы ознакомились с условиями использования карт провайдера и соблюдаете их.</string>
+    <string name="settings_tileOverlays_delete">Удалить слой</string>
+    <string name="settings_tileOverlays_delete_confirm">Удалить слой \"%1$s\"?</string>
     <!-- shared by the user-defined tile providers and the user-defined tile overlays -->
     <string name="settings_tileUrl_name">Название</string>
+    <string name="settings_tileUrl_uri">Uri</string>
+    <string name="settings_tileUrl_invalid">Пожалуйста, введите URI http(s), содержащий {X}, {Y} и {Z}</string>
     <string name="settings_tileUrl_test">Проверка</string>
+    <string name="settings_tileUrl_testing">Проверка\u2026</string>
+    <string name="settings_tileUrl_testok">Получена плитка карты</string>
+    <string name="settings_tileUrl_testfailed_title">Плитка карты не получена</string>
+    <string name="settings_tileUrl_testfailed">Не удалось загрузить плитку карты с этого сервера (%1$s). Возможно, указан неверный Uri или сервер временно недоступен.</string>
+    <string name="settings_tileUrl_copied">Скопировано, готово к публикации</string>
     <string name="settings_title_data_dir">Папка данных тайников</string>
     <string name="settings_title_data_dir_usage">Папка данных тайников (сейчас %1$s)</string>
     <string name="calculate_dataDir_title">Использование данных тайниками</string>
@@ -948,6 +1040,7 @@
     <string name="err_vote_send_rating">При отправке оценки произошла ошибка.</string>
     <string name="init_login_popup">Вход</string>
     <string name="init_login_popup_working">Выполняется вход</string>
+    <string name="init_login_popup_ok">Логин ОК</string>
     <string name="init_login_popup_failed">Ошибка входа</string>
     <string name="init_login_popup_failed_reason">Ошибка входа: %s</string>
     <string name="init_login_popup_not_authorized">Не авторизован</string>
@@ -968,6 +1061,8 @@
     <string name="init_template_text">Текст шаблона</string>
     <string name="init_log_template">Шаблон записи</string>
     <string name="init_log_template_addnew">Добавить шаблон</string>
+    <string name="init_log_templates_manage">Управление шаблонами записей</string>
+    <string name="init_log_templates_none">Нет шаблонов записей</string>
     <string name="init_log_template_remove_confirm">Вы действительно хотите удалить этот шаблон?</string>
     <string name="init_log_templates">Шаблоны записей</string>
     <string name="init_log_template_prefix">Шаблон:\u0020</string>
@@ -994,8 +1089,12 @@
     <string name="init_signature_template_tblocation_geocache_name">Трекабл - Название тайника</string>
     <string name="init_signature_template_tblocation_user">Трекабл - Пользователь</string>
     <string name="init_summary_bettercacher">Загрузить уровень тайника и категории с BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Свои записи и записи друзей</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Отображать дополнительную страницу блокнота для своих записей и записей друзей</string>
+    <string name="init_friend_logs_wanted">Загрузить записи друзей</string>
+    <string name="init_summary_friend_logs_wanted">Дополнительно загрузить записи ваших друзей</string>
+    <string name="init_load_owner_logs">Загрузить записи автора</string>
+    <string name="init_summary_load_owner_logs">Дополнительно загрузить записи автора тайника, в том числе более старые</string>
+    <string name="init_friendlogs_separate_tab">Отдельная вкладка для записей друзей/своих</string>
+    <string name="init_summary_friendlogs_separate_tab">Отображать записи друзей, свои записи и записи автора тайника на дополнительной странице, а не фильтровать их в общем блокноте</string>
     <string name="init_openlastdetailspage">Запоминать страницу</string>
     <string name="init_summary_openlastdetailspage">Открывать последнюю использованную страницу (блокнот, детали, описание)</string>
     <string name="init_address">Показывать адрес</string>
@@ -1010,6 +1109,7 @@
     <string name="init_translator_external_description">Приложение для внешнего переводчика</string>
     <string name="system_default">По умолчанию</string>
     <string name="init_showwaypoints">Показать точки</string>
+    <string name="init_showwaypoint_description">Если на карте отображается меньше указанного количества тайников, их путевые точки отображаются дополнительно.</string>
     <string name="init_zoomincludingwaypoints">Увеличение вместе с точками</string>
     <string name="init_zoomincludingwaypoints_description">При показе одиночного тайника масштаб будет таким, чтобы вместить все точки тайника</string>
     <string name="init_visitedWaypointsSemiTransparent">Посещенные путевые точки полупрозрачны</string>
@@ -1034,6 +1134,7 @@
     <string name="init_bigSmileysOnMap">Большие иконки</string>
     <string name="init_summary_bigSmileysOnMap">Если включено, на карте вместо иконки, обозначающей тип тайника, будут символы типа смайлика «Найден» или метки «Координаты исправлены».</string>
     <string name="init_dtMarkerOnCacheIcon">Рейтинг сложность/местность на значке тайника</string>
+    <string name="init_summary_dtMarkerOnCacheIcon">Отображение маркеров Сложности (слева) и Местности (справа) на маркерах тайника в правом верхнем углу («сохраненный» маркер перемещается в центр).</string>
     <string name="init_showElevation">Показать высоту</string>
     <string name="init_summary_showElevation">Показывать информацию о высоте для текущего местоположения взятую из данных маршрутизации или со спутниковой системы навигации (если доступно)</string>
     <string name="init_elevation_notAvailable">"Данные о высотах отсутствуют"</string>
@@ -1047,6 +1148,8 @@
     <string name="init_summary_global_wp_extraction_disable">Отключить извлечение путевых точек из личных записей тайников. Оно по-прежнему может быть включено для отдельных тайников, путем деактивации чекбокса под индивидуальными заметками тайника.</string>
     <string name="init_prevent_cache_note_merge">Перезаписывать личные заметки тайников</string>
     <string name="init_summary_prevent_cache_note_merge">Если этот параметр включен, c:geo удалит локально сохранённую заметку и заменит её заметкой, сохранённой на сервере. Заметки не будут объединены.</string>
+    <string name="init_notes_monospace">Моноширинный шрифт для заметок</string>
+    <string name="init_summary_notes_monospace">Отображайте и редактируйте свои заметки (личные заметки в тайнике, заметки путевых точек, заметки в калькуляторе координат) шрифтом с одинаковой шириной символов, чтобы столбцы, таблицы и координаты располагались ровно.</string>
     <string name="init_customtabs_as_browser">Использовать Chrome WebView</string>
     <string name="init_summary_customtabs_as_browser">Сайты будут отображаться прямо в c:geo, а не во внешнем браузере. Это возможно только если установлен Chrome</string>
     <string name="init_rot13_hint">Шифровать подсказку</string>
@@ -1327,6 +1430,7 @@
     <string name="map_source_google_terrain">Google: ландшафт</string>
     <string name="map_source_osm_offline_combined">Совмещённые (офлайн)</string>
     <string name="map_source_nomap">Без карты</string>
+    <string name="map_grayscale">Карта серым</string>
     <string name="map_source_attribution_dialog_title">Источник</string>
     <string name="init_sendToCgeo">Отправить в c:geo</string>
     <string name="settings_info_send2cgeo_title">Подробная информация о send2cgeo</string>
@@ -1561,9 +1665,11 @@
     <string name="cache_hint">Подсказка</string>
     <string name="cache_hint_not_available">Нет подсказок</string>
     <string name="cache_logs">Блокнот</string>
+    <string name="cache_logs_friends">Друзья</string>
+    <string name="cache_logs_own">Свои</string>
+    <string name="cache_logs_owner">Автор</string>
     <string name="cache_latest_logs">Блокнот</string>
     <string name="cache_logs_friends_and_own">Свои записи и записи друзей</string>
-    <string name="cache_logs_friends">Друзья</string>
     <string name="cache_dialog_loading_details">Загрузка детальной информации о тайнике…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Загрузка страницы</string>
     <string name="cache_dialog_loading_details_status_details">Обработка деталей</string>
@@ -1614,7 +1720,7 @@
     <string name="cache_menu_set_DNF">Установить как не найденный</string>
     <string name="cache_menu_reset_foundstate">Сбросить состояние \"найден\"</string>
     <string name="cache_foundstate_updated">Состояние \"найден\" обновлено</string>
-    <string name="cache_menu_set_cache_icon">Установить иконку тайника</string>
+    <string name="cache_menu_set_cache_icon">Установить свою иконку</string>
     <string name="cache_menu_change_description_style">Изменить стиль описания</string>
     <string name="cache_icon_updated">Иконка тайника обновлена</string>
     <string name="cache_menu_details">Детали</string>
@@ -1636,6 +1742,8 @@
     <string name="cache_log_menu_popup_title">Запись %s</string>
     <string name="cache_log_delete_reason_default">Запись была удалена с помощью c:geo</string>
     <string name="ignore_confirm_title">Внимание</string>
+    <string name="ignore_confirm_message">Если проигнорировать тайник, он больше не будет отображаться при загрузке данных с сайта geocaching.com. Вы сможете снова увидеть тайник, только если перестанете его игнорировать на сайте. Кроме того, все ваши локальные данные, связанные с этим тайником, будут удалены.</string>
+    <string name="ignore_confirm_toast">Тайник %s теперь будет игнорироваться.</string>
     <string name="cache_status">Статус</string>
     <string name="cache_status_offline_log">Сохранена запись</string>
     <string name="cache_status_attended">Участвовал</string>
@@ -1701,6 +1809,9 @@
     <string name="cachedetails_progress_unfavorite">Удалено из избранного</string>
     <string name="cache_multiple_wherigo_cartridges_title">Несколько картриджей Wherigo</string>
     <string name="cache_multiple_wherigo_cartridges_message">Обратитесь к списку тайников для получения дополнительной информации о картриджах.</string>
+    <string name="cache_wherigo_no_cartridge_fetch">Поиск картриджа Wherigo</string>
+    <string name="cache_wherigo_no_cartridge_title">Картридж Wherigo не найден</string>
+    <string name="cache_wherigo_no_cartridge_message">Информацию о получении картриджа смотри в списке тайников.</string>
     <string name="cache_wherigo_cartridge_not_downloaded">%s - не загружен</string>
     <string name="cache_wherigo_start">Скачать и запустить этот Wherigo с помощью встроенного в c: geo проигрывателя</string>
     <string name="cache_wherigo_credentials">Чтобы играть в эту игру, используя внутренний проигрыватель c:geo, вам сначала необходимо авторизоваться на geocaching.com. Нажмите на кнопку справа, чтобы перейти к настройке.</string>
@@ -1735,6 +1846,7 @@
     <string name="internal_cache_default_description">Это пользовательский тайник</string>
     <string name="internal_cache_default_owner">Вы</string>
     <string name="internal_goto_targets_title">\"Перейти к\" целям</string>
+    <string name="internal_goto_targets_description">В этом тайнике хранятся ваши последние цели, к которым вы переходили. Он создается автоматически после использования функции «Перейти» в главном меню. Введенные координаты сохраняются в путевых точках этого тайника. Если вам больше не нужны эти координаты, вы можете безопасно удалить этот тайник или любую из его путевых точек. Кроме того, вы можете переместить тайник в любой другой список по вашему выбору.</string>
     <string name="goto_targets_deprecation_title">Уведомление о неактуальности</string>
     <string name="goto_targets_deprecation_notice">Функция \"Перейти к\" устарела и будет удалена в будущей версии. Пожалуйста, используйте вместо неё пользовательские тайники для новых целей.</string>
     <string name="init_longtap_map">Долгое нажатие на карте</string>
@@ -1744,6 +1856,8 @@
     <string name="init_ActionbarAutohide">Скрыть панель инструментов при нажатии</string>
     <string name="init_summary_ActionbarAutohide">Нажмите на свободное место на карте, чтобы скрыть/показать панель инструментов</string>
     <string name="init_autozoom_consider_lastcenter">Восстановить локацию при открытии списка</string>
+    <string name="init_mapOnLockScreen">Экран Блокировки</string>
+    <string name="init_summary_mapOnLockScreen">Показывать карту на экране блокировки вашего устройства. Чтобы разблокировать устройство во время просмотра карты, нажмите кнопку назад или выполните соответствующий жест.</string>
     <string name="init_summary_autozoom_consider_lastcenter_on">Когда открыт список тайников и карта перемещена, то восстановить предыдущую позицию. Иначе отмасштабировать, чтобы показать все тайники.</string>
     <string name="init_summary_autozoom_consider_lastcenter_off">Когда открыт список тайников, установить масштаб так, чтобы вмещать все тайники.</string>
     <string name="goto_targets_list">Внутренние тайники</string>
@@ -1847,6 +1961,8 @@
     <string name="projection_type_bearing_hint_distance">Расстояние</string>
     <string name="projection_type_offset">Смещение</string>
     <string name="projection_type_offset_info">Смещение. широта %1$s микроминут (mm), долгота %2$s микроминут</string>
+    <string name="projection_type_offset_hint_latitude">Смещение по широте в тысячных долях минут</string>
+    <string name="projection_type_offset_hint_longitude">Смещение по долготе в тысячных долях минут</string>
     <!-- Variables -->
     <string name="variables_titletext">Здесь можно сохранить значения и выполнить вычисления, связанные с этим тайником</string>
     <string name="variables_titletext_short">Значения и расчеты</string>
@@ -1860,6 +1976,7 @@
     <string name="variables_deleteall_confirm_text">Вы действительно хотите удалить все переменные для этого тайника?</string>
     <string name="variables_info">Помощь</string>
     <string name="variables_varname_dialog_title">Имя переменной</string>
+    <string name="variables_varname_dialog_message">Введите имя переменной (или оставьте пустым)</string>
     <!-- Calculated coordinates -->
     <string name="calccoord_guided_mode">Помощник</string>
     <string name="calccoord_guided_edit">Нажмите на цифру, чтобы изменить</string>
@@ -1966,6 +2083,7 @@
     <string name="map_routing_activate_title">Включить маршрутизацию</string>
     <string name="map_routing_activate">Некоторые режимы маршрутизации в настоящее время недоступны, так как не выбран механизм маршрутизации.\n\nВы хотите активировать внутренний механизм маршрутизации c:geo и загрузить данные маршрутизации?</string>
     <string name="map_autorotation">Автоповорот карты</string>
+    <string name="map_autorotation_disable">Отключить автоповорот карты?\n\nВы можете снова включить его в меню поворота карты</string>
     <string name="quick_settings">Быстрые настройки</string>
     <string name="quick_settings_info">Некоторые настройки карты (настройки карты, скрытие, навигация) были перемещены в новое окно \"Быстрые настройки\"\nВы можете открыть это окно, используя иконку по центру внизу карты.</string>
     <string name="zoom_in">Приблизить</string>
@@ -1997,6 +2115,7 @@
     <string name="geo_search_label">Поиск тайников поблизости</string>
     <string name="search_bar_hint">Поиск тайника / трекабла</string>
     <string name="search_bar_hint_settings">Настройки поиска</string>
+    <string name="search_index_updated">База данных поиска обновлена</string>
     <string name="search_coordinates">Координаты</string>
     <string name="search_address">Адрес</string>
     <string name="search_geo">Код тайника</string>
@@ -2106,9 +2225,10 @@
     <string name="export_fieldnotes">Экспорт полевых заметок</string>
     <string name="fieldnotes">заметки</string>
     <string name="export_fieldnotes_info">Полевые заметки будут экспортированы в /sdcard/field-notes с текущей датой и временем в имени файла.</string>
-    <string name="export_fieldnotes_upload">Загрузить на geocaching.com</string>
     <string name="export_fieldnotes_uploading">Загрузка…</string>
-    <string name="export_fieldnotes_upload_success">Успешно загружено на geocaching.com</string>
+    <string name="export_fieldnotes_upload_websites">Загрузить на сайты</string>
+    <string name="export_fieldnotes_upload_to_success">Загрузка в %s прошла успешно</string>
+    <string name="export_fieldnotes_upload_to_failed">Не удалось загрузить в %s</string>
     <string name="export_fieldnotes_onlynew">Только с момента последнего экспорта</string>
     <string name="export_fieldnotes_creating">Создание полевых заметок…</string>
     <string name="export_gpx_info">GPX файл будет экспортирован в %1$s в файл с текущей датой и временем в имени.</string>
@@ -2116,6 +2236,8 @@
     <string name="export_confirm_message">В: %1$s\nИмя файла: %2$s</string>
     <string name="export_persnotes">Выгрузить личные заметки</string>
     <string name="export_persnotes_uploading">Загрузка личной заметки %1$d</string>
+    <string name="export_persnotes_background_canceled" tools:ignore="PluralsCandidate">Загрузка отменена: загружено %1$d/%2$d заметок</string>
+    <string name="export_persnotes_background_failed" tools:ignore="PluralsCandidate">Ошибка при загрузке: загружено %1$d/%2$d заметок</string>
     <plurals name="export_persnotes_upload_success">
         <item quantity="one">Успешно загружена %1$d заметка</item>
         <item quantity="few">Успешно загружены %1$d заметки</item>
@@ -2127,6 +2249,14 @@
     <string name="export_modifiedcoords_success">Загрузка завершена</string>
     <string name="export_modifiedcoords_result" tools:ignore="PluralsCandidate">Загрузка завершена: %1$d неудачно / %2$d ok</string>
     <string name="export_modifiedcoords_error">Загрузка не удалась</string>
+    <string name="export_modifiedcoords_background_canceled" tools:ignore="PluralsCandidate">Загрузка отменена:%1$d/%2$d выполнено</string>
+    <string name="export_modifiedcoords_background_failed" tools:ignore="PluralsCandidate">Загрузка не удалась: %1$d/%2$d выполнено</string>
+    <plurals name="export_modifiedcoords_background_result">
+        <item quantity="one">%d координата загружена</item>
+        <item quantity="few">%d координаты загружены</item>
+        <item quantity="many">%d координат загружено</item>
+        <item quantity="other">%d координат загружено</item>
+    </plurals>
     <string name="filename_without_extension">Имя файла (без расширения)</string>
     <!-- GC attributes -->
     <string name="attribute_dogs_yes">Можно с собаками</string>
@@ -2352,6 +2482,9 @@
     <string name="attribute_historic_no">Не заброшка или руины</string>
     <string name="attribute_blind_people_yes">Подходит для слепых</string>
     <string name="attribute_blind_people_no">Не подходит для слепых</string>
+    <string name="attribute_architecture_detail">Архитектурная деталь</string>
+    <string name="attribute_natural_monument">Памятник природы</string>
+    <string name="attribute_street_art">Уличное искусство</string>
     <string name="attribute_unknown">Неизвестный атрибут</string>
     <!-- cache attribute categories -->
     <string name="cat_status">Состояние тайника</string>
@@ -2504,6 +2637,7 @@
     <string name="live_map_status_http429">Пожалуйста, не спешите, слишком много запросов к %s</string>
     <string name="live_map_status_error">Ошибка загрузки данных карты: %s</string>
     <string name="live_map_status_partial">Частичный результат (увеличьте масштаб, чтобы уменьшить количество загружаемых тайников): %s</string>
+    <string name="live_map_status_map_limit">Некоторые тайники из списка были пропущены, так как был достигнут установленный лимит.</string>
     <string name="live_map_status_normal">Загрузка данных без проблем: %s</string>
     <string name="list_list_headline">Списки:</string>
     <string name="filters_list_headline">Фильтры:</string>
@@ -2560,6 +2694,8 @@
     <string name="notification_channel_cache_download_description">уведомления о фоновых загрузках тайников</string>
     <string name="notification_channel_log_name">размещение записи</string>
     <string name="notification_channel_log_description">уведомления о ходе выполнения и ошибках при публикации записей в тайники</string>
+    <string name="notification_channel_translation_model_name">загрузка модели перевода</string>
+    <string name="notification_channel_translation_model_description">прогресс и результат загрузки моделей оффлайн-переводов</string>
     <string name="notification_download_receiver_title">Импорт загрузки</string>
     <!-- individual routes -->
     <string name="individual_route">Личный маршрут</string>
@@ -2601,6 +2737,7 @@
     <string name="generating_distance_matrix">Создание матрицы расстояния</string>
     <string name="running_route_optimizations">Выполняется оптимизация маршрута</string>
     <string name="route_optimization_finished">Оптимизация маршрута завершена</string>
+    <string name="route_linear_alc_order_violated">Текущий порядок нарушает последовательность прохождения хотя бы одного линейного квеста в Adventure Lab</string>
     <!-- changed permissions one time message -->
     <string name="changed_permissions_title">Изменённые разрешения</string>
     <string name="changed_permissions_info">В Android появилось новое разрешение, которое требуется c:geo. Запустите мастер настройки, чтобы проверить предоставленные права и получить более подробную информацию. Это можно сделать и позже, используя пункт меню на домашнем экране c:geo.\n\nЗапустить мастер настройки сейчас?</string>
@@ -2675,6 +2812,7 @@
     <!-- Download map preference and menu entry -->
     <string name="downloadmap_title">Скачать офлайн-карту</string>
     <string name="downloadbackground_title">Скачать фоновую карту</string>
+    <string name="error_opening_backgroundmap">Ошибка при открытии фоновой карты</string>
     <string name="download_title">Скачать файл</string>
     <string name="downloadmap_info">Выберите файл с картой для вашего региона, нажав на значок «Сохранить».\n\nЗагрузка производится в фоновом режиме. Когда передача будет завершена, файл скопируется в папку карт c:geo и устанавится в качестве текущей карты.\n\nБудьте осторожны: загрузка карты может использовать много сетевого трафика!</string>
     <string name="downloadmap_filename">Загрузка %s</string>
@@ -2773,12 +2911,14 @@
     <string name="wizard_permissions_title">Установить разрешения для приложения</string>
     <string name="wizard_permissions_intro">c:geo для корректной работы на вашем устройстве нужны определенные разрешения.\nДалее я дам дополнительные пояснения.</string>
     <string name="wizard_permissions_folder_title">Выбрать папку: %s</string>
+    <string name="wizard_basefolder_request_explanation">c:geo нужна локальная папка для хранения данных, таких как файлы GPX, резервных копий, полевых заметок и записей. По умолчанию эти файлы хранятся в папках в так называемой «базовой папке». Выберите или создайте такую папку на следующем шаге.\n\nЕсли вы обновили c:geo с предыдущей версии, выберите существующую папку «cgeo» на корневом уровне памяти вашего устройства.\nПодсказка: возможно, вам потребуется сначала отобразить внутреннее хранилище вашего устройства в окне выбора файлов, которое появится ниже.</string>
     <string name="wizard_mapfolder_request_explanation">c:geo нужна папка для хранения автономных карт.</string>
     <string name="wizard_mapthemesfolder_request_explanation">c:geo нужна папка для хранения файлов темы офлайн-карт.</string>
     <string name="wizard_gpxfolder_request_explanation">c:geo нужна папка для хранения GPX-файлов (например, для импорта/экспорта тайников или треков).</string>
     <string name="wizard_broutertilesfolder_request_explanation">Для того, чтобы использовать встроенную функцию автоматической загрузки и обновления фрагментов данных маршрутизации, необходимо установить папку для хранения этих данных.</string>
     <string name="wizard_select_or_create">Выберите или создайте такую папку на следующем шаге.</string>
     <string name="wizard_platforms_title">Настроить сервисы</string>
+    <string name="wizard_platforms_intro">Чтобы находить тайники с помощью c:geo, вам нужна учетная запись в сервисе геокэшинга, поддерживаемом c:geo.\nВыберите нужный сервис ниже, чтобы войти в существующую учетную запись или создать новую.</string>
     <string name="wizard_platforms_gc">geocaching.com</string>
     <string name="wizard_platforms_others">Opencaching и др.</string>
     <string name="wizard_advanced_restore_label">Восстановить</string>
@@ -2934,11 +3074,45 @@
     <string name="dbi_config_columns">Настроить столбцы</string>
     <string name="dbi_edit_ok">Поле обновлено</string>
     <string name="dbi_edit_error">Ошибка при обновлении поля</string>
+    <string name="dbi_sort_reset">Сброс сортировки</string>
+    <string name="dbi_sorted_by">Сортировка по %1$s</string>
+    <string name="dbi_no_tables">В этой базе данных нет таблиц</string>
     <string name="dbi_select_table">Выберите таблицу</string>
+    <string name="dbi_pageNumOfNum">%1$d / %2$d</string>
+    <string name="dbi_read_only">%1$s в #%2$d только для чтения</string>
+    <string name="dbi_edit_title">Исправить \"%1$s\" в #%2$d</string>
+    <string name="dbi_delete_row_title">Удалить строку</string>
+    <string name="dbi_delete_row_question">Удалить строку #%1$d (%2$s) окончательно?</string>
+    <string name="dbi_delete_success">Строка удалена: %1$s</string>
     <string name="dbi_sql_editor">SQL редактор</string>
+    <string name="dbi_sqleditor_load_snippet">Сохраненные запросы</string>
+    <string name="dbi_sqleditor_snippet_saved">Запрос сохранен</string>
+    <string name="dbi_sqleditor_no_snippets">Запрос еще не сохранен</string>
+    <string name="dbi_sqleditor_warning">Редактор SQL — это экспериментальная функция. Возможна потеря данных. Используйте на свой страх и риск!</string>
+    <!-- logfile viewer -->
+    <string name="view_logfile">Просмотреть файл записи</string>
+    <string name="logview_select_file">Выбрать файл записи</string>
+    <string name="logview_loading">Загрузка %1$s…</string>
+    <string name="logview_error_reading">Ошибка при чтении файла записи %1$s</string>
+    <string name="logview_cell_title">%1$s в очереди %2$d</string>
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
+    <string name="grid_logcat_date">Дата</string>
+    <string name="grid_logcat_time">Время</string>
+    <string name="grid_logcat_pid">PID</string>
+    <string name="grid_logcat_tid">TID</string>
+    <string name="grid_logcat_level">Уровень</string>
+    <string name="grid_logcat_tag">Тег</string>
+    <string name="grid_logcat_message">Сообщение</string>
+    <string name="grid_logcat_extra">Дополнительно %1$d</string>
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Поиск</string>
     <string name="grid_search_reset">Сброс</string>
     <string name="grid_search_global">Общие</string>
     <string name="grid_search_value">Значение</string>
+    <string name="grid_operator_starts_with">начинается с</string>
+    <string name="grid_operator_not_starts_with">начинается не с</string>
+    <string name="grid_operator_ends_with">оканчивается на</string>
+    <string name="grid_operator_not_ends_with">заканчивается не на</string>
+    <string name="grid_operator_contains">содержит</string>
+    <string name="grid_operator_not_contains">не содержит</string>
 </resources>
