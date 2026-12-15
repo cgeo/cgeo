@@ -961,8 +961,6 @@
     <string name="init_signature_template_tblocation_geocache_name">TB - Nome da Geocache</string>
     <string name="init_signature_template_tblocation_user">TB — Utilizador</string>
     <string name="init_summary_bettercacher">Carregar nível e categorias das caches de BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Mostrar de amigos/meus</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Mostra um livro de registos adicional num novo separador, contendo os registos feitos por si e por amigos</string>
     <string name="init_openlastdetailspage">Mem. último separador visto</string>
     <string name="init_summary_openlastdetailspage">Abre a consulta dos detalhes da cache no último separador visto</string>
     <string name="init_address">Mostrar endereço</string>
@@ -1504,9 +1502,9 @@
     <string name="cache_hint">Dica</string>
     <string name="cache_hint_not_available">Nenhuma dica disponível</string>
     <string name="cache_logs">Todos os registos</string>
+    <string name="cache_logs_friends">Amigos</string>
     <string name="cache_latest_logs">Registos recentes</string>
     <string name="cache_logs_friends_and_own">Registos: Amigos/Meus</string>
-    <string name="cache_logs_friends">Amigos</string>
     <string name="cache_dialog_loading_details">A carregar os detalhes da cache…</string>
     <string name="cache_dialog_loading_details_status_loadpage">A carregar a página</string>
     <string name="cache_dialog_loading_details_status_details">A processar os detalhes</string>
@@ -1557,7 +1555,6 @@
     <string name="cache_menu_set_DNF">Definir como não encontrada</string>
     <string name="cache_menu_reset_foundstate">Redefinir o estado de encontrada</string>
     <string name="cache_foundstate_updated">Estado de encontrada actualizado</string>
-    <string name="cache_menu_set_cache_icon">Definir ícone da cache</string>
     <string name="cache_menu_change_description_style">Alterar estilo da descrição</string>
     <string name="cache_icon_updated">Ícone da cache actualizado</string>
     <string name="cache_menu_details">Detalhes</string>
@@ -2045,9 +2042,7 @@
     <string name="export_fieldnotes">Exportar notas de campo</string>
     <string name="fieldnotes">notas de campo</string>
     <string name="export_fieldnotes_info">As notas de campo serão exportadas para \'/sdcard/field-notes\', com a data e a hora actual como nome de ficheiro.</string>
-    <string name="export_fieldnotes_upload">Enviar para geocaching.com</string>
     <string name="export_fieldnotes_uploading">A enviar…</string>
-    <string name="export_fieldnotes_upload_success">Envio para geocaching.com bem sucedido</string>
     <string name="export_fieldnotes_onlynew">Apenas a partir da última exportação</string>
     <string name="export_fieldnotes_creating">A criar as notas de campo…</string>
     <string name="export_gpx_info">O ficheiro GPX vai ser exportado para %1$s com a data e a hora actual como nome de ficheiro.</string>
@@ -2831,5 +2826,7 @@
     <string name="view_database">Ver a base de dados</string>
     <string name="dbi_edit_ok">Campo actualizado</string>
     <string name="dbi_edit_error">Erro ao actualizar o campo</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
