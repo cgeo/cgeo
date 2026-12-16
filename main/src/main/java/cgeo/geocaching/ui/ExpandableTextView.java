@@ -14,6 +14,7 @@ public class ExpandableTextView extends androidx.appcompat.widget.AppCompatTextV
     /** null until the collapsibility of the current text has been decided in onMeasure */
     private Boolean isCollapsed = null;
     private boolean wasExpanded = false;
+    private int lineLimit;
     private View.OnClickListener stackedOnClickListener = null;
     private View.OnClickListener collapseListener = null;
 
@@ -43,8 +44,8 @@ public class ExpandableTextView extends androidx.appcompat.widget.AppCompatTextV
     @Override
     protected void onTextChanged(final CharSequence text, final int start, final int lengthBefore, final int lengthAfter) {
         // apply the final line limit before the first measure, so the item height does not change after layout
-        final int initialLimit = Settings.getLogLineLimit();
-        setMaxLines(!wasExpanded && initialLimit > 0 ? initialLimit : Integer.MAX_VALUE);
+        lineLimit = Settings.getLogLineLimit();
+        setMaxLines(!wasExpanded && lineLimit > 0 ? lineLimit : Integer.MAX_VALUE);
         // collapsibility of the new text is unknown until the next measure
         if (getCompoundDrawables()[3] != null) {
             setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
@@ -60,7 +61,6 @@ public class ExpandableTextView extends androidx.appcompat.widget.AppCompatTextV
             return;
         }
         // decide collapsibility within the first measure pass, so the "more" drawable is part of the first layout
-        final int lineLimit = Settings.getLogLineLimit();
         isCollapsible = lineLimit > 0 && getLineCount() > lineLimit;
         if (isCollapsible && !wasExpanded) {
             setCollapse(true);
@@ -79,7 +79,6 @@ public class ExpandableTextView extends androidx.appcompat.widget.AppCompatTextV
     }
 
     public void setCollapse(final boolean collapse) {
-        final int lineLimit = Settings.getLogLineLimit();
         final boolean collapsed = collapse && lineLimit > 0;
         isCollapsed = collapsed;
         setMaxLines(collapsed ? lineLimit : Integer.MAX_VALUE);
