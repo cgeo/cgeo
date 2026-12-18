@@ -99,9 +99,7 @@ public class HandleLocalFilesActivity extends AbstractActivity {
             filename = FileNameCreator.WHERIGO.createName();
         }
         filename = filename.replace("_", "-");
-        if (Strings.CI.equalsAny(filename.substring(filename.length() - 4), ".gwc")) {
-            filename = filename.substring(0, filename.length() - 4);
-        }
+        filename = Strings.CI.removeEnd(filename, ".gwc");
         Log.iForce(LOGPRAEFIX + "Wherigo final filename:" + filename);
         ContentStorage.get().copy(uri, PersistableFolder.WHERIGO.getFolder(), FileNameCreator.forName(filename + ".gwc"), false);
         return filename;
