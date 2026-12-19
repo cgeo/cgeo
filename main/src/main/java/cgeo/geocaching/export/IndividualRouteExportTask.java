@@ -8,6 +8,7 @@ import cgeo.geocaching.storage.ContentStorage;
 import cgeo.geocaching.storage.PersistableFolder;
 import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.CalendarUtils;
+import cgeo.geocaching.utils.FileUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
 import cgeo.geocaching.utils.ShareUtils;
@@ -35,6 +36,7 @@ import java.util.ArrayList;
 import java.util.function.Consumer;
 
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang3.Strings;
 import org.xmlpull.v1.XmlSerializer;
 
 /**
@@ -156,9 +158,11 @@ public final class IndividualRouteExportTask {
             gpx.attribute(NS_XSI, "schemaLocation", NS_GPX + " " + GPX_SCHEMA);
 
             final String timeInfo = CalendarUtils.formatDateTime("yyyy-MM-dd") + "T" + CalendarUtils.formatDateTime("hh:mm:ss") + "Z";
+            // the name the user chose for the file is the route's name, so it comes back when the file is loaded again
+            final String name = Strings.CI.removeEnd(filename, FileUtils.GPX_FILE_EXTENSION);
 
             gpx.startTag(NS_GPX, "metadata");
-            XmlUtils.simpleText(gpx, NS_GPX, "name", "c:geo individual route");
+            XmlUtils.simpleText(gpx, NS_GPX, "name", name);
             XmlUtils.simpleText(gpx, NS_GPX, "time", timeInfo);
             gpx.endTag(NS_GPX, "metadata");
 
@@ -167,7 +171,7 @@ public final class IndividualRouteExportTask {
             }
 
             gpx.startTag(NS_GPX, exportAsTrack ? "trk" : "rte");
-            XmlUtils.simpleText(gpx, NS_GPX, "name", "c:geo individual route " + timeInfo);
+            XmlUtils.simpleText(gpx, NS_GPX, "name", name);
             if (exportAsTrack) {
                 gpx.startTag(null, "trkseg");
             }
