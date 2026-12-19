@@ -13,10 +13,12 @@ import android.app.Activity;
 import android.net.Uri;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.regex.Pattern;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -24,6 +26,8 @@ import org.apache.commons.lang3.StringUtils;
 public class Trackfiles extends DataStore.DBExtension {
 
     private static final DataStore.DBExtensionType type = DataStore.DBExtensionType.DBEXTENSION_TRACKFILES;
+    /** extensions of the file types the track import reads, removed from a file name used as display name */
+    private static final Pattern TRACKFILE_EXTENSION = Pattern.compile("\\.(gpx|kml|geojson|json)$", Pattern.CASE_INSENSITIVE);
 
     private Trackfiles(final DataStore.DBExtension copyFrom) {
         super(copyFrom);
@@ -56,8 +60,13 @@ public class Trackfiles extends DataStore.DBExtension {
     }
 
 
-    /** to be called by Tracks only, not intended for direct usage */
-    public static String createTrackfile(final Activity activity, final Uri uri) {
+    /**
+     * to be called by Tracks only, not intended for direct usage
+     * <br>
+     * The display name is the name found in the file (e.g. the name of a GPX track or route), as it is also used
+     * for the elevation chart and the map's item selector. Without such a name, the file name without its extension is used.
+     */
+    public static String createTrackfile(final Activity activity, final Uri uri, @Nullable final String nameFromFile) {
         // copy file to c:geo internal storage
         final String fn = FileNameCreator.TRACKFILE.createName();
         final Uri targetUri = Uri.fromFile(new File(LocalStorage.getTrackfilesDir(), fn));
@@ -70,8 +79,17 @@ public class Trackfiles extends DataStore.DBExtension {
         }
         // add entry to list of trackfiles
         removeAll(type, fn);
-        add(type, fn, 0, 0, 0, 0, ContentStorage.get().getName(uri), "", "", "");
+        add(type, fn, 0, 0, 0, 0, getInitialDisplayname(uri, nameFromFile), "", "", "");
         return fn;
+    }
+
+    @Nullable
+    private static String getInitialDisplayname(final Uri uri, @Nullable final String nameFromFile) {
+        if (StringUtils.isNotBlank(nameFromFile)) {
+            return nameFromFile.trim();
+        }
+        final String filename = ContentStorage.get().getName(uri);
+        return filename == null ? null : TRACKFILE_EXTENSION.matcher(filename).replaceFirst("");
     }
 
     /** to be called by Tracks only, not intended for direct usage */

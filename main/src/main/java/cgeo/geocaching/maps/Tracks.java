@@ -105,8 +105,8 @@ public class Tracks {
         }
     }
 
-    public String add(final Activity activity, final Uri uri, final UpdateTrack updateTrack) {
-        final String key = Trackfiles.createTrackfile(activity, uri);
+    public String add(final Activity activity, final Uri uri, @Nullable final String nameFromFile, final UpdateTrack updateTrack) {
+        final String key = Trackfiles.createTrackfile(activity, uri, nameFromFile);
         for (Trackfiles trackfile : Trackfiles.getTrackfiles()) {
             if (trackfile.getKey().equals(key)) {
                 data.add(new Track(trackfile));
