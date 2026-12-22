@@ -2422,6 +2422,61 @@ public class DataStore {
         }
     }
 
+    /**
+     * Limit for the number of index entries examined per index by ANALYZE (SQLite 3.32+, ignored by older versions).
+     * Keeps statistics gathering fast even for very large databases, at the cost of slightly less precise statistics.
+     */
+    private static final int ANALYSIS_LIMIT = 1000;
+
+    /**
+     * Updates the statistics (table sqlite_stat1) used by the SQLite query planner to choose indices.
+     * <br>
+     * If no statistics exist yet, a full (but limited, see {@link #ANALYSIS_LIMIT}) ANALYZE is executed once.
+     * Afterwards, the cheap "PRAGMA optimize" is used, which re-analyzes only tables where this is beneficial.
+     * <br>
+     * Statistics are a standard SQLite feature and fully compatible with older c:geo versions working on the same database.
+     */
+    private static void updateQueryPlannerStatistics() {
+        withAccessLock(() -> {
+            init();
+            try {
+                final long start = System.currentTimeMillis();
+                querySingleRow("PRAGMA analysis_limit=" + ANALYSIS_LIMIT);
+                final boolean hasStatistics = hasQueryPlannerStatistics();
+                if (hasStatistics) {
+                    querySingleRow("PRAGMA optimize");
+                } else {
+                    database.execSQL("ANALYZE");
+                }
+                Log.i("Database clean: updated query planner statistics (" + (hasStatistics ? "optimize" : "analyze") + ") in " + (System.currentTimeMillis() - start) + "ms");
+            } catch (final Exception e) {
+                Log.w("DataStore.updateQueryPlannerStatistics", e);
+            }
+        });
+    }
+
+    private static boolean hasQueryPlannerStatistics() {
+        try (Cursor cursor = database.rawQuery("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'sqlite_stat1'", null)) {
+            if (!cursor.moveToFirst() || cursor.getInt(0) == 0) {
+                return false;
+            }
+        }
+        // table might exist but be empty (e.g. if ANALYZE was run on an empty database)
+        try (Cursor cursor = database.rawQuery("SELECT COUNT(*) FROM sqlite_stat1", null)) {
+            return cursor.moveToFirst() && cursor.getInt(0) > 0;
+        }
+    }
+
+    /**
+     * executes a statement which may return a result row (such as most PRAGMAs).
+     * Note: {@link SQLiteDatabase#execSQL(String)} must not be used for those, as it throws if a row is returned
+     */
+    private static void querySingleRow(final String sql) {
+        try (Cursor cursor = database.rawQuery(sql, null)) {
+            cursor.moveToFirst();
+        }
+    }
+
     public static boolean isThere(final String geocode, final String guid, final boolean checkTime) {
         return withAccessLock(() -> {
 
@@ -4686,6 +4741,9 @@ public class DataStore {
                     }
 
                     deleteOrphanedTrackfiles();
+
+                    // after cleanup (which might have removed lots of rows): keep query planner statistics up to date
+                    updateQueryPlannerStatistics();
                 });
             }
         });
