@@ -122,8 +122,10 @@ public class GCMap {
         if (GeocacheFilter.blocksEverything(filterAndChain)) {
             return null;
         }
-        for (BaseGeocacheFilter baseFilter : filterAndChain) {
-            fillForBasicFilter(baseFilter, search);
+
+        //reverse-loop through filter list so on duplicate fiters the first filter "wins" (see #19061)
+        for (int i = filterAndChain.size() - 1; i >= 0; i--) {
+            fillForBasicFilter(filterAndChain.get(i), search);
         }
 
         search.setSort(GCWebAPI.WebApiSearch.SortType.getByCGeoSortType(sort.getEffectiveType()), sort.isEffectiveAscending());
