@@ -79,6 +79,23 @@ public enum FormulaFunction {
     AVERAGE(new String[]{"average", "avg"}, FunctionGroup.AGGREGATE_NUMERIC, R.string.formula_function_average, "Average", "'A-C';5", 1,
             RangeFormulaUtils.rangeListFunction(FormulaUtils::average),
             RangeFormulaUtils::getNeededVariablesForRange),
+
+    //Coordinates
+    COORDINATE(new String[]{"coordinate", "coord"}, FunctionGroup.COORDINATE, R.string.formula_function_coordinate, "Coordinate", "", 0,
+            CoordinateFormulaUtils::coordinate, CoordinateFormulaUtils::getNeededVariablesForFormula),
+    LATITUDE(new String[]{"latitude", "lat"}, FunctionGroup.COORDINATE, R.string.formula_function_latitude, "Latitude", "", 0,
+            CoordinateFormulaUtils::latitude),
+    LONGITUDE(new String[]{"longitude", "lon"}, FunctionGroup.COORDINATE, R.string.formula_function_longitude, "Longitude", "", 0,
+            CoordinateFormulaUtils::longitude),
+    PROJECTION(new String[]{"projection", "project"}, FunctionGroup.COORDINATE, R.string.formula_function_projection, "Projection", "", 0,
+            CoordinateFormulaUtils::projection),
+    DISTANCE(new String[]{"distance", "dist"}, FunctionGroup.COORDINATE, R.string.formula_function_distance, "Distance", "", 0,
+            CoordinateFormulaUtils::distance),
+    BEARING(new String[]{"bearing", "bear"}, FunctionGroup.COORDINATE, R.string.formula_function_bearing, "Bearing", "", 0,
+            CoordinateFormulaUtils::bearing),
+
+
+    //GeoItems
     GEOCACHES_IN_AREA(new String[]{"geocachesinarea" }, null, 0, "geocachesin", "", 1, FormulaUtils::geocachesInAreaFunction);
 
     public enum FunctionGroup {
@@ -86,7 +103,8 @@ public enum FormulaFunction {
         COMPLEX_NUMERIC(R.string.formula_function_group_complexnumeric, "Complex Numeric"),
         AGGREGATE_NUMERIC(R.string.formula_function_group_aggregatenumeric, "Aggretate Numeric"),
         SIMPLE_STRING(R.string.formula_function_group_simplestring, "Simple String"),
-        COMPLEX_STRING(R.string.formula_function_group_complexstring, "Complex String");
+        COMPLEX_STRING(R.string.formula_function_group_complexstring, "Complex String"),
+        COORDINATE(R.string.formula_function_group_coordinate, "Coordinate");
 
         @StringRes
         private final int resId;
