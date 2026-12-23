@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.gc;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.connector.AbstractConnector;
@@ -75,7 +76,7 @@ public class GCConnector extends AbstractConnector implements ISearchByGeocode, 
     public static final String SEARCH_CONTEXT_BOOKMARK = "sc_gc_bm_id";
 
     @NonNull
-    private static final String GC_BASE_URL = "https://www.geocaching.com/";
+    private static final String GC_BASE_URL = GCConstants.GC_URL;
 
     @NonNull
     private static final String CACHE_URL_SHORT = "https://coord.info/";
@@ -206,7 +207,7 @@ public class GCConnector extends AbstractConnector implements ISearchByGeocode, 
     @Override
     @NonNull
     public String getHost() {
-        return "www.geocaching.com";
+        return BuildConfig.HOST_GEOCACHING;
     }
 
     @Override
@@ -550,11 +551,11 @@ public class GCConnector extends AbstractConnector implements ISearchByGeocode, 
     @NonNull
     public List<UserAction> getUserActions(final UserAction.UAContext user) {
         final List<UserAction> actions = super.getUserActions(user);
-        actions.add(new UserAction(R.string.user_menu_open_browser, R.drawable.ic_menu_face, context -> ShareUtils.openUrl(context.getContext(), "https://www.geocaching.com/p/default.aspx?u=" + Network.encode(context.userName))));
+        actions.add(new UserAction(R.string.user_menu_open_browser, R.drawable.ic_menu_face, context -> ShareUtils.openUrl(context.getContext(), GCConstants.GC_URL + "p/default.aspx?u=" + Network.encode(context.userName))));
         if (StringUtils.isNotBlank(user.userGUID)) {
-            actions.add(new UserAction(R.string.user_menu_send_message, R.drawable.ic_menu_message, context -> ShareUtils.openUrl(context.getContext(), "https://www.geocaching.com/account/messagecenter?recipientId=" + context.userGUID + (StringUtils.isNotBlank(context.geocode) ? "&gcCode=" + context.geocode : ""))));
+            actions.add(new UserAction(R.string.user_menu_send_message, R.drawable.ic_menu_message, context -> ShareUtils.openUrl(context.getContext(), GCConstants.GC_URL + "account/messagecenter?recipientId=" + context.userGUID + (StringUtils.isNotBlank(context.geocode) ? "&gcCode=" + context.geocode : ""))));
         }
-        actions.add(new UserAction(R.string.user_menu_send_email, R.drawable.ic_menu_email, context -> ShareUtils.openUrl(context.getContext(), "https://www.geocaching.com/email/?u=" + Network.encode(context.userName))));
+        actions.add(new UserAction(R.string.user_menu_send_email, R.drawable.ic_menu_email, context -> ShareUtils.openUrl(context.getContext(), GCConstants.GC_URL + "email/?u=" + Network.encode(context.userName))));
         return actions;
     }
 
@@ -569,7 +570,7 @@ public class GCConnector extends AbstractConnector implements ISearchByGeocode, 
             }
         }
 
-        final String uploadRes = Network.getResponseData(Network.postRequest("https://www.geocaching.com/api/proxy/web/v1/LogDrafts/upload", new Parameters(), null, "file-0", "text/plain", exportFile));
+        final String uploadRes = Network.getResponseData(Network.postRequest(GCConstants.GC_URL + "api/proxy/web/v1/LogDrafts/upload", new Parameters(), null, "file-0", "text/plain", exportFile));
 
         if (StringUtils.isBlank(uploadRes)) {
             Log.e("FieldNoteExport.ExportTask upload: No data from server");
@@ -602,13 +603,13 @@ public class GCConnector extends AbstractConnector implements ISearchByGeocode, 
     @Override
     @Nullable
     public String getCreateAccountUrl() {
-        return "https://www.geocaching.com/account/register";
+        return GCConstants.GC_URL + "account/register";
     }
 
     @Override
     @Nullable
     public String getMyAccountUrl() {
-        return "https://www.geocaching.com/account/dashboard";
+        return GCConstants.GC_URL + "account/dashboard";
     }
 
     @Override

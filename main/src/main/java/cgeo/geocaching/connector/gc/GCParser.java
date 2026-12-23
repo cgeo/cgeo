@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.gc;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.CgeoApplication;
 import cgeo.geocaching.R;
 import cgeo.geocaching.SearchResult;
@@ -426,7 +427,7 @@ public final class GCParser {
         final int galleryImages = getGalleryCount(page);
         if (galleryImages > 0) {
             galleryImageLink = String.format("<br/><br/><a href=\"%s\"><b>%s</b></a>",
-                "https://www.geocaching.com/seek/gallery.aspx?guid=" + cache.getGuid(),
+                GCConstants.GC_URL + "seek/gallery.aspx?guid=" + cache.getGuid(),
                 LocalizationUtils.getString(R.string.link_gallery, galleryImages));
         }
         Log.d("Gallery image link: " + galleryImageLink);
@@ -722,11 +723,11 @@ public final class GCParser {
 
         params.add("st", sessionToken);
 
-        final String pqJson = GCLogin.getInstance().getRequestLogged("https://tiles01.geocaching.com/map." + context, params);
+        final String pqJson = GCLogin.getInstance().getRequestLogged("https://" + BuildConfig.HOST_GEOCACHING_TILES + "/map." + context, params);
 
         SearchResult searchResult;
         try {
-            searchResult = parseMap(con, "https://tiles01.geocaching.com/map." + context + "?" + params, pqJson, 0);
+            searchResult = parseMap(con, "https://" + BuildConfig.HOST_GEOCACHING_TILES + "/map." + context + "?" + params, pqJson, 0);
         } catch (JsonProcessingException e) {
             searchResult = null;
         }
@@ -755,7 +756,7 @@ public final class GCParser {
     public static SearchResult searchByBookmarkList(final IConnector con, final String bmGuid, final int alreadyTaken) {
         final Parameters params = new Parameters("skip", String.valueOf(alreadyTaken), "take", "1000");
 
-        final String url = "https://www.geocaching.com/api/proxy/web/v1/lists/" + bmGuid + "/geocaches";
+        final String url = GCConstants.GC_URL + "api/proxy/web/v1/lists/" + bmGuid + "/geocaches";
         final String page = GCLogin.getInstance().getRequestLogged(url, params);
 
         if (StringUtils.isBlank(page)) {
@@ -819,7 +820,7 @@ public final class GCParser {
             params.put("id", id);
         }
 
-        final String page = GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/track/details.aspx", params);
+        final String page = GCLogin.getInstance().getRequestLogged(GCConstants.GC_URL + "track/details.aspx", params);
 
         if (StringUtils.isBlank(page)) {
             Log.w("GCParser.searchTrackable: No data from server");
@@ -848,7 +849,7 @@ public final class GCParser {
         params.add("take", "100");
         params.add("type", "bm");
 
-        final String page = GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/api/proxy/web/v1/lists", params);
+        final String page = GCLogin.getInstance().getRequestLogged(GCConstants.GC_URL + "api/proxy/web/v1/lists", params);
         if (StringUtils.isBlank(page)) {
             Log.e("GCParser.searchBookmarkLists: No data from server");
             return null;
@@ -898,7 +899,7 @@ public final class GCParser {
 
         try {
             final Parameters headers = new Parameters(HEADER_VERIFICATION_TOKEN, getRequestVerificationToken(geocache));
-            final String result = Network.getResponseData(Network.postJsonRequest("https://www.geocaching.com/api/proxy/web/v1/lists", headers, jo));
+            final String result = Network.getResponseData(Network.postJsonRequest(GCConstants.GC_URL + "api/proxy/web/v1/lists", headers, jo));
 
             if (StringUtils.isBlank(result)) {
                 Log.e("GCParser.createBookmarkList: No response from server");
@@ -938,7 +939,7 @@ public final class GCParser {
         Log.d(arrayNode.toString());
         final Parameters headers = new Parameters(HEADER_VERIFICATION_TOKEN, getRequestVerificationToken(geocaches.get(0)));
 
-        return Network.completeWithSuccess(Network.putJsonRequest("https://www.geocaching.com/api/proxy/web/v1/lists/" + listGuid + "/geocaches", headers, arrayNode))
+        return Network.completeWithSuccess(Network.putJsonRequest(GCConstants.GC_URL + "api/proxy/web/v1/lists/" + listGuid + "/geocaches", headers, arrayNode))
             .toSingle(() -> {
                 Log.i("GCParser.addCachesToBookmarkList - caches uploaded to GC.com bookmark list");
                 return true;
@@ -957,7 +958,7 @@ public final class GCParser {
     @Nullable
     @WorkerThread
     public static List<GCList> searchPocketQueries() {
-        final String page = GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/pocket/default.aspx", null);
+        final String page = GCLogin.getInstance().getRequestLogged(GCConstants.GC_URL + "pocket/default.aspx", null);
         if (StringUtils.isBlank(page)) {
             Log.e("GCParser.searchPocketQueryList: No data from server");
             return null;
@@ -1071,7 +1072,7 @@ public final class GCParser {
         final String logContext = "GCParser.addToOrRemoveFromWatchlist(cache = " + cache.getGeocode() + ", add = " + doAdd + ")";
 
         final ObjectNode jo = new ObjectNode(JsonUtils.factory).put("geocacheId", cache.getCacheId());
-        final String uri = "https://www.geocaching.com/api/proxy/web/v1/watchlists/" + (doAdd ? "add" : "remove") + "?geocacheId=" + cache.getCacheId();
+        final String uri = GCConstants.GC_URL + "api/proxy/web/v1/watchlists/" + (doAdd ? "add" : "remove") + "?geocacheId=" + cache.getCacheId();
 
         final Single<Response> request = doAdd
             ? Network.postJsonRequest(uri, jo)
@@ -1141,11 +1142,11 @@ public final class GCParser {
     static String requestHtmlPage(@Nullable final String geocode, @Nullable final String guid) {
         if (StringUtils.isNotBlank(geocode)) {
             final Parameters params = new Parameters("decrypt", "y");
-            return GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/geocache/" + geocode, params, false);
+            return GCLogin.getInstance().getRequestLogged(GCConstants.GC_URL + "geocache/" + geocode, params, false);
         } else if (StringUtils.isNotBlank(guid)) {
             final Parameters params = new Parameters("decrypt", "y");
             params.put("guid", guid);
-            return GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/seek/cache_details.aspx", params);
+            return GCLogin.getInstance().getRequestLogged(GCConstants.GC_URL + "seek/cache_details.aspx", params);
         }
         return null;
     }
@@ -1170,7 +1171,7 @@ public final class GCParser {
             return Single.just(false);
         }
 
-        final String uri = "https://www.geocaching.com/datastore/favorites.svc/update?u=" + userToken + "&f=" + add;
+        final String uri = GCConstants.GC_URL + "datastore/favorites.svc/update?u=" + userToken + "&f=" + add;
 
         return Network.completeWithSuccess(Network.postRequest(uri, null))
             .toSingle(() -> {
@@ -1252,7 +1253,7 @@ public final class GCParser {
 
         // trackable icon
         final String iconUrl = TextUtils.getMatch(page, GCConstants.PATTERN_TRACKABLE_ICON, true, trackable.getIconUrl());
-        trackable.setIconUrl(iconUrl.startsWith("/") ? "https://www.geocaching.com" + iconUrl : iconUrl);
+        trackable.setIconUrl(iconUrl.startsWith("/") ? GCConstants.GC_WEBSITE + iconUrl : iconUrl);
 
         // trackable name
         trackable.setName(TextUtils.stripHtml(TextUtils.getMatch(page, GCConstants.PATTERN_TRACKABLE_NAME, true, "")));
@@ -1527,7 +1528,7 @@ public final class GCParser {
             }
             try {
                 final InputStream responseStream =
-                        Network.getResponseStream(Network.getRequest("https://www.geocaching.com/seek/geocache.logbook", params));
+                        Network.getResponseStream(Network.getRequest(GCConstants.GC_URL + "seek/geocache.logbook", params));
                 if (responseStream == null) {
                     Log.w("getLogs: no logs were returned");
                     return Observable.empty();
@@ -1584,7 +1585,7 @@ public final class GCParser {
                     for (final JsonNode image : images) {
                         final String imageGuid = image.path("ImageGuid").asText();
                         final String imageId = image.path("ImageID").asText();
-                        final String url = "https://imgcdn.geocaching.com/cache/log/large/" + image.path("FileName").asText();
+                        final String url = "https://" + BuildConfig.HOST_GEOCACHING_IMAGES_CDN + "/cache/log/large/" + image.path("FileName").asText();
                         final String title = TextUtils.removeControlCharacters(image.path("Name").asText());
                         String description = image.path("Descr").asText();
                         if (Strings.CS.contains(description, "Geocaching®") && description.length() < 60) {
@@ -1608,7 +1609,7 @@ public final class GCParser {
     }
 
     /**
-     * Javascript Object from the new Logpage: <a href="https://www.geocaching.com/play/geocache/gc.../log">...</a>
+     * Javascript Object from the new Logpage: <a href=GCConstants.GC_URL + "play/geocache/gc.../log">...</a>
      * <pre>
      *     {"value":46}
      * </pre>
@@ -1794,7 +1795,7 @@ public final class GCParser {
     }
 
     private static String getLogsPageUserToken(@NonNull final Geocache cache) {
-        final String logsPage = GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/seek/geocache_logs.aspx", new Parameters("code", cache.getGeocode()));
+        final String logsPage = GCLogin.getInstance().getRequestLogged(GCConstants.GC_URL + "seek/geocache_logs.aspx", new Parameters("code", cache.getGeocode()));
         return parseUserToken(logsPage);
     }
 
@@ -1805,7 +1806,7 @@ public final class GCParser {
         DisposableHandler.sendLoadProgressDetail(handler, R.string.cache_dialog_loading_details_status_spoilers);
         //load page
         //https://www.geocaching.com/seek/gallery.aspx?guid=0e670e6a-4b38-45c7-97b7-fa5da0f367a2
-        final String galleryFirstPage = GCLogin.getInstance().getRequestLogged("https://www.geocaching.com/seek/gallery.aspx", new Parameters("guid", cache.getGuid()));
+        final String galleryFirstPage = GCLogin.getInstance().getRequestLogged(GCConstants.GC_URL + "seek/gallery.aspx", new Parameters("guid", cache.getGuid()));
         if (galleryFirstPage == null) {
             return;
         }
@@ -1949,9 +1950,9 @@ public final class GCParser {
         try {
             if (wpt != null) {
                 jo.put("lat", wpt.getLatitudeE6() / 1E6).put("lng", wpt.getLongitudeE6() / 1E6);
-                response = Network.postJsonRequest("https://www.geocaching.com/seek/geocache.usercoordinate", headers, jo);
+                response = Network.postJsonRequest(GCConstants.GC_URL + "seek/geocache.usercoordinate", headers, jo);
             } else {
-                response = Network.deleteJsonRequest("https://www.geocaching.com/seek/geocache.usercoordinate", headers, jo);
+                response = Network.deleteJsonRequest(GCConstants.GC_URL + "seek/geocache.usercoordinate", headers, jo);
             }
         } catch (final Exception e) {
             Log.e("GCParser.editModifiedCoordinates - cannot modify coordinates", e);
@@ -1980,7 +1981,7 @@ public final class GCParser {
         final Parameters headers = new Parameters("__requestverificationtoken", token);
 
         try {
-            return Network.completeWithSuccess(Network.postJsonRequest("https://www.geocaching.com/seek/geocache.cachenote", headers, jo))
+            return Network.completeWithSuccess(Network.postJsonRequest(GCConstants.GC_URL + "seek/geocache.cachenote", headers, jo))
                 .toSingle(() -> {
                     Log.i("GCParser.uploadPersonalNote - uploaded to GC.com");
                     return true;
@@ -1998,7 +1999,7 @@ public final class GCParser {
     @WorkerThread
     @SuppressWarnings("UnusedReturnValue")
     static boolean ignoreCache(@NonNull final Geocache cache) {
-        final String uri = "https://www.geocaching.com/bookmarks/ignore.aspx?guid=" + cache.getGuid() + "&WptTypeID=" + cache.getType().wptTypeId;
+        final String uri = GCConstants.GC_URL + "bookmarks/ignore.aspx?guid=" + cache.getGuid() + "&WptTypeID=" + cache.getType().wptTypeId;
         final String page = GCLogin.getInstance().postRequestLogged(uri, null);
 
         if (StringUtils.isBlank(page)) {

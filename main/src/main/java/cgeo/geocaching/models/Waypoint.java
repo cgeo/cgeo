@@ -1,5 +1,6 @@
 package cgeo.geocaching.models;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.connector.al.ALConnector;
 import cgeo.geocaching.connector.internal.InternalConnector;
@@ -239,7 +240,7 @@ public class Waypoint implements INamedGeoCoordinate {
 
     @NonNull
     public String getUrl() {
-        return "https://www.geocaching.com/seek/cache_details.aspx?wp=" + geocode;
+        return "https://" + BuildConfig.HOST_GEOCACHING + "/seek/cache_details.aspx?wp=" + geocode;
     }
 
     /**

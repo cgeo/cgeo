@@ -11,7 +11,7 @@ import io.reactivex.rxjava3.core.Single;
 public final class GCAuthAPI {
 
     private static final Object CACHE_LOCK = new Object();
-    public static final String WEBSITE_URL = "https://www.geocaching.com";
+    public static final String WEBSITE_URL = GCConstants.GC_WEBSITE;
     public static final String API_PROXY_URL = WEBSITE_URL + "/api/proxy";
 
     private static Authorization cachedAuthorization;
@@ -43,7 +43,7 @@ public final class GCAuthAPI {
     }
 
     private static Single<Authorization> getAuthorization() {
-        return Network.getRequest("https://www.geocaching.com/account/oauth/token", Authorization.class, null, null);
+        return Network.getRequest(GCConstants.GC_URL + "account/oauth/token", Authorization.class, null, null);
     }
 
     private static Single<Authorization> getCachedAuthorization() {
