@@ -135,6 +135,7 @@ final class OkapiClient {
     private static final String CACHE_WPTS = "alt_wpts";
     private static final String CACHE_STATUS_ARCHIVED = "Archived";
     private static final String CACHE_STATUS_DISABLED = "Temporarily unavailable";
+    private static final String CACHE_STATUS_UNPUBLISHED = "Unpublished";
     private static final String CACHE_IS_FOUND = "is_found";
     private static final String CACHE_IS_NOT_FOUND = "is_not_found";
     private static final String CACHE_SIZE_DEPRECATED = "size";
@@ -857,6 +858,14 @@ final class OkapiClient {
         return CacheCreationCapability.Result.created(code);
     }
 
+    /** Sets the cache's state from OKAPI's status. An unpublished cache can't be found yet: shown as disabled, with its own status. */
+    static void setStatus(@NonNull final Geocache cache, @NonNull final String status) {
+        final boolean unpublished = status.equalsIgnoreCase(CACHE_STATUS_UNPUBLISHED);
+        cache.setUnpublished(unpublished);
+        cache.setDisabled(unpublished || status.equalsIgnoreCase(CACHE_STATUS_DISABLED));
+        cache.setArchived(status.equalsIgnoreCase(CACHE_STATUS_ARCHIVED));
+    }
+
     /** OKAPI's name of a waypoint type in alt_wpts of services/caches/create. */
     @NonNull
     private static String getWaypointTypeName(@NonNull final WaypointType type) {
@@ -1065,9 +1074,7 @@ final class OkapiClient {
         setLocation(cache, response.get(CACHE_LOCATION).asText());
         cache.setType(getCacheType(response.get(CACHE_TYPE).asText()));
 
-        final String status = response.get(CACHE_STATUS).asText();
-        cache.setDisabled(status.equalsIgnoreCase(CACHE_STATUS_DISABLED));
-        cache.setArchived(status.equalsIgnoreCase(CACHE_STATUS_ARCHIVED));
+        setStatus(cache, response.get(CACHE_STATUS).asText());
 
         cache.setSize(getCacheSize(response));
         cache.setDifficulty((float) response.get(CACHE_DIFFICULTY).asDouble());

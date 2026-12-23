@@ -254,7 +254,8 @@ public class DataStore {
                     "cg_caches.emojiString," +       // 45
                     "cg_caches.alcMode," +       // 46
                     "cg_caches.tier," + // 47
-                    "cg_caches.health_score"; // 48
+                    "cg_caches.health_score," + // 48
+                    "cg_caches.unpublished"; // 49
 
     /**
      * The list of fields needed for mapping.
@@ -272,7 +273,7 @@ public class DataStore {
     private static final CacheCache cacheCache = new CacheCache();
     private static volatile SQLiteDatabase database = null;
     private static final ReentrantReadWriteLock databaseLock = new ReentrantReadWriteLock();
-    private static final int dbVersion = 113;
+    private static final int dbVersion = 114;
     public static final int customListIdOffset = 10;
 
     /**
@@ -321,7 +322,8 @@ public class DataStore {
             110, // migrate markers/emojis datatype from int to string
             111, // correct a problem in name filter migration: reference by id instead of name
             112, // add diacritic-normalized shadow columns to cg_caches/cg_trackables (nullable, re-runnable)
-            113  // add assigned emoji to waypoints
+            113, // add assigned emoji to waypoints
+            114  // add unpublished column to cg_caches
             ));
 
     @NonNull private static final String dbTableCaches = "cg_caches";
@@ -441,7 +443,8 @@ public class DataStore {
             + "tier TEXT,"
             + "health_score INTEGER,"
             + dbFieldCaches_nameNormalized + " TEXT,"
-            + dbFieldCaches_ownerNormalized + " TEXT"
+            + dbFieldCaches_ownerNormalized + " TEXT,"
+            + "unpublished INTEGER DEFAULT 0"
             + "); ";
     private static final String dbCreateLists = "CREATE TABLE IF NOT EXISTS " + dbTableLists + " ("
             + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -2101,6 +2104,15 @@ public class DataStore {
                         }
                     }
 
+                    // add unpublished state to caches
+                    if (oldVersion < 114) {
+                        try {
+                            createColumnIfNotExists(db, dbTableCaches, "unpublished", "INTEGER DEFAULT 0");
+                        } catch (final SQLException e) {
+                            onUpgradeError(e, 114);
+                        }
+                    }
+
                 }
 
                 //at the very end of onUpgrade: rewrite downgradeable versions in database
@@ -2699,6 +2711,7 @@ public class DataStore {
     private static boolean needsStatusUpdate(final Geocache existingCache, final Geocache newCache) {
         return existingCache.isDisabled() != newCache.isDisabled() ||
             existingCache.isArchived() != newCache.isArchived() ||
+            existingCache.isUnpublished() != newCache.isUnpublished() ||
             existingCache.isFound() != newCache.isFound() ||
             existingCache.isDNF() != newCache.isDNF();
     }
@@ -2710,6 +2723,7 @@ public class DataStore {
         final ContentValues values = new ContentValues();
         values.put("disabled", cache.isDisabled() ? 1 : 0);
         values.put("archived", cache.isArchived() ? 1 : 0);
+        values.put("unpublished", cache.isUnpublished() ? 1 : 0);
         values.put("found", cache.isFound() ? 1 : cache.isDNF() ? -1 : 0);
 
         init();
@@ -2794,6 +2808,7 @@ public class DataStore {
             values.put("alcMode", cache.getAlcMode());
             values.put("tier", cache.getTier() == null ? null : cache.getTier().getRaw());
             values.put("health_score", cache.getHealthScore());
+            values.put("unpublished", cache.isUnpublished() ? 1 : 0);
 
             init();
 
@@ -3630,6 +3645,7 @@ public class DataStore {
         cache.setAlcMode(cursor.getInt(46));
         cache.setTier(Tier.getByName(cursor.getString(47)));
         cache.setHealthScore(cursor.isNull(48) ? null : cursor.getInt(48));
+        cache.setUnpublished(cursor.getInt(49) == 1);
 
         return cache;
     }

@@ -1905,6 +1905,7 @@
     <string name="cache_not_status_found">Not Found</string>
     <string name="cache_status_archived">Archived</string>
     <string name="cache_status_disabled">Disabled</string>
+    <string name="cache_status_unpublished">Unpublished</string>
     <string name="cache_status_active">Active</string>
     <string name="cache_status_premium">Premium Members only</string>
     <string name="cache_geocode">Geocode</string>
