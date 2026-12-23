@@ -2001,6 +2001,16 @@
     <string name="showElevationChart">Show elevation chart</string>
 
     <string name="create_internal_cache">Create user-defined cache</string>
+    <string name="internal_cache_listing">Listing details</string>
+    <string name="internal_cache_listing_info">What a geocaching platform needs to create this cache from it. Name, description, coordinates and waypoints are taken from the cache itself.</string>
+    <string name="internal_cache_listing_type">Cache type</string>
+    <string name="internal_cache_listing_size">Size</string>
+    <string name="internal_cache_listing_difficulty">Difficulty</string>
+    <string name="internal_cache_listing_terrain">Terrain</string>
+    <string name="internal_cache_listing_short_description">Short description</string>
+    <string name="internal_cache_listing_hint">Hint</string>
+    <string name="internal_cache_listing_log_password">Log password (optional)</string>
+    <string name="internal_cache_listing_saved">Listing details saved</string>
     <string name="create_internal_cache_short">New cache</string>
     <string name="create_internal_cache_currentlist">Use current list</string>
     <string name="internal_cache_default_names">User defined cache #%1$s</string>

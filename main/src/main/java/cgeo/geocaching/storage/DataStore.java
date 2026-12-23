@@ -177,7 +177,8 @@ public class DataStore {
         DBEXTENSION_POCKETQUERY_HISTORY(6),
         DBEXTENSION_TRACKFILES(7),
         DBEXTENSION_LAST_TRACKABLE_ACTION(8),
-        DBEXTENSION_EMOJISTRINGLRU(9);
+        DBEXTENSION_EMOJISTRINGLRU(9),
+        DBEXTENSION_INTERNAL_CACHE_LISTING(10);
 
         public final int id;
         private static final EnumValueMapper<Integer, DBExtensionType> mapper = new EnumValueMapper<>();

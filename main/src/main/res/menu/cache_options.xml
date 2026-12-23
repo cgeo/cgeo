@@ -95,6 +95,11 @@
         android:title="@string/cache_set_coordinates"
         android:visible="false"/>
     <item
+        android:id="@+id/menu_internal_cache_listing"
+        android:icon="@drawable/ic_menu_edit"
+        android:title="@string/internal_cache_listing"
+        android:visible="false"/>
+    <item
         android:id="@+id/menu_waypoints"
         android:title="@string/cache_waypoints"
         android:icon="@drawable/settings_map_content"

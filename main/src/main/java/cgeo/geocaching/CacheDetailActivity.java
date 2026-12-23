@@ -19,6 +19,7 @@ import cgeo.geocaching.connector.capability.IIgnoreCapability;
 import cgeo.geocaching.connector.capability.PersonalNoteCapability;
 import cgeo.geocaching.connector.capability.PgcChallengeCheckerCapability;
 import cgeo.geocaching.connector.capability.WatchListCapability;
+import cgeo.geocaching.connector.internal.InternalCacheListingDialog;
 import cgeo.geocaching.connector.internal.InternalConnector;
 import cgeo.geocaching.connector.trackable.TrackableBrand;
 import cgeo.geocaching.connector.trackable.TrackableConnector;
@@ -764,6 +765,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         CacheMenuHandler.onPrepareOptionsMenu(menu, cache, false);
         LoggingUI.onPrepareOptionsMenu(menu, cache);
         MenuUtils.setVisible(menu.findItem(R.id.menu_set_coordinates), isUDC);
+        MenuUtils.setVisible(menu.findItem(R.id.menu_internal_cache_listing), isUDC && cache != null && !cache.isGotoHistoryUDC());
         MenuUtils.setVisible(menu.findItem(R.id.menu_translate), cache != null && TranslationUtils.isEnabled());
         menu.findItem(R.id.menu_translate).setTitle(TranslationUtils.getTranslationLabel());
 
@@ -865,6 +867,12 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         } else if (menuItem == R.id.menu_tts_toggle) {
             SpeechService.toggleService(this, cache.getCoords());
             ToggleItemType.TOGGLE_SPEECH.toggleMenuItem(item, SpeechService.isRunning());
+        } else if (menuItem == R.id.menu_internal_cache_listing) {
+            InternalCacheListingDialog.show(this, cache, c -> {
+                saveAndNotify(this, c);
+                notifyDataSetChanged();
+                showToast(LocalizationUtils.getString(R.string.internal_cache_listing_saved));
+            });
         } else if (menuItem == R.id.menu_set_cache_icon) {
             EmojiUtils.selectEmojiPopup(this, cache.getAssignedEmoji(), false, EmojiUtils.getTintedCacheIcon(this, cache), this::setCacheIcon);
         } else if (menuItem == R.id.menu_change_description_style) {
