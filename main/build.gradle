@@ -95,6 +95,10 @@ android {
         buildConfigField "String", "HOST_TERRACACHING_PLAY", '"play.terracaching.com"'
         buildConfigField "String", "HOST_WAYMARKING", '"www.waymarking.com"'
         buildConfigField "String", "HOST_GEOCACHING_SU", '"geocaching.su"'
+        buildConfigField "String", "HOST_GEOKRETY", '"geokrety.org"'
+        buildConfigField "String", "HOST_GEOKRETY_API", '"api.geokrety.org"'
+        buildConfigField "String", "HOST_BETTERCACHER", '"bettercacher.org"'
+        buildConfigField "String", "HOST_BETTERCACHER_API", '"api.bettercacher.org"'
 
         resourceConfigurations += locales
     }

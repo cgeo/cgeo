@@ -1,6 +1,7 @@
 package cgeo.geocaching.settings.fragments;
 
 import cgeo.geocaching.R;
+import cgeo.geocaching.connector.trackable.GeokretyConnector;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.utils.PreferenceUtils;
 import cgeo.geocaching.utils.SettingsUtils;
@@ -20,7 +21,7 @@ public class PreferenceServiceGeokretyOrgFragment extends PreferenceFragmentComp
 
         // Open website Preference
         final Preference openWebsite = findPreference(getString(R.string.pref_fakekey_geokrety_website));
-        final String urlOrHost = "https://geokrety.org";
+        final String urlOrHost = GeokretyConnector.URL;
         PreferenceUtils.setOnPreferenceClickListener(openWebsite, preference -> {
             final String url = Strings.CS.startsWith(urlOrHost, "http") ? urlOrHost : "http://" + urlOrHost;
             ShareUtils.openUrl(getContext(), url);
