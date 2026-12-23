@@ -30,6 +30,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.regex.Pattern;
@@ -387,6 +388,15 @@ public class Waypoint implements INamedGeoCoordinate {
 
     public boolean hasProjection() {
         return projectionType != ProjectionType.NO_PROJECTION;
+    }
+
+    public boolean hasSameProjection(@NonNull final Waypoint other) {
+        if (projectionType != other.projectionType) {
+            return false;
+        }
+        return !hasProjection() || (Objects.equals(projectionFormula1, other.projectionFormula1)
+                && Objects.equals(projectionFormula2, other.projectionFormula2)
+                && (projectionType != ProjectionType.BEARING || projectionDistanceUnit == other.projectionDistanceUnit));
     }
 
     /**
