@@ -2026,7 +2026,7 @@ public class Geocache implements INamedGeoCoordinate {
         if (searchWp.isCalculated()) {
             for (final Waypoint waypoint : waypoints) {
                 // calculated waypoints match if they have same config
-                if (waypoint.isCalculated() && Objects.equals(waypoint.getCalcStateConfig(), searchWp.getCalcStateConfig())) {
+                if (waypoint.isCalculated() && Objects.equals(waypoint.getCalcStateConfig(), searchWp.getCalcStateConfig()) && waypoint.hasSameProjection(searchWp)) {
                     return waypoint;
                 }
             }
