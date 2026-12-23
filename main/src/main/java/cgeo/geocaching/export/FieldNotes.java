@@ -1,5 +1,6 @@
 package cgeo.geocaching.export;
 
+import cgeo.geocaching.connector.IConnector;
 import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.log.LogEntry;
 import cgeo.geocaching.log.LogType;
@@ -20,7 +21,9 @@ import java.io.Writer;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
+import java.util.LinkedHashSet;
 import java.util.Locale;
+import java.util.Set;
 import java.util.TimeZone;
 
 import org.apache.commons.io.IOUtils;
@@ -41,17 +44,22 @@ import org.apache.commons.lang3.StringUtils;
  * records of other platforms follow, each group in the order they were added: geocaching.com
  * rejects the whole file if its first record is not a GC code, but ignores records of other
  * platforms further down (see #14935). No record is left out.
+ *
+ * So a file without any GC record can never be accepted there: it is uploaded only to the sites
+ * which hold at least one of its records ({@link #hasRecordFor}), always as the same whole file.
  */
 class FieldNotes {
 
     private static final SynchronizedDateFormat FIELD_NOTE_DATE_FORMAT = new SynchronizedDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", TimeZone.getTimeZone("UTC"), Locale.US);
 
     private int size = 0;
+    private final Set<String> geocodes = new LinkedHashSet<>();
     private final StringBuilder gcRecords = new StringBuilder();
     private final StringBuilder otherRecords = new StringBuilder();
 
     void add(final Geocache cache, final LogEntry log) {
         size++;
+        geocodes.add(cache.getGeocode());
         final StringBuilder buffer = GCConnector.getInstance().canHandle(cache.getGeocode()) ? gcRecords : otherRecords;
         buffer.append(cache.getGeocode())
                 .append(',')
@@ -102,6 +110,18 @@ class FieldNotes {
         }
 
         return uri;
+    }
+
+    /**
+     * whether at least one record belongs to the given site, i.e. whether uploading this file there makes sense
+     */
+    public boolean hasRecordFor(final IConnector connector) {
+        for (final String geocode : geocodes) {
+            if (connector.canHandle(geocode)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public int size() {

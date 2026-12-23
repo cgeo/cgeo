@@ -157,18 +157,24 @@ public final class FieldNoteExportTask {
             if (progress != null) {
                 progress.accept(new ExportProgress(true, fieldNotes.size()));
             }
-            // upload the same (hybrid) file to all selected connectors; the export itself has succeeded
-            // at this point, the result of each upload is reported per site
-            uploadFieldNotes(result.uri, input, result);
+            // upload the same (hybrid) file to all selected connectors which hold at least one of its
+            // records; the export itself has succeeded at this point, the result of each upload is
+            // reported per site
+            uploadFieldNotes(result.uri, input, fieldNotes, result);
         }
         return result;
     }
 
-    private static void uploadFieldNotes(@NonNull final Uri uri, @NonNull final Input input, @NonNull final ExportResult result) {
+    private static void uploadFieldNotes(@NonNull final Uri uri, @NonNull final Input input, @NonNull final FieldNotes fieldNotes, @NonNull final ExportResult result) {
         final File tempFile = ContentStorage.get().writeUriToTempFile(uri, input.filename);
         for (final FieldNotesCapability connector : input.uploadTargets) {
-            // a site rejects e.g. a file without any record of its own platform; that must not
-            // turn the uploads to the other sites into a failure
+            if (!fieldNotes.hasRecordFor(connector)) {
+                // nothing for this site in the file: geocaching.com e.g. rejects a file whose first record is not a GC code
+                Log.i("FieldNoteExport: no record for " + connector.getName() + ", not uploaded there");
+                continue;
+            }
+            // a site may still reject the file; that must not turn the uploads to the other sites
+            // into a failure
             if (tempFile != null && connector.uploadFieldNotes(tempFile)) {
                 result.uploadedTo.add(connector.getName());
             } else {

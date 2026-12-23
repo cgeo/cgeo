@@ -22,7 +22,8 @@ public interface FieldNotesCapability extends IConnector {
     /**
      * Upload the export file as it is: the one hybrid field notes file with the records of all
      * platforms. Do not split or filter it; the site ignores the records of other platforms itself
-     * (geocaching.com only if the first record is a GC code, see {@code FieldNotes}).
+     * (geocaching.com only if the first record is a GC code, see {@code FieldNotes}). The file is
+     * sent only to sites which hold at least one of its records.
      *
      * return {@code true} if uploaded successfully
      */
