@@ -4845,6 +4845,9 @@ public class DataStore {
         Log.d("Database clean: removing non-existing logs from logimages");
         database.delete(dbTableLogImages, "log_id NOT IN (SELECT _id FROM " + dbTableLogs + ")", null);
 
+        Log.d("Database clean: removing listing details of non-existing user-defined caches");
+        database.delete(dbTableExtension, "_type = " + DBExtensionType.DBEXTENSION_INTERNAL_CACHE_LISTING.id + " AND _key NOT IN (SELECT geocode FROM " + dbTableCaches + ")", null);
+
         Log.d("Database clean: remove non-existing extension values");
         final DBExtensionType[] extensionValues = DBExtensionType.values();
         if (extensionValues.length > 0) {
@@ -4976,6 +4979,60 @@ public class DataStore {
         withAccessLock(cacheCache::removeAllFromCache);
     }
 
+    /**
+     * Gives a stored cache a new geocode, with everything stored for it: lists, waypoints, variables, logs, offline log,
+     * individual route entries and its data directory. Used when a cache gets its code on a platform (a user-defined cache
+     * submitted there). Its listing details are removed. Refused if a cache with the new geocode is stored already.
+     *
+     * @return whether the cache now has the new geocode
+     */
+    public static boolean renameCache(@NonNull final String oldGeocode, @NonNull final String newGeocode) {
+        return withAccessLock(() -> {
+            init();
+            if (DatabaseUtils.queryNumEntries(database, dbTableCaches, "geocode = ?", new String[]{newGeocode}) > 0) {
+                Log.w("DataStore.renameCache: " + newGeocode + " is stored already");
+                return false;
+            }
+            cacheCache.removeCacheFromCache(oldGeocode);
+            cacheCache.removeCacheFromCache(newGeocode);
+            final String[] old = {oldGeocode};
+            database.beginTransaction();
+            try {
+                // rows of the new geocode without a cache (left over) would mix in
+                for (final String table : new String[]{dbTableCachesLists, dbTableAttributes, dbTableWaypoints, dbTableVariables, dbTableCategories,
+                        dbTableSpoilers, dbTableLogs, dbTableLogCount, dbTableLogsOffline, dbTableTrackables}) {
+                    database.delete(table, "geocode = ?", new String[]{newGeocode});
+                }
+                final ContentValues values = new ContentValues();
+                values.put("geocode", newGeocode);
+                for (final String table : new String[]{dbTableCaches, dbTableCachesLists, dbTableAttributes, dbTableWaypoints, dbTableVariables,
+                        dbTableCategories, dbTableSpoilers, dbTableLogs, dbTableLogCount, dbTableLogsOffline, dbTableTrackables}) {
+                    database.update(table, values, "geocode = ?", old);
+                }
+                // individual route: the cache as "<geocode>", its waypoints as "<geocode>-<prefix>"
+                database.execSQL("UPDATE " + dbTableRoute + " SET " + dbFieldRoute_id + " = ? || SUBSTR(" + dbFieldRoute_id + ", ?) WHERE "
+                        + dbFieldRoute_id + " = ? OR SUBSTR(" + dbFieldRoute_id + ", 1, ?) = ?",
+                        new Object[]{newGeocode, oldGeocode.length() + 1, oldGeocode, oldGeocode.length() + 1, oldGeocode + "-"});
+                database.delete(dbTableExtension, "_type = " + DBExtensionType.DBEXTENSION_INTERNAL_CACHE_LISTING.id + " AND _key = ?", old);
+                database.setTransactionSuccessful();
+            } catch (final SQLException e) {
+                Log.e("DataStore.renameCache: " + oldGeocode + " -> " + newGeocode, e);
+                return false;
+            } finally {
+                database.endTransaction();
+            }
+            final File oldDirectory = LocalStorage.getGeocacheDataDirectory(oldGeocode);
+            if (oldDirectory.exists()) {
+                final File newDirectory = LocalStorage.getGeocacheDataDirectory(newGeocode);
+                FileUtils.deleteDirectory(newDirectory);
+                if (!oldDirectory.renameTo(newDirectory)) {
+                    Log.w("DataStore.renameCache: could not rename " + oldDirectory);
+                }
+            }
+            return true;
+        });
+    }
+
     public static void removeCache(final String geocode, final EnumSet<LoadFlags.RemoveFlag> removeFlags) {
         removeCaches(Collections.singleton(geocode), removeFlags);
     }
@@ -5026,6 +5083,7 @@ public class DataStore {
                     database.delete(dbTableVariables, baseWhereClause, null);
                     database.delete(dbTableCategories, baseWhereClause, null);
                     database.delete(dbTableTrackables, baseWhereClause, null);
+                    database.delete(dbTableExtension, "_type = " + DBExtensionType.DBEXTENSION_INTERNAL_CACHE_LISTING.id + " AND _key IN (" + geocodeList + ")", null);
                     database.setTransactionSuccessful();
                 } finally {
                     database.endTransaction();

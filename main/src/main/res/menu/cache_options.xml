@@ -100,6 +100,11 @@
         android:title="@string/internal_cache_listing"
         android:visible="false"/>
     <item
+        android:id="@+id/menu_internal_cache_submit"
+        android:icon="@drawable/ic_menu_upload"
+        android:title="@string/internal_cache_submit"
+        android:visible="false"/>
+    <item
         android:id="@+id/menu_waypoints"
         android:title="@string/cache_waypoints"
         android:icon="@drawable/settings_map_content"

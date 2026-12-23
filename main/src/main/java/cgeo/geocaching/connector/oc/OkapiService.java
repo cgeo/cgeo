@@ -18,6 +18,7 @@ enum OkapiService {
     SERVICE_UPLOAD_PERSONAL_NOTE("/okapi/services/caches/save_personal_notes", OAuthLevel.Level3),
     SERVICE_UPLOAD_FIELD_NOTES("/okapi/services/draftlogs/upload_fieldnotes", OAuthLevel.Level3),
     SERVICE_SAVE_USER_COORDS("/okapi/services/caches/save_user_coords", OAuthLevel.Level3),
+    SERVICE_CREATE_CACHE("/okapi/services/caches/create", OAuthLevel.Level3),
     SERVICE_RESOLVE_URL("/okapi/services/caches/search/by_urls", OAuthLevel.Level1),
     SERVICE_API_INSTALLATION("/okapi/services/apisrv/installation", OAuthLevel.Level0),
     SERVICE_API_METHOD("/okapi/services/apiref/method", OAuthLevel.Level0),

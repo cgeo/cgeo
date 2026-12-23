@@ -2011,6 +2011,25 @@
     <string name="internal_cache_listing_hint">Hint</string>
     <string name="internal_cache_listing_log_password">Log password (optional)</string>
     <string name="internal_cache_listing_saved">Listing details saved</string>
+    <string name="internal_cache_submit">Submit to platform</string>
+    <string name="internal_cache_submit_title">Submit to %1$s</string>
+    <string name="internal_cache_submit_choose">Submit to which platform?</string>
+    <string name="internal_cache_submit_no_platform">No platform you are logged in to accepts new caches</string>
+    <string name="internal_cache_submit_missing">Still missing: %1$s. Fill in the listing details now?</string>
+    <string name="internal_cache_submit_type_not_accepted">%2$s does not accept the cache type %1$s. Change it in the listing details?</string>
+    <string name="internal_cache_submit_coordinates">coordinates</string>
+    <string name="internal_cache_submit_publish_question">The cache is created under your account and gets its code from the platform. Submit it unpublished, to finish the listing before you publish it, or publish it now? Afterwards it is shown here as the platform\'s cache.</string>
+    <plurals name="internal_cache_submit_withheld">
+        <item quantity="one">%d waypoint is not sent (no coordinates, or a Final the platform would show to everyone). It stays here as your own waypoint.</item>
+        <item quantity="other">%d waypoints are not sent (no coordinates, or a Final the platform would show to everyone). They stay here as your own waypoints.</item>
+    </plurals>
+    <string name="internal_cache_submit_unpublished">Unpublished</string>
+    <string name="internal_cache_submit_publish_now">Publish now</string>
+    <string name="internal_cache_submit_progress">Creating the cache…</string>
+    <string name="internal_cache_submit_failed">The cache was not created:\n%1$s</string>
+    <string name="internal_cache_submit_not_switched">%1$s was created, but this cache could not be switched to it. Submit again later: it will not be created twice.</string>
+    <string name="internal_cache_submit_already_stored">%1$s was created and is already stored in a list on this device. Remove it from its lists, then submit again: it will not be created twice.</string>
+    <string name="internal_cache_submit_done">Created as %1$s</string>
     <string name="create_internal_cache_short">New cache</string>
     <string name="create_internal_cache_currentlist">Use current list</string>
     <string name="internal_cache_default_names">User defined cache #%1$s</string>

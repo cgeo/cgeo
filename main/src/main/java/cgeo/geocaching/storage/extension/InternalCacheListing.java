@@ -55,9 +55,4 @@ public final class InternalCacheListing extends DataStore.DBExtension {
         removeAll(TYPE, geocode);
         add(TYPE, geocode, 0, 0, 0, 0, intendedType == null ? "" : intendedType.id, clientId, logPassword, "");
     }
-
-    /** Forgets the details, e.g. when the cache has been submitted or deleted. */
-    public static void remove(@NonNull final String geocode) {
-        removeAll(TYPE, geocode);
-    }
 }

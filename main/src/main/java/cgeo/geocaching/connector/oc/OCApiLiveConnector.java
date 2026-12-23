@@ -4,6 +4,7 @@ import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.connector.ILoggingManager;
 import cgeo.geocaching.connector.UserInfo;
 import cgeo.geocaching.connector.UserInfo.UserInfoStatus;
+import cgeo.geocaching.connector.capability.CacheCreationCapability;
 import cgeo.geocaching.connector.capability.FieldNotesCapability;
 import cgeo.geocaching.connector.capability.IFavoriteCapability;
 import cgeo.geocaching.connector.capability.IIgnoreCapability;
@@ -14,6 +15,8 @@ import cgeo.geocaching.connector.capability.ISearchByViewPort;
 import cgeo.geocaching.connector.capability.IVotingCapability;
 import cgeo.geocaching.connector.capability.PersonalNoteCapability;
 import cgeo.geocaching.connector.capability.WatchListCapability;
+import cgeo.geocaching.enumerations.CacheType;
+import cgeo.geocaching.enumerations.WaypointType;
 import cgeo.geocaching.filters.core.GeocacheFilter;
 import cgeo.geocaching.filters.core.GeocacheFilterType;
 import cgeo.geocaching.location.Geopoint;
@@ -37,13 +40,15 @@ import androidx.annotation.WorkerThread;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Locale;
+import java.util.Set;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 
-public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewPort, ILogin, ISearchByFilter, ISearchByNextPage, WatchListCapability, IIgnoreCapability, PersonalNoteCapability, IFavoriteCapability, IVotingCapability, FieldNotesCapability {
+public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewPort, ILogin, ISearchByFilter, ISearchByNextPage, WatchListCapability, IIgnoreCapability, PersonalNoteCapability, IFavoriteCapability, IVotingCapability, FieldNotesCapability, CacheCreationCapability {
 
     private static final float MIN_RATING = 1;
     private static final float MAX_RATING = 5;
@@ -56,6 +61,12 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
     private volatile boolean draftLogsAvailable = false;
     /** whether the installation knows services/caches/save_user_coords, checked on login */
     private volatile boolean userCoordsAvailable = false;
+    /** whether the installation reports has_cache_editing (services/caches/create), checked on login */
+    private volatile boolean cacheEditingAvailable = false;
+
+    /** The cache types services/caches/create takes (see OkapiClient.getFilterFromType). */
+    private static final Set<CacheType> CREATABLE_TYPES = Collections.unmodifiableSet(EnumSet.of(
+            CacheType.TRADITIONAL, CacheType.MULTI, CacheType.MYSTERY, CacheType.VIRTUAL, CacheType.WEBCAM, CacheType.EVENT));
 
     @SuppressWarnings("PMD.ExcessiveParameterList")
     public OCApiLiveConnector(final String name, final String host, final boolean https, final String prefix, final String licenseString, @StringRes final int cKResId, @StringRes final int cSResId, final int isActivePrefKeyId, final int tokenPublicPrefKeyId, final int tokenSecretPrefKeyId, final ApiSupport apiSupport, @NonNull final String abbreviation, final ApiBranch apiBranch, @StringRes final int prefKey) {
@@ -160,6 +171,7 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
             userInfo = OkapiClient.getUserInfo(this);
             draftLogsAvailable = userInfo.getStatus() == UserInfoStatus.SUCCESSFUL && OkapiClient.hasDraftLogs(this);
             userCoordsAvailable = userInfo.getStatus() == UserInfoStatus.SUCCESSFUL && OkapiClient.hasUserCoords(this);
+            cacheEditingAvailable = userInfo.getStatus() == UserInfoStatus.SUCCESSFUL && OkapiClient.hasCacheEditing(this);
         } else {
             userInfo = new UserInfo(StringUtils.EMPTY, UNKNOWN_FINDS, UserInfoStatus.NOT_SUPPORTED, UNKNOWN_FINDS);
         }
@@ -236,6 +248,30 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
     @Override
     public boolean uploadPersonalNote(@NonNull final Geocache cache) {
         return OkapiClient.uploadPersonalNotes(this, cache);
+    }
+
+    @Override
+    public boolean canCreateCaches() {
+        return cacheEditingAvailable && supportsPersonalization() && isActive();
+    }
+
+    @NonNull
+    @Override
+    public Set<CacheType> getCreatableCacheTypes() {
+        return CREATABLE_TYPES;
+    }
+
+    /** The website shows every additional waypoint to everyone, so none is hidden. */
+    @Override
+    public boolean canHideWaypoint(@NonNull final WaypointType type) {
+        return false;
+    }
+
+    @WorkerThread
+    @NonNull
+    @Override
+    public Result createCache(@NonNull final Listing listing) {
+        return OkapiClient.createCache(this, listing);
     }
 
     @Override
