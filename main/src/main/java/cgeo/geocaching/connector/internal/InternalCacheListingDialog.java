@@ -90,7 +90,7 @@ public final class InternalCacheListingDialog {
     }
 
     @NonNull
-    private static TextSpinner<Float> rating(@NonNull final android.widget.TextView view, final int title, @NonNull final String prefix, final float value) {
+    static TextSpinner<Float> rating(@NonNull final android.widget.TextView view, final int title, @NonNull final String prefix, final float value) {
         final TextSpinner<Float> spinner = new TextSpinner<Float>()
                 .setValues(withUnset(RATINGS))
                 .setTextDialogTitle(LocalizationUtils.getString(title))
@@ -103,7 +103,7 @@ public final class InternalCacheListingDialog {
 
     /** The choices with "not chosen" (null, shown as "--") first, so nothing is picked for the user. */
     @NonNull
-    private static <T> List<T> withUnset(@NonNull final List<T> values) {
+    static <T> List<T> withUnset(@NonNull final List<T> values) {
         final List<T> result = new ArrayList<>();
         result.add(null);
         result.addAll(values);
@@ -111,7 +111,7 @@ public final class InternalCacheListingDialog {
     }
 
     /** Until a value is chosen, the button shows what it is for. */
-    private static void labelIfUnset(@NonNull final TextSpinner<?> spinner, @NonNull final android.widget.TextView view, final int label) {
+    static void labelIfUnset(@NonNull final TextSpinner<?> spinner, @NonNull final android.widget.TextView view, final int label) {
         if (spinner.get() == null) {
             view.setText(LocalizationUtils.getString(label) + " ▼");
         }
@@ -123,7 +123,7 @@ public final class InternalCacheListingDialog {
     }
 
     @NonNull
-    private static String text(final CharSequence text) {
+    static String text(final CharSequence text) {
         return text == null ? "" : text.toString().trim();
     }
 }

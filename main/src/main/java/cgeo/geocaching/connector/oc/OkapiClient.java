@@ -858,6 +858,98 @@ final class OkapiClient {
         return CacheCreationCapability.Result.created(code);
     }
 
+    /**
+     * Changes the listing of a cache owned by the logged-in user (services/caches/update). Only the changed fields are
+     * sent; publish=now publishes an unpublished cache after the changes.
+     */
+    @WorkerThread
+    @NonNull
+    public static CacheCreationCapability.Result updateCache(@NonNull final OCApiConnector connector, @NonNull final String geocode,
+                                                             @NonNull final CacheCreationCapability.ListingChange change) {
+        final JSONResult result = postRequest(connector, OkapiService.SERVICE_UPDATE_CACHE, updateParameters(geocode, change));
+        if (!result.isSuccess || !result.data.has("changed")) {
+            final String message = new OkapiError(result.data).getMessage();
+            Log.e("OkapiClient.updateCache: " + message);
+            return CacheCreationCapability.Result.refused(message);
+        }
+        return CacheCreationCapability.Result.created(geocode);
+    }
+
+    /** services/caches/update's parameters: the cache code and only what the change holds. */
+    @NonNull
+    static Parameters updateParameters(@NonNull final String geocode, @NonNull final CacheCreationCapability.ListingChange change) {
+        final Parameters params = new Parameters("cache_code", geocode);
+        if (change.language != null && (change.shortDescription != null || change.description != null || change.hint != null)) {
+            params.add("desc_lang", change.language);
+        }
+        if (change.name != null) {
+            params.add("cache_name", change.name);
+        }
+        if (change.size != null) {
+            params.add("size2", StringUtils.defaultString(change.size.getOcSize2()));
+        }
+        if (change.difficulty != null) {
+            params.add("difficulty", String.format(Locale.US, "%.1f", change.difficulty));
+        }
+        if (change.terrain != null) {
+            params.add("terrain", String.format(Locale.US, "%.1f", change.terrain));
+        }
+        if (change.shortDescription != null) {
+            params.add("short_description", change.shortDescription);
+        }
+        if (change.description != null) {
+            params.add("description", change.description);
+        }
+        if (change.hint != null) {
+            params.add("hint2", change.hint);
+        }
+        if (change.logPassword != null) {
+            params.add("passwd", change.logPassword);
+        }
+        if (change.publishNow) {
+            params.add("publish", "now");
+        }
+        return params;
+    }
+
+    /** The texts of an own cache's listing for editing (services/caches/geocache), or null. */
+    @WorkerThread
+    @Nullable
+    public static CacheCreationCapability.ListingTexts loadListingTexts(@NonNull final OCApiConnector connector, @NonNull final String geocode) {
+        final Parameters params = new Parameters("cache_code", geocode);
+        params.add("fields", "name|short_descriptions|descriptions|hints2");
+        params.add("attribution_append", "none");
+        params.add("oc_team_annotation", "separate");
+        final JSONResult result = getRequest(connector, OkapiService.SERVICE_CACHE, params);
+        if (!result.isSuccess) {
+            Log.e("OkapiClient.loadListingTexts: " + new OkapiError(result.data).getMessage());
+            return null;
+        }
+        return parseListingTexts(result.data, getPreferredLanguage());
+    }
+
+    /**
+     * The texts in the first language of langpref (pipe-separated) the cache has, else in its first language, as
+     * OKAPI chooses "description" by langpref. Null if the cache has no description at all.
+     */
+    @Nullable
+    static CacheCreationCapability.ListingTexts parseListingTexts(@NonNull final JsonNode response, @NonNull final String langpref) {
+        final JsonNode descriptions = response.path("descriptions");
+        if (!descriptions.isObject() || descriptions.isEmpty()) {
+            return null;
+        }
+        String language = descriptions.fieldNames().next();
+        for (final String preferred : StringUtils.split(langpref, '|')) {
+            if (descriptions.has(preferred)) {
+                language = preferred;
+                break;
+            }
+        }
+        return new CacheCreationCapability.ListingTexts(language, response.path("name").asText(""),
+                response.path("short_descriptions").path(language).asText(""), descriptions.path(language).asText(""),
+                response.path("hints2").path(language).asText(""));
+    }
+
     /** Sets the cache's state from OKAPI's status. An unpublished cache can't be found yet: shown as disabled, with its own status. */
     static void setStatus(@NonNull final Geocache cache, @NonNull final String status) {
         final boolean unpublished = status.equalsIgnoreCase(CACHE_STATUS_UNPUBLISHED);

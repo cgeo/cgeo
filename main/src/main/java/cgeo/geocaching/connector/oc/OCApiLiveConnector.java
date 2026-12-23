@@ -34,6 +34,7 @@ import cgeo.geocaching.utils.Log;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.annotation.WorkerThread;
 
@@ -272,6 +273,23 @@ public class OCApiLiveConnector extends OCApiConnector implements ISearchByViewP
     @Override
     public Result createCache(@NonNull final Listing listing) {
         return OkapiClient.createCache(this, listing);
+    }
+
+    @Override
+    public boolean canEditCache(@NonNull final Geocache cache) {
+        return canCreateCaches() && cache.isOwner();
+    }
+
+    @Override
+    @NonNull
+    public Result updateCache(@NonNull final String geocode, @NonNull final ListingChange change) {
+        return OkapiClient.updateCache(this, geocode, change);
+    }
+
+    @Override
+    @Nullable
+    public ListingTexts loadListingTexts(@NonNull final String geocode) {
+        return OkapiClient.loadListingTexts(this, geocode);
     }
 
     @Override

@@ -12,11 +12,23 @@
         android:padding="3dip">
 
         <TextView
+            android:id="@+id/info"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="6dip"
             android:text="@string/internal_cache_listing_info"
             android:textSize="@dimen/textSize_detailsSecondary"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/name_layout"
+            style="@style/textinput_edittext_singleline"
+            android:hint="@string/cache_listing_edit_name"
+            android:visibility="gone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/name"
+                style="@style/textinput_embedded_singleline"
+                android:inputType="text|textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -73,6 +85,17 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/description_layout"
+            style="@style/textinput_edittext"
+            android:hint="@string/cache_listing_edit_description"
+            android:visibility="gone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/description"
+                style="@style/textinput_embedded"
+                android:inputType="textMultiLine|textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
             style="@style/textinput_edittext"
             android:hint="@string/internal_cache_listing_hint">
             <com.google.android.material.textfield.TextInputEditText
@@ -82,6 +105,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/log_password_layout"
             style="@style/textinput_edittext_singleline"
             android:hint="@string/internal_cache_listing_log_password">
             <com.google.android.material.textfield.TextInputEditText

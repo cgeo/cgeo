@@ -19,6 +19,7 @@ import cgeo.geocaching.connector.capability.IIgnoreCapability;
 import cgeo.geocaching.connector.capability.PersonalNoteCapability;
 import cgeo.geocaching.connector.capability.PgcChallengeCheckerCapability;
 import cgeo.geocaching.connector.capability.WatchListCapability;
+import cgeo.geocaching.connector.internal.CacheListingEditDialog;
 import cgeo.geocaching.connector.internal.InternalCacheListingDialog;
 import cgeo.geocaching.connector.internal.InternalCacheSubmit;
 import cgeo.geocaching.connector.internal.InternalConnector;
@@ -767,6 +768,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
         LoggingUI.onPrepareOptionsMenu(menu, cache);
         MenuUtils.setVisible(menu.findItem(R.id.menu_set_coordinates), isUDC);
         MenuUtils.setVisible(menu.findItem(R.id.menu_internal_cache_listing), isUDC && cache != null && !cache.isGotoHistoryUDC());
+        MenuUtils.setVisible(menu.findItem(R.id.menu_cache_listing_edit), CacheListingEditDialog.getPlatform(cache) != null);
         MenuUtils.setVisible(menu.findItem(R.id.menu_internal_cache_submit), isUDC && cache != null && !cache.isGotoHistoryUDC() && !InternalCacheSubmit.getPlatforms().isEmpty());
         MenuUtils.setVisible(menu.findItem(R.id.menu_translate), cache != null && TranslationUtils.isEnabled());
         menu.findItem(R.id.menu_translate).setTitle(TranslationUtils.getTranslationLabel());
@@ -874,6 +876,8 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
                 saveAndNotify(this, c);
                 notifyDataSetChanged();
             });
+        } else if (menuItem == R.id.menu_cache_listing_edit) {
+            CacheListingEditDialog.show(this, cache, this::refreshCache);
         } else if (menuItem == R.id.menu_internal_cache_listing) {
             InternalCacheListingDialog.show(this, cache, c -> {
                 saveAndNotify(this, c);

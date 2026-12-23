@@ -5,6 +5,7 @@ import cgeo.geocaching.enumerations.CacheSize;
 import cgeo.geocaching.enumerations.CacheType;
 import cgeo.geocaching.enumerations.WaypointType;
 import cgeo.geocaching.location.Geopoint;
+import cgeo.geocaching.models.Geocache;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -16,7 +17,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * A platform on which the user can create a geocache from c:geo (from a user-defined cache).
+ * A platform on which the user can create a geocache from c:geo (from a user-defined cache), and change and
+ * publish their own caches later.
  */
 public interface CacheCreationCapability extends IConnector {
 
@@ -37,6 +39,67 @@ public interface CacheCreationCapability extends IConnector {
     @WorkerThread
     @NonNull
     Result createCache(@NonNull Listing listing);
+
+    /** Whether the user can change the listing of this cache here: it is their own, and the platform supports it now. */
+    boolean canEditCache(@NonNull Geocache cache);
+
+    /**
+     * The texts of an own cache's listing as the platform stores them, for editing: in the language the user reads
+     * (the platform's choice by the user's language preference), without notes the platform adds for display.
+     * Null if they cannot be loaded.
+     */
+    @WorkerThread
+    @Nullable
+    ListingTexts loadListingTexts(@NonNull String geocode);
+
+    /** The editable texts of a listing in one language. */
+    final class ListingTexts {
+        /** the language of the texts, as the platform names it; send it back with the change */
+        @NonNull public final String language;
+        @NonNull public final String name;
+        @NonNull public final String shortDescription;
+        /** as stored on the platform (HTML) */
+        @NonNull public final String description;
+        @NonNull public final String hint;
+
+        public ListingTexts(@NonNull final String language, @NonNull final String name, @NonNull final String shortDescription,
+                            @NonNull final String description, @NonNull final String hint) {
+            this.language = language;
+            this.name = name;
+            this.shortDescription = shortDescription;
+            this.description = description;
+            this.hint = hint;
+        }
+    }
+
+    /**
+     * Changes the listing of an own cache: only what the change holds. With publishNow, an unpublished cache is
+     * published in the same request, after the listing changes. On success the result holds the cache's code.
+     */
+    @WorkerThread
+    @NonNull
+    Result updateCache(@NonNull String geocode, @NonNull ListingChange change);
+
+    /** What the owner changed in a listing; null stays as it is on the platform. */
+    final class ListingChange {
+        @Nullable public String name;
+        @Nullable public CacheSize size;
+        @Nullable public Float difficulty;
+        @Nullable public Float terrain;
+        @Nullable public String shortDescription;
+        @Nullable public String description;
+        @Nullable public String hint;
+        @Nullable public String logPassword;
+        /** the language of the texts changed (from {@link ListingTexts}); null: the platform's default */
+        @Nullable public String language;
+        public boolean publishNow;
+
+        /** Whether nothing is to change (the language alone changes nothing). */
+        public boolean isEmpty() {
+            return name == null && size == null && difficulty == null && terrain == null && shortDescription == null
+                    && description == null && hint == null && logPassword == null && !publishNow;
+        }
+    }
 
     /** Everything a platform gets for a new cache. */
     final class Listing {
@@ -93,7 +156,7 @@ public interface CacheCreationCapability extends IConnector {
         }
     }
 
-    /** Code of the created cache, or the platform's reason for refusing it. */
+    /** Code of the created or changed cache, or the platform's reason for refusing it. */
     final class Result {
         @Nullable public final String geocode;
         @NonNull public final String error;
