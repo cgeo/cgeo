@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.ge;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.connector.AbstractConnector;
 import cgeo.geocaching.models.Geocache;
 
@@ -31,7 +32,7 @@ public class GeopeitusConnector extends AbstractConnector {
     @Override
     @NonNull
     public String getHost() {
-        return "www.geopeitus.ee";
+        return BuildConfig.HOST_GEOPEITUS;
     }
 
     @Override

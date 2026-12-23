@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.ga;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.connector.AbstractConnector;
 import cgeo.geocaching.models.Geocache;
 
@@ -30,7 +31,7 @@ public class GeocachingAustraliaConnector extends AbstractConnector {
     @Override
     @NonNull
     public String getHost() {
-        return "geocaching.com.au";
+        return BuildConfig.HOST_GEOCACHING_AU;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.wm;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.connector.AbstractConnector;
 import cgeo.geocaching.models.Geocache;
 
@@ -32,7 +33,7 @@ public class WaymarkingConnector extends AbstractConnector {
     @Override
     @NonNull
     public String getHost() {
-        return "www.waymarking.com";
+        return BuildConfig.HOST_WAYMARKING;
     }
 
     @Override

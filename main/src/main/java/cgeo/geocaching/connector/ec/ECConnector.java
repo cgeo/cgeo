@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.ec;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 import cgeo.geocaching.connector.AbstractConnector;
 import cgeo.geocaching.log.LogType;
@@ -19,7 +20,8 @@ import org.apache.commons.lang3.Strings;
 public class ECConnector extends AbstractConnector {
 
     @NonNull
-    private static final String CACHE_URL = "https://extremcaching.com/index.php/output-2/";
+    private static final String CACHE_PATH = "/index.php/output-2/";
+    private static final String CACHE_URL = "https://" + BuildConfig.HOST_EXTREMCACHING + CACHE_PATH;
 
     /**
      * Pattern for EC codes
@@ -76,7 +78,7 @@ public class ECConnector extends AbstractConnector {
     @Override
     @NonNull
     public String getHost() {
-        return "extremcaching.com";
+        return BuildConfig.HOST_EXTREMCACHING;
     }
 
     @Override
@@ -163,7 +165,7 @@ public class ECConnector extends AbstractConnector {
     @Override
     @Nullable
     public String getGeocodeFromUrl(@NonNull final String url) {
-        final String geocode = "EC" + StringUtils.substringAfter(url, "extremcaching.com/index.php/output-2/");
+        final String geocode = "EC" + StringUtils.substringAfter(url, BuildConfig.HOST_EXTREMCACHING + CACHE_PATH);
         if (canHandle(geocode)) {
             return geocode;
         }
