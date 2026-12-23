@@ -99,6 +99,12 @@ android {
         buildConfigField "String", "HOST_GEOKRETY_API", '"api.geokrety.org"'
         buildConfigField "String", "HOST_BETTERCACHER", '"bettercacher.org"'
         buildConfigField "String", "HOST_BETTERCACHER_API", '"api.bettercacher.org"'
+        buildConfigField "String", "HOST_GEOCACHING", '"www.geocaching.com"'
+        buildConfigField "String", "HOST_GEOCACHING_IMAGES", '"img.geocaching.com"'
+        buildConfigField "String", "HOST_GEOCACHING_IMAGES_CDN", '"imgcdn.geocaching.com"'
+        buildConfigField "String", "HOST_GEOCACHING_TILES", '"tiles01.geocaching.com"'
+        buildConfigField "String", "HOST_ADVENTURELAB", '"labs.geocaching.com"'
+        buildConfigField "String", "HOST_ADVENTURELAB_API", '"labs-api.geocaching.com"'
 
         resourceConfigurations += locales
     }

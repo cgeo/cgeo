@@ -59,7 +59,7 @@ import org.jsoup.nodes.Document;
 
 public class GCLogin extends AbstractLogin {
 
-    private static final String LOGIN_URI = "https://www.geocaching.com/account/signin?returnUrl=%2Faccount%2Fsettings%2Fhomelocation";
+    private static final String LOGIN_URI = GCConstants.GC_URL + "account/signin?returnUrl=%2Faccount%2Fsettings%2Fhomelocation";
     private static final String REQUEST_VERIFICATION_TOKEN = "__RequestVerificationToken";
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
@@ -291,7 +291,7 @@ public class GCLogin extends AbstractLogin {
     @WorkerThread
     public StatusCode logout() {
         try {
-            getResponseBodyOrStatus(Network.postRequest("https://www.geocaching.com/account/logout", null).blockingGet());
+            getResponseBodyOrStatus(Network.postRequest(GCConstants.GC_URL + "account/logout", null).blockingGet());
             resetServerParameters();
         } catch (final StatusException status) {
             return status.statusCode;
@@ -401,7 +401,7 @@ public class GCLogin extends AbstractLogin {
             Log.i("Geocaching.com language already set to " + language);
         } else {
             try {
-                final String page = Network.getResponseData(Network.getRequest("https://www.geocaching.com/play/culture/set?model.SelectedCultureCode=" + language));
+                final String page = Network.getResponseData(Network.getRequest(GCConstants.GC_URL + "play/culture/set?model.SelectedCultureCode=" + language));
                 Log.i("changed language on geocaching.com to " + language);
                 resetServerParameters();
                 return getLoginStatus(page);
@@ -419,7 +419,7 @@ public class GCLogin extends AbstractLogin {
      */
     String retrieveHomeLocation() {
         if (homeLocationPage == null || !homeLocationPage.contains("homeLocation")) {
-            homeLocationPage = getResponseBodyOrStatus(Network.getRequest("https://www.geocaching.com/account/settings/homelocation").blockingGet());
+            homeLocationPage = getResponseBodyOrStatus(Network.getRequest(GCConstants.GC_URL + "account/settings/homelocation").blockingGet());
         }
         final MatcherWrapper match = new MatcherWrapper(GCConstants.PATTERN_LOCATION_LOGIN, homeLocationPage);
         if (match.find()) {
@@ -441,7 +441,7 @@ public class GCLogin extends AbstractLogin {
         if (serverParameters != null) {
             return serverParameters;
         }
-        return parseServerParams(getResponseBodyOrStatus(Network.getRequest("https://www.geocaching.com/play/serverparameters/params").blockingGet()));
+        return parseServerParams(getResponseBodyOrStatus(Network.getRequest(GCConstants.GC_URL + "play/serverparameters/params").blockingGet()));
     }
 
     private ServerParameters parseServerParams(final String javascriptBody) {
@@ -670,7 +670,7 @@ public class GCLogin extends AbstractLogin {
         });
 
         CookieManager.getInstance().removeAllCookies(b -> {
-            final String url = "https://www.geocaching.com";
+            final String url = GCConstants.GC_WEBSITE;
             binding.webview.loadUrl(url + "/account/signin");
             binding.okButton.setOnClickListener(bo -> {
 
@@ -692,7 +692,7 @@ public class GCLogin extends AbstractLogin {
                     persistentAuthCookies.add(new Cookie.Builder()
                             .name(c.name())
                             .value(c.value())
-                            .domain("geocaching.com")
+                            .domain(GCConstants.GC_COOKIE_DOMAIN)
                             .path("/")
                             .secure()
                             .httpOnly()
@@ -730,10 +730,10 @@ public class GCLogin extends AbstractLogin {
      * third-party login flow that redirects through geocaching.com OAuth skips login
      */
     public static void injectGcCookiesIntoWebView() {
-        final String gcUrl = "https://www.geocaching.com";
+        final String gcUrl = GCConstants.GC_WEBSITE;
         final CookieManager cm = CookieManager.getInstance();
         for (final Cookie c : cgeo.geocaching.network.Cookies.cookieJar.loadForRequest(HttpUrl.get(gcUrl))) {
-            cm.setCookie(gcUrl, c.name() + "=" + c.value() + "; Domain=.geocaching.com; Path=/");
+            cm.setCookie(gcUrl, c.name() + "=" + c.value() + "; Domain=." + GCConstants.GC_COOKIE_DOMAIN + "; Path=/");
         }
     }
 

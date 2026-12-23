@@ -1,5 +1,6 @@
 package cgeo.geocaching.ui;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.network.HtmlImage;
 
 import android.graphics.drawable.BitmapDrawable;
@@ -21,7 +22,7 @@ public class DirectionImage {
      * @return an observable containing zero or more drawables (the last one being the freshest image)
      */
     public static Observable<BitmapDrawable> fetchDrawable(final String directionCode) {
-        return HTML_IMAGE.fetchDrawable("https://www.geocaching.com/images/icons/compass/" + directionCode + ".gif");
+        return HTML_IMAGE.fetchDrawable("https://" + BuildConfig.HOST_GEOCACHING + "/images/icons/compass/" + directionCode + ".gif");
     }
 
 }

@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.gc;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.log.LogType;
 
 import androidx.annotation.NonNull;
@@ -7,6 +8,7 @@ import androidx.annotation.NonNull;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 /**
  * These patterns have been optimized for speed. Improve them only if you can prove
@@ -17,7 +19,11 @@ import org.apache.commons.lang3.StringUtils;
  */
 public final class GCConstants {
 
-    static final String GC_URL = "https://www.geocaching.com/";
+    /** the geocaching.com website, without a trailing slash */
+    static final String GC_WEBSITE = "https://" + BuildConfig.HOST_GEOCACHING;
+    static final String GC_URL = GC_WEBSITE + "/";
+    /** the domain of the website's cookies */
+    static final String GC_COOKIE_DOMAIN = Strings.CS.removeStart(BuildConfig.HOST_GEOCACHING, "www.");
     /**
      * Live Map
      */
@@ -127,7 +133,7 @@ public final class GCConstants {
     /**
      * Three groups !
      */
-    static final Pattern PATTERN_TRACKABLE_OWNER = Pattern.compile("<a id=\"ctl00_ContentBody_BugDetails_BugOwner\"[^>]+href=\"https?://www.geocaching.com/p(rofile)?/\\?guid=(.*?)\">(.*?)</a>");
+    static final Pattern PATTERN_TRACKABLE_OWNER = Pattern.compile("<a id=\"ctl00_ContentBody_BugDetails_BugOwner\"[^>]+href=\"https?://" + Pattern.quote(BuildConfig.HOST_GEOCACHING) + "/p(rofile)?/\\?guid=(.*?)\">(.*?)</a>");
     static final Pattern PATTERN_TRACKABLE_RELEASES = Pattern.compile("<span id=\"ctl00_ContentBody_BugDetails_BugReleaseDate\">([^<]+)<\\/span>[^<]*</dd>");
     static final Pattern PATTERN_TRACKABLE_FOUND_LOG = Pattern.compile("<img src=\"/images/logtypes/(.*?).png\" id=\"ctl00_ContentBody_InteractionLogTypeImage\"[^>]*>");
     static final Pattern PATTERN_TRACKABLE_DISPOSITION_LOG = Pattern.compile("<a id=\"ctl00_ContentBody_InteractionLogLink\"[^>]*href=\"/track/log.aspx\\?LUID=([a-z0-9\\-]+)\">[^0-9]+(.*?)</a>");
@@ -217,7 +223,7 @@ public final class GCConstants {
     static final String STRING_404_FILE_NOT_FOUND = "<title>404 - File Not Found</title>";
 
     // URL to message center
-    public static final String URL_MESSAGECENTER = "https://www.geocaching.com/account/messagecenter";
+    public static final String URL_MESSAGECENTER = GC_URL + "account/messagecenter";
 
     /**
      * Number of logs to retrieve from GC.com

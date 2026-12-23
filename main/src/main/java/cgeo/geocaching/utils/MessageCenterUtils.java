@@ -1,5 +1,6 @@
 package cgeo.geocaching.utils;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.CgeoApplication;
 import cgeo.geocaching.R;
 import cgeo.geocaching.connector.gc.GCConnector;
@@ -111,7 +112,7 @@ public class MessageCenterUtils {
         if (!GCConnector.getInstance().isLoggedIn()) {
             return null;
         }
-        final Response response = Network.getRequest("https://www.geocaching.com/api/communication-service/participant/" + GCLogin.getInstance().getPublicGuid() + "/summary/", new Parameters()).blockingGet();
+        final Response response = Network.getRequest("https://" + BuildConfig.HOST_GEOCACHING + "/api/communication-service/participant/" + GCLogin.getInstance().getPublicGuid() + "/summary/", new Parameters()).blockingGet();
         if (!response.isSuccessful()) {
             return null;
         }
