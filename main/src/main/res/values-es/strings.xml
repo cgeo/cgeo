@@ -1611,6 +1611,8 @@
     <string name="cache_log_menu_popup_title">Registro de %s</string>
     <string name="cache_log_delete_reason_default">Registro eliminado usando c:geo</string>
     <string name="ignore_confirm_title">Ten cuidado</string>
+    <string name="ignore_confirm_message">Ignorar un caché significa que este caché no aparecerá más cuando cargues datos de geocaching.com. Solo podrás verlo de nuevo si dejas de ignorarlo desde la página web. Adicionalmente los datos locales relacionados con el caché serán eliminados.</string>
+    <string name="ignore_confirm_toast">El caché %s será ignorado a partir de ahora.</string>
     <string name="cache_status">Estado</string>
     <string name="cache_status_offline_log">Registro guardado</string>
     <string name="cache_status_attended">Asistí</string>
@@ -2624,6 +2626,7 @@ Nombre de archivo:%2$s</string>
     <!-- Download map preference and menu entry -->
     <string name="downloadmap_title">Descargar mapa sin conexión</string>
     <string name="downloadbackground_title">Descargar mapa de fondo</string>
+    <string name="error_opening_backgroundmap">Error al abrir el mapa de fondo</string>
     <string name="download_title">Descargar archivo</string>
     <string name="downloadmap_info">Seleccione un archivo de mapa para su región pulsando el icono \"Guardar\".\n\nLa descarga se realiza en segundo plano. Cuando la transferencia se completa, el archivo se copia a la carpeta de mapa c:geo y se establece como el mapa actual.\n\nTenga cuidado: ¡Descargando un mapa puede causar un gran tráfico de red!</string>
     <string name="downloadmap_filename">Descargando %s</string>
