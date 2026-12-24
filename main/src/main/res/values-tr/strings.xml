@@ -726,8 +726,6 @@
     <string name="init_signature_template_size">Boyut</string>
     <string name="init_signature_template_type">Tür</string>
     <string name="init_signature_template_location">Konum</string>
-    <string name="init_friends_and_own_logs_wanted">Arkadaşının/Kendi Kaydını Göster</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Arkadaşlarınızın ve kendinizin kayıt sayfasını görüntüle</string>
     <string name="init_openlastdetailspage">Son Ayrıntılar Sayfası</string>
     <string name="init_summary_openlastdetailspage">Ayrıntıları son kullanılan sayfa ile açın</string>
     <string name="init_address">Adres Göster</string>
@@ -1170,7 +1168,6 @@
     <string name="cache_menu_set_DNF">Bulunamadı olarak ayarla</string>
     <string name="cache_menu_reset_foundstate">Bulunma durumunu sıfırla</string>
     <string name="cache_foundstate_updated">Bulunma durumu güncellendi</string>
-    <string name="cache_menu_set_cache_icon">Geocache simgesi seç</string>
     <string name="cache_icon_updated">Cache simgesi güncellendi</string>
     <string name="cache_menu_details">Detaylar</string>
     <string name="cache_menu_refresh">Yenile</string>
@@ -1507,9 +1504,7 @@
     <string name="export_exportedto">aktarılan yer</string>
     <string name="export_failed">Dışa aktarım başarısız</string>
     <string name="export_fieldnotes_info">Alan notları tarih ve saat isminde /sdcard/field-notes dosyasına aktarıldı.</string>
-    <string name="export_fieldnotes_upload">geocaching.com\'a yükle</string>
     <string name="export_fieldnotes_uploading">Yükleniyor…</string>
-    <string name="export_fieldnotes_upload_success">geocaching.com\'a yükleme başarılı</string>
     <string name="export_fieldnotes_onlynew">Son dışa aktarımdan bu yana</string>
     <string name="export_fieldnotes_creating">Saha notları oluşturuluyor…</string>
     <string name="export_gpx_info">Gpx dosyası geçerli tarih ve saati dosya adıyla %1$s klasörüne aktarıldı.</string>
@@ -2085,5 +2080,7 @@
     <string name="mcpolling_title">Mesaj merkezi</string>
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
