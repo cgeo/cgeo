@@ -98,3 +98,4 @@
 - Corregido: Texto sobre imágenes en algunas escenas de etapas de lab(#19020)
 - Fix: Multiple keyword search filter applied for geocaching.com (#19061)
 - Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
+- Fix: Memory leak (#19011)
