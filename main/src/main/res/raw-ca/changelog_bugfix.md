@@ -98,3 +98,4 @@
 - Correcció: Text a sobre de les imatges de les etapes d'aventura (#19020)
 - Fix: Multiple keyword search filter applied for geocaching.com (#19061)
 - Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
+- Fix: Memory leak (#19011)
