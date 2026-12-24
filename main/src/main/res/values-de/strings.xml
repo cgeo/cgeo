@@ -2617,6 +2617,8 @@
     <string name="notification_channel_cache_download_description">Ergebnisbenachrichtigung für Cache Downloads</string>
     <string name="notification_channel_log_name">Log senden</string>
     <string name="notification_channel_log_description">Fortschritts- und Fehlermeldungen für das Senden von Cache-Logs</string>
+    <string name="notification_channel_translation_model_name">Download des Übersetzungsmodells</string>
+    <string name="notification_channel_translation_model_description">Fortschritt und Ergebnis des Herunterladens der Offline-Übersetzungsmodelle</string>
     <string name="notification_download_receiver_title">Importiere Download</string>
     <!-- individual routes -->
     <string name="individual_route">Individuelle Route</string>
