@@ -433,8 +433,6 @@
     <string name="init_signature_template_log">Ieraksta teksts</string>
     <string name="init_signature_template_size">Izmērs</string>
     <string name="init_signature_template_type">Pēc tipa</string>
-    <string name="init_friends_and_own_logs_wanted">Rādīt draugu / savus</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Rādīt papildu lapu ar draugu un saviem apmeklējuma ierakstiem</string>
     <string name="init_openlastdetailspage">Pēdējā atvērtā sadaļa</string>
     <string name="init_summary_openlastdetailspage">Atvērt datus ar pēdējo izmantoto sadaļu</string>
     <string name="init_address">Rādīt adresi</string>
@@ -895,9 +893,7 @@ importēti %1$d slēpņi no %2$s</item>
     <string name="export_exportedto">eksportēts uz</string>
     <string name="export_failed">Eksportēšana neizdevās</string>
     <string name="export_fieldnotes_info">Lauka piezīmes tiks eksportētas uz /sdcard/field-notes ar pašreizējo datumu un laiku, kā faila nosaukumu.</string>
-    <string name="export_fieldnotes_upload">Augšupielādēt geocaching.com</string>
     <string name="export_fieldnotes_uploading">Augšupielādē…</string>
-    <string name="export_fieldnotes_upload_success">Veiksmīgi augšupielādēts geocaching.com lapā</string>
     <string name="export_fieldnotes_onlynew">Tikai kopš pēdējās eksportēšanas</string>
     <string name="export_fieldnotes_creating">Lauka piezīmju izveidošana…</string>
     <string name="export_gpx_info">GPX fails tiks eksportēts ar pašreizējo datumu un laiku, kā faila nosaukumu %1$s.</string>
@@ -1244,5 +1240,7 @@ importēti %1$d slēpņi no %2$s</item>
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
