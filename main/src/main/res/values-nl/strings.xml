@@ -924,8 +924,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Trackable - Geocache naam</string>
     <string name="init_signature_template_tblocation_user">Trackable - Gebruiker</string>
     <string name="init_summary_bettercacher">Laad cache niveau en categorieën van BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Toon eigen/van vrienden</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Toon additionele logboek pagina voor eigen en vrienden logs</string>
     <string name="init_openlastdetailspage">Laad details met laatst gebruikte pagina</string>
     <string name="init_summary_openlastdetailspage">Laad details met laatst gebruikte pagina</string>
     <string name="init_address">Toon adres</string>
@@ -1459,9 +1457,9 @@
     <string name="cache_hint">Hint</string>
     <string name="cache_hint_not_available">Geen hint beschikbaar</string>
     <string name="cache_logs">Logboek</string>
+    <string name="cache_logs_friends">Vrienden</string>
     <string name="cache_latest_logs">Recente logs</string>
     <string name="cache_logs_friends_and_own">Vrienden/Eigen Logs</string>
-    <string name="cache_logs_friends">Vrienden</string>
     <string name="cache_dialog_loading_details">Cache details laden…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Pagina laden</string>
     <string name="cache_dialog_loading_details_status_details">Verwerken details</string>
@@ -1512,7 +1510,6 @@
     <string name="cache_menu_set_DNF">Instellen als niet gevonden</string>
     <string name="cache_menu_reset_foundstate">Gevonden status resetten</string>
     <string name="cache_foundstate_updated">Gevonden status bijgewerkt</string>
-    <string name="cache_menu_set_cache_icon">Cache pictogram instellen</string>
     <string name="cache_menu_change_description_style">Wijzig beschrijving stijl</string>
     <string name="cache_icon_updated">Cache pictogram bijgewerkt</string>
     <string name="cache_menu_details">Details</string>
@@ -1988,9 +1985,7 @@
     <string name="export_fieldnotes">Exporteren veldnotities</string>
     <string name="fieldnotes">Veldnotities</string>
     <string name="export_fieldnotes_info">Veld-notities worden geëxporteerd naar /sdcard/field-notes met huidige datum en tijd als bestandsnaam.</string>
-    <string name="export_fieldnotes_upload">Upload naar geocaching.com</string>
     <string name="export_fieldnotes_uploading">Uploaden…</string>
-    <string name="export_fieldnotes_upload_success">Uploaden naar geocaching.com succesvol</string>
     <string name="export_fieldnotes_onlynew">Alles sinds laatste export</string>
     <string name="export_fieldnotes_creating">Veld-notities worden gemaakt…</string>
     <string name="export_gpx_info">Het GPX bestand word geëxporteerd naar %1$s met huidige datum en tijd als bestandsnaam.</string>
@@ -2761,5 +2756,7 @@
     <string name="view_database">Bekijk database</string>
     <string name="dbi_edit_ok">Veld bijgewerkt</string>
     <string name="dbi_edit_error">Fout bij het bijwerken van veld</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

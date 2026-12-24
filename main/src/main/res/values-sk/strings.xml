@@ -961,8 +961,6 @@
     <string name="init_signature_template_tblocation_geocache_name">Trackable – Názov kešky</string>
     <string name="init_signature_template_tblocation_user">Trackable – Používateľ</string>
     <string name="init_summary_bettercacher">Načítať úroveň kešky a kategórie z BetterCacher.org</string>
-    <string name="init_friends_and_own_logs_wanted">Logy priateľov a vlastné</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Zobraziť ďalšiu stránku pre logy priateľov a vlastné logy</string>
     <string name="init_openlastdetailspage">Detaily na posledne použitej stránke</string>
     <string name="init_summary_openlastdetailspage">Otvoriť detaily na posledne použitej stránke</string>
     <string name="init_address">Ukázať adresu</string>
@@ -1501,9 +1499,9 @@
     <string name="cache_hint">Nápoveda</string>
     <string name="cache_hint_not_available">Žiadna nápoveda</string>
     <string name="cache_logs">Logbook</string>
+    <string name="cache_logs_friends">Priatelia</string>
     <string name="cache_latest_logs">Posledné logy</string>
     <string name="cache_logs_friends_and_own">Logy priateľov/vlastné</string>
-    <string name="cache_logs_friends">Priatelia</string>
     <string name="cache_dialog_loading_details">Načítanie detailov skrýše…</string>
     <string name="cache_dialog_loading_details_status_loadpage">Načítanie stránky</string>
     <string name="cache_dialog_loading_details_status_details">Spracovanie detailov</string>
@@ -1554,7 +1552,6 @@
     <string name="cache_menu_set_DNF">Nastaviť ako nenájdené</string>
     <string name="cache_menu_reset_foundstate">Vynulovať stav nájdenia</string>
     <string name="cache_foundstate_updated">Stav nálezu aktualizovaný</string>
-    <string name="cache_menu_set_cache_icon">Nastaviť ikonu kešky</string>
     <string name="cache_menu_change_description_style">Zmeniť štýl popisu</string>
     <string name="cache_icon_updated">Ikona kešky bola aktualizovaná</string>
     <string name="cache_menu_details">Detaily</string>
@@ -2032,9 +2029,7 @@
     <string name="export_fieldnotes">Exportovať poznámky z terénu</string>
     <string name="fieldnotes">poznámky</string>
     <string name="export_fieldnotes_info">Poznámky budú exportované do /sdcard/field-notes s názvom súboru podľa aktuálneho dátumu a času.</string>
-    <string name="export_fieldnotes_upload">Nahrať na geocaching.com</string>
     <string name="export_fieldnotes_uploading">Nahrávanie…</string>
-    <string name="export_fieldnotes_upload_success">Nahranie na geocaching.com bolo úspešné</string>
     <string name="export_fieldnotes_onlynew">Iba od posledného exportu</string>
     <string name="export_fieldnotes_creating">Vytváranie poznámok…</string>
     <string name="export_gpx_info">Súbor GPX bude exportovaný do %1$s s názvom súboru podľa aktuálneho dátumu a času.</string>
@@ -2844,5 +2839,7 @@
     <string name="view_database">Zobraziť databázu</string>
     <string name="dbi_edit_ok">Pole aktualizované</string>
     <string name="dbi_edit_error">Chyba počas aktualizácie poľa</string>
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>

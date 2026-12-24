@@ -641,8 +641,6 @@
     <string name="init_signature_template_type">類型</string>
     <string name="init_signature_template_location">位置</string>
     <string name="init_signature_template_geocode">地理藏寶編號</string>
-    <string name="init_friends_and_own_logs_wanted">顯示朋友擁有的</string>
-    <string name="init_summary_friends_and_own_logs_wanted">對於朋友寫的或是自己的日誌，顯示額外的日誌頁</string>
     <string name="init_openlastdetailspage">最後的詳細資訊頁面</string>
     <string name="init_summary_openlastdetailspage">使用上次使用頁面的資料</string>
     <string name="init_address">顯示地址</string>
@@ -1002,7 +1000,6 @@
     <string name="cache_menu_set_DNF">設定成未找到</string>
     <string name="cache_menu_reset_foundstate">重置尋找狀態</string>
     <string name="cache_foundstate_updated">更新尋找狀態</string>
-    <string name="cache_menu_set_cache_icon">設定藏寶點圖示</string>
     <string name="cache_icon_updated">藏寶圖示更新</string>
     <string name="cache_menu_details">詳細資料</string>
     <string name="cache_menu_refresh">重新整理</string>
@@ -1252,9 +1249,7 @@
     <string name="export_progress">匯出：%1$s</string>
     <string name="export_exportedto">已匯出至</string>
     <string name="export_failed">匯出失敗</string>
-    <string name="export_fieldnotes_upload">上傳到geocaching.com</string>
     <string name="export_fieldnotes_uploading">上傳中…</string>
-    <string name="export_fieldnotes_upload_success">成功上傳到geocaching.com</string>
     <string name="export_confirm_title">正在匯出%1$s</string>
     <string name="export_persnotes_uploading">上傳個人筆記 %1$d</string>
     <plurals name="export_persnotes_upload_success">
@@ -1632,5 +1627,7 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
