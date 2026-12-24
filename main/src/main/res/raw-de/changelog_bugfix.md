@@ -98,3 +98,4 @@
 - Korrektur: Text auf Bildern bei Stationen von Lab Adventures (#19020)
 - Korrektur: Mehrere Stichwortfilter für geocaching.com angewendet (#19061)
 - Korrektur: Projektion bei Erkennung von doppelten berechneten Wegpunkten nicht berücksichtigt (#19066)
+- Fix: Memory leak (#19011)
