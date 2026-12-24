@@ -3,6 +3,20 @@ This changelog contains all changes which are not intermediate developing steps.
 
 <!-- --------------------------------------------------------------------------------- --->
 
+## 2026.12.24 Bugfix Release
+
+- Fix: Wrong colors when c:geo and system use different light/dark mode settings (#18978) (#18991))
+- Fix: Text ON pictures adventure stages (#19020)
+- Fix: Do not discard valid authorization cookies (#18664)
+- Fix some crashes (#18994) (#19002) (#19004) (#19009) (#19012)
+- Fix: Double tap on map quick settings could lead to data corruption (#10843)
+- Fix: Track dialog rebuilt multiple times when loading multiple tracks at the same time (#19027)
+- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
+- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
+- Fix: Memory leak (#19011)
+
+<!-- --------------------------------------------------------------------------------- --->
+
 ## 2026.12.06 Bugfix Release
 
 - Fix: Image scaling issues in cache listings (#18970)
