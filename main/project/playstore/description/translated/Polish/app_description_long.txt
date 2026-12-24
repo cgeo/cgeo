@@ -1,4 +1,4 @@
-c: geo jest otwartym, w pełni funkcjonalnym, zawsze gotowym do użycia nieoficjalnym klientem dla geocaching.com i oferuje podstawowe wsparcie dla innych platform geocachingowych (takich jak Opencaching). Nie wymaga przeglądarki internetowej ani eksportowania danych - po prostu zainstaluj ją i zacznij od razu.
+c:geo jest otwartym, w pełni funkcjonalnym, zawsze gotowym do użycia nieoficjalnym klientem dla geocaching.com i oferuje podstawowe wsparcie dla innych platform geocachingowych (takich jak Opencaching). Nie wymaga przeglądarki internetowej ani eksportowania danych – po prostu zainstaluj aplikację i zacznij od razu.
 
 Główne funkcje:
 - Przeglądaj skrytki na mapie na żywo
@@ -12,7 +12,7 @@ Główne funkcje:
 - Pełne wsparcie dla przedmiotów podróżnych (trackables)
 - Funkcje keszowania w trybie offline, włączając w to mapy offline
 
-c: geo to prosty w obsłudze, ale potężny klient geocaching z wieloma dodatkowymi funkcjami. Wszystko, czego potrzebujesz, aby rozpocząć, to istniejące konto na geocaching.com lub innej platformie geocaching (np. Opencaching).
+c:geo to prosty w obsłudze, ale potężny klient geocachingowy z wieloma dodatkowymi funkcjami. Wszystko, czego potrzebujesz, aby rozpocząć, to istniejące konto na geocaching.com lub innej platformie geocachingowej (np. Opencaching).
 Znajdź skrytki przy użyciu mapy na żywo lub jednej z wielu funkcji wyszukiwania.
 
 Nawiguj do skrytki lub do punktu nawigacji skrytki za pomocą wbudowanej funkcji kompasu, mapy lub przekaż współrzędne do różnych aplikacji zewnętrznych (np. Radar, Nawigacja Google, StreetView, Locus, Navigon, Sygic i wiele innych).
@@ -24,7 +24,7 @@ Wpisy do dziennika znalezień (logbooka) mogą być publikowane online lub przec
 
 Wyszukuj i odkrywaj przedmioty podróżne, zarządzaj swoim inwentarzem przedmiotów podróżnych oraz umieszczaj przedmioty podróżne podczas publikowania wpisu do dziennika znalezień skrytki.
 
-Jeśli masz problemy z instalacją lub używaniem c:geo, najpierw zapoznaj się z naszym FAQ (https://faq.cgeo.org) lub zapoznaj się z instrukcją obsługi (https://manual.cgeo.org).
+Jeśli masz problemy z instalacją lub używaniem c:geo, najpierw zajrzyj do naszego FAQ (https://faq.cgeo.org) lub do instrukcji obsługi (https://manual.cgeo.org).
 Jeśli nadal występują problemy, skontaktuj się z pomocą techniczną za pośrednictwem poczty e-mail.
 
-Jeśli chcesz wiedzieć, dlaczego c:geo potrzebuje wymaganych uprawnień, sprawdź https://www.cgeo.org/faq#permissions aby uzyskać wyjaśnienie.
+Jeśli chcesz wiedzieć, dlaczego c:geo potrzebuje wymaganych uprawnień, sprawdź https://www.cgeo.org/faq#permissions, aby uzyskać wyjaśnienie.

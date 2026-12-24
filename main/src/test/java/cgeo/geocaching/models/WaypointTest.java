@@ -246,4 +246,22 @@ public class WaypointTest {
         final String new8 = Waypoint.getDefaultWaypointName(cache, WaypointType.PUZZLE);
         assertThat(WaypointType.PUZZLE.getNameForNewWaypoint() + " 21").isEqualTo(new8);
     }
+
+    @Test
+    public void testAddWaypointsFromTextWithDifferentProjections() {
+        final String start = "{CC|N50°$BaseN|W001°$BaseW|DMM}";
+        final String note = "@Projection Test (S) " + start + "{P|BEARING|$Dist|$Bear|METER}\n" +
+                "@Additional Stage (S) " + start + "{P|BEARING|$NewDist|$Bear|METER}\n" +
+                "@Other Bearing (S) " + start + "{P|BEARING|$Dist|$NewBear|METER}\n" +
+                "@Other Unit (S) " + start + "{P|BEARING|$Dist|$Bear|FEET}\n" +
+                "@Offset (S) " + start + "{P|OFFSET|$Dist|$Bear|METER}\n" +
+                "@Unprojected (S) " + start + "\n" +
+                "@Same Again (S) " + start + "{P|BEARING|$Dist|$Bear|METER}";
+        final Geocache cache = new Geocache();
+
+        cache.addCacheArtefactsFromText(note, false, "Note", true, null);
+
+        assertThat(cache.getWaypoints()).extracting("name").containsExactly(
+                "Projection Test", "Additional Stage", "Other Bearing", "Other Unit", "Offset", "Unprojected");
+    }
 }

@@ -1,0 +1,6 @@
+<p>2026.12.24 Bugfix Release</p>
+<p>Fixes some crashes, coloring problems and other issues</p>
+><p>
+   For a detailed changelog see our
+   <a href="https://github.com/cgeo/cgeo/blob/release/main/src/main/res/raw/changelog_bugfix.md">detailed release changelog</a>.
+ </p>
