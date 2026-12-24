@@ -96,5 +96,5 @@
 - Korrektur: Gültige Autorisierungs-Cookies nicht verwerfen (#18664)
 - Korrektur: Trackdialog wird mehrfach neu aufgebaut, wenn mehrere Tracks gleichzeitig geladen werden (#19027)
 - Korrektur: Text auf Bildern bei Stationen von Lab Adventures (#19020)
-- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
-- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
+- Korrektur: Mehrere Stichwortfilter für geocaching.com angewendet (#19061)
+- Korrektur: Projektion bei Erkennung von doppelten berechneten Wegpunkten nicht berücksichtigt (#19066)
