@@ -96,3 +96,5 @@
 - Fix: Do not discard valid authorization cookies (#18664)
 - Fix: Track dialog rebuilt multiple times when loading multiple tracks at the same time (#19027)
 - Fix: Text ON pictures adventure stages (#19020)
+- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
+- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
