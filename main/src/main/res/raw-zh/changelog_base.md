@@ -15,6 +15,21 @@
 - New: New attributes for Opencaching (#18584)
 - Fix: Offline log marker not updated correctly (#15398)
 - New: Option to show personal note / waypoint user notes in monospace font (#18895)
+- New: Create empty variables from notes (#18469)
+- Fix: List display issues (#11992) (#12527)
+- New: Support upload of field notes to opencaching.de (#14908)
+- New: Upload modified coordinates to opencaching.de (#14907)
+- Fix: Rot formula wraps shifts greater than 26 (#18972)
+- New: Optionally display all logs on single log tab (#18741)
+- New: Loading of owner and/or friends logs can be configured separately (#18741)
+- New: Offline translation of waypoint descriptions (#18401)
+- Fix: New list, keyboard hides entries (#18581)
+- Fix: List and quote formatting may be lost when decrypting a text (#19006)
+- New: Add owner-log-types for Opencaching (#4134)
+- Change: Updated smiley emojis to match latest geocaching.com references (#19030)
+- Change: User-defined cache created from list gets current coordinates as default (#18883)
+- New: Custom icon support for waypoints (#18804) (#18825)
+- New: Formatting toolbar for log/personal note editor (#19022)
 
 ### Wherigo 播放器
 -
@@ -30,3 +45,5 @@
 - New: Support trackable code from clipboard in trackable search (#17101)
 - Change: Limit hidden date picker range to "2000-next year" (#18790)
 - New: Make log templates sortable via drag & drop (#15880)
+- New: Show notification while downloading translation models (#19000)
+- Change: Hide rating filter if no connector supports it (#18819)
