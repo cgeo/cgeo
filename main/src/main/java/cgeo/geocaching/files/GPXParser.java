@@ -2,6 +2,7 @@ package cgeo.geocaching.files;
 
 import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.connector.IConnector;
+import cgeo.geocaching.connector.al.ALConnector;
 import cgeo.geocaching.connector.capability.ILogin;
 import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.connector.gc.GCUtils;
@@ -945,7 +946,8 @@ abstract class GPXParser extends FileParser {
             // a geocode should not be part of a word
             if (geocode.length() == trimmed.length() || Character.isWhitespace(trimmed.charAt(geocode.length()))) {
                 final IConnector foundConnector = ConnectorFactory.getConnector(geocode);
-                if (!foundConnector.equals(ConnectorFactory.UNKNOWN_CONNECTOR)) {
+                // in free text (description, comment) an uppercase word starting with "AL" is no Adventure Lab code
+                if (!foundConnector.equals(ConnectorFactory.UNKNOWN_CONNECTOR) && (useUnknownConnector || !(foundConnector instanceof ALConnector))) {
                     cache.setGeocode(geocode);
                 } else if (useUnknownConnector) {
                     cache.setGeocode(trimmed);

@@ -345,6 +345,13 @@ public class GPXParserTest  {
     }
 
     @Test
+    public void testUppercaseWordStartingWithAlInDescriptionIsNoGeocode() throws Exception {
+        // all descriptions start with "ALPHA", which must not be taken as Adventure Lab code for all of them
+        final List<Geocache> caches = readGPX10(R.raw.al_word_in_description);
+        assertThat(caches).extracting(Geocache::getGeocode).containsExactlyInAnyOrder("GCXXXXX-0", "GCXXXXX-1", "GCXXXXX-2");
+    }
+
+    @Test
     public void testTexasChallenge2012() throws Exception {
         final List<Geocache> caches = readGPX10(R.raw.challenge);
         // previously these caches overwrote each other during parsing
