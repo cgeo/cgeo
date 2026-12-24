@@ -96,3 +96,5 @@
 - Correcció: No descartar les galetes d'autorització vàlides (#18664)
 - Correcció: El diàleg de Track es reconstruïa diverses vegades en carregar múltiples pistes alhora (#19027)
 - Correcció: Text a sobre de les imatges de les etapes d'aventura (#19020)
+- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
+- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
