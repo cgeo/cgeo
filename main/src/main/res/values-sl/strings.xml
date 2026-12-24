@@ -650,8 +650,6 @@
     <string name="init_signature_template_type">Vrsta</string>
     <string name="init_signature_template_location">Lokacija</string>
     <string name="init_signature_template_geocode">Geokoda</string>
-    <string name="init_friends_and_own_logs_wanted">Prikaže svoje/prijateljeve</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Prikaži dodaten zavihek s svojimi/prijateljevimi zapisi</string>
     <string name="init_openlastdetailspage">Odpri nazadnje odprto stran</string>
     <string name="init_summary_openlastdetailspage">Pri podrobnostih zaklada vedno odpri zadnjo uporabljeno stran</string>
     <string name="init_address">Pokaži naslov</string>
@@ -978,7 +976,6 @@
     <string name="cache_menu_event">Dodaj na koledar</string>
     <string name="cache_menu_extract_waypoints">Izvleci dodatne točke iz opisa</string>
     <string name="cache_menu_scan_calculated_waypoints">Poišči formule za dodatne točke</string>
-    <string name="cache_menu_set_cache_icon">Izberi ikono zaklada</string>
     <string name="cache_menu_details">Podrobnosti</string>
     <string name="cache_menu_refresh">Osveži</string>
     <string name="cache_menu_share">Deli povezavo</string>
@@ -1228,9 +1225,7 @@
     <string name="export_exportedto">izvoženo v</string>
     <string name="export_failed">Izvažanje ni uspelo</string>
     <string name="export_fieldnotes_info">Field Notes zapisi bodo izvoženi v mapo /sdcard/field-notes. Ime datoteke bo trenutni datum in čas.</string>
-    <string name="export_fieldnotes_upload">Nalaganje na Geocaching.com</string>
     <string name="export_fieldnotes_uploading">Nalaganje…</string>
-    <string name="export_fieldnotes_upload_success">Nalaganje na Geocaching.com uspešno</string>
     <string name="export_fieldnotes_onlynew">Samo od zadnjega izvoza</string>
     <string name="export_fieldnotes_creating">Ustvarjanje Field Notes zapisov…</string>
     <string name="export_gpx_info">Datoteka GPX bo shranjena v mapo %1$s. Ime datoteke bo trenutni datum in čas.</string>
@@ -1647,5 +1642,7 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
