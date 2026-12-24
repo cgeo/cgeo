@@ -709,8 +709,6 @@
     <string name="init_signature_template_type">Τύπος</string>
     <string name="init_signature_template_location">Τοποθεσία</string>
     <string name="init_signature_template_geocode">Γεωκωδικός</string>
-    <string name="init_friends_and_own_logs_wanted">Εμφάνιση φίλων / δικών μου</string>
-    <string name="init_summary_friends_and_own_logs_wanted">Εμφάνιση επιπλέον σελίδας ημερολογίου για αρχεία καταγραφής φίλων και δικών μου</string>
     <string name="init_openlastdetailspage">Τελευταία καταχώρηση</string>
     <string name="init_summary_openlastdetailspage">Λεπτομέρειες τελευταίας σελίδας που χρησιμοποιήσατε</string>
     <string name="init_address">Προβολή διεύθυνσης</string>
@@ -1164,7 +1162,6 @@
     <string name="cache_menu_set_DNF">Ορισμός ως \'\'Δεν Βρέθηκε\'\'</string>
     <string name="cache_menu_reset_foundstate">Επαναφορά σε \'\'Βρέθηκε\'\'</string>
     <string name="cache_foundstate_updated">Η κατάσταση \'\'Βρέθηκε\'\' ενημερώθηκε</string>
-    <string name="cache_menu_set_cache_icon">Ορισμός εικονιδίου κρύπτης</string>
     <string name="cache_icon_updated">Ενημερώθηκε το εικονίδιο κρύπτης</string>
     <string name="cache_menu_details">Λεπτομέρειες</string>
     <string name="cache_menu_refresh">Ανανέωση</string>
@@ -1543,9 +1540,7 @@
     <string name="export_exportedto">εξαγωγή σε</string>
     <string name="export_failed">Η εξαγωγή απέτυχε</string>
     <string name="export_fieldnotes_info">Οι σημειώσεις πεδίου θα εξαχθούν στο /sdcard/field-notes με την τρέχουσα ημερομηνία και ώρα ως όνομα αρχείου.</string>
-    <string name="export_fieldnotes_upload">Ανεβάσετε στο geocaching.com</string>
     <string name="export_fieldnotes_uploading">Μεταφόρτωση…</string>
-    <string name="export_fieldnotes_upload_success">Επιτυχής μεταφόρτωση στο geocaching.com</string>
     <string name="export_fieldnotes_onlynew">Μόνο μετά την τελευταία εξαγωγή</string>
     <string name="export_fieldnotes_creating">Δημιουργία σημειώσεων πεδίου…</string>
     <string name="export_gpx_info">Το αρχείο GPX θα εξαθεί στο %1$s με την τρέχουσα ημερομηνία και ώρα ως όνομα αρχείου.</string>
@@ -2124,5 +2119,7 @@
     <!-- message center notifications -->
     <!-- GC image size conversion -->
     <!-- db inspection -->
+    <!-- logfile viewer -->
+    <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
     <!-- db inspection, overriding values of "grid" to support translation -->
 </resources>
