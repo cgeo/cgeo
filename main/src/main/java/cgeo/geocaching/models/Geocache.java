@@ -40,11 +40,8 @@ import cgeo.geocaching.models.bettercacher.Tier;
 import cgeo.geocaching.network.HtmlImage;
 import cgeo.geocaching.service.GeocacheChangedBroadcastReceiver;
 import cgeo.geocaching.settings.Settings;
-import cgeo.geocaching.storage.ContentStorage;
 import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.storage.DataStore.StorageLocation;
-import cgeo.geocaching.storage.Folder;
-import cgeo.geocaching.storage.PersistableFolder;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.utils.CacheUtils;
 import cgeo.geocaching.utils.CalendarUtils;
@@ -2338,7 +2335,6 @@ public class Geocache implements INamedGeoCoordinate {
                 (url, imgBuilder) -> imgBuilder.setCategory(Image.ImageCategory.LISTING),
                 getShortDescription(), getDescription()));
         images.addAll(getSpoilers()); //for gc.com this includes gallery images, spoilers and background
-        addLocalSpoilersTo(images);
 
         // Deduplicate images and return them in requested size
         ImageUtils.deduplicateImageList(images);
@@ -2362,26 +2358,6 @@ public class Geocache implements INamedGeoCoordinate {
             }
         }
         return result;
-    }
-
-    /**
-     * Add spoilers stored locally in <tt>/sdcard/cgeo/GeocachePhotos</tt>. If a cache is named GC123ABC, the
-     * directory will be <tt>/sdcard/cgeo/GeocachePhotos/C/B/GC123ABC/</tt>.
-     *
-     * @param spoilers the list to add to
-     */
-    private void addLocalSpoilersTo(@NonNull final List<Image> spoilers) {
-        if (StringUtils.length(geocode) >= 2) {
-            final String suffix = StringUtils.right(geocode, 2);
-            final Folder spoilerFolder = Folder.fromFolder(PersistableFolder.SPOILER_IMAGES.getFolder(),
-                    suffix.substring(1) + "/" + suffix.charAt(0) + "/" + geocode);
-            for (ContentStorage.FileInformation imageFile : ContentStorage.get().list(spoilerFolder)) {
-                if (imageFile.isDirectory) {
-                    continue;
-                }
-                spoilers.add(new Image.Builder().setUrl(imageFile.uri).setTitle(imageFile.name).setCategory(Image.ImageCategory.OWN).build());
-            }
-        }
     }
 
     public void setDetailedUpdatedNow() {
