@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="3dip">
+
+        <TextView
+            android:id="@+id/info"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="6dip"
+            android:text="@string/internal_cache_listing_info"
+            android:textSize="@dimen/textSize_detailsSecondary"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/name_layout"
+            style="@style/textinput_edittext_singleline"
+            android:hint="@string/cache_listing_edit_name"
+            android:visibility="gone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/name"
+                style="@style/textinput_embedded_singleline"
+                android:inputType="text|textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/type"
+                style="@style/button_full"
+                android:layout_width="0dip"
+                android:layout_weight="1"
+                tools:text="cache type"/>
+
+            <Button
+                android:id="@+id/size"
+                style="@style/button_full"
+                android:layout_width="0dip"
+                android:layout_weight="1"
+                tools:text="size"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/difficulty"
+                style="@style/button_full"
+                android:layout_width="0dip"
+                android:layout_weight="1"
+                tools:text="D 1.5"/>
+
+            <Button
+                android:id="@+id/terrain"
+                style="@style/button_full"
+                android:layout_width="0dip"
+                android:layout_weight="1"
+                tools:text="T 2"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/hidden"
+            style="@style/button_full"
+            tools:text="hidden on"/>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/textinput_edittext"
+            android:hint="@string/internal_cache_listing_short_description">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/short_description"
+                style="@style/textinput_embedded"
+                android:inputType="textMultiLine|textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/description_layout"
+            style="@style/textinput_edittext"
+            android:hint="@string/cache_listing_edit_description"
+            android:visibility="gone">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/description"
+                style="@style/textinput_embedded"
+                android:inputType="textMultiLine|textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/textinput_edittext"
+            android:hint="@string/internal_cache_listing_hint">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/hint"
+                style="@style/textinput_embedded"
+                android:inputType="textMultiLine|textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/log_password_layout"
+            style="@style/textinput_edittext_singleline"
+            android:hint="@string/internal_cache_listing_log_password">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/log_password"
+                style="@style/textinput_embedded_singleline"
+                android:importantForAutofill="no"
+                android:inputType="text"/>
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</ScrollView>
