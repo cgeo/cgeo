@@ -3430,8 +3430,8 @@ public class DataStore {
 
             final Collection<String> geocodes = queryToColl(dbTableCaches,
                     new String[]{"geocode"},
-                    "substr(geocode,1," + InternalConnector.PREFIX.length() + ") = ? AND geocode <> ?",
-                    new String[]{InternalConnector.PREFIX, InternalConnector.GEOCODE_HISTORY_CACHE},
+                    whereColumnStartsWith("geocode") + " AND geocode <> ?",
+                    new String[]{InternalConnector.PREFIX, getPrefixUpperBound(InternalConnector.PREFIX), InternalConnector.GEOCODE_HISTORY_CACHE},
                     null,
                     null,
                     new LinkedList<>(),
@@ -4856,12 +4856,39 @@ public class DataStore {
         database.delete(dbTableExtension, "_type=" + DBEXTENSION_INVALID.id, null);
     }
 
+    /**
+     * Returns an index-friendly SQL condition "column starts with prefix" as a range condition, which (unlike e.g.
+     * SUBSTR(column, ...) = prefix) can use an index on the column.
+     * Needs two selection args: the prefix itself and {@link #getPrefixUpperBound(String)} of it.
+     */
+    @NonNull
+    static String whereColumnStartsWith(@NonNull final String column) {
+        return column + " >= ? AND " + column + " < ?";
+    }
+
+    /**
+     * Returns the smallest string which is greater than all strings starting with the given prefix (in BINARY collation),
+     * by incrementing the last character of the prefix. Example: "ZZ" => "Z["
+     */
+    @NonNull
+    static String getPrefixUpperBound(@NonNull final String prefix) {
+        if (prefix.isEmpty()) {
+            throw new IllegalArgumentException("prefix must not be empty");
+        }
+        final char last = prefix.charAt(prefix.length() - 1);
+        if (last == Character.MAX_VALUE || Character.isSurrogate(last)) {
+            throw new IllegalArgumentException("unsupported last character in prefix: " + prefix);
+        }
+        return prefix.substring(0, prefix.length() - 1) + (char) (last + 1);
+    }
+
     private static void deleteOrphanedUDC() {
         final Set<String> orphanedUDC = new HashSet<>();
+        final String upperBound = getPrefixUpperBound(InternalConnector.PREFIX);
         queryToColl(dbTableCaches,
                 new String[]{"geocode"},
-                "SUBSTR(geocode,1," + InternalConnector.PREFIX.length() + ") = '" + InternalConnector.PREFIX + "' AND geocode NOT IN (SELECT geocode FROM " + dbTableCachesLists + " WHERE SUBSTR(geocode,1," + InternalConnector.PREFIX.length() + ") = '" + InternalConnector.PREFIX + "')",
-                null,
+                whereColumnStartsWith("geocode") + " AND geocode NOT IN (SELECT geocode FROM " + dbTableCachesLists + " WHERE " + whereColumnStartsWith("geocode") + ")",
+                new String[]{InternalConnector.PREFIX, upperBound, InternalConnector.PREFIX, upperBound},
                 null,
                 null,
                 orphanedUDC,
