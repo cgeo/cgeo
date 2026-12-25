@@ -10,8 +10,11 @@ import cgeo.geocaching.utils.Log;
 import cgeo.geocaching.utils.UriUtils;
 import static cgeo.geocaching.storage.Folder.CGEO_PRIVATE_FILES;
 
+import android.content.ContentResolver;
 import android.content.Context;
+import android.database.Cursor;
 import android.net.Uri;
+import android.provider.OpenableColumns;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -341,10 +344,34 @@ public class ContentStorage {
 
     /**
      * Helper method to get the display name for a Uri. Returns null if Uri does not exist.
+     * <br>
+     * For a content Uri of a provider which is not a documents provider (e.g. MediaStore, as used
+     * when opening a download from a browser) the full file info can't be retrieved; in this case
+     * the display name is queried on its own, which every content provider supports.
      */
+    @Nullable
     public String getName(final Uri uri) {
         final FileInformation fi = getFileInfo(uri);
-        return fi == null ? null : fi.name;
+        if (fi != null && StringUtils.isNotBlank(fi.name)) {
+            return fi.name;
+        }
+        return queryDisplayName(uri);
+    }
+
+    @Nullable
+    private String queryDisplayName(final Uri uri) {
+        if (uri == null || !ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) {
+            return null;
+        }
+        try (Cursor c = context.getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                final int nameColumn = c.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                return nameColumn < 0 ? null : c.getString(nameColumn);
+            }
+        } catch (IllegalArgumentException | SecurityException | UnsupportedOperationException e) {
+            Log.d("Could not query display name for '" + uri + "'", e);
+        }
+        return null;
     }
 
     /**

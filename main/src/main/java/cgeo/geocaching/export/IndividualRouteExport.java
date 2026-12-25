@@ -18,6 +18,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 
 public class IndividualRouteExport {
 
@@ -52,7 +53,8 @@ public class IndividualRouteExport {
 
         builder
                 .setPositiveButton(R.string.export, (dialog, which) -> {
-                    final String temp = StringUtils.trim(editFilename.getText().toString());
+                    // the extension is added here, so a typed one would end up twice
+                    final String temp = Strings.CI.removeEnd(StringUtils.trim(editFilename.getText().toString()), FileUtils.GPX_FILE_EXTENSION);
                     filename = (StringUtils.isNotBlank(temp) ? temp : filename) + FileUtils.GPX_FILE_EXTENSION;
                     dialog.dismiss();
                     IndividualRouteExportTask.start(activity, new IndividualRouteExportTask.Input(route.getSegments(), filename, exportAsTrack));

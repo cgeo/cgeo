@@ -125,7 +125,7 @@ public class RouteTrackUtils {
                     Log.d("[RouteTrackDebug] Finished import of track " + uri + ": " + (route == null ? "null returned" : "updating map"));
                     try {
                         if (route != null) {
-                            final String key = tracks.add(activity, uri, updateTrack);
+                            final String key = tracks.add(activity, uri, route instanceof Route ? ((Route) route).getName() : null, updateTrack);
                             tracks.setRoute(key, route);
                             updateTrack.updateRoute(key, route, tracks.getColor(key), tracks.getWidth(key));
                         }
