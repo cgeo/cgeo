@@ -612,7 +612,7 @@ public final class Geopoint implements ICoordinate, Parcelable {
      *
      * @return <tt>true</tt> if the latitude looks valid, <tt>false</tt> otherwise
      */
-    static boolean isValidLatitude(final double latitude) {
+    public static boolean isValidLatitude(final double latitude) {
         return latitude >= -90 && latitude <= 90;
     }
 
@@ -621,7 +621,7 @@ public final class Geopoint implements ICoordinate, Parcelable {
      *
      * @return <tt>true</tt> if the longitude looks valid, <tt>false</tt> otherwise
      */
-    static boolean isValidLongitude(final double longitude) {
+    public static boolean isValidLongitude(final double longitude) {
         return longitude >= -180 && longitude <= 180;
     }
 

@@ -1,5 +1,7 @@
 package cgeo.geocaching.utils.formulas;
 
+import cgeo.geocaching.location.Geopoint;
+import cgeo.geocaching.models.geoitem.GeoItem;
 import cgeo.geocaching.utils.TextUtils;
 import static cgeo.geocaching.utils.formulas.FormulaException.ErrorType.WRONG_TYPE;
 
@@ -109,6 +111,22 @@ public class Value implements Comparable<Value> {
         return isNumeric;
     }
 
+    public boolean isCoordinate() {
+        return raw instanceof Geopoint;
+    }
+
+    public boolean isGeoItem() {
+        return raw instanceof GeoItem;
+    }
+
+    public Geopoint getAsCoordinate() {
+        return raw instanceof Geopoint ? (Geopoint) raw : null;
+    }
+
+    public GeoItem getAsGeoItem() {
+        return raw instanceof GeoItem ? (GeoItem) raw : null;
+    }
+
     public boolean isNumericZero() {
         return isNumeric() && getAsDecimal().signum() == 0;
     }
@@ -169,11 +187,17 @@ public class Value implements Comparable<Value> {
             }
             return str.toString();
         }
+        if (isCoordinate()) {
+            return "Coord";
+        }
+        if (isGeoItem()) {
+            return "GeoItem";
+        }
         return "Text";
     }
 
     public CharSequence getAsTypedCharSequence(final boolean type) {
-        if (!type || isNumeric()) {
+        if (!type || isNumeric() || isCoordinate() || isGeoItem()) {
             return getAsCharSequence();
         }
         return TextUtils.concat("'", getAsCharSequence(), "'");

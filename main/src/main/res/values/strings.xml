@@ -2131,12 +2131,12 @@
     <!-- Projection -->
     <string name="projection_type_none">No projection</string>
 
-    <string name="projection_type_bearing">Bearing</string>
+    <string name="projection_type_bearing">Projection: Bearing</string>
     <string name="projection_type_bearing_info">Bearing %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Bearing in °</string>
-    <string name="projection_type_bearing_hint_distance">Distance</string>
+    <string name="projection_type_bearing_hint_distance">Distance in m</string>
 
-    <string name="projection_type_offset">Offset</string>
+    <string name="projection_type_offset">Projection: Offset</string>
     <string name="projection_type_offset_info">Offset lat %1$s mm, lon %2$s mm</string>
     <string name="projection_type_offset_hint_latitude">Latitude Offset in Milli-Minutes</string>
     <string name="projection_type_offset_hint_longitude">Longitude Offset in Milli-Minutes</string>
@@ -2212,12 +2212,19 @@
     <string name="formula_function_max">Max</string>
     <string name="formula_function_count">Count</string>
     <string name="formula_function_average">Average</string>
+    <string name="formula_function_coordinate">Coordinate</string>
+    <string name="formula_function_latitude">Latitude</string>
+    <string name="formula_function_longitude">Longitude</string>
+    <string name="formula_function_projection">Projection</string>
+    <string name="formula_function_distance">Distance</string>
+    <string name="formula_function_bearing">Bearing</string>
 
     <string name="formula_function_group_simplenumeric">Simple Numeric</string>
     <string name="formula_function_group_complexnumeric">Complex Numeric</string>
     <string name="formula_function_group_aggregatenumeric">Aggregate Numeric</string>
     <string name="formula_function_group_simplestring">Simple String</string>
     <string name="formula_function_group_complexstring">Complex String</string>
+    <string name="formula_function_group_coordinate">Coordinates</string>
 
     <string name="formula_error_unexpectedtoken">Expected \'%1$s\'</string>
     <string name="formula_error_wrongparamcount">Wrong parameter count, expected %1$s-%2$s, got %3$s</string>
