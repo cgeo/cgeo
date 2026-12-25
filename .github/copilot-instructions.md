@@ -1,6 +1,8 @@
-# c:geo Copilot Instructions
+# c:geo Agent Instructions
 
-This document provides repository-wide instructions for GitHub Copilot agents working on the c:geo project.
+This document provides repository-wide instructions for all coding agents working on the c:geo project, regardless of agent or execution environment.
+
+`/AGENTS.md` and `/CLAUDE.md` direct agents to this shared file. Its location at `/.github/copilot-instructions.md` also allows tools that discover instructions there to load the same rules. These filenames are discovery entry points; the rules below apply equally to every coding agent.
 
 ## Sources of Truth
 
@@ -70,7 +72,7 @@ Before submitting, ensure all checkstyle rules with severity `warning` or higher
 ### Allowed Build Commands
 
 Only issue these Gradle commands when working as an agent.
-When running as a Copilot agent (e.g. via github.com or in CI), always use `--offline` — the Gradle cache is pre-populated by the setup workflow (`.github/workflows/copilot-setup-steps.yml`). For local developer builds outside of the agent context, `--offline` is not required.
+When running as a coding agent, always use `--offline`. Hosted environments that run `.github/workflows/copilot-setup-steps.yml` have their Gradle cache pre-populated by that workflow. Other environments may need their cache prepared separately. For manual developer builds outside of the agent context, `--offline` is not required.
 
 | Purpose | Command | Required |
 |---|---|---|
@@ -100,7 +102,7 @@ After **every** code change, without being asked, always run all three of these 
 2. `./gradlew --offline testBasicDebug` — all unit tests pass
 3. `./gradlew --offline checkstyle` — no checkstyle warnings or errors
 
-(Use `--offline` when running as a Copilot agent; omit it for local developer builds.)
+(All coding agents must use `--offline`; manual developer builds may omit it.)
 
 ## Branching Strategy
 
@@ -133,7 +135,10 @@ After **every** code change, without being asked, always run all three of these 
 - After every code change, automatically run all three quality gates (compile, unit tests, checkstyle) and fix any failures — do this without being asked
 - Do not run instrumented tests or PMD checks automatically; only run them when the user explicitly asks
 - Think things through; do not take shortcuts
-- Do not apply any changes to any of the changelog_xxx.md files. Do not add or change strings in any other than the default language.
+- Never modify changelog files.
+- Never modify localized `strings.xml` files (`main/src/main/res/values-*/strings.xml`). String changes belong only in the default `main/src/main/res/values/strings.xml` file.
+- Do not introduce new dependencies unless explicitly requested.
+- Prefer existing c:geo helpers in `cgeo.geocaching.utils` (for example, `ImageUtils`) over standard library implementations where suitable helpers are available.
 
 **Should:**
 - Respond to follow-up questions in the pull request conversation when a PR exists
@@ -145,7 +150,7 @@ These conventions apply **only when working on a GitHub issue and when git/GitHu
 If no issue number is available, skip these rules.
 
 - `$ISSUE_NUMBER` refers to the issue number of the GitHub issue being worked on
-- **Branch name format:** `copilot/issue-$ISSUE_NUMBER-$NAME`
+- **Branch name format:** `agent/issue-$ISSUE_NUMBER-$NAME`
   - `$NAME` is a concise, meaningful name derived from the issue title
   - Append a number suffix (e.g. `-2`) only if necessary to ensure uniqueness
 - **Pull request title format:** `fix #$ISSUE_NUMBER: $TITLE`
