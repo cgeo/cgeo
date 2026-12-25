@@ -96,3 +96,6 @@
 - Исправлено: Не удалять действительные cookie авторизации (#18664)
 - Исправлено: диалоговое окно трека перестроено несколько раз при загрузке нескольких треков одновременно (#19027)
 - Исправлено: текст поверх картинок в режиме приключения (#19020)
+- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
+- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
+- Fix: Memory leak (#19011)
