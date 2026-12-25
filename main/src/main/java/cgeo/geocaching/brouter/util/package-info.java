@@ -1,5 +1,4 @@
 /**
- * This is the c:geo adaption of https://github.com/abrensch/brouter
- * (with permission from the author)
+ * Helpers for the BRouter integration
  */
 package cgeo.geocaching.brouter.util;

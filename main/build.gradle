@@ -365,6 +365,18 @@ dependencies {
     // GeographicLib
     implementation 'net.sf.geographiclib:GeographicLib-Java:2.1'
 
+    // BRouter (internal routing engine)
+    // Temporarily using a fork, until its support for data access without java.io.File is part of an official BRouter release.
+    // After that switch to 'com.github.abrensch.brouter' and its release tag.
+    // Keep BRouterConstants.version in sync.
+    String brouterSource = 'com.github.moving-bits.brouter'
+    String brouterVersion = '139b206da5' // v1.7.11 + SegmentProvider/ProfileProvider
+    implementation "$brouterSource:brouter-core:$brouterVersion"
+    implementation "$brouterSource:brouter-expressions:$brouterVersion"
+    implementation "$brouterSource:brouter-mapaccess:$brouterVersion"
+    implementation "$brouterSource:brouter-util:$brouterVersion"
+    testImplementation "$brouterSource:brouter-codec:$brouterVersion"
+
     // DB inspection (new library)
     implementation 'com.github.moving-bits:grid:7b7165d13a7'
 

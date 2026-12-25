@@ -2,10 +2,10 @@ package cgeo.geocaching.downloader;
 
 import cgeo.geocaching.R;
 import cgeo.geocaching.brouter.BRouterConstants;
-import cgeo.geocaching.brouter.mapaccess.PhysicalFile;
 import cgeo.geocaching.models.Download;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.storage.ContentStorage;
+import cgeo.geocaching.storage.FileByteReader;
 import cgeo.geocaching.storage.PersistableFolder;
 import cgeo.geocaching.utils.CalendarUtils;
 import cgeo.geocaching.utils.Formatter;
@@ -20,10 +20,15 @@ import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
 import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.regex.Pattern;
+
+import btools.mapaccess.PhysicalFile;
+import org.apache.commons.io.IOUtils;
 
 public class BRouterTileDownloader extends AbstractDownloader {
     private static final Pattern PATTERN_TILE = Pattern.compile("href=\"([E|W][0-9]+_[N|S][0-9]*\\.rd5)\">[E|W][0-9]+_[N|S][0-9]*\\.rd5<\\/a>[ ]*([0-9][0-9]-[A-Za-z]{1,3}-[0-9]{1,4}) [0-9][0-9]:[0-9][0-9][ ]*([1-9][0-9]{3,15})");
@@ -91,10 +96,23 @@ public class BRouterTileDownloader extends AbstractDownloader {
 
     @Override
     protected boolean verifiedBeforeCopying(final String filename, final Uri file) {
-        final String result = PhysicalFile.checkTileDataIntegrity(filename, (FileInputStream) ContentStorage.get().openForRead(file));
+        final InputStream is = ContentStorage.get().openForRead(file);
+        if (!(is instanceof FileInputStream)) {
+            Log.e("Downloading routing tile '" + filename + "' failed: could not open file");
+            IOUtils.closeQuietly(is);
+            return false;
+        }
+        String result;
+        try {
+            // closes the stream
+            result = PhysicalFile.checkFileIntegrity(filename, new FileByteReader((FileInputStream) is));
+        } catch (IOException | RuntimeException e) {
+            // damaged files may lead to any kind of decoding error
+            result = e.toString();
+        }
         if (result != null) {
             Log.e("Downloading routing tile '" + filename + "' failed: " + result);
         }
-        return (result == null);
+        return result == null;
     }
 }

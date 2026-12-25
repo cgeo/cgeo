@@ -1,14 +1,5 @@
 package cgeo.geocaching.brouter;
 
-import cgeo.geocaching.brouter.core.FormatGpx;
-import cgeo.geocaching.brouter.core.FormatJson;
-import cgeo.geocaching.brouter.core.FormatKml;
-import cgeo.geocaching.brouter.core.OsmNodeNamed;
-import cgeo.geocaching.brouter.core.OsmTrack;
-import cgeo.geocaching.brouter.core.RoutingContext;
-import cgeo.geocaching.brouter.core.RoutingEngine;
-import cgeo.geocaching.brouter.core.RoutingParamCollector;
-
 import android.os.Bundle;
 
 import java.io.UnsupportedEncodingException;
@@ -16,6 +7,15 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import btools.router.FormatGpx;
+import btools.router.FormatJson;
+import btools.router.FormatKml;
+import btools.router.OsmNodeNamed;
+import btools.router.OsmTrack;
+import btools.router.RoutingContext;
+import btools.router.RoutingEngine;
+import btools.router.RoutingParamCollector;
 
 public class BRouterWorker {
     private static final int OUTPUT_FORMAT_GPX = 0;
@@ -38,7 +38,8 @@ public class BRouterWorker {
         final RoutingContext rc = new RoutingContext();
         rc.rawTrackPath = rawTrackPath;
         //     rc.rawAreaPath = (rawTrackPath != null ? rawTrackPath.substring(0, rawTrackPath.lastIndexOf(File.separator)+1) + "rawAreaInfo.dat" : null);
-        rc.profileFilename = profileFilename;
+        rc.localFunction = profileFilename;
+        rc.profileProvider = SafProfileProvider.INSTANCE;
 
         final RoutingParamCollector routingParamCollector = new RoutingParamCollector();
 
@@ -107,7 +108,8 @@ public class BRouterWorker {
             maxRunningTime = Integer.parseInt(sMaxRunningTime) * 1000L;
         }
 
-        final RoutingEngine cr = new RoutingEngine(waypoints, rc, engineMode);
+        final RoutingEngine cr = new RoutingEngine(null, null, SafSegmentProvider.INSTANCE, waypoints, rc, engineMode);
+        cr.quite = true; // do not print results to console
         cr.doRun(maxRunningTime);
 
         if (engineMode == RoutingEngine.BROUTER_ENGINEMODE_ROUTING) {

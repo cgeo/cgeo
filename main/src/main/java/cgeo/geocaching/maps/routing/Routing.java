@@ -3,7 +3,6 @@ package cgeo.geocaching.maps.routing;
 import cgeo.geocaching.CgeoApplication;
 import cgeo.geocaching.R;
 import cgeo.geocaching.activity.ActivityMixin;
-import cgeo.geocaching.brouter.core.RoutingEngine;
 import cgeo.geocaching.downloader.DownloadConfirmationActivity;
 import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.Units;
@@ -34,6 +33,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Map;
 
+import btools.router.RoutingEngine;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.xml.sax.Attributes;
@@ -369,15 +369,17 @@ public final class Routing {
                 }
                 Log.i("routing: missing file " + filename + ", alreadyRequested=" + alreadyRequested);
                 if (!alreadyRequested) {
-                    requestedTileFiles.add(filename);
+                    // remember file only if user has actually been asked or informed, otherwise enabling auto-download later on would have no effect
                     if (Settings.useInternalRouting()) {
                         if (Settings.isBrouterAutoTileDownloads() && !PersistableFolder.ROUTING_TILES.isLegacy()) {
+                            requestedTileFiles.add(filename);
                             final Intent intent = new Intent(getContext(), DownloadConfirmationActivity.class);
                             intent.putExtra(DownloadConfirmationActivity.BUNDLE_FILENAME, filename);
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                             getContext().startActivity(intent);
                         }
                     } else {
+                        requestedTileFiles.add(filename);
                         ActivityMixin.showApplicationToast(LocalizationUtils.getString(R.string.brouter_missing_data, filename));
                     }
                 }
