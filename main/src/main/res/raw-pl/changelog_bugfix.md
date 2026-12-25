@@ -96,3 +96,6 @@
 - Naprawiono: Ważne pliki cookie autoryzacji nie są już odrzucane (#18664)
 - Naprawiono: Okno śladów było wielokrotnie przebudowywane przy jednoczesnym wczytywaniu wielu śladów (#19027)
 - Naprawiono: Tekst nakładał się na obrazy etapów przygód (#19020)
+- Naprawiono: Nakładanie się kilku filtrów słów kluczowych podczas wyszukiwania na geocaching.com (#19061)
+- Naprawiono: Projekcja nie była uwzględniana przy wykrywaniu zduplikowanych obliczonych punktów nawigacji (#19066)
+- Naprawiono: Wyciek pamięci (#19011)
