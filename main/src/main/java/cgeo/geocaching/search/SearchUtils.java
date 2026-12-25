@@ -83,10 +83,19 @@ public class SearchUtils {
     public static void handleDropDownVisibility(final Activity activity, final SearchView searchView, final MenuItem menuSearch) {
         final AutoCompleteTextView searchAutoComplete = searchView.findViewById(androidx.appcompat.R.id.search_src_text);
         searchAutoComplete.setOnDismissListener(() -> {
-            if (!searchView.isIconified() && searchView.getSuggestionsAdapter().getCount() > 0
-                    && !searchAutoComplete.isPressed()) {
-                searchAutoComplete.showDropDown();
+            if (searchAutoComplete.isPressed()) {
+                return;
             }
+            // The listener is called while ListPopupWindow.dismiss() is still running. Showing the
+            // drop down right here leaves the popup visible with an internal list of null, which
+            // leads to a NullPointerException on the next key event. So re-show it afterwards.
+            searchAutoComplete.post(() -> {
+                if (searchAutoComplete.isAttachedToWindow() && !searchAutoComplete.isPopupShowing()
+                        && !searchView.isIconified() && searchView.getSuggestionsAdapter() != null
+                        && searchView.getSuggestionsAdapter().getCount() > 0) {
+                    searchAutoComplete.showDropDown();
+                }
+            });
         });
         // only for bottom navigation activities
         final RelativeLayoutWithInterceptTouchEventPossibility activityViewroot = activity.findViewById(R.id.bottomnavigation_activity_viewroot);
