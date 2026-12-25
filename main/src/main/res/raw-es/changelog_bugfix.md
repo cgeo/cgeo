@@ -96,3 +96,6 @@
 - Corregido: No descartar cookies de autorización válidas (#18664)
 - Corregido: Diálogo de rastreo aparece varias veces al cargar múltiples pistas al mismo tiempo (#19027)
 - Corregido: Texto sobre imágenes en algunas escenas de etapas de lab(#19020)
+- Corregido: Múltiples filtros de búsqueda de palabras clave aplicados para geocaching.com (#19061)
+- Corregido: Proyección no considerada al detectar waypoints duplicados calculados (#19066)
+- Corregido: Fuga de memoria (#19011)
