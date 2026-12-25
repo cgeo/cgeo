@@ -10,6 +10,7 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 
 import org.apache.commons.lang3.time.DateUtils;
 import org.junit.Test;
@@ -20,7 +21,6 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class DateRangeGeocacheFilterTest {
 
-    private static final long MILLIS_PER_DAY = 24 * 60 * 60 * 1000;
     private static final DateFormat FORMATTER = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
 
 
@@ -33,7 +33,10 @@ public class DateRangeGeocacheFilterTest {
 
     @Test
     public void oneMillisecondDifference() throws Exception {
-        final Date d = new Date((FORMATTER.parse("2022-04-06").getTime() / MILLIS_PER_DAY) * MILLIS_PER_DAY);
+        // FORMATTER.parse() of a day-only pattern already yields midnight in the formatter's (local) timezone,
+        // so it is already the start of the day - no extra epoch-day truncation is needed (and doing so via raw
+        // epoch-millis division would wrongly assume UTC day boundaries, diverging from the local timezone).
+        final Date d = FORMATTER.parse("2022-04-06");
         assertThat(FORMATTER.format(d)).isEqualTo("2022-04-06");
         final Date dDaySameLater = new Date(d.getTime() + 1);
         assertThat(FORMATTER.format(dDaySameLater)).isEqualTo("2022-04-06");
@@ -45,6 +48,31 @@ public class DateRangeGeocacheFilterTest {
 
         assertSingle(c -> c.setHidden(dDaySameLater), dd -> dd.setMinMaxDate(null, d), true);
         assertSingle(c -> c.setHidden(d), dd -> dd.setMinMaxDate(dDaySameLater, null), true);
+    }
+
+    /**
+     * Regression test for a bug where {@code DateFilter.matches()} compared epoch-day indices
+     * (i.e. {@code getTime() / MILLIS_PER_DAY}), implicitly assuming UTC day boundaries.
+     * <p>
+     * A fixed, non-DST timezone offset is forced here (and restored afterwards) so this test
+     * reliably exposes such a regression no matter which timezone it is actually executed in
+     */
+    @Test
+    public void matchesUsesLocalTimezoneDayBoundariesNotUtc() throws Exception {
+        final TimeZone originalDefault = TimeZone.getDefault();
+        TimeZone.setDefault(TimeZone.getTimeZone("GMT+05:00"));
+        try {
+            final DateFormat localFormatter = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            final Date localMidnight = localFormatter.parse("2022-04-06");
+            final Date justBeforeLocalMidnight = new Date(localMidnight.getTime() - 1);
+
+            // justBeforeLocalMidnight is on the previous *local* day and must not match a filter
+            // whose minimum date is localMidnight, even though both instants fall on the same UTC
+            // calendar day (2022-04-05) under a GMT+05:00 offset.
+            assertSingleLogic(c -> c.setHidden(justBeforeLocalMidnight), dd -> dd.setMinMaxDate(localMidnight, null), false);
+        } finally {
+            TimeZone.setDefault(originalDefault);
+        }
     }
 
     /**
@@ -173,5 +201,9 @@ public class DateRangeGeocacheFilterTest {
 
     private void assertSingle(final Action1<Geocache> cacheSetter, final Action1<DateRangeGeocacheFilter> filterSetter, final Boolean expectedResult) {
         GeocacheFilterTestUtils.testSingle(GeocacheFilterType.HIDDEN, cacheSetter, filterSetter, expectedResult);
+    }
+
+    private void assertSingleLogic(final Action1<Geocache> cacheSetter, final Action1<DateRangeGeocacheFilter> filterSetter, final Boolean expectedResult) {
+        GeocacheFilterTestUtils.testSingleLogic(GeocacheFilterType.HIDDEN, cacheSetter, filterSetter, expectedResult);
     }
 }
