@@ -345,6 +345,15 @@ public class GPXParserTest  {
     }
 
     @Test
+    public void testUppercaseWordInDescriptionIsNoGeocode() throws Exception {
+        // the descriptions start with uppercase words that connectors accept as codes (AL, OC, WM, ZZ, TC):
+        // none of them may become the geocode, every waypoint keeps its name
+        final List<Geocache> caches = readGPX10(R.raw.uppercase_word_in_description);
+        assertThat(caches).extracting(Geocache::getGeocode).containsExactlyInAnyOrder(
+                "GCXXXXX-0", "GCXXXXX-1", "GCXXXXX-2", "GCXXXXX-3", "GCXXXXX-4", "GCXXXXX-5", "GCXXXXX-6");
+    }
+
+    @Test
     public void testTexasChallenge2012() throws Exception {
         final List<Geocache> caches = readGPX10(R.raw.challenge);
         // previously these caches overwrote each other during parsing

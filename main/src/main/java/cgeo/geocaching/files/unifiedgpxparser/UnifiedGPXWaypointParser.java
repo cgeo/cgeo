@@ -761,7 +761,7 @@ final class UnifiedGPXWaypointParser {
                     content = content.substring(2);
                 }
                 cache.setName(content);
-                findGeoCode(cache, cache.getName(), true);
+                findGeoCode(cache, cache.getName());
             }
             if (desc != null) {
                 cache.setShortDescription(validate(desc));
@@ -885,11 +885,10 @@ final class UnifiedGPXWaypointParser {
                 cache.setAssignedEmoji(assignedEmoji);
             }
 
-            // Fall-through geocode resolution from name/desc/cmt if still blank
+            // Fall-through geocode resolution from the name if still blank (never from desc/cmt: there an
+            // uppercase word like "ALPHA" or "OCEAN" would be taken for a code)
             if (StringUtils.isBlank(cache.getGeocode())) {
-                findGeoCode(cache, name, true);
-                findGeoCode(cache, desc, false);
-                findGeoCode(cache, cmt, false);
+                findGeoCode(cache, name);
             }
             if (StringUtils.isBlank(cache.getGeocode()) && StringUtils.isNotBlank(name)) {
                 cache.setGeocode(name.trim());
@@ -1081,8 +1080,7 @@ final class UnifiedGPXWaypointParser {
             }
         }
 
-        private void findGeoCode(final Geocache cache, @Nullable final String input,
-                                 final boolean useUnknownConnector) {
+        private void findGeoCode(final Geocache cache, @Nullable final String input) {
             if (input == null || StringUtils.isNotBlank(cache.getGeocode())) {
                 return;
             }
@@ -1108,9 +1106,7 @@ final class UnifiedGPXWaypointParser {
                 // name fallback rather than crash the entire parse.
                 Log.w("UnifiedGPXWaypointParser: ConnectorFactory unavailable: " + t.getMessage());
             }
-            if (useUnknownConnector) {
-                cache.setGeocode(trimmed);
-            }
+            cache.setGeocode(trimmed);
         }
     }
 

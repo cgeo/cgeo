@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gpx xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0" creator="test" xsi:schemaLocation="http://www.topografix.com/GPX/1/0 http://www.topografix.com/GPX/1/0/gpx.xsd" xmlns="http://www.topografix.com/GPX/1/0">
+<name>Adventure Lab stages</name>
+<wpt lat="48.60" lon="8.80">
+  <name>GCXXXXX-0</name>
+  <desc>ALPHA test lab / Stage 1 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000000</url>
+  <urlname>ALPHA test lab / Stage 1</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.61" lon="8.81">
+  <name>GCXXXXX-1</name>
+  <desc>ALPHA test lab / Stage 2 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000001</url>
+  <urlname>ALPHA test lab / Stage 2</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.62" lon="8.82">
+  <name>GCXXXXX-2</name>
+  <desc>ALPHA test lab / Stage 3 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000002</url>
+  <urlname>ALPHA test lab / Stage 3</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.63" lon="8.83">
+  <name>GCXXXXX-3</name>
+  <desc>OCEAN test lab / Stage 4 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000003</url>
+  <urlname>OCEAN test lab / Stage 4</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.64" lon="8.84">
+  <name>GCXXXXX-4</name>
+  <desc>WM2026 test lab / Stage 5 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000004</url>
+  <urlname>WM2026 test lab / Stage 5</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.65" lon="8.85">
+  <name>GCXXXXX-5</name>
+  <desc>ZZTOP test lab / Stage 6 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000005</url>
+  <urlname>ZZTOP test lab / Stage 6</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.66" lon="8.86">
+  <name>GCXXXXX-6</name>
+  <desc>TCHIBO test lab / Stage 7 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000006</url>
+  <urlname>TCHIBO test lab / Stage 7</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+</gpx>

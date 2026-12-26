@@ -240,11 +240,10 @@ abstract class GPXParser extends FileParser {
 
             @Override
             public void end() {
-                // try to find geocode somewhere else
+                // try to find geocode in the name (never in description or comment: there an uppercase word
+                // like "ALPHA" or "OCEAN" would be taken for a code and make all such waypoints one cache)
                 if (StringUtils.isBlank(cache.getGeocode())) {
-                    findGeoCode(name, true);
-                    findGeoCode(desc, false);
-                    findGeoCode(cmt, false);
+                    findGeoCode(name);
                 }
 
                 // take the name as code, if nothing else is available
@@ -382,7 +381,7 @@ abstract class GPXParser extends FileParser {
 
             cache.setName(content);
 
-            findGeoCode(cache.getName(), true);
+            findGeoCode(cache.getName());
         });
 
         // waypoint.desc
@@ -934,7 +933,7 @@ abstract class GPXParser extends FileParser {
         return input.trim();
     }
 
-    private void findGeoCode(final String input, final Boolean useUnknownConnector) {
+    private void findGeoCode(final String input) {
         if (input == null || StringUtils.isNotBlank(cache.getGeocode())) {
             return;
         }
@@ -947,7 +946,7 @@ abstract class GPXParser extends FileParser {
                 final IConnector foundConnector = ConnectorFactory.getConnector(geocode);
                 if (!foundConnector.equals(ConnectorFactory.UNKNOWN_CONNECTOR)) {
                     cache.setGeocode(geocode);
-                } else if (useUnknownConnector) {
+                } else {
                     cache.setGeocode(trimmed);
                 }
             }
