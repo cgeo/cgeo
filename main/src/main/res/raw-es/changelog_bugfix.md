@@ -99,3 +99,8 @@
 - Corregido: Múltiples filtros de búsqueda de palabras clave aplicados para geocaching.com (#19061)
 - Corregido: Proyección no considerada al detectar waypoints duplicados calculados (#19066)
 - Corregido: Fuga de memoria (#19011)
+
+##
+- Fix: Long log entries cause jumping log list (#19031)
+- Fix: Opening a GPX file from the browser's downloads leaves name of new import list empty (#19056)
+- Fix: Routes / Tracks: Loaded track is listed under its file name instead of its own name
