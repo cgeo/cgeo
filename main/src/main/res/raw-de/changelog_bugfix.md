@@ -99,3 +99,8 @@
 - Korrektur: Mehrere Stichwortfilter für geocaching.com angewendet (#19061)
 - Korrektur: Projektion bei Erkennung von doppelten berechneten Wegpunkten nicht berücksichtigt (#19066)
 - Korrektur: Speicherleck (#19011)
+
+##
+- Fix: Long log entries cause jumping log list (#19031)
+- Fix: Opening a GPX file from the browser's downloads leaves name of new import list empty (#19056)
+- Fix: Routes / Tracks: Loaded track is listed under its file name instead of its own name

@@ -96,6 +96,11 @@
 - Naprawiono: Ważne pliki cookie autoryzacji nie są już odrzucane (#18664)
 - Naprawiono: Okno śladów było wielokrotnie przebudowywane przy jednoczesnym wczytywaniu wielu śladów (#19027)
 - Naprawiono: Tekst nakładał się na obrazy etapów przygód (#19020)
-- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
-- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
-- Fix: Memory leak (#19011)
+- Naprawiono: Nakładanie się kilku filtrów słów kluczowych podczas wyszukiwania na geocaching.com (#19061)
+- Naprawiono: Projekcja nie była uwzględniana przy wykrywaniu zduplikowanych obliczonych punktów nawigacji (#19066)
+- Naprawiono: Wyciek pamięci (#19011)
+
+##
+- Fix: Long log entries cause jumping log list (#19031)
+- Fix: Opening a GPX file from the browser's downloads leaves name of new import list empty (#19056)
+- Fix: Routes / Tracks: Loaded track is listed under its file name instead of its own name
