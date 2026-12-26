@@ -13,6 +13,8 @@ import cgeo.geocaching.models.RouteItem;
 import cgeo.geocaching.models.Waypoint;
 import cgeo.geocaching.models.geoitem.IGeoItemSupplier;
 import cgeo.geocaching.settings.Settings;
+import cgeo.geocaching.storage.DataStore;
+import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.LeastRecentlyUsedSet;
 import cgeo.geocaching.utils.livedata.CollectionLiveData;
 import cgeo.geocaching.utils.livedata.ConstantLiveData;
@@ -78,6 +80,17 @@ public class UnifiedMapViewModel extends ViewModel implements IndividualRoute.Up
     public final MutableLiveData<Float> zoomLevel = new MutableLiveData<>();
     public final MutableLiveData<Boolean> transientIsLiveEnabled = new MutableLiveData<>(false);
     public final MutableLiveData<Boolean> transientIsConditionalMarkersEnabled = new MutableLiveData<>(false);
+
+    public UnifiedMapViewModel() {
+        // PositionHistory is initially empty, load its data from the database in the background to avoid blocking the main thread
+        AndroidRxUtils.andThenOnUi(AndroidRxUtils.computationScheduler, DataStore::loadTrailHistory, (loadedHistory) -> {
+            final PositionHistory ph = positionHistory.getValue();
+            if (ph != null) {
+                ph.setHistory(loadedHistory);
+                positionHistory.setValue(ph);
+            }
+        });
+    }
 
     public void setTrack(final String key, final IGeoItemSupplier route, final int unused1, final int unused2) {
         tracks.setRoute(key, route);

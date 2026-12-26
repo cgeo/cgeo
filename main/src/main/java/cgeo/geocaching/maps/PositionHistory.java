@@ -28,9 +28,9 @@ public class PositionHistory {
 
     private ArrayList<TrailHistoryElement> history;
 
-    // load data from permanent storage
+    // history is loaded asynchronously from permanent storage after construction, see UnifiedMapViewModel
     public PositionHistory() {
-        history = DataStore.loadTrailHistory();
+        history = new ArrayList<>();
     }
 
     // save current coords to permanent storage

@@ -1162,7 +1162,14 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         registerForContextMenu(listView);
 
         adapter = new CacheListAdapter(this, adapter == null ? new ArrayList<>() : adapter.getList(), type, sortContext);
-        adapter.setStoredLists(StoredList.UserInterface.getMenuLists(true, PseudoList.NEW_LIST.id));
+        final CacheListAdapter adapterForStoredLists = adapter;
+        AndroidRxUtils.andThenOnUi(AndroidRxUtils.computationScheduler, () -> StoredList.UserInterface.getMenuLists(true, PseudoList.NEW_LIST.id), (storedLists) -> {
+            // only apply if this adapter is still the active one (initAdapter() may have been called again meanwhile)
+            if (adapter == adapterForStoredLists) {
+                adapterForStoredLists.setStoredLists(storedLists);
+                adapterForStoredLists.notifyDataSetChanged();
+            }
+        });
         applyAdapterFilter();
 
         if (listFooter == null) {
