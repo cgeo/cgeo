@@ -1,5 +1,7 @@
 package cgeo.geocaching.models;
 
+import cgeo.geocaching.BuildConfig;
+
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
@@ -83,7 +85,7 @@ public final class GCList implements Parcelable {
     }
 
     public Uri getUri() {
-        return isBookmarkList() ? Uri.parse("https://www.geocaching.com/api/live/v1/gpx/list/" + guid) : Uri.parse("https://www.geocaching.com/pocket/downloadpq.ashx?g=" + guid + "&src=web");
+        return isBookmarkList() ? Uri.parse("https://" + BuildConfig.HOST_GEOCACHING + "/api/live/v1/gpx/list/" + guid) : Uri.parse("https://" + BuildConfig.HOST_GEOCACHING + "/pocket/downloadpq.ashx?g=" + guid + "&src=web");
     }
 
     public String getMimeType() {

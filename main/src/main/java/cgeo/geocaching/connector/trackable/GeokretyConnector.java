@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.trackable;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.CgeoApplication;
 import cgeo.geocaching.R;
 import cgeo.geocaching.connector.LogResult;
@@ -59,9 +60,9 @@ public class GeokretyConnector extends AbstractTrackableConnector {
      */
     private static final Pattern PATTERN_GK_CODE = Pattern.compile("GK[0-9A-F]{4,}");
     private static final Pattern PATTERN_GK_CODE_EXTENDED = Pattern.compile("(GK[0-9A-F]{4,})|([1-9A-NP-Z]{6})");
-    private static final String HOST = "geokrety.org";
+    private static final String HOST = BuildConfig.HOST_GEOKRETY;
     public static final String URL = "https://" + HOST;
-    private static final String URLPROXY = "https://api." + HOST;
+    private static final String URLPROXY = "https://" + BuildConfig.HOST_GEOKRETY_API;
 
     private static final Pattern ID_PATTERN = Pattern.compile("geokret id=\"([^\"]+)\"");
 
@@ -272,7 +273,7 @@ public class GeokretyConnector extends AbstractTrackableConnector {
         }
         // https://api.geokrety.org/gk/38545
         // https://api.geokrety.org/gk/38545/details
-        String gkapiId = StringUtils.substringAfterLast(url, "api.geokrety.org/gk/");
+        String gkapiId = StringUtils.substringAfterLast(url, BuildConfig.HOST_GEOKRETY_API + "/gk/");
         gkapiId = StringUtils.substringBeforeLast(gkapiId, "/");
         if (StringUtils.isNumeric(gkapiId)) {
             return geocode(Integer.parseInt(gkapiId));

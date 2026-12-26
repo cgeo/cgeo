@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.connector.al.ALConnector;
@@ -65,19 +66,19 @@ public final class ConnectorFactory {
             ALConnector.getInstance(),
             new OCDEConnector(),
             new OCCZConnector(),
-            new OCApiLiveConnector("opencache.uk", "opencache.uk", true, "OK", "CC BY-NC-SA 2.5",
+            new OCApiLiveConnector("opencache.uk", BuildConfig.HOST_OC_UK, true, "OK", "CC BY-NC-SA 2.5",
                     R.string.oc_uk2_okapi_consumer_key, R.string.oc_uk2_okapi_consumer_secret,
                     R.string.pref_connectorOCUKActive, R.string.pref_ocuk2_tokenpublic, R.string.pref_ocuk2_tokensecret, ApiSupport.current, "OC.UK", ApiBranch.ocpl, R.string.preference_screen_ocuk),
-            new OCApiLiveConnector("opencaching.nl", "www.opencaching.nl", true, "OB", "CC BY-SA 3.0",
+            new OCApiLiveConnector("opencaching.nl", BuildConfig.HOST_OC_NL, true, "OB", "CC BY-SA 3.0",
                     R.string.oc_nl_okapi_consumer_key, R.string.oc_nl_okapi_consumer_secret,
                     R.string.pref_connectorOCNLActive, R.string.pref_ocnl_tokenpublic, R.string.pref_ocnl_tokensecret, ApiSupport.current, "OC.NL", ApiBranch.ocpl, R.string.preference_screen_ocnl),
-            new OCApiLiveConnector("opencaching.pl", "opencaching.pl", true, "OP", "CC BY-SA 3.0",
+            new OCApiLiveConnector("opencaching.pl", BuildConfig.HOST_OC_PL, true, "OP", "CC BY-SA 3.0",
                     R.string.oc_pl_okapi_consumer_key, R.string.oc_pl_okapi_consumer_secret,
                     R.string.pref_connectorOCPLActive, R.string.pref_ocpl_tokenpublic, R.string.pref_ocpl_tokensecret, ApiSupport.current, "OC.PL", ApiBranch.ocpl, R.string.preference_screen_ocpl),
-            new OCApiLiveConnector("opencaching.us", "www.opencaching.us", true, "OU", "CC BY-NC-SA 2.5",
+            new OCApiLiveConnector("opencaching.us", BuildConfig.HOST_OC_US, true, "OU", "CC BY-NC-SA 2.5",
                     R.string.oc_us_okapi_consumer_key, R.string.oc_us_okapi_consumer_secret,
                     R.string.pref_connectorOCUSActive, R.string.pref_ocus_tokenpublic, R.string.pref_ocus_tokensecret, ApiSupport.current, "OC.US", ApiBranch.ocpl, R.string.preference_screen_ocus),
-            new OCApiLiveConnector("opencaching.ro", "www.opencaching.ro", true, "OR", "CC BY-SA 3.0",
+            new OCApiLiveConnector("opencaching.ro", BuildConfig.HOST_OC_RO, true, "OR", "CC BY-SA 3.0",
                     R.string.oc_ro_okapi_consumer_key, R.string.oc_ro_okapi_consumer_secret,
                     R.string.pref_connectorOCROActive, R.string.pref_ocro_tokenpublic, R.string.pref_ocro_tokensecret, ApiSupport.current, "OC.RO", ApiBranch.ocpl, R.string.preference_screen_ocro),
             new GeocachingAustraliaConnector(),

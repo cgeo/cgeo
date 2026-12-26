@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.trackable;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 import cgeo.geocaching.connector.UserAction;
 import cgeo.geocaching.connector.gc.GCConnector;
@@ -52,7 +53,7 @@ public class TravelBugConnector extends AbstractTrackableConnector {
     @Override
     public String getLogUrl(@NonNull final LogEntry logEntry) {
         if (StringUtils.isNotBlank(logEntry.serviceLogId)) {
-            return "https://www.geocaching.com/live/log/" + logEntry.serviceLogId;
+            return "https://" + BuildConfig.HOST_GEOCACHING + "/live/log/" + logEntry.serviceLogId;
         }
         return null;
     }
@@ -124,7 +125,7 @@ public class TravelBugConnector extends AbstractTrackableConnector {
     @Override
     @NonNull
     public String getHost() {
-        return "www.geocaching.com";
+        return BuildConfig.HOST_GEOCACHING;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.al;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 import cgeo.geocaching.connector.IConnector;
 import cgeo.geocaching.connector.gc.GCLogin;
@@ -55,7 +56,7 @@ import org.apache.commons.lang3.StringUtils;
 final class ALApi {
 
     @NonNull
-    private static final String API_HOST = "https://labs-api.geocaching.com/Api/Adventures/";
+    private static final String API_HOST = "https://" + BuildConfig.HOST_ADVENTURELAB_API + "/Api/Adventures/";
     private static final String CONSUMER_HEADER = "X-Consumer-Key";
     private static final String CONSUMER_KEY = LocalizationUtils.getPlainString(R.string.alc_consumer_key);
 

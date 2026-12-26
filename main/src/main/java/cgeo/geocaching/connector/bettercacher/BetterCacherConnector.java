@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.bettercacher;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.connector.AbstractConnector;
 import cgeo.geocaching.connector.capability.ICacheAmendment;
@@ -59,7 +60,7 @@ public class BetterCacherConnector extends AbstractConnector implements ICacheAm
     @NonNull
     @Override
     public String getHost() {
-        return "bettercacher.org";
+        return BuildConfig.HOST_BETTERCACHER;
     }
 
     @Override

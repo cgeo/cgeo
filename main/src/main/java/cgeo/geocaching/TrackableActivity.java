@@ -513,7 +513,7 @@ public class TrackableActivity extends TabbedViewPagerActivity {
             final Date logDate = trackable.getLogDate();
             final LogType logType = trackable.getLogType();
             if (logDate != null && logType != null) {
-                final Uri uri = new Uri.Builder().scheme("https").authority("www.geocaching.com").path("/track/log.aspx").encodedQuery("LUID=" + trackable.getLogGuid()).build();
+                final Uri uri = new Uri.Builder().scheme("https").authority(BuildConfig.HOST_GEOCACHING).path("/track/log.aspx").encodedQuery("LUID=" + trackable.getLogGuid()).build();
                 final TextView logView = details.add(R.string.trackable_status, LocalizationUtils.getString(R.string.trackable_found, logType.getL10n(), Formatter.formatDate(logDate.getTime()))).valueView;
                 logView.setOnClickListener(v -> ShareUtils.openUrl(activity, uri.toString()));
             }
