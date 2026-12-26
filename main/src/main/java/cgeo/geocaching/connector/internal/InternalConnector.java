@@ -320,13 +320,12 @@ public class InternalConnector extends AbstractConnector implements ISearchByGeo
         titleViewBinding.dialogTitleTitle.setText(R.string.create_internal_cache);
         final MaterialButton dialogButton = (MaterialButton) titleViewBinding.dialogButtonRight;
         dialogButton.setVisibility(View.VISIBLE);
-        // This cross-converting solves a tinting issue described in #11715. Sorry, it is ugly but the only possibility we have found so far.
-        dialogButton.setIcon(ViewUtils.bitmapToDrawable(ViewUtils.drawableToBitmap(MapMarkerUtils.getCacheMarker(context.getResources(), temporaryCache, CacheListType.OFFLINE, Settings.getIconScaleEverywhere()).getDrawable())));
+        dialogButton.setIcon(ViewUtils.drawableToStaticDrawable(MapMarkerUtils.getCacheMarker(context.getResources(), temporaryCache, CacheListType.OFFLINE, Settings.getIconScaleEverywhere()).getDrawable()));
         dialogButton.setIconTint(null);
         dialogButton.setTooltipText(context.getText(R.string.caches_set_cache_icon));
         dialogButton.setOnClickListener(v -> EmojiUtils.selectEmojiPopup(context, temporaryCache.getAssignedEmoji(), false, EmojiUtils.getTintedCacheIcon(context, temporaryCache), assignedEmoji -> {
             temporaryCache.setAssignedEmoji(assignedEmoji);
-            dialogButton.setIcon(MapMarkerUtils.getCacheMarker(context.getResources(), temporaryCache, CacheListType.OFFLINE, Settings.getIconScaleEverywhere()).getDrawable());
+            dialogButton.setIcon(ViewUtils.drawableToStaticDrawable(MapMarkerUtils.getCacheMarker(context.getResources(), temporaryCache, CacheListType.OFFLINE, Settings.getIconScaleEverywhere()).getDrawable()));
         }));
 
         Dialogs.newBuilder(context)
