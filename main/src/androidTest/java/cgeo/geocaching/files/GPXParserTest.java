@@ -345,10 +345,12 @@ public class GPXParserTest  {
     }
 
     @Test
-    public void testUppercaseWordStartingWithAlInDescriptionIsNoGeocode() throws Exception {
-        // all descriptions start with "ALPHA", which must not be taken as Adventure Lab code for all of them
-        final List<Geocache> caches = readGPX10(R.raw.al_word_in_description);
-        assertThat(caches).extracting(Geocache::getGeocode).containsExactlyInAnyOrder("GCXXXXX-0", "GCXXXXX-1", "GCXXXXX-2");
+    public void testUppercaseWordInDescriptionIsNoGeocode() throws Exception {
+        // the descriptions start with uppercase words that connectors accept as codes (AL, OC, WM, ZZ, TC):
+        // none of them may become the geocode, every waypoint keeps its name
+        final List<Geocache> caches = readGPX10(R.raw.uppercase_word_in_description);
+        assertThat(caches).extracting(Geocache::getGeocode).containsExactlyInAnyOrder(
+                "GCXXXXX-0", "GCXXXXX-1", "GCXXXXX-2", "GCXXXXX-3", "GCXXXXX-4", "GCXXXXX-5", "GCXXXXX-6");
     }
 
     @Test

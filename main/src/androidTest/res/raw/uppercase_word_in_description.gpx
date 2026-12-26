@@ -25,4 +25,36 @@
   <sym>Geocache</sym>
   <type>Geocache|Lab Cache</type>
 </wpt>
+<wpt lat="48.63" lon="8.83">
+  <name>GCXXXXX-3</name>
+  <desc>OCEAN test lab / Stage 4 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000003</url>
+  <urlname>OCEAN test lab / Stage 4</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.64" lon="8.84">
+  <name>GCXXXXX-4</name>
+  <desc>WM2026 test lab / Stage 5 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000004</url>
+  <urlname>WM2026 test lab / Stage 5</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.65" lon="8.85">
+  <name>GCXXXXX-5</name>
+  <desc>ZZTOP test lab / Stage 6 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000005</url>
+  <urlname>ZZTOP test lab / Stage 6</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
+<wpt lat="48.66" lon="8.86">
+  <name>GCXXXXX-6</name>
+  <desc>TCHIBO test lab / Stage 7 by owner (1/1)</desc>
+  <url>https://www.geocaching.com/seek/cache_details.aspx?guid=00000000-0000-0000-0000-000000000006</url>
+  <urlname>TCHIBO test lab / Stage 7</urlname>
+  <sym>Geocache</sym>
+  <type>Geocache|Lab Cache</type>
+</wpt>
 </gpx>
