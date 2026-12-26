@@ -14,19 +14,24 @@ import cgeo.geocaching.filters.core.GeocacheFilterContext;
 import cgeo.geocaching.filters.core.GeocacheFilterType;
 import cgeo.geocaching.filters.core.IGeocacheFilter;
 import cgeo.geocaching.filters.core.LogicalGeocacheFilter;
+import cgeo.geocaching.filters.core.NamedFilterGeocacheFilter;
 import cgeo.geocaching.filters.core.NotGeocacheFilter;
 import cgeo.geocaching.filters.core.OrGeocacheFilter;
+import cgeo.geocaching.filters.core.StoredListGeocacheFilter;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.ui.ImageParam;
 import cgeo.geocaching.ui.TextParam;
 import cgeo.geocaching.ui.TextSpinner;
 import cgeo.geocaching.ui.ViewUtils;
+import cgeo.geocaching.ui.dialog.Dialogs;
 import cgeo.geocaching.ui.dialog.InputWithParentDialog;
+import cgeo.geocaching.ui.dialog.RenameParentDialog;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
 import cgeo.geocaching.ui.recyclerview.ManagedListAdapter;
 import cgeo.geocaching.utils.CollectionStream;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.Log;
+import cgeo.geocaching.utils.ShareUtils;
 import cgeo.geocaching.utils.TextUtils;
 import static cgeo.geocaching.filters.core.GeocacheFilterContext.FilterType.TRANSIENT;
 
@@ -35,6 +40,7 @@ import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -44,6 +50,7 @@ import android.widget.CheckBox;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.text.ParseException;
@@ -190,19 +197,114 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
         });
         ViewUtils.setTooltip(binding.filterSaveAsNamed, TextParam.id(R.string.named_filter_save_as));
 
-        // Delete Named Filter button
-        binding.filterStorageDelete.setOnClickListener(v -> {
-            final String filterName = binding.filterDisplayName.getText().toString();
+        binding.filterStorageMenu.setOnClickListener(this::showNamedFilterMenu);
+    }
+
+    private void showNamedFilterMenu(final View anchor) {
+        final int refId = NumberUtils.toInt(binding.filterReferenceNamedFilterId.getText().toString(), -1);
+        final NamedFilter filter = NamedFilter.getById(refId);
+        final PopupMenu menu = new PopupMenu(this, anchor);
+        menu.inflate(R.menu.cache_filter_manage);
+        menu.setForceShowIcon(true);
+        final Menu m = menu.getMenu();
+
+        m.findItem(R.id.menu_filter_delete).setEnabled(filter != null);
+        m.findItem(R.id.menu_filter_rename).setEnabled(filter != null);
+        m.findItem(R.id.menu_filter_rename_parent).setEnabled(filter != null);
+        m.findItem(R.id.menu_filter_share).setEnabled(filter != null);
+
+        // initialize menu items
+        m.findItem(R.id.menu_filter_delete).setOnMenuItemClickListener(item -> {
             SimpleDialog.of(this).setTitle(R.string.named_filter_delete)
-                    .setMessage(R.string.named_filter_storage_delete_message, filterName)
+                    .setMessage(R.string.named_filter_storage_delete_message, filter.getNameAndMarker())
                     .confirm(() -> {
-                        NamedFilter.delete(binding.filterStorageName.getText().toString());
+                        NamedFilter.delete(filter.getName());
                         adjustNamedFilterReferenceViewFor(null);
                     });
+            return true;
+        });
+        m.findItem(R.id.menu_filter_rename).setOnMenuItemClickListener(item -> {
+            openSaveFilterDialog(filter.getName(), filter.getMarkerId(), true);
+            return true;
+        });
+
+        m.findItem(R.id.menu_filter_rename_parent).setEnabled(filter != null && !FilterUtils.getNamedFilterGroups().isEmpty())
+                .setOnMenuItemClickListener(item -> {
+                    renameFilterParent(filter);
+                    return true;
+                });
+        m.findItem(R.id.menu_filter_share).setOnMenuItemClickListener(item -> {
+            if (filter != null && filter.getFilter() != null) {
+                final GeocacheFilter saved = filter.getFilter();
+                final GeocacheFilter current = getFilterFromView();
+                if (!current.filtersSame(saved) || current.isOpenInAdvancedMode() != saved.isOpenInAdvancedMode()) {
+                    SimpleDialog.of(this).setTitle(R.string.confirm_unsaved_changes_title)
+                            .setMessage(R.string.named_filter_export_unsaved)
+                            .setPositiveButton(TextParam.id(R.string.named_filter_export_current))
+                            .confirm(() -> exportFilter(NamedFilter.createFromConfig(filter.toConfig()).setFilter(current).setId(-1)),
+                                null,
+                                () -> exportFilter(filter), TextParam.id(R.string.named_filter_export_saved));
+                } else {
+                    exportFilter(filter);
+                }
+            }
+            return true;
+        });
+        m.findItem(R.id.menu_filter_import).setOnMenuItemClickListener(item -> {
+            importFilterDialog();
+            return true;
+        });
+        menu.show();
+    }
+
+    private void exportFilter(final NamedFilter filter) {
+        final GeocacheFilter geocacheFilter = filter.getFilter();
+        // block export of filters referring to internal IDs
+        if (geocacheFilter.containsAny(NamedFilterGeocacheFilter.class, null) || geocacheFilter.containsAny(StoredListGeocacheFilter.class, null)) {
+            SimpleDialog.of(this).setTitle(R.string.share_export).setMessage(R.string.named_filter_export_references).show();
+            return;
+        }
+        ShareUtils.sharePlainText(this, filter.toConfig());
+    }
+
+    private void importFilterDialog() {
+        Dialogs.input(this, getString(R.string.list_menu_import), "", null,
+                InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, 5, 15, text -> {
+                    final NamedFilter imported = NamedFilter.createFromConfig(text);
+                    imported.setId(-1);
+                    if (GeocacheFilter.createEmpty().toConfig().equals(imported.getFilter().toConfig())) {
+                        SimpleDialog.of(this).setTitle(R.string.list_menu_import).setMessage(R.string.named_filter_import_invalid).show();
+                        return;
+                    }
+                    final Runnable load = () -> {
+                        clearView();
+                        fillViewFromFilter(imported.getFilter().toConfig(), false);
+                        openSaveFilterDialog(imported.getName(), imported.getMarkerId());
+                    };
+                    if (!askForUnsavedChanges(load)) {
+                        load.run();
+                    }
+                });
+    }
+
+    private void renameFilterParent(final NamedFilter referenced) {
+        final List<String> groups = FilterUtils.getNamedFilterGroups();
+        if (groups.isEmpty()) {
+            return;
+        }
+        final int separator = referenced.getName().lastIndexOf(':');
+        final String parent = separator > 0 ? referenced.getName().substring(0, separator) : groups.get(0);
+        RenameParentDialog.show(this, R.string.named_filter_rename_parent, groups, parent, (from, to) -> {
+            NamedFilter.renamePrefix(from + ":", to + (to.isEmpty() ? "" : ":"));
+            adjustNamedFilterReferenceViewFor(NamedFilter.getById(referenced.getId()));
         });
     }
 
     private void openSaveFilterDialog(@Nullable final String prefillName, @Nullable final String prefillMarker) {
+        openSaveFilterDialog(prefillName, prefillMarker, false);
+    }
+
+    private void openSaveFilterDialog(@Nullable final String prefillName, @Nullable final String prefillMarker, final boolean rename) {
         String initialName = null;
         String initialParent = null;
         if (prefillName != null) {
@@ -222,8 +324,21 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
             opts.setInitialParentPrefill(initialParent);
         }
         InputWithParentDialog.of(this)
-                .setTitle(R.string.named_filter_save_as)
-                .show(opts, FilterUtils.getNamedFilterGroups(), this::handleFilterSave);
+                .setTitle(rename ? R.string.rename : R.string.named_filter_save_as)
+                .show(opts, FilterUtils.getNamedFilterGroups(), (name, marker) -> {
+                    if (!rename) {
+                        handleFilterSave(name, marker);
+                        return;
+                    }
+                    final Runnable save = () -> renameNamedFilter(prefillName, name, marker);
+                    if (NamedFilter.nameExists(name) && !name.equalsIgnoreCase(prefillName)) {
+                        SimpleDialog.of(this).setTitle(R.string.named_filter_name_exists_title)
+                                .setMessage(R.string.named_filter_name_exists_message, name)
+                                .confirm(save, () -> openSaveFilterDialog(prefillName, marker, true));
+                    } else {
+                        save.run();
+                    }
+                });
     }
 
     private void handleFilterSave(final String name, final String marker) {
@@ -410,7 +525,6 @@ public class GeocacheFilterActivity extends AbstractActionBarActivity {
         binding.filterDisplayName.setTypeface(null, unsavedFilter ? Typeface.ITALIC : Typeface.NORMAL);
         binding.filterSaveAsNamed.setIconResource(unsavedFilter ? R.drawable.ic_menu_unsaved : R.drawable.ic_menu_save);
         binding.filterReferenceNamedFilterId.setText(filter == null ? "-1" : "" + filter.getId());
-        binding.filterStorageDelete.setVisibility(filter == null ? View.GONE : View.VISIBLE);
     }
 
     private void finishWithResult() {
