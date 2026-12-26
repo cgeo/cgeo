@@ -99,3 +99,8 @@
 - Naprawiono: Nakładanie się kilku filtrów słów kluczowych podczas wyszukiwania na geocaching.com (#19061)
 - Naprawiono: Projekcja nie była uwzględniana przy wykrywaniu zduplikowanych obliczonych punktów nawigacji (#19066)
 - Naprawiono: Wyciek pamięci (#19011)
+
+##
+- Fix: Long log entries cause jumping log list (#19031)
+- Fix: Opening a GPX file from the browser's downloads leaves name of new import list empty (#19056)
+- Fix: Routes / Tracks: Loaded track is listed under its file name instead of its own name
