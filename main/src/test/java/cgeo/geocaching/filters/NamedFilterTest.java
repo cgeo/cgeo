@@ -143,16 +143,14 @@ public class NamedFilterTest {
 
     @Test
     public void testFilterConfigExistsMatchesEquivalentFilter() {
-        final TypeGeocacheFilter typeFilter = new TypeGeocacheFilter();
-        typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter typeFilter = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, typeFilter);
 
         final NamedFilter nf = new NamedFilter("Tradi", gf).setId(1);
         NamedFilter.storeAll(Collections.singletonList(nf));
 
         // Create an equivalent filter
-        final TypeGeocacheFilter typeFilter2 = new TypeGeocacheFilter();
-        typeFilter2.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter typeFilter2 = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf2 = GeocacheFilter.create(false, false, typeFilter2);
 
         assertThat(NamedFilter.filterConfigExists(gf2)).isEqualTo(nf);
@@ -160,14 +158,12 @@ public class NamedFilterTest {
 
     @Test
     public void testFilterConfigExistsReturnsNullForNoMatch() {
-        final TypeGeocacheFilter typeFilter = new TypeGeocacheFilter();
-        typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter typeFilter = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, typeFilter);
         NamedFilter.storeAll(Collections.singletonList(
                 new NamedFilter("Tradi", gf).setId(1)));
 
-        final TypeGeocacheFilter typeFilter2 = new TypeGeocacheFilter();
-        typeFilter2.setValues(Collections.singletonList(CacheType.MYSTERY));
+        final TypeGeocacheFilter typeFilter2 = TypeGeocacheFilter.create(CacheType.MYSTERY);
         final GeocacheFilter gf2 = GeocacheFilter.create(false, false, typeFilter2);
 
         assertThat(NamedFilter.filterConfigExists(gf2)).isNull();
@@ -179,14 +175,12 @@ public class NamedFilterTest {
         cache.setType(CacheType.TRADITIONAL);
 
         // Active filter that matches
-        final TypeGeocacheFilter typeFilter = new TypeGeocacheFilter();
-        typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter typeFilter = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter activeGf = GeocacheFilter.create(false, false, typeFilter);
         final NamedFilter activeNf = new NamedFilter("Active", activeGf, EMOJI_SMILEY, true, NamedFilter.DEFAULT_PRIORITY).setId(1);
 
         // Passive filter that matches
-        final TypeGeocacheFilter typeFilter2 = new TypeGeocacheFilter();
-        typeFilter2.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter typeFilter2 = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter passiveGf = GeocacheFilter.create(false, false, typeFilter2);
         final NamedFilter passiveNf = new NamedFilter("Passive", passiveGf, EMOJI_HEART, false, NamedFilter.DEFAULT_PRIORITY).setId(2);
 
@@ -202,8 +196,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.MYSTERY);
 
-        final TypeGeocacheFilter typeFilter = new TypeGeocacheFilter();
-        typeFilter.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter typeFilter = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, typeFilter);
         NamedFilter.storeAll(Collections.singletonList(
                 new NamedFilter("NoMatch", gf, EMOJI_SMILEY, true, 0).setId(1)));
@@ -240,8 +233,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.TRADITIONAL);
 
-        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         // all same priority -> sorted alphabetically: A1, A2 (active), P1, P2 (passive)
@@ -262,8 +254,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.TRADITIONAL);
 
-        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
@@ -280,8 +271,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.TRADITIONAL);
 
-        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
@@ -298,8 +288,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.TRADITIONAL);
 
-        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
@@ -320,8 +309,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.TRADITIONAL);
 
-        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         final NamedFilter activeNf = new NamedFilter("A", gf, EMOJI_SMILEY, true, 0).setId(1);
@@ -337,8 +325,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.TRADITIONAL);
 
-        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
@@ -355,8 +342,7 @@ public class NamedFilterTest {
         final Geocache cache = new Geocache();
         cache.setType(CacheType.TRADITIONAL);
 
-        final TypeGeocacheFilter tf = new TypeGeocacheFilter();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         final NamedFilter a1 = new NamedFilter("A1", gf, EMOJI_SMILEY, true, 0).setId(1);
@@ -369,8 +355,7 @@ public class NamedFilterTest {
 
     @Test
     public void testToJsonFromJsonRoundTrip() {
-        final TypeGeocacheFilter tf = GeocacheFilterType.TYPE.create();
-        tf.setValues(Collections.singletonList(CacheType.TRADITIONAL));
+        final TypeGeocacheFilter tf = TypeGeocacheFilter.create(CacheType.TRADITIONAL);
         final GeocacheFilter gf = GeocacheFilter.create(false, false, tf);
 
         final NamedFilter original = new NamedFilter("RoundTrip", gf, EMOJI_SMILEY, true, 0).setId(77);

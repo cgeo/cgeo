@@ -12,14 +12,28 @@ import cgeo.geocaching.utils.LocalizationUtils;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class CategoryGeocacheFilter extends BaseGeocacheFilter {
+
+    public static CategoryGeocacheFilter create(final Collection<Category> categories) {
+        categories.forEach(value -> Objects.requireNonNull(value, "filter value must not be null"));
+        final CategoryGeocacheFilter categoryFilter = GeocacheFilterType.CATEGORY.create();
+        categoryFilter.setCategories(categories);
+        return categoryFilter;
+    }
+
+    public static CategoryGeocacheFilter create(final Category... categories) {
+        // Arrays.asList instead of List.of: List.of would throw on null before create(Collection) can reject it with a clear message
+        return create(Arrays.asList(categories));
+    }
 
     private final Set<Category> categories = new HashSet<>();
 
