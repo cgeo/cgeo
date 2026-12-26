@@ -557,7 +557,7 @@ dependencies {
     implementation 'com.github.AppDevNext.AndroidChart:chartLib:5.2.1'
 
     // For Wherigos: (ani) GIF support
-    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.32'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.34'
 
     // search screen
     implementation 'androidx.cardview:cardview:1.0.0'
