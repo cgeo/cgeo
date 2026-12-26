@@ -509,7 +509,7 @@
     </string-array>
 
     <!-- Geocaching.com => image size -->
-    <string translatable="false" name="pref_value_gc_imagesize_unchanged">UNCHANGED</string>
+    <string translatable="false" name="pref_value_gc_imagesize_default">LARGE</string>
 
     <!-- ============================================================================================================================================================================== -->
     <!-- other preference keys (not used directly in our preferences) -->
