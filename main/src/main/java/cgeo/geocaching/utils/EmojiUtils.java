@@ -241,7 +241,7 @@ public class EmojiUtils {
 
     // This cross-converting solves a tinting issue described in #11616. Sorry, it is ugly but the only possibility we have found so far.
     public static BitmapDrawable getTintedCacheIcon(final Context context, final Geocache cache) {
-        return ViewUtils.bitmapToDrawable(ViewUtils.drawableToBitmap(MapMarkerUtils.getTypeMarker(context.getResources(), cache)));
+        return ViewUtils.drawableToStaticDrawable(MapMarkerUtils.getTypeMarker(context.getResources(), cache));
     }
 
     // This cross-converting solves a tinting issue described in #11616. Sorry, it is ugly but the only possibility we have found so far.
@@ -250,7 +250,7 @@ public class EmojiUtils {
         if (waypoint == null) {
             return null;
         }
-        return ViewUtils.bitmapToDrawable(ViewUtils.drawableToBitmap(MapMarkerUtils.getWaypointTypeMarker(context.getResources(), waypoint.getWaypointType())));
+        return ViewUtils.drawableToStaticDrawable(MapMarkerUtils.getWaypointTypeMarker(context.getResources(), waypoint.getWaypointType()));
     }
 
     @SuppressWarnings("DiscouragedApi")

@@ -707,6 +707,13 @@ public class ViewUtils {
         return new BitmapDrawable(APP_RESOURCES, bitmap);
     }
 
+    /**
+     * Helper method to cross-convert drawable to prevent its children from being tinted
+     */
+    public static BitmapDrawable drawableToStaticDrawable(final Drawable drawable) {
+        return bitmapToDrawable(drawableToBitmap(drawable));
+    }
+
     public static TextWatcher createSimpleWatcher(@NonNull final Consumer<Editable> callback) {
         return new TextWatcher() {
             @Override
