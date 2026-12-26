@@ -116,6 +116,7 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
     private LogEntry originalLogEntry = null;
 
     private boolean readyToPost = false;
+    private boolean sendingLog = false;
     private Runnable pendingPost = null; // set by sendLogInternal(), consumed by onStop()
     private final TextSpinner<ReportProblemType> reportProblem = new TextSpinner<>();
     private final TextSpinner<LogTypeTrackable> trackableActionsChangeAll = new TextSpinner<>();
@@ -408,6 +409,9 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
     }
 
     private void finish(final SaveMode saveMode) {
+        if (saveMode == SaveMode.SENDING) {
+            sendingLog = true;
+        }
         saveLog(saveMode);
 
         logActivityHelper.finish();
@@ -492,28 +496,30 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
             Settings.setLastCacheLog(cacheLog);
         }
 
-        if (saveMode == SaveMode.SENDING) {
-            return;
-        }
-
         try (ContextLogger cLog = new ContextLogger("LogCacheActivity.saveLog(mode=%s)", saveMode)) {
 
             final OfflineLogEntry logEntry = getEntryFromView();
 
             final boolean logChanged = logEntry.hasSaveRelevantChanges(lastSavedState);
-            final boolean doSave = SaveMode.FORCE.equals(saveMode) || (!SaveMode.SKIP.equals(saveMode) && logChanged);
+            final boolean doSave = saveMode == SaveMode.SENDING || SaveMode.FORCE.equals(saveMode) || (!SaveMode.SKIP.equals(saveMode) && logChanged);
             cLog.add("logChanged=%b, doSave=%b", logChanged, doSave);
 
             if (doSave) {
                 lastSavedState = logEntry;
-                AndroidRxUtils.computationScheduler.scheduleDirect(() -> {
+                final Runnable saveDraft = () -> {
                     try (ContextLogger ccLog = new ContextLogger("LogCacheActivity.saveLog.doInBackground(gc=%s)", cache.getGeocode())) {
-                        cache.storeLogOffline(LogCacheActivity.this, logEntry);
+                        cache.storeLogOffline(LogCacheActivity.this, logEntry, !sendingLog);
                         ccLog.add("log=%s", logEntry.log);
                         imageListFragment.adjustImagePersistentState();
                         inventoryAdapter.saveActions();
                     }
-                });
+                };
+                if (sendingLog) {
+                    // Finish persisting the recovery draft before the sender can clear it on success.
+                    saveDraft.run();
+                } else {
+                    AndroidRxUtils.computationScheduler.scheduleDirect(saveDraft);
+                }
             }
         }
     }
@@ -587,9 +593,8 @@ public class LogCacheActivity extends AbstractLoggingActivity implements LoaderM
         if (inventoryAdapter.hastTooManyGCVisitedLogs()) {
             return;
         }
-        // Capture view data now (before the activity tears down), but delay starting the
-        // service until onStop() so that saveLog()'s async storeLogOffline is always
-        // scheduled before the background post begins.
+        // Capture view data before teardown. Start the service in onStop(), after
+        // finish(SENDING) has persisted the recovery draft without storing the cache.
         if (logEditMode == LogEditMode.EDIT_EXISTING) {
             final LogEntry newEntry = getEntryFromView()
                 .buildUponOfflineLogEntry()
