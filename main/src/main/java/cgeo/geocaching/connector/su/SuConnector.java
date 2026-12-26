@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.su;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.connector.AbstractConnector;
@@ -165,7 +166,7 @@ public class SuConnector extends AbstractConnector implements ISearchByGeocode, 
     @Override
     @NonNull
     public String getHost() {
-        return "geocaching.su";
+        return BuildConfig.HOST_GEOCACHING_SU;
     }
 
     @Override
