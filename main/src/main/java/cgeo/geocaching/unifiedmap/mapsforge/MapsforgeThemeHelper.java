@@ -88,6 +88,7 @@ public class MapsforgeThemeHelper implements XmlRenderThemeMenuCallback {
     private static final Object cachedZipMutex = new Object();
 
     private final Activity activity;
+    private final Runnable onThemeApplied;
     private final SharedPreferences sharedPreferences;
 
     //current Theme style menu settings
@@ -132,8 +133,9 @@ public class MapsforgeThemeHelper implements XmlRenderThemeMenuCallback {
         }
     }
 
-    public MapsforgeThemeHelper(final Activity activity) {
+    public MapsforgeThemeHelper(final Activity activity, final Runnable onThemeApplied) {
         this.activity = activity;
+        this.onThemeApplied = onThemeApplied;
         this.sharedPreferences = PreferenceManager.getDefaultSharedPreferences(activity);
     }
 
@@ -170,6 +172,9 @@ public class MapsforgeThemeHelper implements XmlRenderThemeMenuCallback {
             }
         }
         setSelectedTheme(selectedTheme);
+
+        // scales may have changed, and with them the tile size
+        onThemeApplied.run();
 
         // tile cache needs purging upon theme (re)select
         if (tileCache != null) {

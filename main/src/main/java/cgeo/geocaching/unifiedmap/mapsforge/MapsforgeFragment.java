@@ -88,7 +88,7 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
         tileCache = BackgroundPurgingFileSystemTileCache.createTileCache(requireContext(), "mapcache", mMapView.getModel().displayModel.getTileSize(), 2f, mMapView.getModel().frameBufferModel.getOverdrawFactor());
         setDrivingMode(false);
 
-        themeHelper = new MapsforgeThemeHelper(requireActivity());
+        themeHelper = new MapsforgeThemeHelper(requireActivity(), this::updateBackgroundMapCacheSizes);
 
         if (position != null) {
             setCenter(position);
@@ -490,6 +490,12 @@ public class MapsforgeFragment extends AbstractMapFragment implements Observer {
     @Override
     public void applyTheme() {
         themeHelper.reapplyMapTheme(((AbstractMapsforgeTileProvider) currentTileProvider).getTileLayer(), tileCache);
+    }
+
+    private void updateBackgroundMapCacheSizes() {
+        if (mMapView != null) {
+            MBTilesLayerHelper.updateTileCacheSizesMapsforge(mMapView.getContext(), mMapView);
+        }
     }
 
     @Override
