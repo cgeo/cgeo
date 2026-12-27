@@ -11,6 +11,7 @@ import cgeo.geocaching.utils.Log;
 import cgeo.geocaching.utils.MessageCenterUtils;
 import cgeo.geocaching.utils.ProcessUtils;
 import cgeo.geocaching.utils.TransactionSizeLogger;
+import cgeo.geocaching.utils.offlinetranslate.TranslateAccessor;
 import cgeo.geocaching.utils.offlinetranslate.TranslationModelManager;
 
 import android.annotation.SuppressLint;
@@ -262,7 +263,8 @@ public class CgeoApplication extends Application {
      * <li>TRIM_MEMORY_BACKGROUND: process may be killed to free memory</li>
      * <li>TRIM_MEMORY_RUNNING_CRITICAL (since Android 17): app has reached its memory limit and may be killed any time</li>
      * </ul>
-     * As those happen in regular usage as well, only data that can be restored from the database is released for them.
+     * As those happen in regular usage as well, only data that can be restored is released for them
+     * (caches stored in the database, translation models).
      */
     @SuppressWarnings("deprecation") // TRIM_MEMORY_MODERATE is still being used by Android 13 and below
     @Override
@@ -274,6 +276,9 @@ public class CgeoApplication extends Application {
         } else if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) {
             final int removed = DataStore.removeCachesInDatabaseFromCache();
             Log.i("Trim memory (level " + level + "): removed " + removed + " caches from memory");
+        }
+        if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) {
+            TranslateAccessor.get().releaseModels();
         }
     }
 

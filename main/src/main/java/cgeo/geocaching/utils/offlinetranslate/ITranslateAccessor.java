@@ -38,4 +38,12 @@ public interface ITranslateAccessor {
         getTranslatorWithDownload(sourceLanguage, targetLanguage, onSuccess, onError);
     }
 
+    /**
+     * Releases the memory used by loaded translation models. To be called when memory runs low, may be called from any
+     * thread. Existing translators stay usable: models are loaded again as soon as they are needed.
+     */
+    default void releaseModels() {
+        // nothing to release by default
+    }
+
 }
