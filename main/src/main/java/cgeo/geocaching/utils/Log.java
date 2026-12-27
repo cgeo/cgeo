@@ -12,8 +12,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PrintWriter;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.Objects;
@@ -56,7 +54,7 @@ public final class Log {
      */
     public static final String PROP_LOGFILE = "logging.logfile";
 
-    private static final DateFormat LOGFILE_ENTRY_FORMAT = new SimpleDateFormat("yy-MM-dd HH:mm:ss.SSS", Locale.US);
+    private static final SynchronizedDateFormat LOGFILE_ENTRY_FORMAT = new SynchronizedDateFormat("yy-MM-dd HH:mm:ss.SSS", Locale.US);
 
     /**
      * If the debug flag is set then minimum log level is debug AND an exception is thrown on error logging

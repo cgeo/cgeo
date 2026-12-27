@@ -3,14 +3,8 @@ package cgeo.geocaching.utils;
 import cgeo.geocaching.CgeoApplication;
 import cgeo.geocaching.utils.functions.Func1;
 
-import android.annotation.SuppressLint;
-
 import java.io.Closeable;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Calendar;
 import java.util.Collection;
-import java.util.Locale;
 
 /**
  * Helper class to construct log messages. Optimized to log what is happening in a method,
@@ -19,13 +13,6 @@ import java.util.Locale;
  * All logging is done on level given in constructor, default is VERBOSE level.
  */
 public class ContextLogger implements Closeable {
-
-    @SuppressLint("ConstantLocale")
-    private static final DateFormat DATETIME_FORMAT = new SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.getDefault());
-
-    static {
-        DATETIME_FORMAT.setTimeZone(Calendar.getInstance().getTimeZone());
-    }
 
     private final long startTime;
     private final StringBuilder message = new StringBuilder();

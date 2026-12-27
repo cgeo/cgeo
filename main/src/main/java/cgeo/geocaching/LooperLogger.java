@@ -2,11 +2,10 @@ package cgeo.geocaching;
 
 import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.Log;
+import cgeo.geocaching.utils.SynchronizedDateFormat;
 
 import android.os.Looper;
 
-import java.text.Format;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -18,7 +17,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public class LooperLogger {
 
-    private static final Format DATE_FORMATTER = new SimpleDateFormat("HH:mm:ss.SSS", Locale.US);
+    private static final SynchronizedDateFormat DATE_FORMATTER = new SynchronizedDateFormat("HH:mm:ss.SSS", Locale.US);
 
     private long totalTime = 0;
     private long currStartTime = 0;
