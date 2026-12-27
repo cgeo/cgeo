@@ -46,7 +46,9 @@ public class VariablesViewPageFragment extends TabbedViewPagerFragment<Cachedeta
             binding.variablesAddnextchar.setEnabled(null != getAddNextChar());
             binding.variablesAddnextchar.setText(getAddNextCharText());
             if (activity != null && (previousVarSize < 0 || previousVarSize != v.size())) {
-                activity.reinitializePage(-1); //this just reinits the title bar, not the variable tab content
+                // only updates the tab title. Must not notify the view pager adapter synchronously, as this
+                // may be called from onCreateView, while a fragment transaction is still being executed
+                activity.reinitializeTitle(getPageId());
                 previousVarSize = v.size();
                 cache.recalculateWaypoints();
             }
