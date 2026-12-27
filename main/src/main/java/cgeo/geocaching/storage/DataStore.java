@@ -5033,6 +5033,16 @@ public class DataStore {
         withAccessLock(cacheCache::removeAllFromCache);
     }
 
+    /**
+     * Frees memory by dropping those caches from the CacheCache which can be reloaded from the database.
+     * Does not access the database and thus needs no lock (it may be called on the main thread).
+     *
+     * @return number of removed caches
+     */
+    public static int removeCachesInDatabaseFromCache() {
+        return cacheCache.removeCachesInDatabaseFromCache();
+    }
+
     public static void removeCache(final String geocode, final EnumSet<LoadFlags.RemoveFlag> removeFlags) {
         removeCaches(Collections.singleton(geocode), removeFlags);
     }

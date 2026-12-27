@@ -255,13 +255,25 @@ public class CgeoApplication extends Application {
         onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_COMPLETE);
     }
 
-    @SuppressLint("NewApi")
+    /**
+     * Since Android 14 apps no longer get notified about TRIM_MEMORY_MODERATE and TRIM_MEMORY_COMPLETE, but only about
+     * <ul>
+     * <li>TRIM_MEMORY_UI_HIDDEN: happens on every switch to another app, so nothing is released here</li>
+     * <li>TRIM_MEMORY_BACKGROUND: process may be killed to free memory</li>
+     * <li>TRIM_MEMORY_RUNNING_CRITICAL (since Android 17): app has reached its memory limit and may be killed any time</li>
+     * </ul>
+     * As those happen in regular usage as well, only data that can be restored from the database is released for them.
+     */
+    @SuppressWarnings("deprecation") // TRIM_MEMORY_MODERATE is still being used by Android 13 and below
     @Override
     public void onTrimMemory(final int level) {
         super.onTrimMemory(level);
         if (level >= TRIM_MEMORY_MODERATE) {
             Log.i("Cleaning applications cache to trim memory");
             DataStore.removeAllFromCache();
+        } else if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) {
+            final int removed = DataStore.removeCachesInDatabaseFromCache();
+            Log.i("Trim memory (level " + level + "): removed " + removed + " caches from memory");
         }
     }
 
