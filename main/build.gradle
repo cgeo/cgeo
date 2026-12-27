@@ -31,7 +31,7 @@ String commitIdShort = gitCommitIdProvider.get()
 
 android {
     namespace = 'cgeo.geocaching'
-    compileSdk = 36
+    compileSdk = 37
 
     compileOptions {
         // https://developer.android.com/studio/write/java8-support
