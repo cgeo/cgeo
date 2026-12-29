@@ -1,5 +1,6 @@
 package cgeo.geocaching.export;
 
+import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.log.LogEntry;
 import cgeo.geocaching.log.LogType;
 import cgeo.geocaching.models.Geocache;
@@ -40,6 +41,20 @@ public class FieldNotesTest {
                         + "OC1234,2024-05-01T10:20:30Z,Write note,\"Say 'hello'\"\n"
                         + "OP5678,2024-05-01T10:20:30Z,Found it,\"Dzięki\"\n"
                         + "OC9999,2024-05-01T10:20:30Z,Needs Archived,\"please archive\"\n");
+    }
+
+    @Test
+    public void testHybridFileGoesToGc() {
+        assertThat(hybridFieldNotes().hasRecordFor(GCConnector.getInstance())).isTrue();
+    }
+
+    @Test
+    public void testFileWithoutGcRecordDoesNotGoToGc() {
+        final FieldNotes fieldNotes = new FieldNotes();
+        fieldNotes.add(cache("OC1234"), log(LogType.FOUND_IT, "a"));
+        fieldNotes.add(cache("OP5678"), log(LogType.FOUND_IT, "b"));
+        assertThat(fieldNotes.hasRecordFor(GCConnector.getInstance())).isFalse();
+        assertThat(new FieldNotes().hasRecordFor(GCConnector.getInstance())).isFalse();
     }
 
     @Test
