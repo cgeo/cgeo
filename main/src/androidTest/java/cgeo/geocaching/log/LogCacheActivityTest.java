@@ -1,6 +1,7 @@
 package cgeo.geocaching.log;
 
 import cgeo.geocaching.Intents;
+import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.test.CgeoTemporaryCacheRule;
 import cgeo.geocaching.test.CgeoTestUtils;
@@ -42,6 +43,24 @@ public class LogCacheActivityTest {
         DataStore.clearLogOffline(MISSING_GEOCODE);
         DataStore.clearLogOffline(cacheRule.getCache().getGeocode());
         CgeoTestUtils.removeCacheCompletely(MISSING_GEOCODE);
+    }
+
+    @Test
+    public void recoveryDraftDoesNotStoreCache() {
+        final Geocache cache = new Geocache();
+        cache.setGeocode(MISSING_GEOCODE);
+        final OfflineLogEntry draft = new OfflineLogEntry.Builder()
+                .setLogType(LogType.NOTE)
+                .setLog(DRAFT_TEXT)
+                .build();
+
+        try (ActivityScenario<LogCacheActivity> scenario = launchLogActivity(cacheRule.getCache().getGeocode())) {
+            scenario.onActivity(activity -> cache.storeLogOffline(activity, draft, false));
+        }
+
+        assertThat(DataStore.loadLogOffline(MISSING_GEOCODE).log).isEqualTo(DRAFT_TEXT);
+        assertThat(cache.isOffline()).isFalse();
+        assertThat(DataStore.isOffline(MISSING_GEOCODE, null)).isFalse();
     }
 
     @Test
