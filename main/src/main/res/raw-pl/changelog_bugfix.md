@@ -101,6 +101,6 @@
 - Naprawiono: Wyciek pamięci (#19011)
 
 ##
-- Fix: Long log entries cause jumping log list (#19031)
-- Fix: Opening a GPX file from the browser's downloads leaves name of new import list empty (#19056)
-- Fix: Routes / Tracks: Loaded track is listed under its file name instead of its own name
+- Naprawiono: Długie wpisy powodowały przeskakiwanie listy wpisów (#19031)
+- Naprawiono: Po otwarciu pliku GPX z listy plików pobranych w przeglądarce nazwa nowej listy do importu pozostawała pusta (#19056)
+- Naprawiono: Trasy / ślady: Wczytany ślad był wyświetlany na liście pod nazwą pliku zamiast pod własną nazwą
