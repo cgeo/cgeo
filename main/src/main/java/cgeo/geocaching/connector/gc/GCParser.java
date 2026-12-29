@@ -1719,6 +1719,9 @@ public final class GCParser {
         //add gallery images if wanted
         addImagesFromGallery(cache, handler);
 
+        // images attached to the personal note; if they can't be retrieved, keep the ones stored before (null = unknown)
+        cache.setPersonalNoteImages(GCWebAPI.getPersonalNoteImages(cache.getGeocode()));
+
         // retrieve trackables
         final List<GCWebAPI.TrackableInventoryEntry> cacheInventory = GCWebAPI.getTrackablesOfCache(cache.getGeocode());
         updateCacheInventory(cache, cacheInventory);
