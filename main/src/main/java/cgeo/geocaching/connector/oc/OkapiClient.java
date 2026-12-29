@@ -8,6 +8,7 @@ import cgeo.geocaching.connector.ImageResult;
 import cgeo.geocaching.connector.LogResult;
 import cgeo.geocaching.connector.UserInfo;
 import cgeo.geocaching.connector.UserInfo.UserInfoStatus;
+import cgeo.geocaching.connector.capability.CacheCreationCapability;
 import cgeo.geocaching.connector.capability.ILogin;
 import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.connector.oc.OCApiConnector.ApiSupport;
@@ -134,6 +135,7 @@ final class OkapiClient {
     private static final String CACHE_WPTS = "alt_wpts";
     private static final String CACHE_STATUS_ARCHIVED = "Archived";
     private static final String CACHE_STATUS_DISABLED = "Temporarily unavailable";
+    private static final String CACHE_STATUS_UNPUBLISHED = "Unpublished";
     private static final String CACHE_IS_FOUND = "is_found";
     private static final String CACHE_IS_NOT_FOUND = "is_not_found";
     private static final String CACHE_SIZE_DEPRECATED = "size";
@@ -795,6 +797,187 @@ final class OkapiClient {
     }
 
     /**
+     * Whether the OKAPI installation lets users create and edit their own caches
+     * (services/caches/create). Installations without these methods don't report has_cache_editing.
+     */
+    @WorkerThread
+    public static boolean hasCacheEditing(@NonNull final OCApiConnector connector) {
+        return getInstallationInformation(connector).hasCacheEditing;
+    }
+
+    /**
+     * Creates a cache owned by the logged-in user (services/caches/create). The listing's client id makes a
+     * repeated request (e.g. after a lost answer) return the cache created first instead of a second one.
+     */
+    @WorkerThread
+    @NonNull
+    public static CacheCreationCapability.Result createCache(@NonNull final OCApiConnector connector, @NonNull final CacheCreationCapability.Listing listing) {
+        final String type = getFilterFromType(listing.type);
+        if (StringUtils.isEmpty(type)) {
+            return CacheCreationCapability.Result.refused("cache type " + listing.type.getL10n());
+        }
+        final Parameters params = new Parameters("cache_name", listing.name);
+        params.add("cache_type", type);
+        params.add("latitude", String.format(Locale.US, "%.6f", listing.coords.getLatitude()));
+        params.add("longitude", String.format(Locale.US, "%.6f", listing.coords.getLongitude()));
+        params.add("difficulty", String.format(Locale.US, "%.1f", listing.difficulty));
+        params.add("terrain", String.format(Locale.US, "%.1f", listing.terrain));
+        params.add("size2", StringUtils.defaultString(listing.size.getOcSize2()));
+        params.add("short_description", listing.shortDescription);
+        params.add("description", listing.description);
+        params.add("hint2", listing.hint);
+        if (StringUtils.isNotEmpty(listing.countryCode)) {
+            params.add("country", listing.countryCode);
+        }
+        params.add("desc_lang", StringUtils.upperCase(Settings.getApplicationLocale().getLanguage()));
+        params.add("date_hidden", new SynchronizedDateFormat("yyyy-MM-dd", Locale.US).format(listing.hidden));
+        params.add("publish", listing.publishNow ? "now" : "notnow");
+        params.add("client_id", listing.clientId);
+        if (StringUtils.isNotEmpty(listing.logPassword)) {
+            params.add("passwd", listing.logPassword);
+        }
+        if (!listing.waypoints.isEmpty()) {
+            final ArrayNode waypoints = JsonUtils.createArrayNode();
+            for (final CacheCreationCapability.ListingWaypoint waypoint : listing.waypoints) {
+                final ObjectNode w = JsonUtils.createObjectNode();
+                w.put("location", String.format(Locale.US, "%.6f|%.6f", waypoint.coords.getLatitude(), waypoint.coords.getLongitude()));
+                w.put("type", getWaypointTypeName(waypoint.type));
+                w.put("description", waypoint.description);
+                waypoints.add(w);
+            }
+            params.add("alt_wpts", waypoints.toString());
+        }
+
+        final JSONResult result = postRequest(connector, OkapiService.SERVICE_CREATE_CACHE, params);
+        final String code = result.isSuccess ? result.data.path("cache_code").asText("") : "";
+        if (StringUtils.isEmpty(code)) {
+            final String message = new OkapiError(result.data).getMessage();
+            Log.e("OkapiClient.createCache: " + message);
+            return CacheCreationCapability.Result.refused(message);
+        }
+        return CacheCreationCapability.Result.created(code);
+    }
+
+    /**
+     * Changes the listing of a cache owned by the logged-in user (services/caches/update). Only the changed fields are
+     * sent; publish=now publishes an unpublished cache after the changes.
+     */
+    @WorkerThread
+    @NonNull
+    public static CacheCreationCapability.Result updateCache(@NonNull final OCApiConnector connector, @NonNull final String geocode,
+                                                             @NonNull final CacheCreationCapability.ListingChange change) {
+        final JSONResult result = postRequest(connector, OkapiService.SERVICE_UPDATE_CACHE, updateParameters(geocode, change));
+        if (!result.isSuccess || !result.data.has("changed")) {
+            final String message = new OkapiError(result.data).getMessage();
+            Log.e("OkapiClient.updateCache: " + message);
+            return CacheCreationCapability.Result.refused(message);
+        }
+        return CacheCreationCapability.Result.created(geocode);
+    }
+
+    /** services/caches/update's parameters: the cache code and only what the change holds. */
+    @NonNull
+    static Parameters updateParameters(@NonNull final String geocode, @NonNull final CacheCreationCapability.ListingChange change) {
+        final Parameters params = new Parameters("cache_code", geocode);
+        if (change.language != null && (change.shortDescription != null || change.description != null || change.hint != null)) {
+            params.add("desc_lang", change.language);
+        }
+        if (change.name != null) {
+            params.add("cache_name", change.name);
+        }
+        if (change.size != null) {
+            params.add("size2", StringUtils.defaultString(change.size.getOcSize2()));
+        }
+        if (change.difficulty != null) {
+            params.add("difficulty", String.format(Locale.US, "%.1f", change.difficulty));
+        }
+        if (change.terrain != null) {
+            params.add("terrain", String.format(Locale.US, "%.1f", change.terrain));
+        }
+        if (change.shortDescription != null) {
+            params.add("short_description", change.shortDescription);
+        }
+        if (change.description != null) {
+            params.add("description", change.description);
+        }
+        if (change.hint != null) {
+            params.add("hint2", change.hint);
+        }
+        if (change.logPassword != null) {
+            params.add("passwd", change.logPassword);
+        }
+        if (change.publishNow) {
+            params.add("publish", "now");
+        }
+        return params;
+    }
+
+    /** The texts of an own cache's listing for editing (services/caches/geocache), or null. */
+    @WorkerThread
+    @Nullable
+    public static CacheCreationCapability.ListingTexts loadListingTexts(@NonNull final OCApiConnector connector, @NonNull final String geocode) {
+        final Parameters params = new Parameters("cache_code", geocode);
+        params.add("fields", "name|short_descriptions|descriptions|hints2");
+        params.add("attribution_append", "none");
+        params.add("oc_team_annotation", "separate");
+        final JSONResult result = getRequest(connector, OkapiService.SERVICE_CACHE, params);
+        if (!result.isSuccess) {
+            Log.e("OkapiClient.loadListingTexts: " + new OkapiError(result.data).getMessage());
+            return null;
+        }
+        return parseListingTexts(result.data, getPreferredLanguage());
+    }
+
+    /**
+     * The texts in the first language of langpref (pipe-separated) the cache has, else in its first language, as
+     * OKAPI chooses "description" by langpref. Null if the cache has no description at all.
+     */
+    @Nullable
+    static CacheCreationCapability.ListingTexts parseListingTexts(@NonNull final JsonNode response, @NonNull final String langpref) {
+        final JsonNode descriptions = response.path("descriptions");
+        if (!descriptions.isObject() || descriptions.isEmpty()) {
+            return null;
+        }
+        String language = descriptions.fieldNames().next();
+        for (final String preferred : StringUtils.split(langpref, '|')) {
+            if (descriptions.has(preferred)) {
+                language = preferred;
+                break;
+            }
+        }
+        return new CacheCreationCapability.ListingTexts(language, response.path("name").asText(""),
+                response.path("short_descriptions").path(language).asText(""), descriptions.path(language).asText(""),
+                response.path("hints2").path(language).asText(""));
+    }
+
+    /** Sets the cache's state from OKAPI's status. An unpublished cache can't be found yet: shown as disabled, with its own status. */
+    static void setStatus(@NonNull final Geocache cache, @NonNull final String status) {
+        final boolean unpublished = status.equalsIgnoreCase(CACHE_STATUS_UNPUBLISHED);
+        cache.setUnpublished(unpublished);
+        cache.setDisabled(unpublished || status.equalsIgnoreCase(CACHE_STATUS_DISABLED));
+        cache.setArchived(status.equalsIgnoreCase(CACHE_STATUS_ARCHIVED));
+    }
+
+    /** OKAPI's name of a waypoint type in alt_wpts of services/caches/create. */
+    @NonNull
+    private static String getWaypointTypeName(@NonNull final WaypointType type) {
+        switch (type) {
+            case PARKING:
+                return "parking";
+            case STAGE:
+                return "stage";
+            case PUZZLE:
+                return "virtual-stage";
+            case TRAILHEAD:
+                return "trailhead";
+            case FINAL:
+                return "final";
+            default:
+                return "poi";
+        }
+    }
+
+    /**
      * Uploads the field notes file, which the site stores as draft logs. The file is sent as it is
      * (base64-encoded bytes); OKAPI detects its encoding.
      */
@@ -983,9 +1166,7 @@ final class OkapiClient {
         setLocation(cache, response.get(CACHE_LOCATION).asText());
         cache.setType(getCacheType(response.get(CACHE_TYPE).asText()));
 
-        final String status = response.get(CACHE_STATUS).asText();
-        cache.setDisabled(status.equalsIgnoreCase(CACHE_STATUS_DISABLED));
-        cache.setArchived(status.equalsIgnoreCase(CACHE_STATUS_ARCHIVED));
+        setStatus(cache, response.get(CACHE_STATUS).asText());
 
         cache.setSize(getCacheSize(response));
         cache.setDifficulty((float) response.get(CACHE_DIFFICULTY).asDouble());
@@ -1663,6 +1844,8 @@ final class OkapiClient {
         Long imageRcmdMaxPixels;
         @JsonProperty("has_draft_logs")
         boolean hasDraftLogs;
+        @JsonProperty("has_cache_editing")
+        boolean hasCacheEditing;
 
         @Override
         @NonNull

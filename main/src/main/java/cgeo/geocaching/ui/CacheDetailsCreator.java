@@ -181,7 +181,9 @@ public final class CacheDetailsCreator {
         if (cache.isArchived()) {
             states.add(LocalizationUtils.getString(R.string.cache_status_archived));
         }
-        if (cache.isDisabled()) {
+        if (cache.isUnpublished()) {
+            states.add(LocalizationUtils.getString(R.string.cache_status_unpublished));
+        } else if (cache.isDisabled()) {
             states.add(LocalizationUtils.getString(R.string.cache_status_disabled));
         }
         if (cache.isPremiumMembersOnly()) {

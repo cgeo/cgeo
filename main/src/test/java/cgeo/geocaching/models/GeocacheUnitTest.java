@@ -75,4 +75,24 @@ public class GeocacheUnitTest {
         assertThat(ocOnlineLogTypes).as("OC cache online-possible log-types").doesNotContain(LogType.OWNER_MAINTENANCE);
         assertThat(ocOnlineLogTypes).as("OC cache online-possible log-types").contains(LogType.TEMP_DISABLE_LISTING);
     }
+
+    @Test
+    public void testUnpublishedAfterReload() {
+        final Geocache stored = new Geocache();
+        stored.setGeocode("OC1234");
+        stored.setUnpublished(true);
+
+        // reloaded after publishing: the platform's answer wins
+        final Geocache published = new Geocache();
+        published.setGeocode("OC1234");
+        published.setUnpublished(false);
+        published.gatherMissingFrom(stored);
+        assertThat(published.isUnpublished()).isFalse();
+
+        // a source that doesn't know the status keeps the stored one
+        final Geocache unknown = new Geocache();
+        unknown.setGeocode("OC1234");
+        unknown.gatherMissingFrom(stored);
+        assertThat(unknown.isUnpublished()).isTrue();
+    }
 }

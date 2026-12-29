@@ -162,6 +162,7 @@ public class Geocache implements INamedGeoCoordinate {
     private String description = null;
     private Boolean disabled = null;
     private Boolean archived = null;
+    private Boolean unpublished = null;
     private Boolean premiumMembersOnly = null;
     private Boolean found = null;
     private Boolean didNotFound = null;
@@ -296,6 +297,9 @@ public class Geocache implements INamedGeoCoordinate {
         }
         if (archived == null) {
             archived = other.archived;
+        }
+        if (unpublished == null) {
+            unpublished = other.unpublished;
         }
         if (onWatchlist == null) {
             onWatchlist = other.onWatchlist;
@@ -488,6 +492,7 @@ public class Geocache implements INamedGeoCoordinate {
                 Objects.equals(coords, other.coords) &&
                 Objects.equals(disabled, other.disabled) &&
                 Objects.equals(archived, other.archived) &&
+                Objects.equals(unpublished, other.unpublished) &&
                 Objects.equals(lists, other.lists) &&
                 Strings.CI.equals(ownerDisplayName, other.ownerDisplayName) &&
                 Strings.CI.equals(ownerUserId, other.ownerUserId) &&
@@ -812,6 +817,11 @@ public class Geocache implements INamedGeoCoordinate {
     public boolean isDisabled() {
         // a cache can never be disabled and archived at the same time, so the archived state should win (see #11428)
         return !isArchived() && BooleanUtils.isTrue(disabled);
+    }
+
+    /** created on its platform, but not published yet: only its owner sees it there */
+    public boolean isUnpublished() {
+        return BooleanUtils.isTrue(unpublished);
     }
 
     public boolean isEnabled() {
@@ -1571,6 +1581,10 @@ public class Geocache implements INamedGeoCoordinate {
 
     public void setArchived(final boolean archived) {
         this.archived = archived;
+    }
+
+    public void setUnpublished(final boolean unpublished) {
+        this.unpublished = unpublished;
     }
 
     public void setFound(final boolean found) {

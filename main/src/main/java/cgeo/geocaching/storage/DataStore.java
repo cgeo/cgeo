@@ -177,7 +177,8 @@ public class DataStore {
         DBEXTENSION_POCKETQUERY_HISTORY(6),
         DBEXTENSION_TRACKFILES(7),
         DBEXTENSION_LAST_TRACKABLE_ACTION(8),
-        DBEXTENSION_EMOJISTRINGLRU(9);
+        DBEXTENSION_EMOJISTRINGLRU(9),
+        DBEXTENSION_INTERNAL_CACHE_LISTING(10);
 
         public final int id;
         private static final EnumValueMapper<Integer, DBExtensionType> mapper = new EnumValueMapper<>();
@@ -253,7 +254,8 @@ public class DataStore {
                     "cg_caches.emojiString," +       // 45
                     "cg_caches.alcMode," +       // 46
                     "cg_caches.tier," + // 47
-                    "cg_caches.health_score"; // 48
+                    "cg_caches.health_score," + // 48
+                    "cg_caches.unpublished"; // 49
 
     /**
      * The list of fields needed for mapping.
@@ -271,7 +273,7 @@ public class DataStore {
     private static final CacheCache cacheCache = new CacheCache();
     private static volatile SQLiteDatabase database = null;
     private static final ReentrantReadWriteLock databaseLock = new ReentrantReadWriteLock();
-    private static final int dbVersion = 113;
+    private static final int dbVersion = 114;
     public static final int customListIdOffset = 10;
 
     /**
@@ -320,7 +322,8 @@ public class DataStore {
             110, // migrate markers/emojis datatype from int to string
             111, // correct a problem in name filter migration: reference by id instead of name
             112, // add diacritic-normalized shadow columns to cg_caches/cg_trackables (nullable, re-runnable)
-            113  // add assigned emoji to waypoints
+            113, // add assigned emoji to waypoints
+            114  // add unpublished column to cg_caches
             ));
 
     @NonNull private static final String dbTableCaches = "cg_caches";
@@ -440,7 +443,8 @@ public class DataStore {
             + "tier TEXT,"
             + "health_score INTEGER,"
             + dbFieldCaches_nameNormalized + " TEXT,"
-            + dbFieldCaches_ownerNormalized + " TEXT"
+            + dbFieldCaches_ownerNormalized + " TEXT,"
+            + "unpublished INTEGER DEFAULT 0"
             + "); ";
     private static final String dbCreateLists = "CREATE TABLE IF NOT EXISTS " + dbTableLists + " ("
             + "_id INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -2100,6 +2104,15 @@ public class DataStore {
                         }
                     }
 
+                    // add unpublished state to caches
+                    if (oldVersion < 114) {
+                        try {
+                            createColumnIfNotExists(db, dbTableCaches, "unpublished", "INTEGER DEFAULT 0");
+                        } catch (final SQLException e) {
+                            onUpgradeError(e, 114);
+                        }
+                    }
+
                 }
 
                 //at the very end of onUpgrade: rewrite downgradeable versions in database
@@ -2753,6 +2766,7 @@ public class DataStore {
     private static boolean needsStatusUpdate(final Geocache existingCache, final Geocache newCache) {
         return existingCache.isDisabled() != newCache.isDisabled() ||
             existingCache.isArchived() != newCache.isArchived() ||
+            existingCache.isUnpublished() != newCache.isUnpublished() ||
             existingCache.isFound() != newCache.isFound() ||
             existingCache.isDNF() != newCache.isDNF();
     }
@@ -2764,6 +2778,7 @@ public class DataStore {
         final ContentValues values = new ContentValues();
         values.put("disabled", cache.isDisabled() ? 1 : 0);
         values.put("archived", cache.isArchived() ? 1 : 0);
+        values.put("unpublished", cache.isUnpublished() ? 1 : 0);
         values.put("found", cache.isFound() ? 1 : cache.isDNF() ? -1 : 0);
 
         init();
@@ -2848,6 +2863,7 @@ public class DataStore {
             values.put("alcMode", cache.getAlcMode());
             values.put("tier", cache.getTier() == null ? null : cache.getTier().getRaw());
             values.put("health_score", cache.getHealthScore());
+            values.put("unpublished", cache.isUnpublished() ? 1 : 0);
 
             init();
 
@@ -3684,6 +3700,7 @@ public class DataStore {
         cache.setAlcMode(cursor.getInt(46));
         cache.setTier(Tier.getByName(cursor.getString(47)));
         cache.setHealthScore(cursor.isNull(48) ? null : cursor.getInt(48));
+        cache.setUnpublished(cursor.getInt(49) == 1);
 
         return cache;
     }
@@ -4902,6 +4919,9 @@ public class DataStore {
         Log.d("Database clean: removing non-existing logs from logimages");
         database.delete(dbTableLogImages, "log_id NOT IN (SELECT _id FROM " + dbTableLogs + ")", null);
 
+        Log.d("Database clean: removing listing details of non-existing user-defined caches");
+        database.delete(dbTableExtension, "_type = " + DBExtensionType.DBEXTENSION_INTERNAL_CACHE_LISTING.id + " AND _key NOT IN (SELECT geocode FROM " + dbTableCaches + ")", null);
+
         Log.d("Database clean: remove non-existing extension values");
         final DBExtensionType[] extensionValues = DBExtensionType.values();
         if (extensionValues.length > 0) {
@@ -5033,6 +5053,60 @@ public class DataStore {
         withAccessLock(cacheCache::removeAllFromCache);
     }
 
+    /**
+     * Gives a stored cache a new geocode, with everything stored for it: lists, waypoints, variables, logs, offline log,
+     * individual route entries and its data directory. Used when a cache gets its code on a platform (a user-defined cache
+     * submitted there). Its listing details are removed. Refused if a cache with the new geocode is stored already.
+     *
+     * @return whether the cache now has the new geocode
+     */
+    public static boolean renameCache(@NonNull final String oldGeocode, @NonNull final String newGeocode) {
+        return withAccessLock(() -> {
+            init();
+            if (DatabaseUtils.queryNumEntries(database, dbTableCaches, "geocode = ?", new String[]{newGeocode}) > 0) {
+                Log.w("DataStore.renameCache: " + newGeocode + " is stored already");
+                return false;
+            }
+            cacheCache.removeCacheFromCache(oldGeocode);
+            cacheCache.removeCacheFromCache(newGeocode);
+            final String[] old = {oldGeocode};
+            database.beginTransaction();
+            try {
+                // rows of the new geocode without a cache (left over) would mix in
+                for (final String table : new String[]{dbTableCachesLists, dbTableAttributes, dbTableWaypoints, dbTableVariables, dbTableCategories,
+                        dbTableSpoilers, dbTableLogs, dbTableLogCount, dbTableLogsOffline, dbTableTrackables}) {
+                    database.delete(table, "geocode = ?", new String[]{newGeocode});
+                }
+                final ContentValues values = new ContentValues();
+                values.put("geocode", newGeocode);
+                for (final String table : new String[]{dbTableCaches, dbTableCachesLists, dbTableAttributes, dbTableWaypoints, dbTableVariables,
+                        dbTableCategories, dbTableSpoilers, dbTableLogs, dbTableLogCount, dbTableLogsOffline, dbTableTrackables}) {
+                    database.update(table, values, "geocode = ?", old);
+                }
+                // individual route: the cache as "<geocode>", its waypoints as "<geocode>-<prefix>"
+                database.execSQL("UPDATE " + dbTableRoute + " SET " + dbFieldRoute_id + " = ? || SUBSTR(" + dbFieldRoute_id + ", ?) WHERE "
+                        + dbFieldRoute_id + " = ? OR SUBSTR(" + dbFieldRoute_id + ", 1, ?) = ?",
+                        new Object[]{newGeocode, oldGeocode.length() + 1, oldGeocode, oldGeocode.length() + 1, oldGeocode + "-"});
+                database.delete(dbTableExtension, "_type = " + DBExtensionType.DBEXTENSION_INTERNAL_CACHE_LISTING.id + " AND _key = ?", old);
+                database.setTransactionSuccessful();
+            } catch (final SQLException e) {
+                Log.e("DataStore.renameCache: " + oldGeocode + " -> " + newGeocode, e);
+                return false;
+            } finally {
+                database.endTransaction();
+            }
+            final File oldDirectory = LocalStorage.getGeocacheDataDirectory(oldGeocode);
+            if (oldDirectory.exists()) {
+                final File newDirectory = LocalStorage.getGeocacheDataDirectory(newGeocode);
+                FileUtils.deleteDirectory(newDirectory);
+                if (!oldDirectory.renameTo(newDirectory)) {
+                    Log.w("DataStore.renameCache: could not rename " + oldDirectory);
+                }
+            }
+            return true;
+        });
+    }
+
     public static void removeCache(final String geocode, final EnumSet<LoadFlags.RemoveFlag> removeFlags) {
         removeCaches(Collections.singleton(geocode), removeFlags);
     }
@@ -5083,6 +5157,7 @@ public class DataStore {
                     database.delete(dbTableVariables, baseWhereClause, null);
                     database.delete(dbTableCategories, baseWhereClause, null);
                     database.delete(dbTableTrackables, baseWhereClause, null);
+                    database.delete(dbTableExtension, "_type = " + DBExtensionType.DBEXTENSION_INTERNAL_CACHE_LISTING.id + " AND _key IN (" + geocodeList + ")", null);
                     database.setTransactionSuccessful();
                 } finally {
                     database.endTransaction();
