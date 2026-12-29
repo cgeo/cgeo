@@ -227,9 +227,23 @@ class GeokretyParser {
                     if (isInMoves) {
                         imageBuilder.setUrl("https://geokrety.org/obrazki/" + content);
                         logEntryBuilder.addLogImage(imageBuilder.build());
-                    } else if (!isInImages) {
-                        // TODO: Trackable doesn't support multiple image yet, so ignore other image tags if we're not in moves
+                    } else if (isInImages) {
+                        // Base (listing) image of the GeoKrety itself, outside of any log/move.
+                        // A GeoKrety may carry several of these in addition to its avatar image.
+                        imageBuilder.setUrl("https://geokrety.org/obrazki/" + content);
+                        imageBuilder.setCategory(Image.ImageCategory.LISTING);
+                        trackable.addAdditionalImage(imageBuilder.build());
+                    } else if (StringUtils.isBlank(trackable.getImage())) {
+                        // Singular <image> element: the avatar (primary) image of the GeoKrety
                         trackable.setImage("https://geokrety.org/obrazki/" + content);
+                    } else {
+                        // Further singular <image> elements without an enclosing <images> element
+                        // (e.g. in some full/proxy exports): keep the first one as avatar above and
+                        // keep the following ones as base images instead of overwriting the avatar
+                        // with the last <image> tag seen.
+                        imageBuilder.setUrl("https://geokrety.org/obrazki/" + content);
+                        imageBuilder.setCategory(Image.ImageCategory.LISTING);
+                        trackable.addAdditionalImage(imageBuilder.build());
                     }
                 }
                 if (StringUtils.isNotBlank(content) && localName.equalsIgnoreCase("state")) {

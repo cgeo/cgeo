@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<gkxml version="1.0" date="2015-03-31 00:53:46"><geokrety>
+  <geokret id="49730">
+    <name><![CDATA[c:geo Test Repeated Images]]></name>
+    <description><![CDATA[GeoKrety with several singular image elements and no images wrapper.]]></description>
+    <owner id="17135"><![CDATA[Lineflyer]]></owner>
+    <type id="0">Traditional</type>
+    <image title="avatar">111avatar.jpg</image>
+    <image title="second">222second.jpg</image>
+    <image title="third">333third.jpg</image>
+  </geokret>
+</geokrety></gkxml>

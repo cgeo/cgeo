@@ -53,6 +53,7 @@ public class Trackable implements IGeoObject {
     private String goal = null;
     private String details = null;
     private String image = null;
+    private final List<Image> additionalImages = new ArrayList<>();
     private final List<LogEntry> logs = new ArrayList<>();
     private String trackingcode = null;
     private TrackableBrand brand = null;
@@ -88,6 +89,9 @@ public class Trackable implements IGeoObject {
         goal = ObjectUtils.defaultIfNull(newTrackable.goal, goal);
         details = ObjectUtils.defaultIfNull(newTrackable.details, details);
         image = ObjectUtils.defaultIfNull(newTrackable.image, image);
+        for (final Image additionalImage : newTrackable.additionalImages) {
+            addAdditionalImage(additionalImage);
+        }
         mergeLogEntry(newTrackable.logs);
         trackingcode = ObjectUtils.defaultIfNull(newTrackable.trackingcode, trackingcode);
         brand = ObjectUtils.defaultIfNull(newTrackable.brand, brand);
@@ -342,6 +346,31 @@ public class Trackable implements IGeoObject {
     }
 
     /**
+     * Get additional listing (base) images beyond the primary image returned by {@link #getImage()}.
+     * Trackables may have several such images, e.g. a GeoKrety may carry multiple base images
+     * in addition to its avatar image.
+     */
+    @NonNull
+    public List<Image> getAdditionalImages() {
+        return additionalImages;
+    }
+
+    public void setAdditionalImages(@Nullable final List<Image> additionalImages) {
+        this.additionalImages.clear();
+        if (additionalImages != null) {
+            for (final Image additionalImage : additionalImages) {
+                addAdditionalImage(additionalImage);
+            }
+        }
+    }
+
+    public void addAdditionalImage(@NonNull final Image image) {
+        if (image != null && !this.additionalImages.contains(image)) {
+            this.additionalImages.add(image);
+        }
+    }
+
+    /**
      * Get the trackable missing status.
      * False if missing status is unknown.
      *
@@ -419,6 +448,7 @@ public class Trackable implements IGeoObject {
         if (StringUtils.isNotBlank(image)) {
             images.add(new Image.Builder().setUrl(image).setTitle(StringUtils.defaultIfBlank(name, geocode)).setCategory(Image.ImageCategory.LISTING).build());
         }
+        images.addAll(additionalImages);
         images.addAll(ImageUtils.getImagesFromHtml((url, builder) -> builder.setTitle(geocode).setCategory(Image.ImageCategory.LISTING), getDetails()));
         for (final LogEntry log : getLogs()) {
             images.addAll(log.logImages);

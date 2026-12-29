@@ -92,6 +92,7 @@ public class GeokretyParserTest  {
         assertThat(trackable1.getReleased()).isNull();
         assertThat(trackable1.getDistance()).isEqualTo(-1.0f);
         assertThat(trackable1.getImage()).isNull();
+        assertThat(trackable1.getAdditionalImages()).isEmpty();
         assertThat(trackable1.getSpottedType()).isEqualTo(Trackable.SPOTTED_OWNER);
         assertThat(trackable1.getSpottedName()).isNull();
         assertThat(trackable1.getType()).isEqualTo(LocalizationUtils.getString(cgeo.geocaching.R.string.geokret_type_traditional));
@@ -160,6 +161,54 @@ public class GeokretyParserTest  {
                 "Test to break c:geo");
         assertThat(trackable1.getSpottedType()).isEqualTo(Trackable.SPOTTED_USER);
         assertThat(trackable1.getSpottedName()).isEqualTo("gueta");
+    }
+
+    @Test
+    public void testFullDetailsImages() throws Exception {
+        final List<Trackable> trackables = GeokretyParser.parse(new InputSource(CgeoTestUtils.getResourceStream(R.raw.geokret47496_details_xml)));
+        assertThat(trackables).hasSize(1);
+        final Trackable trackable1 = trackables.get(0);
+
+        // The singular <image> element outside of <images> is the avatar (primary) image
+        assertThat(trackable1.getImage()).isEqualTo("https://geokrety.org/obrazki/1437081713r7ay7.jpg");
+
+        // The <image> elements inside the <images> element outside of <moves> are the base images
+        assertThat(trackable1.getAdditionalImages()).hasSize(3);
+        assertThat(trackable1.getAdditionalImages().get(0).getUrl()).isEqualTo("https://geokrety.org/obrazki/1447615839yuz2v.jpg");
+        assertThat(trackable1.getAdditionalImages().get(0).getTitle()).isEqualTo("azaaaa");
+        assertThat(trackable1.getAdditionalImages().get(1).getUrl()).isEqualTo("https://geokrety.org/obrazki/1437081699py7j4.jpg");
+        assertThat(trackable1.getAdditionalImages().get(1).getTitle()).isEqualTo("sdqsd");
+        assertThat(trackable1.getAdditionalImages().get(2).getUrl()).isEqualTo("https://geokrety.org/obrazki/14266379429mpyj.jpeg");
+
+        // The image gallery contains the avatar, all base images and the log images
+        final List<String> imageUrls = new ArrayList<>();
+        for (final Image image : trackable1.getImages()) {
+            imageUrls.add(image.getUrl());
+        }
+        assertThat(imageUrls).containsExactly(
+                "https://geokrety.org/obrazki/1437081713r7ay7.jpg",
+                "https://geokrety.org/obrazki/1447615839yuz2v.jpg",
+                "https://geokrety.org/obrazki/1437081699py7j4.jpg",
+                "https://geokrety.org/obrazki/14266379429mpyj.jpeg",
+                "https://geokrety.org/obrazki/14622133503lxv2.png",
+                "https://geokrety.org/obrazki/1462213331lhaiu.png");
+    }
+
+    @Test
+    public void testParseRepeatedSingularImages() throws Exception {
+        final List<Trackable> trackables = GeokretyParser.parse(new InputSource(CgeoTestUtils.getResourceStream(R.raw.geokret147_xml)));
+        assertThat(trackables).hasSize(1);
+        final Trackable trackable1 = trackables.get(0);
+
+        // The first singular <image> element is the avatar, following ones must not overwrite it
+        assertThat(trackable1.getImage()).isEqualTo("https://geokrety.org/obrazki/111avatar.jpg");
+        assertThat(trackable1.getAdditionalImages()).hasSize(2);
+        assertThat(trackable1.getAdditionalImages().get(0).getUrl()).isEqualTo("https://geokrety.org/obrazki/222second.jpg");
+        assertThat(trackable1.getAdditionalImages().get(0).getTitle()).isEqualTo("second");
+        assertThat(trackable1.getAdditionalImages().get(1).getUrl()).isEqualTo("https://geokrety.org/obrazki/333third.jpg");
+        assertThat(trackable1.getAdditionalImages().get(1).getTitle()).isEqualTo("third");
+
+        assertThat(trackable1.getImages()).hasSize(3);
     }
 
     @Test
