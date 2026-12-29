@@ -51,6 +51,13 @@
             android:enabled="true"
             app:icon="@drawable/ic_menu_share"
             android:text="@string/cache_image_share" />
+        <Button
+            style="@style/button_icon_actionbar"
+            android:id="@+id/image_delete"
+            android:enabled="true"
+            android:visibility="gone"
+            app:icon="@drawable/ic_menu_delete"
+            android:text="@string/delete" />
 
     </LinearLayout>
 

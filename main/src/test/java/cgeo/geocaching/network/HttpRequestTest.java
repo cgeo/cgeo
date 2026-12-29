@@ -70,6 +70,16 @@ public class HttpRequestTest {
     }
 
     @Test
+    public void deleteRequest() {
+        mockServerEnqueue(new MockResponse.Builder().code(204).build());
+        final HttpResponse resp = new HttpRequest().uri(mockServerBaseUrl + "/cgeo/1").method(HttpRequest.Method.DELETE).request().blockingGet();
+        final RecordedRequest req = mockServerTakeRequest();
+        assertThat(req.getMethod()).isEqualTo("DELETE");
+        assertThat(req.getBody() != null ? req.getBody().utf8() : "").isEqualTo("");
+        assertThat(resp.isSuccessful()).isTrue();
+    }
+
+    @Test
     public void simpleJsonRequestResponse() {
         final JsonHolder jsonReq = new JsonHolder();
         jsonReq.id = 5;

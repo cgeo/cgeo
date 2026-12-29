@@ -30,11 +30,12 @@ import org.apache.commons.text.WordUtils;
 public class Image implements Parcelable {
 
     public enum ImageCategory {
+        // the order of the values is the order of the categories in the image gallery
         UNCATEGORIZED(R.string.image_category_uncategorized),
         OWN(R.string.image_category_own),
+        NOTE(R.string.cache_personal_note),
         LISTING(R.string.image_category_listing),
-        LOG(R.string.image_category_log),
-        NOTE(R.string.cache_personal_note);
+        LOG(R.string.image_category_log);
 
         @StringRes
         private final int textId;
