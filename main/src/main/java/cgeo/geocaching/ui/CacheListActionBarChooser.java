@@ -122,10 +122,10 @@ public class CacheListActionBarChooser {
             } else {
                 TextParam.text(list.getTitle()).setImage(ip).applyTo(titleTv);
             }
-            AndroidRxUtils.andThenOnUi(AndroidRxUtils.computationScheduler, () -> list.getNumberOfCaches() >= 0, (hasCaches) -> {
-                if (hasCaches) {
+            AndroidRxUtils.andThenOnUi(AndroidRxUtils.computationScheduler, list::getNumberOfCaches, (cachesCount) -> {
+                if (cachesCount >= 0) {
                     subtitleTv.setVisibility(View.VISIBLE);
-                    subtitleTv.setText(getCacheListSubtitle(list));
+                    subtitleTv.setText(getCacheListSubtitle(cachesCount));
                 } else {
                     subtitleTv.setVisibility(View.GONE);
                 }
@@ -142,9 +142,8 @@ public class CacheListActionBarChooser {
 
     }
 
-    private CharSequence getCacheListSubtitle(final AbstractList list) {
+    private CharSequence getCacheListSubtitle(final int numberOfCaches) {
 
-        final int numberOfCaches = list.getNumberOfCaches();
         if (numberOfCaches < 0) {
             return StringUtils.EMPTY;
         }

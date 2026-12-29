@@ -126,7 +126,7 @@ public final class MapMarkerUtils {
                 .append(cache.hasWillAttendForFutureEvent())
                 .append(cache.hasUserModifiedCoords())
                 .append(cache.hasFinalDefined())
-                .append(cache.getPersonalNote())
+                .append(cache.getPersonalNote() != null)
                 .append(cache.hasLogOffline())
                 .append(cache.getLists().isEmpty())
                 .append(cache.getOfflineLogType())

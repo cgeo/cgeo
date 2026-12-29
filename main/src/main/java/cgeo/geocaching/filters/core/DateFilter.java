@@ -21,8 +21,6 @@ import org.apache.commons.lang3.time.DateUtils;
 
 public class DateFilter {
 
-    private static final long MILLIS_PER_DAY = 24 * 60 * 60 * 1000;
-
     private static final DateFormat DAY_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
     private static final DateFormat DAY_DATE_FORMAT_SQL = DAY_DATE_FORMAT;
     private static final DateFormat DAY_MONTH_FORMAT = new SimpleDateFormat("MM-dd", Locale.US);
@@ -66,10 +64,14 @@ public class DateFilter {
             return matchesDayOfYear(value);
         }
 
-        if (getMinDate() != null && getMinDate().getTime() / MILLIS_PER_DAY > value.getTime() / MILLIS_PER_DAY) {
+        // getMinDate()/getMaxDate() are already truncated to the start/end of a day in the device's default
+        // timezone (see truncateToStartOfDay/truncateToEndOfDay), so a direct time comparison is correct here.
+        // Comparing raw epoch-millis divided by MILLIS_PER_DAY would implicitly assume UTC day boundaries,
+        // which diverges from the local-timezone truncation whenever the device isn't in UTC.
+        if (getMinDate() != null && getMinDate().getTime() > value.getTime()) {
             return false;
         }
-        return getMaxDate() == null || getMaxDate().getTime() / MILLIS_PER_DAY >= value.getTime() / MILLIS_PER_DAY;
+        return getMaxDate() == null || getMaxDate().getTime() >= value.getTime();
     }
 
     private Boolean matchesDayOfYear(final Date value) {
@@ -238,14 +240,18 @@ public class DateFilter {
 
     public void addToSql(final SqlBuilder sqlBuilder, final String valueExpression) {
 
-        //convert long to date in SQLite: date(hidden/1000, 'unixepoch')
+        //convert long to date in SQLite: date(hidden/1000, 'unixepoch', 'localtime')
+        //The 'localtime' modifier is required so SQLite computes the calendar day using the device's
+        //default timezone, matching the Java-side date formatting/truncation (which also uses the
+        //device's default timezone). Without it, 'unixepoch' alone always yields the UTC day, which
+        //diverges by a day whenever the device isn't running in UTC.
 
         if (valueExpression != null && (getMinDate() != null || getMaxDate() != null)) {
             sqlBuilder.openWhere(SqlBuilder.WhereType.AND);
 
             if (ignoreYear) {
                 // Extract month and day from the date value in SQLite
-                final String dayOfYearExpression = "strftime('%m-%d', date(" + valueExpression + "/1000, 'unixepoch'))";
+                final String dayOfYearExpression = "strftime('%m-%d', date(" + valueExpression + "/1000, 'unixepoch', 'localtime'))";
                 final String minDayOfYear = getMinDate() != null ? DAY_MONTH_FORMAT.format(getMinDate()) : null;
                 final String maxDayOfYear = getMaxDate() != null ? DAY_MONTH_FORMAT.format(getMaxDate()) : null;
 
@@ -268,10 +274,10 @@ public class DateFilter {
                 }
             } else {
                 if (getMinDate() != null) {
-                    sqlBuilder.addWhere("date(" + valueExpression + "/1000, 'unixepoch') >= '" + DAY_DATE_FORMAT_SQL.format(getMinDate()) + "'");
+                    sqlBuilder.addWhere("date(" + valueExpression + "/1000, 'unixepoch', 'localtime') >= '" + DAY_DATE_FORMAT_SQL.format(getMinDate()) + "'");
                 }
                 if (getMaxDate() != null) {
-                    sqlBuilder.addWhere("date(" + valueExpression + "/1000, 'unixepoch') <= '" + DAY_DATE_FORMAT_SQL.format(getMaxDate()) + "'");
+                    sqlBuilder.addWhere("date(" + valueExpression + "/1000, 'unixepoch', 'localtime') <= '" + DAY_DATE_FORMAT_SQL.format(getMaxDate()) + "'");
                 }
             }
             sqlBuilder.closeWhere();
