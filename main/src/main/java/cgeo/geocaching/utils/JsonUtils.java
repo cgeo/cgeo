@@ -5,9 +5,7 @@ import cgeo.geocaching.utils.functions.Func1;
 import androidx.annotation.NonNull;
 
 import java.io.IOException;
-import java.text.DateFormat;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -41,7 +39,7 @@ public class JsonUtils {
     public static final JsonNodeFactory factory = new JsonNodeFactory(true);
 
     public static final String JSON_LOCAL_TIMESTAMP_PATTERN = "yyyy-MM-dd'T'HH:mm:ss";
-    private static final DateFormat DATE_FORMAT = new SimpleDateFormat(JSON_LOCAL_TIMESTAMP_PATTERN, Locale.US);
+    private static final SynchronizedDateFormat DATE_FORMAT = new SynchronizedDateFormat(JSON_LOCAL_TIMESTAMP_PATTERN, Locale.US);
 
     static {
         //default timezone of Jackson is UTC, but in c:geo we use default (local) timezone. See e.g. #14746

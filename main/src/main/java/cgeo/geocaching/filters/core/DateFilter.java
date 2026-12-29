@@ -3,10 +3,9 @@ package cgeo.geocaching.filters.core;
 import cgeo.geocaching.storage.SqlBuilder;
 import cgeo.geocaching.utils.JsonUtils;
 import cgeo.geocaching.utils.Log;
+import cgeo.geocaching.utils.SynchronizedDateFormat;
 
-import java.text.DateFormat;
 import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -21,11 +20,11 @@ import org.apache.commons.lang3.time.DateUtils;
 
 public class DateFilter {
 
-    private static final DateFormat DAY_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
-    private static final DateFormat DAY_DATE_FORMAT_SQL = DAY_DATE_FORMAT;
-    private static final DateFormat DAY_MONTH_FORMAT = new SimpleDateFormat("MM-dd", Locale.US);
+    private static final SynchronizedDateFormat DAY_DATE_FORMAT = new SynchronizedDateFormat("yyyy-MM-dd", Locale.US);
+    private static final SynchronizedDateFormat DAY_DATE_FORMAT_SQL = DAY_DATE_FORMAT;
+    private static final SynchronizedDateFormat DAY_MONTH_FORMAT = new SynchronizedDateFormat("MM-dd", Locale.US);
 
-    public static final DateFormat DAY_DATE_FORMAT_USER_DISPLAY = DAY_DATE_FORMAT;
+    public static final SynchronizedDateFormat DAY_DATE_FORMAT_USER_DISPLAY = DAY_DATE_FORMAT;
 
     private final boolean truncateToDays;
     private Date minDate;

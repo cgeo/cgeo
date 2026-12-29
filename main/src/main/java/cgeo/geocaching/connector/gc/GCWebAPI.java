@@ -20,6 +20,7 @@ import cgeo.geocaching.sorting.GeocacheSort;
 import cgeo.geocaching.utils.CollectionStream;
 import cgeo.geocaching.utils.EnumValueMapper;
 import cgeo.geocaching.utils.Log;
+import cgeo.geocaching.utils.SynchronizedDateFormat;
 import static cgeo.geocaching.connector.gc.GCAuthAPI.apiProxyReq;
 
 import androidx.annotation.NonNull;
@@ -28,8 +29,6 @@ import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 
 import java.math.BigDecimal;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -114,7 +113,7 @@ public class GCWebAPI {
             }
         }
 
-        private static final DateFormat PARAM_DATE_FORMATTER = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+        private static final SynchronizedDateFormat PARAM_DATE_FORMATTER = new SynchronizedDateFormat("yyyy-MM-dd", Locale.US);
         private static final long ONE_DAY_MILLISECONDS = 24 * 60 * 60 * 1000;
 
         private Viewport box;
