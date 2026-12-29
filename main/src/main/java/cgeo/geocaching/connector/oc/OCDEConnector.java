@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.oc;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 
 import androidx.annotation.NonNull;
@@ -16,7 +17,7 @@ public final class OCDEConnector extends OCApiLiveConnector {
     private static final String[] MAPPED_DOMAINS = new String[]{null};
 
     public OCDEConnector() {
-        super("opencaching.de", "www.opencaching.de", true, "OC", "CC BY-NC-ND, alle Logeinträge © jeweiliger Autor",
+        super("opencaching.de", BuildConfig.HOST_OC_DE, true, "OC", "CC BY-NC-ND, alle Logeinträge © jeweiliger Autor",
                 R.string.oc_de_okapi_consumer_key, R.string.oc_de_okapi_consumer_secret,
                 R.string.pref_connectorOCActive, R.string.pref_ocde_tokenpublic, R.string.pref_ocde_tokensecret, ApiSupport.current, "OC.DE", ApiBranch.ocde, R.string.preference_screen_ocde);
     }
