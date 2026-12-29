@@ -314,6 +314,29 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
         });
     }
 
+    /**
+     * Unloads all models, as the native library cannot unload a single one. Runs on {@link #NATIVE_SCHEDULER}, thus
+     * after translations already requested. The native service is recreated by the library on next translation,
+     * {@link #loadDirection} takes care of reloading the models.
+     */
+    @Override
+    public void releaseModels() {
+        NATIVE_SCHEDULER.scheduleDirect(() -> {
+            if (loadedDirections.isEmpty()) {
+                return;
+            }
+            try {
+                Log.i(TAG + ": Releasing models for " + loadedDirections);
+                // forget them first: translating with a model missing in the native cache would crash the app
+                loadedDirections.clear();
+                nativeLib.cleanup();
+            } catch (final Throwable e) {
+                // Catch Throwable (not just Exception) so that native-library Errors don't crash the process
+                Log.e(TAG + ": Releasing models failed", e);
+            }
+        });
+    }
+
     // ── Private helpers ─────────────────────────────────────────────────────
 
     private ITranslatorImpl createTranslatorImpl(final String sourceLang, final String targetLang) {
@@ -369,10 +392,8 @@ public class BergamotTranslateAccessor implements ITranslateAccessor {
 
             @Override
             public void dispose() {
-                // Models remain in native memory until the process exits.
-                // NativeLib.cleanup() exists but is not called: reloading all models
-                // after a cleanup would require reinitializing the service, which is
-                // not yet implemented. Acceptable since users typically have 1-2 pairs loaded.
+                // Nothing to do: models are shared between translators and stay loaded for further
+                // translations until memory runs low, see releaseModels()
             }
         };
     }

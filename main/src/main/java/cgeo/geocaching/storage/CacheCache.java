@@ -58,6 +58,18 @@ public class CacheCache {
     }
 
     /**
+     * Removes only those caches which can be reloaded from the database. Caches living solely in memory
+     * (e.g. search results or caches of the live map) are kept, as they would be lost otherwise.
+     *
+     * @return number of removed caches
+     */
+    public synchronized int removeCachesInDatabaseFromCache() {
+        final int sizeBefore = cachesCache.size();
+        cachesCache.values().removeIf(Geocache::inDatabase);
+        return sizeBefore - cachesCache.size();
+    }
+
+    /**
      * @param geocode Geocode of the cache to remove from the cache
      */
     public void removeCacheFromCache(final String geocode) {
