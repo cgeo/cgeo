@@ -79,12 +79,14 @@ public final class FieldNoteExportTask {
         }
     }
 
-    /** Result of one export run: the written file (null if writing failed) and the result of each upload */
+    /** Result of one export run: the written file (null if writing failed or there was nothing to export) and the result of each upload */
     private static class ExportResult {
         @NonNull private final String name;
         @Nullable private Uri uri;
+        private boolean nothingToExport = false;
         @NonNull private final List<String> uploadedTo = new ArrayList<>();
         @NonNull private final List<String> uploadFailedTo = new ArrayList<>();
+        @NonNull private final List<String> uploadSkippedFor = new ArrayList<>();
 
         private ExportResult(@NonNull final String name) {
             this.name = name;
@@ -135,7 +137,7 @@ public final class FieldNoteExportTask {
     /**
      * Writes the field note file and uploads it to the selected sites, synchronously.
      *
-     * @return the result: the Uri of the written file (null if writing failed) and the result of each upload
+     * @return the result: the Uri of the written file (null if writing failed or there was nothing to export) and the result of each upload
      */
     @WorkerThread
     @NonNull
@@ -144,6 +146,12 @@ public final class FieldNoteExportTask {
         // export all field notes, without any filtering by connector
         final FieldNotes fieldNotes = createFieldNotes(input, progress);
         if (fieldNotes == null) {
+            return result;
+        }
+
+        // no logs (e.g. no new ones since the last export): neither write, share nor upload an empty file
+        if (fieldNotes.size() == 0) {
+            result.nothingToExport = true;
             return result;
         }
 
@@ -171,6 +179,7 @@ public final class FieldNoteExportTask {
             if (!fieldNotes.hasRecordFor(connector)) {
                 // nothing for this site in the file: geocaching.com e.g. rejects a file whose first record is not a GC code
                 Log.i("FieldNoteExport: no record for " + connector.getName() + ", not uploaded there");
+                result.uploadSkippedFor.add(connector.getName());
                 continue;
             }
             // a site may still reject the file; that must not turn the uploads to the other sites
@@ -209,6 +218,10 @@ public final class FieldNoteExportTask {
     }
 
     private static void onExportFinished(@NonNull final Activity activity, @NonNull final ExportResult result) {
+        if (result.nothingToExport) {
+            ActivityMixin.showToast(activity, LocalizationUtils.getString(R.string.export_fieldnotes_nothing));
+            return;
+        }
         if (result.uri == null) {
             onExportFailed(activity);
             return;
@@ -219,6 +232,10 @@ public final class FieldNoteExportTask {
         }
         for (final String site : result.uploadFailedTo) {
             ActivityMixin.showToast(activity, LocalizationUtils.getString(R.string.export_fieldnotes_upload_to_failed, site));
+        }
+        // a skipped site is only worth a message if no other site was tried either
+        if (result.uploadedTo.isEmpty() && result.uploadFailedTo.isEmpty() && !result.uploadSkippedFor.isEmpty()) {
+            ActivityMixin.showToast(activity, LocalizationUtils.getString(R.string.export_fieldnotes_upload_nothing, String.join(", ", result.uploadSkippedFor)));
         }
     }
 

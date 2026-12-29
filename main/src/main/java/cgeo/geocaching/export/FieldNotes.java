@@ -116,12 +116,7 @@ class FieldNotes {
      * whether at least one record belongs to the given site, i.e. whether uploading this file there makes sense
      */
     public boolean hasRecordFor(final IConnector connector) {
-        for (final String geocode : geocodes) {
-            if (connector.canHandle(geocode)) {
-                return true;
-            }
-        }
-        return false;
+        return !connector.handledGeocodes(geocodes).isEmpty();
     }
 
     public int size() {
