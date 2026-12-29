@@ -17,6 +17,8 @@ import org.apache.commons.lang3.Strings;
 import org.mapsforge.map.android.graphics.AndroidGraphicFactory;
 import org.mapsforge.map.android.mbtiles.MBTilesFile;
 import org.mapsforge.map.android.mbtiles.TileMBTilesLayer;
+import org.mapsforge.map.android.util.AndroidUtil;
+import org.mapsforge.map.layer.Layer;
 import org.mapsforge.map.layer.cache.InMemoryTileCache;
 import org.mapsforge.map.view.MapView;
 import org.oscim.android.tiling.source.mbtiles.MBTilesBitmapTileSource;
@@ -24,6 +26,9 @@ import org.oscim.layers.tile.bitmap.BitmapTileLayer;
 import org.oscim.map.Map;
 
 public class MBTilesLayerHelper {
+
+    /** size of tile cache in relation to the maximum number of tiles being visible at the same time */
+    private static final float CACHE_SIZE_FACTOR = 5 / 3f;
 
     private MBTilesLayerHelper() {
         //no instance
@@ -55,7 +60,7 @@ public class MBTilesLayerHelper {
             for (File file : files) {
                 final TileMBTilesLayer tilesFile;
                 try {
-                    tilesFile = new TileMBTilesLayer(new InMemoryTileCache(500), mapView.getModel().mapViewPosition, true, new MBTilesFile(file), AndroidGraphicFactory.INSTANCE);
+                    tilesFile = new TileMBTilesLayer(new InMemoryTileCache(getTileCacheSize(context, mapView)), mapView.getModel().mapViewPosition, true, new MBTilesFile(file), AndroidGraphicFactory.INSTANCE);
                     result.add(tilesFile);
                 } catch (SQLiteException e) {
                     showAndLogError(context, file, e);
@@ -63,6 +68,28 @@ public class MBTilesLayerHelper {
             }
         }
         return result;
+    }
+
+    /** adapts the cache size of all background map layers, to be called after the tile size has changed (Mapsforge variant) */
+    public static void updateTileCacheSizesMapsforge(final Context context, final MapView mapView) {
+        final int cacheSize = getTileCacheSize(context, mapView);
+        for (Layer layer : mapView.getLayerManager().getLayers()) {
+            if (layer instanceof TileMBTilesLayer) {
+                ((InMemoryTileCache) ((TileMBTilesLayer) layer).getTileCache()).setCapacity(cacheSize);
+            }
+        }
+    }
+
+    /**
+     * Calculates the maximum number of tiles being visible at the same time for the current tile size, plus some reserve.
+     * The cache must not be smaller, as visible tiles would supersede each other and be reloaded endlessly.
+     * The reserve avoids reloading when moving back some screens, as background maps are often used to cover large distances.
+     * But it should not be much larger either, as every tile may need more than 2 MB on high density displays.
+     */
+    private static int getTileCacheSize(final Context context, final MapView mapView) {
+        // area to be covered by tiles is largest if map is rotated by 45 degrees
+        final double overdrawFactor = mapView.getModel().frameBufferModel.getOverdrawFactor() * Math.sqrt(2);
+        return AndroidUtil.getMinimumCacheSize(context, mapView.getModel().displayModel.getTileSize(), overdrawFactor, CACHE_SIZE_FACTOR);
     }
 
     private static void showAndLogError(final Context context, final File file, final Exception e) {
