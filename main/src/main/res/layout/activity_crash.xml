@@ -30,6 +30,16 @@
             android:layout_height="wrap_content"
             android:text="@string/crash_activity_title" />
 
+        <TextView
+            android:id="@+id/crash_external_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/crash_activity_external_hint"
+            android:textSize="16sp"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
