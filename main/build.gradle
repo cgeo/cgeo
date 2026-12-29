@@ -80,6 +80,26 @@ android {
         // needed for in-app language selector
         buildConfigField "String[]", "TRANSLATION_ARRAY", "new String[]{\""+locales.join("\",\"")+"\"}"
 
+        // the hosts the connectors send their requests to: defined only here, a build may set them differently
+        buildConfigField "String", "HOST_OC_DE", '"www.opencaching.de"'
+        buildConfigField "String", "HOST_OC_NL", '"www.opencaching.nl"'
+        buildConfigField "String", "HOST_OC_PL", '"opencaching.pl"'
+        buildConfigField "String", "HOST_OC_US", '"www.opencaching.us"'
+        buildConfigField "String", "HOST_OC_RO", '"www.opencaching.ro"'
+        buildConfigField "String", "HOST_OC_UK", '"opencache.uk"'
+        buildConfigField "String", "HOST_OC_CZ", '"www.opencaching.cz"'
+        buildConfigField "String", "HOST_EXTREMCACHING", '"extremcaching.com"'
+        buildConfigField "String", "HOST_GEOCACHING_AU", '"geocaching.com.au"'
+        buildConfigField "String", "HOST_GEOPEITUS", '"www.geopeitus.ee"'
+        buildConfigField "String", "HOST_TERRACACHING", '"www.terracaching.com"'
+        buildConfigField "String", "HOST_TERRACACHING_PLAY", '"play.terracaching.com"'
+        buildConfigField "String", "HOST_WAYMARKING", '"www.waymarking.com"'
+        buildConfigField "String", "HOST_GEOCACHING_SU", '"geocaching.su"'
+        buildConfigField "String", "HOST_GEOKRETY", '"geokrety.org"'
+        buildConfigField "String", "HOST_GEOKRETY_API", '"api.geokrety.org"'
+        buildConfigField "String", "HOST_BETTERCACHER", '"bettercacher.org"'
+        buildConfigField "String", "HOST_BETTERCACHER_API", '"api.bettercacher.org"'
+
         resourceConfigurations += locales
     }
 

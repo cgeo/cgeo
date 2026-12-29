@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.bettercacher;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.enumerations.CacheSize;
 import cgeo.geocaching.enumerations.CacheType;
 import cgeo.geocaching.location.Geopoint;
@@ -97,9 +98,9 @@ public final class BetterCacherAPI {
     //    }
     //]
 
-    private static final String API_URL_STUMPS_FOR_GEOCODES = "https://api.bettercacher.org/cgeo/data?gccodes=";
-    private static final String API_URL_STUMPS_FOR_COORDS = "https://api.bettercacher.org/cgeo/location?coords=";
-    private static final String API_URL_FULLDATA_FOR_GEOCODES = "https://api.bettercacher.org/cgeo/data?fulldata=true&gccodes=";
+    private static final String API_URL_STUMPS_FOR_GEOCODES = "https://" + BuildConfig.HOST_BETTERCACHER_API + "/cgeo/data?gccodes=";
+    private static final String API_URL_STUMPS_FOR_COORDS = "https://" + BuildConfig.HOST_BETTERCACHER_API + "/cgeo/location?coords=";
+    private static final String API_URL_FULLDATA_FOR_GEOCODES = "https://" + BuildConfig.HOST_BETTERCACHER_API + "/cgeo/data?fulldata=true&gccodes=";
 
     private static final Map<String, CacheType> CACHE_TYPE_MAP = new HashMap<>();
     private static final Map<String, CacheSize> CACHE_SIZE_MAP = new HashMap<>();

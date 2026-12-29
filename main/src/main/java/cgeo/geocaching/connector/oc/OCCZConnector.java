@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.oc;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.utils.Log;
 
 import android.net.Uri;
@@ -15,7 +16,7 @@ public class OCCZConnector extends OCBaseConnector {
     private static final String GEOCODE_PREFIX = "OZ";
 
     public OCCZConnector() {
-        super("OpenCaching.CZ", "www.opencaching.cz", true, GEOCODE_PREFIX, "OC.CZ");
+        super("OpenCaching.CZ", BuildConfig.HOST_OC_CZ, true, GEOCODE_PREFIX, "OC.CZ");
     }
 
     @Override
