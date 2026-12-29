@@ -2,61 +2,60 @@ package cgeo.geocaching.storage;
 
 import androidx.annotation.NonNull;
 
-import java.io.Closeable;
+import java.io.EOFException;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.FileChannel;
 
+import btools.util.RandomAccessInput;
 import org.apache.commons.io.IOUtils;
 
 /**
- * Helper to read files when only a {@link java.nio.channels.FileChannel} is available.
- * <br>
- * Mimics the necessary parts of RandomAccessFile
+ * Positioned read access to files when only a {@link FileInputStream} is available (as with SAF)
  */
-public class FileByteReader implements Closeable {
+public class FileByteReader implements RandomAccessInput {
 
+    private final FileInputStream stream;
     private final FileChannel fileChannel;
 
-    public FileByteReader(final FileChannel fileChannel) {
-        this.fileChannel = fileChannel;
-    }
-
-    public FileByteReader(final FileInputStream fis) {
+    /** Takes ownership of the given stream, it will be closed together with this reader */
+    public FileByteReader(@NonNull final FileInputStream fis) {
+        this.stream = fis;
         this.fileChannel = fis.getChannel();
     }
 
     /**
      * Reads bytes from a file
      *
-     * @param startPos position to read from in the file
-     * @param length   number of bytes to read
+     * @param position position to read from in the file
      * @param buffer   buffer to store read bytes in
-     * @throws IOException in case anything goes wrong
+     * @param offset   position in buffer to store the first byte at
+     * @param length   number of bytes to read
+     * @throws IOException in case anything goes wrong, especially if less than length bytes are available
      */
-    public void readFully(final long startPos, final int length, @NonNull final byte[] buffer) throws IOException {
-        final int readBytes = readFile(this.fileChannel, startPos, length, buffer, 0);
-        if (readBytes != length) {
-            throw new IOException("Could not read requested number of bytes (" + buffer.length + "), read only " + readBytes + " bytges");
+    @Override
+    public void readFully(final long position, @NonNull final byte[] buffer, final int offset, final int length) throws IOException {
+        final ByteBuffer bb = ByteBuffer.wrap(buffer, offset, length);
+        long currentPosition = position;
+        // a single read may return less bytes than requested
+        while (bb.hasRemaining()) {
+            final int readBytes = fileChannel.read(bb, currentPosition);
+            if (readBytes < 0) {
+                throw new EOFException("Could not read requested number of bytes (" + length + "), read only " + (length - bb.remaining()) + " bytes");
+            }
+            currentPosition += readBytes;
         }
     }
 
-    private static int readFile(@NonNull final FileChannel channel, final long startPos, final int length, @NonNull final byte[] buffer, final int bufferOffset) throws IOException {
-        if (bufferOffset + length > buffer.length) {
-            throw new IllegalArgumentException("Requested read length " + length + " will not fit in given buffer length " + buffer.length + " (offset: " + bufferOffset + ")");
-        }
-
-        final ByteBuffer bb = ByteBuffer.wrap(buffer, bufferOffset, length);
-        return channel.read(bb, startPos);
-    }
-
-    public long size() throws IOException {
-        return this.fileChannel.size();
+    @Override
+    public long length() throws IOException {
+        return fileChannel.size();
     }
 
     @Override
     public void close() {
-        IOUtils.closeQuietly(this.fileChannel);
+        IOUtils.closeQuietly(fileChannel);
+        IOUtils.closeQuietly(stream);
     }
 }

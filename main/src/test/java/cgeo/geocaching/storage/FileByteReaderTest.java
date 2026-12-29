@@ -20,11 +20,17 @@ public class FileByteReaderTest {
         final File testFile = createTestFile(new byte[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10});
         final FileByteReader fbr = new FileByteReader(new FileInputStream(testFile));
 
-        fbr.readFully(0, 5, buffer);
+        fbr.readFully(0, buffer, 0, 5);
         assertThat(buffer).isEqualTo(new byte[]{1, 2, 3, 4, 5, 0, 0, 0, 0, 0});
 
-        fbr.readFully(4, 5, buffer);
+        fbr.readFully(4, buffer, 0, 5);
         assertThat(buffer).isEqualTo(new byte[]{5, 6, 7, 8, 9, 0, 0, 0, 0, 0});
+
+        fbr.readFully(8, buffer, 7, 2);
+        assertThat(buffer).isEqualTo(new byte[]{5, 6, 7, 8, 9, 0, 0, 9, 10, 0});
+
+        assertThat(fbr.length()).isEqualTo(10);
+        fbr.close();
     }
 
     @Test
@@ -35,7 +41,7 @@ public class FileByteReaderTest {
         final FileByteReader fbr = new FileByteReader(new FileInputStream(testFile));
 
         try {
-            fbr.readFully(4, 20, buffer);
+            fbr.readFully(4, buffer, 0, 20);
             fail("Expected IOException because we read more data than available in file");
         } catch (IOException ioe) {
             //expected!

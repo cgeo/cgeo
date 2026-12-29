@@ -135,6 +135,11 @@
 # Keep Locus API objects
 -keep class locus.api.objects.** { *; }
 
+# BRouter -----------------------------------------------------------------------------------------
+
+# routing profiles select their path model by class name ("---model:btools.router.KinematicModel")
+-keep class * extends btools.router.OsmPathModel { <init>(); }
+
 # Bergamot offline translation library -------------------------------------------------------------
 
 # The native library (libbergamot-sys.so) uses JNI to create instances of these Java classes

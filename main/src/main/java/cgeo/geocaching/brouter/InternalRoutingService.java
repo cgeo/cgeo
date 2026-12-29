@@ -1,6 +1,5 @@
 package cgeo.geocaching.brouter;
 
-import cgeo.geocaching.brouter.core.RoutingEngine;
 import cgeo.geocaching.brouter.util.DefaultFilesUtils;
 import cgeo.geocaching.utils.FileUtils;
 import cgeo.geocaching.utils.Log;
@@ -15,9 +14,13 @@ import android.os.IBinder;
 import java.io.File;
 import java.util.ArrayList;
 
+import btools.router.ProfileCache;
+import btools.router.RoutingEngine;
 import org.apache.commons.lang3.StringUtils;
 
 public class InternalRoutingService extends Service {
+
+    private static final int PROFILE_CACHE_SIZE = 10;
 
     private final IInternalRoutingService.Stub myBRouterServiceStub = new IInternalRoutingService.Stub() {
         @Override
@@ -63,6 +66,7 @@ public class InternalRoutingService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
+        ProfileCache.setSize(PROFILE_CACHE_SIZE);
         Log.d(getClass().getSimpleName() + "onCreate()");
     }
 
