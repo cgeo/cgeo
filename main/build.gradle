@@ -835,6 +835,7 @@ checkstyle {
 tasks.register('checkstyle', Checkstyle) {
     group = 'verification'
     description = 'Check code standard'
+    maxHeapSize = "1g"
 
     source 'src/main/java'
     source 'src/test/java'
