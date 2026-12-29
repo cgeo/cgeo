@@ -1,7 +1,6 @@
 package cgeo.geocaching.connector.al;
 
 import cgeo.geocaching.filters.core.BaseGeocacheFilter;
-import cgeo.geocaching.filters.core.GeocacheFilterType;
 import cgeo.geocaching.filters.core.HiddenGeocacheFilter;
 import cgeo.geocaching.filters.core.LastFoundGeocacheFilter;
 import cgeo.geocaching.filters.core.StoredSinceGeocacheFilter;
@@ -41,16 +40,14 @@ public class ALApiTest {
 
     @Test
     public void maxOnlyPublicationDateDoesNotRestrictSearch() throws ParseException {
-        final HiddenGeocacheFilter hidden = GeocacheFilterType.HIDDEN.create();
-        hidden.setMinMaxDate(null, date("2026-02-20 00:00"));
+        final HiddenGeocacheFilter hidden = HiddenGeocacheFilter.create(null, date("2026-02-20 00:00"));
 
         assertThat(ALApi.getRecentlyPublishedDays(filters(hidden), date("2026-02-20 12:00"))).isNull();
     }
 
     @Test
     public void publicationMinDateUsesSafeLookback() throws ParseException {
-        final HiddenGeocacheFilter hidden = GeocacheFilterType.HIDDEN.create();
-        hidden.setMinMaxDate(date("2026-02-10 00:00"), null);
+        final HiddenGeocacheFilter hidden = HiddenGeocacheFilter.create(date("2026-02-10 00:00"), null);
 
         // Round up to include the full first day instead of excluding its first twelve hours.
         assertThat(ALApi.getRecentlyPublishedDays(filters(hidden), date("2026-02-20 12:00"))).isEqualTo(11);
@@ -58,12 +55,9 @@ public class ALApiTest {
 
     @Test
     public void nonPublicationDatesDoNotRestrictSearch() throws ParseException {
-        final HiddenGeocacheFilter eventDate = GeocacheFilterType.EVENT_DATE.create();
-        eventDate.setMinMaxDate(date("2026-02-10 00:00"), null);
-        final LastFoundGeocacheFilter lastFound = GeocacheFilterType.LAST_FOUND.create();
-        lastFound.setMinMaxDate(date("2026-02-10 00:00"), null);
-        final StoredSinceGeocacheFilter storedSince = GeocacheFilterType.STORED_SINCE.create();
-        storedSince.setMinMaxDate(date("2026-02-10 00:00"), null);
+        final HiddenGeocacheFilter eventDate = HiddenGeocacheFilter.createEventDate(date("2026-02-10 00:00"), null);
+        final LastFoundGeocacheFilter lastFound = LastFoundGeocacheFilter.create(date("2026-02-10 00:00"), null);
+        final StoredSinceGeocacheFilter storedSince = StoredSinceGeocacheFilter.create(date("2026-02-10 00:00"), null);
         final Date now = date("2026-02-20 12:00");
 
         assertThat(ALApi.getRecentlyPublishedDays(filters(eventDate), now)).isNull();
@@ -73,10 +67,8 @@ public class ALApiTest {
 
     @Test
     public void actualPublicationDateIsUsedWhenOtherDateFiltersComeFirst() throws ParseException {
-        final LastFoundGeocacheFilter lastFound = GeocacheFilterType.LAST_FOUND.create();
-        lastFound.setMinMaxDate(date("2026-02-19 00:00"), null);
-        final HiddenGeocacheFilter hidden = GeocacheFilterType.HIDDEN.create();
-        hidden.setMinMaxDate(date("2026-02-10 00:00"), null);
+        final LastFoundGeocacheFilter lastFound = LastFoundGeocacheFilter.create(date("2026-02-19 00:00"), null);
+        final HiddenGeocacheFilter hidden = HiddenGeocacheFilter.create(date("2026-02-10 00:00"), null);
         final Date now = date("2026-02-20 00:00");
         final List<BaseGeocacheFilter> filters = Arrays.asList(lastFound, hidden);
 
@@ -85,11 +77,9 @@ public class ALApiTest {
 
     @Test
     public void unsupportedPublicationDateModesDoNotRestrictSearch() throws ParseException {
-        final HiddenGeocacheFilter ignoreYear = GeocacheFilterType.HIDDEN.create();
-        ignoreYear.setMinMaxDate(date("2026-02-10 00:00"), null);
+        final HiddenGeocacheFilter ignoreYear = HiddenGeocacheFilter.create(date("2026-02-10 00:00"), null);
         ignoreYear.getDateFilter().setIgnoreYear(true);
-        final HiddenGeocacheFilter future = GeocacheFilterType.HIDDEN.create();
-        future.setMinMaxDate(date("2026-02-21 00:00"), null);
+        final HiddenGeocacheFilter future = HiddenGeocacheFilter.create(date("2026-02-21 00:00"), null);
         final Date now = date("2026-02-20 12:00");
 
         assertThat(ALApi.getRecentlyPublishedDays(filters(ignoreYear), now)).isNull();

@@ -15,7 +15,6 @@ import cgeo.geocaching.connector.trackable.TrackableTrackingCode;
 import cgeo.geocaching.databinding.SearchActivityBinding;
 import cgeo.geocaching.filters.core.GeocacheFilter;
 import cgeo.geocaching.filters.core.GeocacheFilterContext;
-import cgeo.geocaching.filters.core.GeocacheFilterType;
 import cgeo.geocaching.filters.core.StatusGeocacheFilter;
 import cgeo.geocaching.filters.gui.GeocacheFilterActivity;
 import cgeo.geocaching.location.Geopoint;
@@ -63,6 +62,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 
+import java.util.Collections;
 import java.util.Locale;
 import java.util.function.Consumer;
 
@@ -611,8 +611,7 @@ public class SearchActivity extends AbstractNavigationBarActivity {
     }
 
     private void findOwnFn() {
-        final StatusGeocacheFilter statusFilter = GeocacheFilterType.STATUS.create();
-        statusFilter.setStatusOwned(true);
+        final StatusGeocacheFilter statusFilter = StatusGeocacheFilter.create(Collections.singletonList(StatusGeocacheFilter.StatusType.OWNED), Collections.emptyList());
         final GeocacheFilterContext filterContext = new GeocacheFilterContext(GeocacheFilterContext.FilterType.TRANSIENT);
         filterContext.set(GeocacheFilter.create(false, false, statusFilter));
         CacheListActivity.startActivityFilter(this, filterContext);
