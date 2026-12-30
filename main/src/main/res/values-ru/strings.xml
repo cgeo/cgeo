@@ -1955,11 +1955,8 @@
     <string name="copied_to_clipboard">Скопировано в буфер</string>
     <!-- Projection -->
     <string name="projection_type_none">Нет проекции</string>
-    <string name="projection_type_bearing">Азимут</string>
     <string name="projection_type_bearing_info">Азимут %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Азимут в °</string>
-    <string name="projection_type_bearing_hint_distance">Расстояние</string>
-    <string name="projection_type_offset">Смещение</string>
     <string name="projection_type_offset_info">Смещение. широта %1$s микроминут (mm), долгота %2$s микроминут</string>
     <string name="projection_type_offset_hint_latitude">Смещение по широте в тысячных долях минут</string>
     <string name="projection_type_offset_hint_longitude">Смещение по долготе в тысячных долях минут</string>
@@ -2029,6 +2026,7 @@
     <string name="formula_function_max">Макс</string>
     <string name="formula_function_count">Кол-во</string>
     <string name="formula_function_average">Cреднее</string>
+    <string name="formula_function_bearing">Азимут</string>
     <string name="formula_function_group_simplenumeric">Простая числовая</string>
     <string name="formula_function_group_complexnumeric">Сложная числовая</string>
     <string name="formula_function_group_aggregatenumeric">Суммарное количество</string>
