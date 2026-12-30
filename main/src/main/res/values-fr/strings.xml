@@ -1869,11 +1869,8 @@
     <string name="copied_to_clipboard">Copié dans le presse-papiers</string>
     <!-- Projection -->
     <string name="projection_type_none">Pas de projection</string>
-    <string name="projection_type_bearing">Orientation</string>
     <string name="projection_type_bearing_info">Orientation vers %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Orientation en °</string>
-    <string name="projection_type_bearing_hint_distance">Distance</string>
-    <string name="projection_type_offset">Décalage</string>
     <string name="projection_type_offset_info">Décalage %1$s mm, lon %2$s mm</string>
     <string name="projection_type_offset_hint_latitude">Décalage de latitude en milli-minutes</string>
     <string name="projection_type_offset_hint_longitude">Décalage de longitude en milli-minutes</string>
@@ -1943,6 +1940,7 @@
     <string name="formula_function_max">Max</string>
     <string name="formula_function_count">Compter</string>
     <string name="formula_function_average">Moyenne</string>
+    <string name="formula_function_bearing">Orientation</string>
     <string name="formula_function_group_simplenumeric">Numérique simple</string>
     <string name="formula_function_group_complexnumeric">Numérique complexe</string>
     <string name="formula_function_group_simplestring">Chaine simple</string>
