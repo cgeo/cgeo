@@ -1908,11 +1908,8 @@
     <string name="copied_to_clipboard">In Zwischenablage kopiert</string>
     <!-- Projection -->
     <string name="projection_type_none">Keine Projektion</string>
-    <string name="projection_type_bearing">Peilung</string>
     <string name="projection_type_bearing_info">Peilung mit %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Richtung in °</string>
-    <string name="projection_type_bearing_hint_distance">Entfernung</string>
-    <string name="projection_type_offset">Verschiebung</string>
     <string name="projection_type_offset_info">Verschiebung Breite %1$s mm, Länge %2$s mm</string>
     <string name="projection_type_offset_hint_latitude">Breitengrad-Offset in Milli-Minuten</string>
     <string name="projection_type_offset_hint_longitude">Längengrad-Offset in Milli-Minuten</string>
@@ -1982,6 +1979,7 @@
     <string name="formula_function_max">Max</string>
     <string name="formula_function_count">Anzahl</string>
     <string name="formula_function_average">Durchschnitt</string>
+    <string name="formula_function_bearing">Peilung</string>
     <string name="formula_function_group_simplenumeric">Einfache numerische Funktionen</string>
     <string name="formula_function_group_complexnumeric">Komplexe numerische Funktionen</string>
     <string name="formula_function_group_aggregatenumeric">Numerisch zusammenfassen</string>
