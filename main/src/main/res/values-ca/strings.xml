@@ -1909,11 +1909,11 @@
     <string name="copied_to_clipboard">S\'ha copiat al porta-retalls</string>
     <!-- Projection -->
     <string name="projection_type_none">Sense projecció</string>
-    <string name="projection_type_bearing">Direcció</string>
+    <string name="projection_type_bearing">Projecció: Orientació</string>
     <string name="projection_type_bearing_info">Direcció %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Direcció en º</string>
-    <string name="projection_type_bearing_hint_distance">Distància</string>
-    <string name="projection_type_offset">Desplaçament</string>
+    <string name="projection_type_bearing_hint_distance">Distància en m</string>
+    <string name="projection_type_offset">Projecció: Desplaçament</string>
     <string name="projection_type_offset_info">Desplaçament lat %1$s mm, lon %2$s mm</string>
     <string name="projection_type_offset_hint_latitude">Desplaçament de latitud en mil·liminuts</string>
     <string name="projection_type_offset_hint_longitude">Desplaçament de Longitud en mil·liminuts</string>
@@ -1983,11 +1983,18 @@
     <string name="formula_function_max">Màx</string>
     <string name="formula_function_count">Compte</string>
     <string name="formula_function_average">Mitjana</string>
+    <string name="formula_function_coordinate">Coordenada</string>
+    <string name="formula_function_latitude">Latitud</string>
+    <string name="formula_function_longitude">Longitud</string>
+    <string name="formula_function_projection">Projecció</string>
+    <string name="formula_function_distance">Distància</string>
+    <string name="formula_function_bearing">Direcció</string>
     <string name="formula_function_group_simplenumeric">Numèric simple</string>
     <string name="formula_function_group_complexnumeric">Numèric complex</string>
     <string name="formula_function_group_aggregatenumeric">Agregat numèric</string>
     <string name="formula_function_group_simplestring">Cadena simple</string>
     <string name="formula_function_group_complexstring">Cadena complexa</string>
+    <string name="formula_function_group_coordinate">Coordenades</string>
     <string name="formula_error_unexpectedtoken">S\'està esperant \"%1$s\"</string>
     <string name="formula_error_wrongparamcount">Recompte de paràmetres incorrecte, s\'esperava %1$s-%2$s, s\'ha obtingut %3$s</string>
     <string name="formula_error_wrongtype">Tipus incorrecte, s\'esperava \'%1$s\', s\'ha obtingut \'%2$s\' del tipus \'%3$s\'</string>
