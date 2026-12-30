@@ -660,6 +660,7 @@
     <string name="from_clipboard">Ang Mula sa clipboard</string>
     <string name="copy_to_clipboard">Ang Kopyahin sa clipboard</string>
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">Distansya</string>
     <!-- Variables -->
     <!-- Calculated coordinates -->
     <!-- Formula -->
