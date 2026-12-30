@@ -1811,11 +1811,8 @@
     <string name="copied_to_clipboard">已复制到剪贴板</string>
     <!-- Projection -->
     <string name="projection_type_none">无投影</string>
-    <string name="projection_type_bearing">方位角</string>
     <string name="projection_type_bearing_info">方位角 %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">方位角（°）</string>
-    <string name="projection_type_bearing_hint_distance">距离</string>
-    <string name="projection_type_offset">偏移量</string>
     <string name="projection_type_offset_info">偏移量（千分之一分）：纬度 %1$s，经度 %2$s</string>
     <!-- Variables -->
     <string name="variables_titletext">在此页面记录数值，并进行寻找此藏点所需的计算。</string>
@@ -1882,6 +1879,7 @@
     <string name="formula_function_max">最大值</string>
     <string name="formula_function_count">计数</string>
     <string name="formula_function_average">平均值</string>
+    <string name="formula_function_bearing">方位角</string>
     <string name="formula_function_group_simplenumeric">简单数值</string>
     <string name="formula_function_group_complexnumeric">复杂数值</string>
     <string name="formula_function_group_aggregatenumeric">聚合数值</string>
