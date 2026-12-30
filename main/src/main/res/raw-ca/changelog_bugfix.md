@@ -103,4 +103,8 @@
 ##
 - Correcció: Les entrades llargues al registre provoquen salts a la llista de registres (#19031)
 - Correcció: En obrir un fitxer GPX des de les baixades del navegador, el nom de la nova llista importada queda buit (#19056)
-- Correcció: Rutes / Trajectes: El trajecte carregat apareix llistat amb el nom del fitxer en lloc del seu propi nom
+- Correcció: Rutes / Trajectes: El trajecte carregat apareix llistat amb el nom del fitxer en lloc del seu propi nom (#19057)
+- Correcció: Fuga de memòria (#19096)
+- Correcció: Els filtres de data poden variar un dia segons la zona horària (#19084)
+- Correcció: errors de «L'aplicació no respon» (#18867) (#18869) (#18870)
+- Es corregeixen alguns bloquejos (#19089) (#19091) (#19093)
