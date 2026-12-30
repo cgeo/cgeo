@@ -1616,11 +1616,8 @@
     <string name="copy_to_clipboard">Kopijuoti į iškarpinę</string>
     <!-- Projection -->
     <string name="projection_type_none">Jokios projekcijos</string>
-    <string name="projection_type_bearing">Azimutas</string>
     <string name="projection_type_bearing_info">Azimutas %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Azimutas °</string>
-    <string name="projection_type_bearing_hint_distance">Atstumas</string>
-    <string name="projection_type_offset">Poslinkis</string>
     <string name="projection_type_offset_info">Poslinkis platuma %1$s mm, ilguma %2$s mm</string>
     <!-- Variables -->
     <string name="variables_titletext">Naudokite šį puslapį, kad užsirašytumėte vertes ir atliktumėte skaičiavimus, reikalingus šiai slėptuvei.</string>
@@ -1672,6 +1669,7 @@
     <string name="formula_function_lettervalue">Žodžio reikšmė</string>
     <string name="formula_function_roman">Romėniškus į dešimtainius</string>
     <string name="formula_function_vanity">Tuštybės kodas</string>
+    <string name="formula_function_bearing">Azimutas</string>
     <string name="formula_function_group_simplenumeric">Paprastas skaitmuo</string>
     <string name="formula_function_group_complexnumeric">Sudėtingas skaitmuo</string>
     <string name="formula_function_group_simplestring">Paprasta eilutė</string>
