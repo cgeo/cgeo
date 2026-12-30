@@ -1744,11 +1744,8 @@
     <string name="copied_to_clipboard">Copiato negli appunti</string>
     <!-- Projection -->
     <string name="projection_type_none">Nessuna proiezione</string>
-    <string name="projection_type_bearing">Direzione</string>
     <string name="projection_type_bearing_info">Direzione %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Direzione in °</string>
-    <string name="projection_type_bearing_hint_distance">Distanza</string>
-    <string name="projection_type_offset">Offset</string>
     <string name="projection_type_offset_info">Offset lat %1$s mm, lon %2$s mm</string>
     <!-- Variables -->
     <string name="variables_titletext">Usa questa pagina per annotare i valori e fare i calcoli necessari per questa cache.</string>
@@ -1814,6 +1811,7 @@
     <string name="formula_function_max">Max</string>
     <string name="formula_function_count">Conteggio</string>
     <string name="formula_function_average">Media</string>
+    <string name="formula_function_bearing">Direzione</string>
     <string name="formula_function_group_simplenumeric">Numerico semplice</string>
     <string name="formula_function_group_complexnumeric">Numerico semplice</string>
     <string name="formula_function_group_aggregatenumeric">Numero Aggregato</string>
