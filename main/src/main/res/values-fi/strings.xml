@@ -1752,11 +1752,8 @@
     <string name="copied_to_clipboard">Kopioitu leikepöydälle</string>
     <!-- Projection -->
     <string name="projection_type_none">Ei projektiota</string>
-    <string name="projection_type_bearing">Suunta</string>
     <string name="projection_type_bearing_info">Suunta %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Suunnassa</string>
-    <string name="projection_type_bearing_hint_distance">Etäisyys</string>
-    <string name="projection_type_offset">Etäisyys</string>
     <string name="projection_type_offset_info">Etäisyys %1$s mm, lon %2$s mm</string>
     <!-- Variables -->
     <string name="variables_titletext">Käytä tätä sivua kirjataksesi alas arvot ja tehdäksesi tarvittavat laskelmat tälle kätkölle.</string>
@@ -1823,6 +1820,7 @@
     <string name="formula_function_max">Maksimi</string>
     <string name="formula_function_count">Määrä</string>
     <string name="formula_function_average">Keskimääräinen</string>
+    <string name="formula_function_bearing">Suunta</string>
     <string name="formula_function_group_simplenumeric">Yksinkertainen numeerinen</string>
     <string name="formula_function_group_complexnumeric">Kompleksinumeerinen</string>
     <string name="formula_function_group_aggregatenumeric">Aggregaatti numeerinen</string>
