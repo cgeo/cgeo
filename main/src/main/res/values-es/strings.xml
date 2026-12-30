@@ -1908,11 +1908,8 @@
     <string name="copied_to_clipboard">Copiado al portapapeles</string>
     <!-- Projection -->
     <string name="projection_type_none">Sin proyección</string>
-    <string name="projection_type_bearing">Rumbo</string>
     <string name="projection_type_bearing_info">En rumbo a %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Orientación en º</string>
-    <string name="projection_type_bearing_hint_distance">Distancia</string>
-    <string name="projection_type_offset">Desvío</string>
     <string name="projection_type_offset_info">Desplazar lat %1$s mm, lon %2$s mm</string>
     <string name="projection_type_offset_hint_latitude">Desvío de la latitud en Mili-Minutos</string>
     <string name="projection_type_offset_hint_longitude">Desvío de la longitud en Mili-Minutos</string>
@@ -1982,6 +1979,7 @@
     <string name="formula_function_max">Máx</string>
     <string name="formula_function_count">Cuenta</string>
     <string name="formula_function_average">Media</string>
+    <string name="formula_function_bearing">Rumbo</string>
     <string name="formula_function_group_simplenumeric">Número simple</string>
     <string name="formula_function_group_complexnumeric">Número Complejo</string>
     <string name="formula_function_group_aggregatenumeric">Agregado numérico</string>
