@@ -1801,7 +1801,7 @@
     <string name="projection_type_bearing">方位角</string>
     <string name="projection_type_bearing_info">方位角 %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">方位角（°）</string>
-    <string name="projection_type_bearing_hint_distance">距离</string>
+    <string name="projection_type_bearing_hint_distance">游览路程</string>
     <string name="projection_type_offset">偏移量</string>
     <string name="projection_type_offset_info">偏移量（千分之一分）：纬度 %1$s，经度 %2$s</string>
     <string name="projection_type_offset_hint_latitude">纬度偏移（千分之一分）</string>
