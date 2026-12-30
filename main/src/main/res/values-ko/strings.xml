@@ -1539,11 +1539,8 @@
     <string name="copy_to_clipboard">클립보드로 복사</string>
     <!-- Projection -->
     <string name="projection_type_none">투사 없음</string>
-    <string name="projection_type_bearing">방위</string>
     <string name="projection_type_bearing_info">방위 %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">방위각 (°)</string>
-    <string name="projection_type_bearing_hint_distance">거리</string>
-    <string name="projection_type_offset">오프셋</string>
     <string name="projection_type_offset_info">오프셋 위도 %1$s mm, 경도 %2$s mm</string>
     <!-- Variables -->
     <string name="variables_titletext">이 페이지를 사용하여 값을 기록하고 이 캐시에 필요한 계산을 수행합니다.</string>
@@ -1595,6 +1592,7 @@
     <string name="formula_function_lettervalue">단어 값</string>
     <string name="formula_function_roman">로마자에서 10진수로</string>
     <string name="formula_function_vanity">배니티 코드</string>
+    <string name="formula_function_bearing">방위</string>
     <string name="formula_function_group_simplenumeric">단순수</string>
     <string name="formula_function_group_complexnumeric">복소수</string>
     <string name="formula_function_group_simplestring">단순 스트링</string>
