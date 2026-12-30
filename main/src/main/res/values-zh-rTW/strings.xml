@@ -1147,6 +1147,7 @@
     <string name="from_clipboard">從剪貼簿</string>
     <string name="copy_to_clipboard">複製到剪貼簿</string>
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">游览路程</string>
     <!-- Variables -->
     <!-- Calculated coordinates -->
     <!-- Formula -->
