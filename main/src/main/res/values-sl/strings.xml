@@ -1121,6 +1121,7 @@
     <string name="from_clipboard">Iz odložišča</string>
     <string name="copy_to_clipboard">Kopiraj v odložišče</string>
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">Razdalja</string>
     <!-- Variables -->
     <string name="variables_titletext">Ta stran je namenjena zapisom vrednosti in potrebnim izračunom za ta zaklad.</string>
     <string name="variables_scanlisting">Poskeniraj opis</string>
