@@ -1777,11 +1777,8 @@
     <string name="copied_to_clipboard">Copiado para a área de transferência</string>
     <!-- Projection -->
     <string name="projection_type_none">Sem projecção</string>
-    <string name="projection_type_bearing">Azimute</string>
     <string name="projection_type_bearing_info">Azimute %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Azimute em º</string>
-    <string name="projection_type_bearing_hint_distance">Distância</string>
-    <string name="projection_type_offset">Desvio</string>
     <string name="projection_type_offset_info">Desvio lat %1$s mm, lon %2$s mm</string>
     <!-- Variables -->
     <string name="variables_titletext">Utilize esta página para anotar valores e fazer os cálculos necessários para esta cache.</string>
@@ -1848,6 +1845,7 @@
     <string name="formula_function_max">Máx</string>
     <string name="formula_function_count">Contar</string>
     <string name="formula_function_average">Média</string>
+    <string name="formula_function_bearing">Azimute</string>
     <string name="formula_function_group_simplenumeric">Número Simples</string>
     <string name="formula_function_group_complexnumeric">Número Complexo</string>
     <string name="formula_function_group_aggregatenumeric">Agregado numérico</string>
