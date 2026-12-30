@@ -1776,11 +1776,8 @@
     <string name="copied_to_clipboard">Skopírované do schránky</string>
     <!-- Projection -->
     <string name="projection_type_none">Žiadna projekcia</string>
-    <string name="projection_type_bearing">Azimut</string>
     <string name="projection_type_bearing_info">Azimut %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Azimut v °</string>
-    <string name="projection_type_bearing_hint_distance">Vzdialenosť</string>
-    <string name="projection_type_offset">Posun</string>
     <string name="projection_type_offset_info">Posun šírka %1$s mm, dĺžka %2$s mm</string>
     <!-- Variables -->
     <string name="variables_titletext">Túto stránku použite na zaznamenávanie hodnôt a na výpočty potrebné pre túto kešku.</string>
@@ -1847,6 +1844,7 @@
     <string name="formula_function_max">Max</string>
     <string name="formula_function_count">Súčet</string>
     <string name="formula_function_average">Priemer</string>
+    <string name="formula_function_bearing">Azimut</string>
     <string name="formula_function_group_simplenumeric">Jednoduchý číselný</string>
     <string name="formula_function_group_complexnumeric">Zložitý číselný</string>
     <string name="formula_function_group_aggregatenumeric">Agregované číselné</string>
