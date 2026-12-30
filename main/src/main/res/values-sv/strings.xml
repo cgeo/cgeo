@@ -1857,11 +1857,8 @@
     <string name="copied_to_clipboard">Kopierat till urklipp</string>
     <!-- Projection -->
     <string name="projection_type_none">Ingen projektion</string>
-    <string name="projection_type_bearing">Bäring</string>
     <string name="projection_type_bearing_info">Bäring %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Bäring i °</string>
-    <string name="projection_type_bearing_hint_distance">Avstånd</string>
-    <string name="projection_type_offset">Förskjutning</string>
     <string name="projection_type_offset_info">Förskjutning lat %1$s mm, lon %2$s mm</string>
     <!-- Variables -->
     <string name="variables_titletext">Använd denna sida för att notera värden och göra beräkningar som krävs för denna cache.</string>
@@ -1929,6 +1926,7 @@
     <string name="formula_function_max">Max</string>
     <string name="formula_function_count">Antal</string>
     <string name="formula_function_average">Medel</string>
+    <string name="formula_function_bearing">Bäring</string>
     <string name="formula_function_group_simplenumeric">Enkel numerisk</string>
     <string name="formula_function_group_complexnumeric">Komplext tal</string>
     <string name="formula_function_group_aggregatenumeric">Aggregera numeriskt</string>
