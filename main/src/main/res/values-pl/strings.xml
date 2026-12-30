@@ -1954,11 +1954,11 @@
     <string name="copied_to_clipboard">Skopiowano do schowka</string>
     <!-- Projection -->
     <string name="projection_type_none">Brak projekcji</string>
-    <string name="projection_type_bearing">Azymut</string>
+    <string name="projection_type_bearing">Projekcja: Azymut</string>
     <string name="projection_type_bearing_info">Azymut %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Kierunek w stopniach</string>
-    <string name="projection_type_bearing_hint_distance">Odległość</string>
-    <string name="projection_type_offset">Przesunięcie</string>
+    <string name="projection_type_bearing_hint_distance">Odległość w m</string>
+    <string name="projection_type_offset">Projekcja: Przesunięcie</string>
     <string name="projection_type_offset_info">Przesunięcie szer. %1$s mm, dł. %2$s mm</string>
     <string name="projection_type_offset_hint_latitude">Przesunięcie szerokości geograficznej w miliminutach</string>
     <string name="projection_type_offset_hint_longitude">Przesunięcie długości geograficznej w miliminutach</string>
@@ -2028,11 +2028,18 @@
     <string name="formula_function_max">Maks</string>
     <string name="formula_function_count">Zlicz</string>
     <string name="formula_function_average">Średnia</string>
+    <string name="formula_function_coordinate">Współrzędne</string>
+    <string name="formula_function_latitude">Szerokość geograficzna</string>
+    <string name="formula_function_longitude">Długość geograficzna</string>
+    <string name="formula_function_projection">Projekcja</string>
+    <string name="formula_function_distance">Odległość</string>
+    <string name="formula_function_bearing">Azymut</string>
     <string name="formula_function_group_simplenumeric">Prosta wartość numeryczna</string>
     <string name="formula_function_group_complexnumeric">Złożona wartość numeryczna</string>
     <string name="formula_function_group_aggregatenumeric">Zbiorcza wartość numeryczna</string>
     <string name="formula_function_group_simplestring">Prosty ciąg znaków</string>
     <string name="formula_function_group_complexstring">Złożony ciąg znaków</string>
+    <string name="formula_function_group_coordinate">Współrzędne</string>
     <string name="formula_error_unexpectedtoken">Oczekiwano \'%1$s\'</string>
     <string name="formula_error_wrongparamcount">Błędna liczba parametrów, oczekiwano %1$s-%2$s, otrzymano %3$s</string>
     <string name="formula_error_wrongtype">Nieprawidłowy typ, oczekiwano \'%1$s\', otrzymano \'%2$s\' typu \'%3$s\'</string>
