@@ -2,7 +2,6 @@ package cgeo.geocaching.models;
 
 import cgeo.geocaching.R;
 import cgeo.geocaching.utils.FileUtils;
-import cgeo.geocaching.utils.ImageUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.UriUtils;
 
@@ -304,7 +303,7 @@ public class Image implements Parcelable {
         if (isEmpty()) {
             return "";
         }
-        return ImageUtils.getGCFullScaleImageUrl(uri.toString());
+        return uri.toString();
     }
 
     /**

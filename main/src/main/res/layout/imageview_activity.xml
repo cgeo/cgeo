@@ -35,6 +35,12 @@
 
         <Button
             style="@style/button_icon_actionbar"
+            android:id="@+id/image_load_original"
+            android:visibility="gone"
+            app:icon="@drawable/ic_menu_hq"
+            android:text="@string/imageview_load_original" />
+        <Button
+            style="@style/button_icon_actionbar"
             android:id="@+id/image_open_file"
             android:enabled="true"
             app:icon="@drawable/ic_menu_image"
