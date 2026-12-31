@@ -10,6 +10,7 @@ import cgeo.geocaching.connector.capability.ISearchByViewPort;
 import cgeo.geocaching.connector.capability.IVotingCapability;
 import cgeo.geocaching.connector.capability.PersonalNoteCapability;
 import cgeo.geocaching.connector.capability.WatchListCapability;
+import cgeo.geocaching.contacts.ContactsUtils;
 import cgeo.geocaching.contacts.IContactCardProvider;
 import cgeo.geocaching.enumerations.CacheType;
 import cgeo.geocaching.filters.core.GeocacheFilterType;
@@ -391,7 +392,16 @@ public abstract class AbstractConnector implements IConnector {
     public static List<UserAction> getDefaultUserActions() {
         final List<UserAction> actions = new ArrayList<>();
 
+        //new
         actions.add(new UserAction(R.string.user_menu_open_contact, R.drawable.ic_menu_contactcard, context -> {
+            final Context ctx = context.contextRef.get();
+            if (ctx instanceof Activity) {
+                ContactsUtils.searchInContacts(ctx, StringUtils.isBlank(context.userName) ? context.displayName : context.userName);
+            }
+        }));
+
+        //old
+        actions.add(new UserAction(R.string.user_menu_open_contact_old, R.drawable.ic_menu_contactcard, context -> {
             final Context ctx = context.contextRef.get();
             if (ctx instanceof IContactCardProvider && ctx instanceof Activity) {
                 ((IContactCardProvider) ctx).showContactCard(StringUtils.isBlank(context.userName) ? context.displayName : context.userName);
