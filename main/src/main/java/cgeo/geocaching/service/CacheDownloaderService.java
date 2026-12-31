@@ -95,6 +95,13 @@ public class CacheDownloaderService extends AbstractGeocacheBatchService {
 
     }
 
+    /**
+     * Downloads the current data of the caches and adds them to a list, without asking the user
+     */
+    public static void downloadCachesToList(final Activity context, final Collection<String> geocodes, final int listId) {
+        downloadCachesInternal(context, geocodes, Collections.singleton(listId), false, true, null);
+    }
+
     public static void storeCache(final Activity context, final Geocache cache, final boolean fastStoreOnLastSelection, @Nullable final Runnable onStartCallback) {
         if (Settings.getChooseList() || cache.isOffline()) {
             // let user select list to store cache in

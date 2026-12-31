@@ -21,6 +21,9 @@ enum OkapiService {
     SERVICE_RESOLVE_URL("/okapi/services/caches/search/by_urls", OAuthLevel.Level1),
     SERVICE_API_INSTALLATION("/okapi/services/apisrv/installation", OAuthLevel.Level0),
     SERVICE_API_METHOD("/okapi/services/apiref/method", OAuthLevel.Level0),
+    SERVICE_LISTS_QUERY("/okapi/services/lists/query", OAuthLevel.Level3),
+    SERVICE_LISTS_CREATE("/okapi/services/lists/create", OAuthLevel.Level3),
+    SERVICE_LISTS_ADD_CACHES("/okapi/services/lists/add_caches", OAuthLevel.Level3),
     SERVICE_LOG_ENTRY("/okapi/services/logs/entry", OAuthLevel.Level1);
 
     @NonNull final String methodName;

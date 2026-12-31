@@ -4,9 +4,7 @@ import cgeo.geocaching.activity.INavigationSource;
 import cgeo.geocaching.apps.navi.NavigationAppFactory;
 import cgeo.geocaching.apps.navi.NavigationSelectionActionProvider;
 import cgeo.geocaching.calendar.CalendarAdder;
-import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.connector.gc.BookmarkUtils;
-import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.connector.internal.InternalConnector;
 import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.list.StoredList;
@@ -176,7 +174,7 @@ public final class CacheMenuHandler {
         // submenu advanced
         menu.findItem(R.id.menu_calendar).setVisible(cache.canBeAddedToCalendar());
         menu.findItem(fromPopup ? R.id.menu_caches_around_from_popup : R.id.menu_caches_around).setVisible(hasCoords);
-        menu.findItem(R.id.menu_upload_bookmarklist).setVisible(Settings.isGCConnectorActive() && Settings.isGCPremiumMember() && ConnectorFactory.getConnector(cache) instanceof GCConnector);
+        menu.findItem(R.id.menu_upload_bookmarklist).setVisible(BookmarkUtils.canUploadAny(Collections.singletonList(cache)));
         menu.findItem(R.id.menu_share_with_data).setVisible(cache.hasUserModifiedCoords() || cache.hasFinalDefined() || null != cache.getPersonalNote());
     }
 

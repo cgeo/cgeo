@@ -1,6 +1,7 @@
 package cgeo.geocaching.loaders;
 
 import cgeo.geocaching.SearchResult;
+import cgeo.geocaching.connector.capability.OnlineListCapability;
 import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.connector.gc.GCParser;
 import cgeo.geocaching.models.GCList;
@@ -20,20 +21,17 @@ public class GCListLoader extends AbstractSearchLoader {
 
     @Override
     public SearchResult runSearch() {
-        if (Settings.isGCConnectorActive()) {
-            final SearchResult combinedResult = new SearchResult();
-            for (final GCList gcList : gcLists) {
-                if (gcList.isBookmarkList()) {
-                    final SearchResult bmResult = GCParser.searchByBookmarkList(GCConnector.getInstance(), gcList.getGuid(), 0);
-                    combinedResult.addSearchResult(bmResult);
-                } else {
-                    final SearchResult pqResult = GCParser.searchByPocketQuery(GCConnector.getInstance(), gcList.getShortGuid(), gcList.getPqHash());
-                    combinedResult.addSearchResult(pqResult);
+        final SearchResult combinedResult = new SearchResult();
+        for (final GCList gcList : gcLists) {
+            if (gcList.isBookmarkList()) {
+                final OnlineListCapability connector = gcList.getOnlineListConnector();
+                if (connector != null && connector.isActive()) {
+                    combinedResult.addSearchResult(connector.searchByOnlineList(gcList));
                 }
+            } else if (Settings.isGCConnectorActive()) {
+                combinedResult.addSearchResult(GCParser.searchByPocketQuery(GCConnector.getInstance(), gcList.getShortGuid(), gcList.getPqHash()));
             }
-            return combinedResult;
         }
-
-        return new SearchResult();
+        return combinedResult;
     }
 }

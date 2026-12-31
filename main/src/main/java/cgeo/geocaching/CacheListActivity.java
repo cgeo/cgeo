@@ -44,6 +44,7 @@ import cgeo.geocaching.filters.core.IGeocacheFilter;
 import cgeo.geocaching.filters.core.OriginGeocacheFilter;
 import cgeo.geocaching.filters.gui.GeocacheFilterActivity;
 import cgeo.geocaching.list.ListNameMemento;
+import cgeo.geocaching.list.OnlineListDownloader;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.loaders.AbstractSearchLoader;
@@ -515,7 +516,12 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
     private void importGpxAttachement() {
         new StoredList.UserInterface(this).promptForListSelection(R.string.gpx_import_select_list_title, listId -> {
             new GPXImporter(CacheListActivity.this, listId, importGpxAttachementFinishedHandler).importGPX();
+            final Bundle extras = getIntent().getExtras();
+            final List<GCList> onlineLists = extras == null ? null : extras.getParcelableArrayList(Intents.EXTRA_POCKET_LIST);
             switchListById(listId);
+            if (onlineLists != null) {
+                OnlineListDownloader.download(this, onlineLists, listId, this::refreshCurrentList);
+            }
         }, true, Collections.singleton(0), -1, listNameMemento);
     }
 
@@ -646,8 +652,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             MenuUtils.setVisibleEnabled(menu, R.id.menu_remove_from_other_lists, isOffline && listId != PseudoList.ALL_LIST.id, !isEmpty);
             setMenuItemLabel(menu, R.id.menu_remove_from_other_lists, R.string.caches_remove_from_other_lists_selected, R.string.caches_remove_from_other_lists_all, checkedCount);
 
-            //MenuUtils.setVisibleEnabled(menu, R.id.menu_upload_bookmarklist, isGcPremiumMember, !isEmpty);
-            MenuUtils.setVisibleEnabled(menu, R.id.menu_upload_bookmarklist, true, !isEmpty);
+            MenuUtils.setVisibleEnabled(menu, R.id.menu_upload_bookmarklist, BookmarkUtils.canUploadAny(caches), !isEmpty);
             setMenuItemLabel(menu, R.id.menu_upload_bookmarklist, R.string.caches_upload_bookmarklist_selected, R.string.caches_upload_bookmarklist_all, checkedCount);
 
             MenuUtils.setVisible(menu, R.id.menu_watch_management, WatchListUtils.anySupportsWatchlist(adapter.getCheckedOrAllCaches()));
@@ -681,7 +686,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             // Import submenu
             MenuUtils.setVisibleEnabled(menu, R.id.menu_import, isOffline && listId != PseudoList.ALL_LIST.id, !isSelectMode);
             MenuUtils.setEnabled(menu, R.id.menu_import_pq, isGcPremiumMember);
-            MenuUtils.setEnabled(menu, R.id.menu_bookmarklists, isGcPremiumMember);
+            MenuUtils.setEnabled(menu, R.id.menu_bookmarklists, ConnectorFactory.anyActiveConnectorSupportsOnlineLists());
 
             // Export
             MenuUtils.setVisibleEnabled(menu, R.id.menu_export, isHistory || isOffline, !isEmpty);
@@ -1352,7 +1357,10 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         }
 
         if ((requestCode == REQUEST_CODE_IMPORT_PQ || requestCode == REQUEST_CODE_IMPORT_BOOKMARK) && resultCode == Activity.RESULT_OK) {
-            if (data != null) {
+            final GCList onlineList = data == null ? null : data.getParcelableExtra(Intents.EXTRA_POCKET_LIST);
+            if (onlineList != null) {
+                OnlineListDownloader.download(this, Collections.singletonList(onlineList), listId, this::refreshCurrentList);
+            } else if (data != null) {
                 final Uri uri = data.getData();
                 new GPXImporter(this, listId, importGpxAttachementFinishedHandler).importGPX(uri, data.getType(), null);
             }

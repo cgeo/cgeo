@@ -9,6 +9,7 @@ import cgeo.geocaching.LogViewerActivity;
 import cgeo.geocaching.R;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.activity.AbstractNavigationBarActivity;
+import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.connector.gc.BookmarkListActivity;
 import cgeo.geocaching.connector.gc.GCConstants;
 import cgeo.geocaching.connector.gc.PocketQueryListActivity;
@@ -61,13 +62,13 @@ public class QuickLaunchItem extends InfoItem {
     }
 
     private enum VISIBILITY {
-        ALL, GC, GCPREMIUM
+        ALL, GC, GCPREMIUM, ONLINELISTS
     }
 
     public static final ArrayList<InfoItem> ITEMS = new ArrayList<>(Arrays.asList(
         new QuickLaunchItem(VALUES.GOTO, R.string.any_button, R.drawable.ic_menu_goto, VISIBILITY.ALL),
         new QuickLaunchItem(VALUES.POCKETQUERY, R.string.menu_lists_pocket_queries, R.drawable.ic_menu_pocket_query, VISIBILITY.GCPREMIUM),
-        new QuickLaunchItem(VALUES.BOOKMARKLIST, R.string.menu_lists_bookmarklists, R.drawable.ic_menu_bookmarks, VISIBILITY.GCPREMIUM),
+        new QuickLaunchItem(VALUES.BOOKMARKLIST, R.string.menu_lists_bookmarklists, R.drawable.ic_menu_bookmarks, VISIBILITY.ONLINELISTS),
         new QuickLaunchItem(VALUES.RECENTLY_VIEWED, R.string.cache_recently_viewed, R.drawable.ic_menu_recent_history, VISIBILITY.ALL),
         new QuickLaunchItem(VALUES.SETTINGS, R.string.menu_settings, R.drawable.settings_nut, VISIBILITY.ALL),
         new QuickLaunchItem(VALUES.VIEWSETTINGS, R.string.view_settings, R.drawable.settings_advanced, VISIBILITY.ALL),
@@ -97,6 +98,9 @@ public class QuickLaunchItem extends InfoItem {
     }
 
     public static boolean conditionsFulfilled(@Nullable final QuickLaunchItem item) {
+        if (item != null && item.visibility == VISIBILITY.ONLINELISTS) {
+            return ConnectorFactory.anyActiveConnectorSupportsOnlineLists();
+        }
         return (item != null && ((item.visibility == VISIBILITY.ALL) || (Settings.isGCConnectorActive() && (item.visibility == VISIBILITY.GC || Settings.isGCPremiumMember()))));
     }
 

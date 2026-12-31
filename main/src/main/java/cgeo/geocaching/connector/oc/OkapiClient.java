@@ -9,6 +9,7 @@ import cgeo.geocaching.connector.LogResult;
 import cgeo.geocaching.connector.UserInfo;
 import cgeo.geocaching.connector.UserInfo.UserInfoStatus;
 import cgeo.geocaching.connector.capability.ILogin;
+import cgeo.geocaching.connector.capability.OnlineListResult;
 import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.connector.oc.OCApiConnector.ApiSupport;
 import cgeo.geocaching.connector.oc.OCApiConnector.OAuthLevel;
@@ -41,6 +42,7 @@ import cgeo.geocaching.log.LogEntry;
 import cgeo.geocaching.log.LogType;
 import cgeo.geocaching.log.LogUtils;
 import cgeo.geocaching.log.ReportProblemType;
+import cgeo.geocaching.models.GCList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.models.Image;
 import cgeo.geocaching.models.Trackable;
@@ -115,6 +117,10 @@ final class OkapiClient {
 
     private static final String SEARCH_CONTEXT_FILTER = "sc_oc_filter";
     private static final String SEARCH_CONTEXT_TOOK_TOTAL = "sc_oc_took_total";
+    private static final String SEARCH_CONTEXT_LIST = "sc_oc_list_id";
+
+    /** maximum number of results of one search, and of geocodes when changing a list */
+    private static final int LIST_PAGE_SIZE = 500;
 
     private static final char SEPARATOR = '|';
     private static final String SEPARATOR_STRING = Character.toString(SEPARATOR);
@@ -345,6 +351,11 @@ final class OkapiClient {
     @NonNull
     @WorkerThread
     public static SearchResult getCachesByNextPage(@NonNull final OCApiConnector connector, @NonNull final Bundle context) {
+
+        final String listId = context.getString(SEARCH_CONTEXT_LIST);
+        if (StringUtils.isNotEmpty(listId)) {
+            return getCachesByList(connector, listId, context.getInt(SEARCH_CONTEXT_TOOK_TOTAL, 0));
+        }
 
         final String filterConfig = context.getString(SEARCH_CONTEXT_FILTER);
         if (filterConfig == null) {
@@ -828,6 +839,149 @@ final class OkapiClient {
     private static boolean supportsMethod(@NonNull final OCApiConnector connector, @NonNull final OkapiService service) {
         final String name = StringUtils.removeStart(service.methodName, "/okapi/");
         return getRequest(connector, OkapiService.SERVICE_API_METHOD, new Parameters("name", name)).isSuccess;
+    }
+
+    public static boolean hasLists(@NonNull final OCApiConnector connector) {
+        return getInstallationInformation(connector).hasLists;
+    }
+
+    /**
+     * Fetches the user's cache lists. Assumes level 3 OAuth.
+     *
+     * @return the lists (might be empty), or null on error
+     */
+    @Nullable
+    @WorkerThread
+    public static List<GCList> getLists(@NonNull final OCApiConnector connector) {
+        final JSONResult user = getRequest(connector, OkapiService.SERVICE_USER, new Parameters("fields", USER_UUID));
+        final String uuid = user.isSuccess ? user.data.path(USER_UUID).asText("") : "";
+        if (uuid.isEmpty()) {
+            Log.e("OkapiClient.getLists: cannot get the user's uuid");
+            return null;
+        }
+        final JSONResult result = getRequest(connector, OkapiService.SERVICE_LISTS_QUERY, new Parameters("owner_uuid", uuid));
+        if (!result.isSuccess || result.arrayData == null) {
+            Log.e("OkapiClient.getLists: no lists received");
+            return null;
+        }
+        return parseLists(connector.getName(), result.arrayData);
+    }
+
+    @NonNull
+    static List<GCList> parseLists(@NonNull final String connectorName, @NonNull final ArrayNode lists) {
+        final List<GCList> result = new ArrayList<>(lists.size());
+        for (final JsonNode list : lists) {
+            final Date lastModified = parseDate(list.path("last_modified").asText());
+            result.add(new GCList(connectorName, list.path("id").asText(), list.path("name").asText(), list.path("caches_count").asInt(), true,
+                    lastModified == null ? 0 : lastModified.getTime(), -1, true, null, null));
+        }
+        return result;
+    }
+
+    /**
+     * Fetches the caches of one of the user's lists, including archived ones and the user's own unpublished ones
+     */
+    @NonNull
+    @WorkerThread
+    public static SearchResult getCachesByList(@NonNull final OCApiConnector connector, @NonNull final String listId, final int skip) {
+        final Map<String, String> valueMap = new LinkedHashMap<>();
+        valueMap.put("list_ids", listId);
+        valueMap.put("status", "Available|Temporarily unavailable|Archived|Unpublished");
+        valueMap.put("order_by", "code");
+        valueMap.put("limit", "" + LIST_PAGE_SIZE);
+        valueMap.put("offset", "" + skip);
+
+        final Parameters params = new Parameters("search_method", METHOD_SEARCH_ALL);
+        try {
+            params.add("search_params", JsonUtils.writer.writeValueAsString(valueMap));
+        } catch (final JsonProcessingException e) {
+            Log.e("OkapiClient.getCachesByList", e);
+            return new SearchResult(connector, StatusCode.UNKNOWN_ERROR);
+        }
+        addRetrieveParams(params, connector);
+
+        final JSONResult response = getRequest(connector, OkapiService.SERVICE_SEARCH_AND_RETRIEVE, params);
+        if (!response.isSuccess || response.data == null) {
+            return new SearchResult(connector, StatusCode.COMMUNICATION_ERROR);
+        }
+
+        final Pair<List<Geocache>, Boolean> caches = parseCaches(response.data);
+        final SearchResult result = new SearchResult(caches.first);
+        result.setLeftToFetch(connector, caches.second ? 1 : 0);
+        result.setPartialResult(connector, caches.second);
+        result.setToContext(connector, b -> {
+            b.putString(SEARCH_CONTEXT_LIST, listId);
+            b.putInt(SEARCH_CONTEXT_TOOK_TOTAL, skip + caches.first.size());
+        });
+        return result;
+    }
+
+    /**
+     * Creates a private list. Assumes level 3 OAuth.
+     */
+    @NonNull
+    @WorkerThread
+    public static OnlineListResult createList(@NonNull final OCApiConnector connector, @NonNull final String name) {
+        final JSONResult result = postRequest(connector, OkapiService.SERVICE_LISTS_CREATE, new Parameters("name", name, "status", "private"));
+        if (!result.isSuccess || result.data == null) {
+            Log.e("OkapiClient.createList: " + result.data);
+            return OnlineListResult.failed(null);
+        }
+        return parseCreatedList(result.data);
+    }
+
+    @NonNull
+    static OnlineListResult parseCreatedList(@NonNull final JsonNode response) {
+        final String listId = response.path("list").path("id").asText("");
+        if (response.path("success").asBoolean(false) && !listId.isEmpty()) {
+            return OnlineListResult.success(listId);
+        }
+        // e.g. the name is already used by another list
+        final List<String> messages = new ArrayList<>();
+        for (final JsonNode message : response.path("messages")) {
+            messages.add(message.asText());
+        }
+        return OnlineListResult.failed(StringUtils.join(messages, "\n"));
+    }
+
+    /**
+     * Adds caches to one of the user's lists. Assumes level 3 OAuth.
+     */
+    @NonNull
+    @WorkerThread
+    public static OnlineListResult addCachesToList(@NonNull final OCApiConnector connector, @NonNull final String listId, @NonNull final List<Geocache> caches) {
+        int added = 0;
+        int alreadyOnList = 0;
+        int rejected = 0;
+        final List<String> geocodes = new ArrayList<>(Geocache.getGeocodes(caches));
+        for (int start = 0; start < geocodes.size(); start += LIST_PAGE_SIZE) {
+            final List<String> block = geocodes.subList(start, Math.min(start + LIST_PAGE_SIZE, geocodes.size()));
+            final JSONResult result = postRequest(connector, OkapiService.SERVICE_LISTS_ADD_CACHES,
+                    new Parameters("list_id", listId, "cache_codes", StringUtils.join(block, SEPARATOR_STRING)));
+            if (!result.isSuccess || result.data == null) {
+                Log.e("OkapiClient.addCachesToList: " + result.data);
+                return start == 0 ? OnlineListResult.failed(null) : OnlineListResult.added(false, listId, added, alreadyOnList, rejected);
+            }
+            final OnlineListResult blockResult = parseAddedCaches(listId, result.data);
+            added += blockResult.getAdded();
+            alreadyOnList += blockResult.getAlreadyOnList();
+            rejected += blockResult.getRejected();
+        }
+        return OnlineListResult.added(true, listId, added, alreadyOnList, rejected);
+    }
+
+    @NonNull
+    static OnlineListResult parseAddedCaches(@NonNull final String listId, @NonNull final JsonNode response) {
+        int alreadyOnList = 0;
+        int rejected = 0;
+        for (final JsonNode notAdded : response.path("not_added")) {
+            if ("already_on_list".equals(notAdded.path("reason").asText())) {
+                alreadyOnList++;
+            } else {
+                rejected++;
+            }
+        }
+        return OnlineListResult.added(true, listId, response.path("added_count").asInt(), alreadyOnList, rejected);
     }
 
     /**
@@ -1586,22 +1740,32 @@ final class OkapiClient {
 
         public final boolean isSuccess;
         public final ObjectNode data;
+        /** only set if the response is a list instead of an object */
+        @Nullable public final ArrayNode arrayData;
 
         JSONResult(final Response response) {
             ObjectNode tempData = null;
+            ArrayNode tempArrayData = null;
             try {
-                tempData = (ObjectNode) JsonUtils.reader.readTree(response.body().byteStream());
+                final JsonNode node = JsonUtils.reader.readTree(response.body().byteStream());
+                if (node instanceof ArrayNode) {
+                    tempArrayData = (ArrayNode) node;
+                } else {
+                    tempData = (ObjectNode) node;
+                }
             } catch (final Exception e) {
                 // ignore
             } finally {
                 response.close();
             }
             data = tempData;
-            isSuccess = response.isSuccessful() && tempData != null;
+            arrayData = tempArrayData;
+            isSuccess = response.isSuccessful() && (tempData != null || tempArrayData != null);
         }
 
         JSONResult(@NonNull final String errorMessage) {
             isSuccess = false;
+            arrayData = null;
             data = new ObjectNode(JsonUtils.factory);
             data.putObject("error").put("developer_message", errorMessage);
         }
@@ -1663,6 +1827,8 @@ final class OkapiClient {
         Long imageRcmdMaxPixels;
         @JsonProperty("has_draft_logs")
         boolean hasDraftLogs;
+        @JsonProperty("has_lists")
+        boolean hasLists;
 
         @Override
         @NonNull
@@ -1680,6 +1846,7 @@ final class OkapiClient {
                     ", imageMaxUploadSize=" + imageMaxUploadSize +
                     ", imageRcmdMaxPixels=" + imageRcmdMaxPixels +
                     ", hasDraftLogs=" + hasDraftLogs +
+                    ", hasLists=" + hasLists +
                     '}';
         }
     }

@@ -107,6 +107,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
     private MenuItem searchItem;
 
     private boolean initialized = false;
+    private boolean onlineListsAvailable = false;
 
     private final UpdateLocation locationUpdater = new UpdateLocation();
     private final Handler updateUserInfoHandler = new UpdateUserInfoHandler(this);
@@ -130,6 +131,8 @@ public class MainActivity extends AbstractNavigationBarActivity {
                 if (activity != null) {
                     // Get active connectors with login status
                     final ILogin[] loginConns = ConnectorFactory.getActiveLiveConnectors();
+
+                    activity.updateOnlineListsAvailability();
 
                     // Update UI
                     activity.binding.connectorstatusArea.setAdapter(new ArrayAdapter<ILogin>(activity, R.layout.main_activity_connectorstatus, loginConns) {
@@ -402,6 +405,18 @@ public class MainActivity extends AbstractNavigationBarActivity {
         });
     }
 
+    /** whether online lists can be used is known after login only for some connectors */
+    private void updateOnlineListsAvailability() {
+        final boolean available = ConnectorFactory.anyActiveConnectorSupportsOnlineLists();
+        if (available != onlineListsAvailable) {
+            onlineListsAvailable = available;
+            invalidateOptionsMenuCompatible();
+            if (initialized) {
+                prepareQuickLaunchItems();
+            }
+        }
+    }
+
     private void prepareQuickLaunchItems() {
         final int dimSize = DisplayUtils.getPxFromDp(getResources(), 48.0f, 1.0f);
         final int dimMargin = DisplayUtils.getPxFromDp(getResources(), 7.0f, 1.0f);
@@ -563,7 +578,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
 
             final boolean isPremiumActive = Settings.isGCConnectorActive() && Settings.isGCPremiumMember();
             menu.findItem(R.id.menu_pocket_queries).setVisible(isPremiumActive);
-            menu.findItem(R.id.menu_bookmarklists).setVisible(isPremiumActive);
+            menu.findItem(R.id.menu_bookmarklists).setVisible(ConnectorFactory.anyActiveConnectorSupportsOnlineLists());
 
             SearchUtils.hideKeyboardOnSearchClick(searchView, searchItem);
             SearchUtils.hideActionIconsWhenSearchIsActive(this, menu, searchItem);
@@ -613,7 +628,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
                 startActivity(new Intent(this, PocketQueryListActivity.class));
             }
         } else if (id == R.id.menu_bookmarklists) {
-            if (Settings.isGCPremiumMember()) {
+            if (ConnectorFactory.anyActiveConnectorSupportsOnlineLists()) {
                 startActivity(new Intent(this, BookmarkListActivity.class));
             }
         } else if (id == R.id.menu_pending_downloads) {
