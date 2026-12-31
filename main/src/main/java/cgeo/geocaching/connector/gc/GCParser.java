@@ -1609,7 +1609,7 @@ public final class GCParser {
     }
 
     /**
-     * Javascript Object from the new Logpage: <a href=GCConstants.GC_URL + "play/geocache/gc.../log">...</a>
+     * Javascript Object from the new Logpage: <a href="https://www.geocaching.com/play/geocache/gc.../log">...</a>
      * <pre>
      *     {"value":46}
      * </pre>
