@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.al;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.R;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.connector.AbstractConnector;
@@ -31,7 +32,7 @@ import org.apache.commons.lang3.Strings;
 public class ALConnector extends AbstractConnector implements ISearchByGeocode, ISearchByFilter, ISearchByViewPort {
 
     @NonNull
-    private static final String CACHE_URL = "https://labs.geocaching.com/goto/";
+    private static final String CACHE_URL = "https://" + BuildConfig.HOST_ADVENTURELAB + "/goto/";
 
     @NonNull
     protected static final String GEOCODE_PREFIX = "AL";
@@ -99,7 +100,7 @@ public class ALConnector extends AbstractConnector implements ISearchByGeocode, 
     @Override
     @NonNull
     public String getHost() {
-        return "labs.geocaching.com";
+        return BuildConfig.HOST_ADVENTURELAB;
     }
 
     @Override

@@ -1,5 +1,6 @@
 package cgeo.geocaching.utils;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.CgeoApplication;
 import cgeo.geocaching.R;
 import cgeo.geocaching.models.Image;
@@ -99,7 +100,10 @@ public final class ImageUtils {
 
     private static final Pattern IMG_TAG = Pattern.compile(Pattern.quote("<img") + "\\s[^>]*?" + Pattern.quote("src=\"") + "(.+?)" + Pattern.quote("\""));
     private static final Pattern IMG_URL = Pattern.compile("(https?://\\S*\\.(jpeg|jpe|jpg|png|webp|gif|svg)((\\?|#|$|\\)|])\\S*)?)");
-    static final Pattern PATTERN_GC_HOSTED_IMAGE = Pattern.compile("^https?://img(?:cdn)?\\.geocaching\\.com(?::443)?(?:/[a-z/]*)?/([^/]*)");
+    /** geocaching.com's image hosts: the public names, plus the configured ones (the same in a release build) */
+    static final Pattern PATTERN_GC_HOSTED_IMAGE = Pattern.compile("^https?://(?:img(?:cdn)?\\.geocaching\\.com|"
+            + Pattern.quote(BuildConfig.HOST_GEOCACHING_IMAGES) + "|" + Pattern.quote(BuildConfig.HOST_GEOCACHING_IMAGES_CDN)
+            + ")(?::443)?(?:/[a-z/]*)?/([^/]*)");
     static final Pattern PATTERN_GC_HOSTED_IMAGE_S3 = Pattern.compile("^https?://s3\\.amazonaws\\.com(?::443)?/gs-geo-images/(.*?)(?:_l|_d|_sm|_t)?(\\.jpg|jpeg|png|gif|bmp|JPG|JPEG|PNG|GIF|BMP)");
 
     public static class ImageFolderCategoryHandler implements ImageGalleryView.EditableCategoryHandler {
@@ -564,11 +568,11 @@ public final class ImageUtils {
         }
         MatcherWrapper matcherViewstates = new MatcherWrapper(PATTERN_GC_HOSTED_IMAGE, imageUrl);
         if (matcherViewstates.find()) {
-            return "https://img.geocaching.com/" + preferredSize.getPathname() + matcherViewstates.group(1);
+            return "https://" + BuildConfig.HOST_GEOCACHING_IMAGES + "/" + preferredSize.getPathname() + matcherViewstates.group(1);
         }
         matcherViewstates = new MatcherWrapper(PATTERN_GC_HOSTED_IMAGE_S3, imageUrl);
         if (matcherViewstates.find()) {
-            return "https://img.geocaching.com/" + preferredSize.getPathname() + matcherViewstates.group(1) + matcherViewstates.group(2);
+            return "https://" + BuildConfig.HOST_GEOCACHING_IMAGES + "/" + preferredSize.getPathname() + matcherViewstates.group(1) + matcherViewstates.group(2);
             //return "https://s3.amazonaws.com/gs-geo-images/" + matcherViewstates.group(1) + preferredSize.getSuffix() + matcherViewstates.group(2);
         }
         return imageUrl;

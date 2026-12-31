@@ -1,5 +1,6 @@
 package cgeo.geocaching.utils;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.CgeoApplication;
 import cgeo.geocaching.R;
 import cgeo.geocaching.connector.gc.GCConnector;
@@ -117,7 +118,7 @@ public class MessageCenterUtils {
             return null;
         }
         // gc.com answers this request with a fresh "jwt" cookie - don't let background polling change the session state (#18732)
-        final Response response = Network.getRequestIgnoringReceivedCookies("https://www.geocaching.com/api/communication-service/participant/" + publicGuid + "/summary/").blockingGet();
+        final Response response = Network.getRequestIgnoringReceivedCookies("https://" + BuildConfig.HOST_GEOCACHING + "/api/communication-service/participant/" + publicGuid + "/summary/").blockingGet();
         if (!response.isSuccessful()) {
             response.close();
             return null;

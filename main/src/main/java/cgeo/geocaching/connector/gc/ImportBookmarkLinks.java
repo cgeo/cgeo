@@ -20,7 +20,7 @@ import java.util.Optional;
 public class ImportBookmarkLinks extends AbstractActivity {
 
     public static final String BOOKMARK_LIST_API_PREFIX =
-            "https://www.geocaching.com/api/live/v1/gpx/list/";
+            GCConstants.GC_URL + "api/live/v1/gpx/list/";
     private final UrlToIdParser intentUrlParser;
 
     ImportBookmarkLinks(@NonNull final UrlToIdParser urlToIdParser) {

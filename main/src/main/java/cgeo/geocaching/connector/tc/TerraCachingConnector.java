@@ -1,5 +1,6 @@
 package cgeo.geocaching.connector.tc;
 
+import cgeo.geocaching.BuildConfig;
 import cgeo.geocaching.connector.AbstractConnector;
 import cgeo.geocaching.models.Geocache;
 
@@ -33,7 +34,7 @@ public class TerraCachingConnector extends AbstractConnector {
     @Override
     @NonNull
     public String getHost() {
-        return "www.terracaching.com/";
+        return BuildConfig.HOST_TERRACACHING + "/"; // with the slash, as it always was
     }
 
     @Override
@@ -44,7 +45,7 @@ public class TerraCachingConnector extends AbstractConnector {
     @Override
     @NonNull
     protected String getCacheUrlPrefix() {
-        return "https://play.terracaching.com/Cache/";
+        return "https://" + BuildConfig.HOST_TERRACACHING_PLAY + "/Cache/";
     }
 
     @Override
