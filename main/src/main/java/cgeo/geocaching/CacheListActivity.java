@@ -44,6 +44,7 @@ import cgeo.geocaching.filters.core.IGeocacheFilter;
 import cgeo.geocaching.filters.core.OriginGeocacheFilter;
 import cgeo.geocaching.filters.gui.GeocacheFilterActivity;
 import cgeo.geocaching.list.ListNameMemento;
+import cgeo.geocaching.list.OnlineListDownloader;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.loaders.AbstractSearchLoader;
@@ -515,7 +516,12 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
     private void importGpxAttachement() {
         new StoredList.UserInterface(this).promptForListSelection(R.string.gpx_import_select_list_title, listId -> {
             new GPXImporter(CacheListActivity.this, listId, importGpxAttachementFinishedHandler).importGPX();
+            final Bundle extras = getIntent().getExtras();
+            final List<GCList> onlineLists = extras == null ? null : extras.getParcelableArrayList(Intents.EXTRA_POCKET_LIST);
             switchListById(listId);
+            if (onlineLists != null) {
+                OnlineListDownloader.download(this, onlineLists, listId, this::refreshCurrentList);
+            }
         }, true, Collections.singleton(0), -1, listNameMemento);
     }
 
@@ -1351,7 +1357,10 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         }
 
         if ((requestCode == REQUEST_CODE_IMPORT_PQ || requestCode == REQUEST_CODE_IMPORT_BOOKMARK) && resultCode == Activity.RESULT_OK) {
-            if (data != null) {
+            final GCList onlineList = data == null ? null : data.getParcelableExtra(Intents.EXTRA_POCKET_LIST);
+            if (onlineList != null) {
+                OnlineListDownloader.download(this, Collections.singletonList(onlineList), listId, this::refreshCurrentList);
+            } else if (data != null) {
                 final Uri uri = data.getData();
                 new GPXImporter(this, listId, importGpxAttachementFinishedHandler).importGPX(uri, data.getType(), null);
             }

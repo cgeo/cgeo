@@ -1,6 +1,7 @@
 package cgeo.geocaching.connector.gc;
 
 import cgeo.geocaching.CacheListActivity;
+import cgeo.geocaching.Intents;
 import cgeo.geocaching.R;
 import cgeo.geocaching.activity.ActivityMixin;
 import cgeo.geocaching.activity.CustomMenuEntryActivity;
@@ -27,6 +28,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -120,7 +122,8 @@ public abstract class AbstractListActivity extends CustomMenuEntryActivity {
             }
             allGCLists.addAll(list);
         }, () -> {
-            Collections.sort(allGCLists, (left, right) -> TextUtils.COLLATOR.compare(left.getName(), right.getName()));
+            Collections.sort(allGCLists, Comparator.comparing(GCList::getConnectorName, TextUtils.COLLATOR::compare)
+                    .thenComparing(GCList::getName, TextUtils.COLLATOR::compare));
             if (CollectionUtils.isEmpty(allGCLists)) {
                 ActivityMixin.showToast(AbstractListActivity.this, LocalizationUtils.getString(R.string.warn_no_pocket_query_found));
                 finish();
@@ -157,13 +160,21 @@ public abstract class AbstractListActivity extends CustomMenuEntryActivity {
         return visibleGCLists;
     }
 
+    /**
+     * Whether the lists come from more than one platform
+     */
+    public boolean hasSeveralConnectors() {
+        return allGCLists.stream().map(GCList::getConnectorName).distinct().count() > 1;
+    }
+
     public boolean getStartDownload() {
         return startDownload;
     }
 
     public void returnResult(final GCList gcList) {
-        setResult(RESULT_OK, new Intent()
-                .setDataAndType(gcList.getUri(), gcList.getMimeType()));
+        setResult(RESULT_OK, gcList.hasDownloadFile()
+                ? new Intent().setDataAndType(gcList.getUri(), gcList.getMimeType())
+                : new Intent().putExtra(Intents.EXTRA_POCKET_LIST, gcList));
         finish();
     }
 

@@ -46,10 +46,11 @@
     </LinearLayout>
 
     <LinearLayout android:id="@+id/labels"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_toRightOf="@id/checkbox">
+        android:layout_toRightOf="@id/checkbox"
+        android:layout_toLeftOf="@id/buttons">
 
     <TextView
         android:id="@+id/label"
@@ -71,7 +72,6 @@
         android:ellipsize="end"
         android:gravity="left"
         android:minLines="0"
-        android:scrollHorizontally="true"
         android:textIsSelectable="false"
         android:textSize="@dimen/textSize_listsSecondary"
         android:textColor="@color/colorText_listsSecondary"

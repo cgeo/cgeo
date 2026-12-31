@@ -158,7 +158,9 @@ class AbstractListAdapter extends RecyclerView.Adapter<AbstractListAdapter.ViewH
         // Now we are able to parse bookmark lists without download
         holder.binding.cachelist.setVisibility((!pocketQuery.isBookmarkList() && StringUtils.isBlank(pocketQuery.getPqHash())) || selectMode ? View.GONE : View.VISIBLE);
         holder.binding.label.setText(pocketQuery.getName());
-        final String info = Formatter.formatPocketQueryInfo(pocketQuery);
+        final String listInfo = Formatter.formatPocketQueryInfo(pocketQuery);
+        final String info = !activity.hasSeveralConnectors() ? listInfo
+                : StringUtils.isBlank(listInfo) ? pocketQuery.getConnectorName() : pocketQuery.getConnectorName() + Formatter.SEPARATOR + listInfo;
         holder.binding.info.setVisibility(StringUtils.isNotBlank(info) ? View.VISIBLE : View.GONE);
         holder.binding.info.setText(info);
 

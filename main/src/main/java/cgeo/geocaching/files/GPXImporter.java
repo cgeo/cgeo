@@ -152,7 +152,9 @@ public class GPXImporter {
             final List<GCList> pqList = intent.getExtras().getParcelableArrayList(Intents.EXTRA_POCKET_LIST);
             if (pqList != null && !pqList.isEmpty()) {
                 for (final GCList pq : pqList) {
-                    importGPX(pq.getUri(), pq.getMimeType(), null);
+                    if (pq.hasDownloadFile()) {
+                        importGPX(pq.getUri(), pq.getMimeType(), null);
+                    }
                 }
                 return;
             }

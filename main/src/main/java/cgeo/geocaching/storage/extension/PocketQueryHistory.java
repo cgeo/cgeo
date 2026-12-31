@@ -22,7 +22,7 @@ public class PocketQueryHistory extends DataStore.DBExtension {
      * @return true if the list has changed since the last download. Otherwise false.
      */
     public static boolean isNew(final GCList pocketQuery) {
-        final DataStore.DBExtension lastDownload = load(type, pocketQuery.getGuid());
+        final DataStore.DBExtension lastDownload = load(type, getKey(pocketQuery));
 
         if (!pocketQuery.isDownloadable()) {
             // The pocket query cannot be downloaded. It doesn't make sense to show "new" in this case.
@@ -38,7 +38,12 @@ public class PocketQueryHistory extends DataStore.DBExtension {
     }
 
     public static void updateLastDownload(final GCList pocketQuery) {
-        removeAll(type, pocketQuery.getGuid());
-        add(type, pocketQuery.getGuid(), pocketQuery.getLastGenerationTime(), 0, 0, 0, "", "", "", "");
+        removeAll(type, getKey(pocketQuery));
+        add(type, getKey(pocketQuery), pocketQuery.getLastGenerationTime(), 0, 0, 0, "", "", "", "");
+    }
+
+    /** list ids are unique per platform only */
+    private static String getKey(final GCList pocketQuery) {
+        return pocketQuery.hasDownloadFile() ? pocketQuery.getGuid() : pocketQuery.getConnectorName() + ":" + pocketQuery.getGuid();
     }
 }

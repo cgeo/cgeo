@@ -107,6 +107,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
     private MenuItem searchItem;
 
     private boolean initialized = false;
+    private boolean onlineListsAvailable = false;
 
     private final UpdateLocation locationUpdater = new UpdateLocation();
     private final Handler updateUserInfoHandler = new UpdateUserInfoHandler(this);
@@ -130,6 +131,8 @@ public class MainActivity extends AbstractNavigationBarActivity {
                 if (activity != null) {
                     // Get active connectors with login status
                     final ILogin[] loginConns = ConnectorFactory.getActiveLiveConnectors();
+
+                    activity.updateOnlineListsAvailability();
 
                     // Update UI
                     activity.binding.connectorstatusArea.setAdapter(new ArrayAdapter<ILogin>(activity, R.layout.main_activity_connectorstatus, loginConns) {
@@ -400,6 +403,18 @@ public class MainActivity extends AbstractNavigationBarActivity {
                 });
             });
         });
+    }
+
+    /** whether online lists can be used is known after login only for some connectors */
+    private void updateOnlineListsAvailability() {
+        final boolean available = ConnectorFactory.anyActiveConnectorSupportsOnlineLists();
+        if (available != onlineListsAvailable) {
+            onlineListsAvailable = available;
+            invalidateOptionsMenuCompatible();
+            if (initialized) {
+                prepareQuickLaunchItems();
+            }
+        }
     }
 
     private void prepareQuickLaunchItems() {

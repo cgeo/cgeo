@@ -15,6 +15,7 @@ import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
 import cgeo.geocaching.utils.TextUtils;
 
+import android.app.Activity;
 import android.app.ProgressDialog;
 import android.content.Context;
 
@@ -31,6 +32,8 @@ import org.apache.commons.lang3.StringUtils;
 
 public class BookmarkUtils {
     private static final String NEW_LIST_GUID = "FakeList";
+    /** newer Android versions cut off longer toasts */
+    private static final int MAX_TOAST_LINES = 2;
 
     private BookmarkUtils() {
         // this class shall not have instances
@@ -70,7 +73,7 @@ public class BookmarkUtils {
 
                 final List<GCList> connectorLists = connector.getOnlineLists();
                 if (connectorLists == null) {
-                    ActivityMixin.showToast(context, LocalizationUtils.getString(R.string.err_read_bookmark_list));
+                    ActivityMixin.showToast(context, connector.getName() + ": " + LocalizationUtils.getString(R.string.err_read_bookmark_list));
                     continue;
                 }
 
@@ -89,6 +92,9 @@ public class BookmarkUtils {
                 .setDisplayMapper((l) -> TextParam.text(l.getName() + (NEW_LIST_GUID.equals(l.getGuid()) ? "" : " (" + l.getCaches() + ")")))
                 .setDisabledItems(lists.stream().filter(l -> l.getCaches() >= getMaxCaches(l)).collect(Collectors.toSet()))
                 .setChoiceMode(SimpleItemListModel.ChoiceMode.SINGLE_PLAIN);
+            if (connectors.size() > 1) {
+                model.activateGrouping(GCList::getConnectorName);
+            }
 
             SimpleDialog.ofContext(context).setTitle(R.string.search_bookmark_select)
                     .selectSingle(model, l -> {
@@ -133,12 +139,40 @@ public class BookmarkUtils {
     @WorkerThread
     private static void addCaches(final Context context, final OnlineListCapability connector, final String listId, final List<Geocache> ownCaches, final int skipped) {
         final OnlineListResult result = connector.addToOnlineList(listId, ownCaches);
-        if (result.isSuccess()) {
-            showToast(context, LocalizationUtils.getString(R.string.search_bookmark_adding_caches_success),
-                    skipped > 0 ? LocalizationUtils.getPlural(R.plurals.search_bookmark_skipped_caches, skipped) : null);
-        } else {
-            showToast(context, LocalizationUtils.getString(R.string.search_bookmark_adding_caches_failed), result.getErrorMessage());
+        final List<String> details = new ArrayList<>();
+        if (result.hasCounts()) {
+            details.add(LocalizationUtils.getPlural(R.plurals.search_bookmark_added_caches, result.getAdded()));
+            if (result.getAlreadyOnList() > 0) {
+                details.add(LocalizationUtils.getPlural(R.plurals.search_bookmark_already_on_list, result.getAlreadyOnList()));
+            }
+            if (result.getRejected() > 0) {
+                details.add(LocalizationUtils.getPlural(R.plurals.search_bookmark_rejected_caches, result.getRejected()));
+            }
+        } else if (result.isSuccess()) {
+            details.add(LocalizationUtils.getString(R.string.search_bookmark_adding_caches_success));
         }
+        if (skipped > 0) {
+            details.add(LocalizationUtils.getPlural(R.plurals.search_bookmark_skipped_caches, skipped));
+        }
+        if (StringUtils.isNotBlank(result.getErrorMessage())) {
+            details.add(result.getErrorMessage());
+        }
+        if (!result.isSuccess()) {
+            details.add(0, LocalizationUtils.getString(R.string.search_bookmark_adding_caches_failed));
+        }
+        final String message = StringUtils.join(details, "\n");
+        if (details.size() <= MAX_TOAST_LINES) {
+            ActivityMixin.showToast(context, message);
+        } else {
+            AndroidRxUtils.runOnUi(() -> showDialog(context, message));
+        }
+    }
+
+    private static void showDialog(final Context context, final String message) {
+        if (context instanceof Activity && (((Activity) context).isFinishing() || ((Activity) context).isDestroyed())) {
+            return;
+        }
+        SimpleDialog.ofContext(context).setTitle(R.string.search_bookmark_list).setMessage(TextParam.text(message)).show();
     }
 
     private static void showToast(final Context context, final String message, final String details) {

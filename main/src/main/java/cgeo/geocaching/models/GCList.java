@@ -3,6 +3,7 @@ package cgeo.geocaching.models;
 import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.connector.IConnector;
 import cgeo.geocaching.connector.capability.OnlineListCapability;
+import cgeo.geocaching.connector.gc.GCConnector;
 
 import android.net.Uri;
 import android.os.Parcel;
@@ -109,6 +110,13 @@ public final class GCList implements Parcelable {
 
     public int getDaysRemaining() {
         return daysRemaining;
+    }
+
+    /**
+     * Whether the caches are available as a file, see {@link #getUri()}. If not, they can only be fetched from the connector.
+     */
+    public boolean hasDownloadFile() {
+        return !isBookmarkList() || GCConnector.getInstance().getName().equals(connectorName);
     }
 
     public Uri getUri() {
