@@ -2335,6 +2335,10 @@
     <string name="search_bookmark_select">Select bookmark lists</string>
     <string name="search_bookmark_new">Create new bookmark list</string>
     <string name="search_bookmark_adding_caches_success">All GC geocaches have been added to the selected bookmark list</string>
+    <plurals name="search_bookmark_skipped_caches">
+        <item quantity="one">%1$d cache skipped: not on the platform of this list</item>
+        <item quantity="other">%1$d caches skipped: not on the platform of this list</item>
+    </plurals>
     <string name="search_bookmark_adding_caches_failed">Failed to add caches to bookmark list</string>
     <string name="search_bookmark_create_new_failed">Failed to create a new bookmark list</string>
 

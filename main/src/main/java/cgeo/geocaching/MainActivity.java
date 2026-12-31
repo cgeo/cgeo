@@ -563,7 +563,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
 
             final boolean isPremiumActive = Settings.isGCConnectorActive() && Settings.isGCPremiumMember();
             menu.findItem(R.id.menu_pocket_queries).setVisible(isPremiumActive);
-            menu.findItem(R.id.menu_bookmarklists).setVisible(isPremiumActive);
+            menu.findItem(R.id.menu_bookmarklists).setVisible(ConnectorFactory.anyActiveConnectorSupportsOnlineLists());
 
             SearchUtils.hideKeyboardOnSearchClick(searchView, searchItem);
             SearchUtils.hideActionIconsWhenSearchIsActive(this, menu, searchItem);
@@ -613,7 +613,7 @@ public class MainActivity extends AbstractNavigationBarActivity {
                 startActivity(new Intent(this, PocketQueryListActivity.class));
             }
         } else if (id == R.id.menu_bookmarklists) {
-            if (Settings.isGCPremiumMember()) {
+            if (ConnectorFactory.anyActiveConnectorSupportsOnlineLists()) {
                 startActivity(new Intent(this, BookmarkListActivity.class));
             }
         } else if (id == R.id.menu_pending_downloads) {

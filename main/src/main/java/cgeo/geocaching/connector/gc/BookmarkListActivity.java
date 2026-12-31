@@ -1,10 +1,13 @@
 package cgeo.geocaching.connector.gc;
 
 import cgeo.geocaching.R;
+import cgeo.geocaching.connector.ConnectorFactory;
+import cgeo.geocaching.connector.capability.OnlineListCapability;
 import cgeo.geocaching.models.GCList;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.extension.PocketQueryHistory;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class BookmarkListActivity extends AbstractListActivity {
@@ -29,7 +32,17 @@ public class BookmarkListActivity extends AbstractListActivity {
 
     @Override
     protected List<GCList> getList() {
-        return GCParser.searchBookmarkLists();
+        List<GCList> result = null;
+        for (final OnlineListCapability connector : ConnectorFactory.getActiveOnlineListConnectors()) {
+            final List<GCList> lists = connector.getOnlineLists();
+            if (lists != null) {
+                if (result == null) {
+                    result = new ArrayList<>();
+                }
+                result.addAll(lists);
+            }
+        }
+        return result;
     }
 
     @Override

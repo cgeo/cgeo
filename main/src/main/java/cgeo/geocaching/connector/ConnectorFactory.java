@@ -7,6 +7,7 @@ import cgeo.geocaching.connector.capability.ILogin;
 import cgeo.geocaching.connector.capability.ISearchByFilter;
 import cgeo.geocaching.connector.capability.ISearchByNextPage;
 import cgeo.geocaching.connector.capability.ISearchByViewPort;
+import cgeo.geocaching.connector.capability.OnlineListCapability;
 import cgeo.geocaching.connector.ec.ECConnector;
 import cgeo.geocaching.connector.ga.GeocachingAustraliaConnector;
 import cgeo.geocaching.connector.gc.GCConnector;
@@ -223,6 +224,22 @@ public final class ConnectorFactory {
             }
         }
         return false;
+    }
+
+    /** Get all active connectors where the user can use online lists, see {@link OnlineListCapability} */
+    @NonNull
+    public static List<OnlineListCapability> getActiveOnlineListConnectors() {
+        final List<OnlineListCapability> result = new ArrayList<>();
+        for (final IConnector conn : CONNECTORS) {
+            if (conn instanceof OnlineListCapability && conn.isActive() && ((OnlineListCapability) conn).canUseOnlineLists()) {
+                result.add((OnlineListCapability) conn);
+            }
+        }
+        return result;
+    }
+
+    public static boolean anyActiveConnectorSupportsOnlineLists() {
+        return !getActiveOnlineListConnectors().isEmpty();
     }
 
     public static boolean canHandle(@Nullable final String geocode) {

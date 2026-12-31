@@ -1,10 +1,22 @@
 package cgeo.geocaching.models;
 
+import cgeo.geocaching.connector.ConnectorFactory;
+import cgeo.geocaching.connector.IConnector;
+import cgeo.geocaching.connector.capability.OnlineListCapability;
+
 import android.net.Uri;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+/**
+ * A pocket query or an online list (e.g. bookmark list) of the connector with the given name
+ */
 public final class GCList implements Parcelable {
+
+    @NonNull private final String connectorName;
 
     private final String guid;
 
@@ -18,7 +30,9 @@ public final class GCList implements Parcelable {
     private final int daysRemaining;
     private final boolean bookmarkList;
 
-    public GCList(final String guid, final String name, final int caches, final boolean downloadable, final long lastGenerationTime, final int daysRemaining, final boolean bookmarkList, final String shortGuid, final String pqHash) {
+    @SuppressWarnings("PMD.ExcessiveParameterList")
+    public GCList(@NonNull final String connectorName, final String guid, final String name, final int caches, final boolean downloadable, final long lastGenerationTime, final int daysRemaining, final boolean bookmarkList, final String shortGuid, final String pqHash) {
+        this.connectorName = connectorName;
         this.guid = guid;
         this.name = name;
         this.caches = caches;
@@ -31,6 +45,7 @@ public final class GCList implements Parcelable {
     }
 
     protected GCList(final Parcel in) {
+        connectorName = in.readString();
         guid = in.readString();
         shortGuid = in.readString();
         pqHash = in.readString();
@@ -53,6 +68,20 @@ public final class GCList implements Parcelable {
             return new GCList[size];
         }
     };
+
+    @NonNull
+    public String getConnectorName() {
+        return connectorName;
+    }
+
+    /**
+     * the connector hosting this list, or null if it has no online lists
+     */
+    @Nullable
+    public OnlineListCapability getOnlineListConnector() {
+        final IConnector connector = ConnectorFactory.getConnectorByName(connectorName);
+        return connector instanceof OnlineListCapability ? (OnlineListCapability) connector : null;
+    }
 
     public boolean isDownloadable() {
         return downloadable;
@@ -113,6 +142,7 @@ public final class GCList implements Parcelable {
 
     @Override
     public void writeToParcel(final Parcel dest, final int flags) {
+        dest.writeString(connectorName);
         dest.writeString(guid);
         dest.writeString(shortGuid);
         dest.writeString(pqHash);

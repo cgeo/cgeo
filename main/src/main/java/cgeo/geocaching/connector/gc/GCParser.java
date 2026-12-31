@@ -874,7 +874,7 @@ public final class GCParser {
                     Log.d("parsing bookmark list: fallback needed for '" + lastUpdateUtc + "'");
                 }
 
-                final GCList pocketQuery = new GCList(guid, name, count, true, date.getTime(), -1, true, null, null);
+                final GCList pocketQuery = new GCList(GCConnector.getInstance().getName(), guid, name, count, true, date.getTime(), -1, true, null, null);
                 list.add(pocketQuery);
             }
 
@@ -981,7 +981,7 @@ public final class GCParser {
                 final String pqHash = mapUri.getQueryParameter("hash");
                 if (!downloadablePocketQueries.containsKey(guid)) {
                     final String name = link.attr("title");
-                    final GCList pocketQuery = new GCList(guid, name, -1, false, 0, -1, false, shortGuid, pqHash);
+                    final GCList pocketQuery = new GCList(GCConnector.getInstance().getName(), guid, name, -1, false, 0, -1, false, shortGuid, pqHash);
                     list.add(pocketQuery);
                 } else {
                     final GCList pq = downloadablePocketQueries.get(guid);
@@ -1044,7 +1044,7 @@ public final class GCParser {
                 }
             }
 
-            final GCList pocketQuery = new GCList(guid, name, count, true, lastGeneration, daysRemaining, false, null, null);
+            final GCList pocketQuery = new GCList(GCConnector.getInstance().getName(), guid, name, count, true, lastGeneration, daysRemaining, false, null, null);
             downloadablePocketQueries.put(guid, pocketQuery);
         }
 

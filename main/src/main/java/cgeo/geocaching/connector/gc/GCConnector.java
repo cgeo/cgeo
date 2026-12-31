@@ -16,6 +16,8 @@ import cgeo.geocaching.connector.capability.ISearchByFilter;
 import cgeo.geocaching.connector.capability.ISearchByGeocode;
 import cgeo.geocaching.connector.capability.ISearchByNextPage;
 import cgeo.geocaching.connector.capability.ISearchByViewPort;
+import cgeo.geocaching.connector.capability.OnlineListCapability;
+import cgeo.geocaching.connector.capability.OnlineListResult;
 import cgeo.geocaching.connector.capability.PersonalNoteCapability;
 import cgeo.geocaching.connector.capability.PgcChallengeCheckerCapability;
 import cgeo.geocaching.connector.capability.Smiley;
@@ -31,6 +33,7 @@ import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.Viewport;
 import cgeo.geocaching.log.LogEntry;
 import cgeo.geocaching.log.LogType;
+import cgeo.geocaching.models.GCList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.network.Parameters;
@@ -64,10 +67,12 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.apache.commons.lang3.tuple.ImmutablePair;
 
-public class GCConnector extends AbstractConnector implements ISearchByGeocode, ISearchByNextPage, ISearchByFilter, ISearchByViewPort, ILogin, ICredentials, FieldNotesCapability, IIgnoreCapability, WatchListCapability, PersonalNoteCapability, SmileyCapability, PgcChallengeCheckerCapability, IFavoriteCapability, IAvatar, IDifficultyTerrainMatrixNeededCapability {
+public class GCConnector extends AbstractConnector implements ISearchByGeocode, ISearchByNextPage, ISearchByFilter, ISearchByViewPort, ILogin, ICredentials, FieldNotesCapability, IIgnoreCapability, WatchListCapability, PersonalNoteCapability, SmileyCapability, PgcChallengeCheckerCapability, IFavoriteCapability, IAvatar, IDifficultyTerrainMatrixNeededCapability, OnlineListCapability {
 
     private static final float MIN_RATING = 1;
     private static final float MAX_RATING = 5;
+
+    private static final int ONLINE_LIST_MAX_CACHES = 1000;
 
     public static final String SEARCH_CONTEXT_FILTER = "sc_gc_filter";
     public static final String SEARCH_CONTEXT_SORT = "sc_gc_sort";
@@ -309,6 +314,45 @@ public class GCConnector extends AbstractConnector implements ISearchByGeocode, 
     }
 
     @WorkerThread
+    @Override
+    public boolean canUseOnlineLists() {
+        return Settings.isGCPremiumMember();
+    }
+
+    @Override
+    public int getOnlineListMaxCaches() {
+        return ONLINE_LIST_MAX_CACHES;
+    }
+
+    @Nullable
+    @WorkerThread
+    @Override
+    public List<GCList> getOnlineLists() {
+        return GCParser.searchBookmarkLists();
+    }
+
+    @Nullable
+    @WorkerThread
+    @Override
+    public SearchResult searchByOnlineList(@NonNull final GCList list) {
+        return GCParser.searchByBookmarkList(this, list.getGuid(), 0);
+    }
+
+    @NonNull
+    @WorkerThread
+    @Override
+    public OnlineListResult createOnlineList(@NonNull final String name, @NonNull final List<Geocache> caches) {
+        final String guid = GCParser.createBookmarkList(name, caches.get(0));
+        return guid == null ? OnlineListResult.failed(null) : OnlineListResult.success(guid);
+    }
+
+    @NonNull
+    @WorkerThread
+    @Override
+    public OnlineListResult addToOnlineList(@NonNull final String listId, @NonNull final List<Geocache> caches) {
+        return GCParser.addCachesToBookmarkList(listId, caches).blockingGet() ? OnlineListResult.success(listId) : OnlineListResult.failed(null);
+    }
+
     @Override
     public boolean addToWatchlist(@NonNull final Geocache cache) {
         final boolean added = GCParser.addToWatchlist(cache).blockingGet();
