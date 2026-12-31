@@ -364,6 +364,17 @@ public class NamedFilter {
         return namedFilters.values().stream().filter(nf -> nf.getName().equalsIgnoreCase(name)).findFirst().get();
     }
 
+    /** Renames the matching name prefixes, preserving filter IDs and settings. */
+    public static synchronized void renamePrefix(final String from, final String to) {
+        final List<NamedFilter> newList = getAllDeepCopy();
+        for (final NamedFilter filter : newList) {
+            if (filter.getName().startsWith(from)) {
+                filter.setName(to + filter.getName().substring(from.length()));
+            }
+        }
+        storeAll(newList);
+    }
+
     public static synchronized void delete(final String name) {
         final List<NamedFilter> newList = getAllDeepCopy();
         newList.removeIf(nf -> nf.getName().equalsIgnoreCase(name));
