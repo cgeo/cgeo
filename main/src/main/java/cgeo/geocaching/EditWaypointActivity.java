@@ -129,6 +129,7 @@ public class EditWaypointActivity extends AbstractActionBarActivity implements C
      * State the Coordinate Calculator was last left in.
      */
     private String calcStateString;
+    private ColorStateList defaultCoordinatesIconTint;
 
     private final Handler loadWaypointHandler = new LoadWaypointHandler(this);
 
@@ -228,6 +229,7 @@ public class EditWaypointActivity extends AbstractActionBarActivity implements C
         super.onCreate(savedInstanceState);
         binding = EditwaypointActivityBinding.inflate(getLayoutInflater());
         setThemeAndContentView(binding);
+        defaultCoordinatesIconTint = ((MaterialButton) binding.buttonLatLongitude).getIconTint();
 
         // get parameters
         final Bundle extras = getIntent().getExtras();
@@ -495,11 +497,17 @@ public class EditWaypointActivity extends AbstractActionBarActivity implements C
         }
         ViewUtils.setCoordinates(base, binding.buttonLatLongitude);
         ViewUtils.setCoordinates(this.currentCoords, binding.projectedLatLongitude);
+        updateCoordinatesIcon();
+    }
 
-        final CalculatedCoordinate cc = CalculatedCoordinate.createFromConfig(calcStateString);
-        if (cc.hasWarning((s) -> varListAdapter.getVariables().getValue(s))) {
-            ((MaterialButton) binding.buttonLatLongitude).setIconTint(ColorStateList.valueOf(Color.YELLOW));
-            ((MaterialButton) binding.buttonLatLongitude).setIconResource(R.drawable.warning);
+    private void updateCoordinatesIcon() {
+        final MaterialButton button = (MaterialButton) binding.buttonLatLongitude;
+        if (!CalculatedCoordinate.isValidConfig(calcStateString)) {
+            button.setIconResource(0);
+        } else {
+            final boolean hasWarning = CalculatedCoordinate.createFromConfig(calcStateString).hasWarning((s) -> varListAdapter.getVariables().getValue(s));
+            button.setIconTint(hasWarning ? ColorStateList.valueOf(Color.YELLOW) : defaultCoordinatesIconTint);
+            button.setIconResource(hasWarning ? R.drawable.warning : R.drawable.ic_menu_variable);
         }
     }
 
@@ -598,7 +606,7 @@ public class EditWaypointActivity extends AbstractActionBarActivity implements C
             preprojectedCoords = gp;
             recalculateProjectionView();
         }
-        ((MaterialButton) binding.buttonLatLongitude).setIconResource(CalculatedCoordinate.isValidConfig(calcStateString) ? R.drawable.ic_menu_variable : 0);
+        updateCoordinatesIcon();
     }
 
     @Override

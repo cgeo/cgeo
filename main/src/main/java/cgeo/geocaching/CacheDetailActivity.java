@@ -2437,10 +2437,9 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
             final CalculatedCoordinate cc = CalculatedCoordinate.createFromConfig(calcStateJson);
             calculatedCoordinatesView.setText("(x):" + cc.getLatitudePattern() + " | " + cc.getLongitudePattern());
             holder.binding.calculatedCoordinatesIcon.setVisibility(wpt.isCalculated() ? View.VISIBLE : View.GONE);
-            if (cc.hasWarning(varList::getValue)) {
-                holder.binding.calculatedCoordinatesIcon.setImageTintList(ColorStateList.valueOf(Color.YELLOW));
-                holder.binding.calculatedCoordinatesIcon.setImageResource(R.drawable.warning);
-            }
+            final boolean hasWarning = cc.hasWarning(varList::getValue);
+            holder.binding.calculatedCoordinatesIcon.setImageTintList(hasWarning ? ColorStateList.valueOf(Color.YELLOW) : null);
+            holder.binding.calculatedCoordinatesIcon.setImageResource(hasWarning ? R.drawable.warning : R.drawable.ic_menu_variable);
 
             holder.binding.projectionIcon.setVisibility(wpt.hasProjection() ? View.VISIBLE : View.GONE);
             holder.binding.projectionIcon.setImageResource(wpt.getProjectionType().markerId);
