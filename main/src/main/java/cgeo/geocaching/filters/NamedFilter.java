@@ -25,7 +25,6 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
@@ -55,7 +54,9 @@ public class NamedFilter {
     // --- instance fields ---
     private int id = -1;
     private String name;
-    private GeocacheFilter filter;
+    // Filter is lazily parsed on first access to getFilter().
+    @Nullable private GeocacheFilter filter;
+    @Nullable private JsonNode filterJsonNode;
     @Nullable private String markerId;
     private boolean conditionalMarkerActive;
     private int conditionalMarkerPriority = DEFAULT_PRIORITY;
@@ -112,12 +113,17 @@ public class NamedFilter {
     }
 
     @Nullable
-    public GeocacheFilter getFilter() {
+    public synchronized GeocacheFilter getFilter() {
+        if (filter == null && filterJsonNode != null) {
+            filter = GeocacheFilter.createFromJson(filterJsonNode);
+            filterJsonNode = null;
+        }
         return filter;
     }
 
     public NamedFilter setFilter(@Nullable final GeocacheFilter filter) {
         this.filter = filter;
+        this.filterJsonNode = null;
         return this;
     }
 
@@ -126,7 +132,6 @@ public class NamedFilter {
         return markerId;
     }
 
-    @Nullable
     public boolean hasMarker() {
         return null != markerId && !markerId.isEmpty();
     }
@@ -184,7 +189,7 @@ public class NamedFilter {
         final ObjectNode node = JsonUtils.createObjectNode();
         JsonUtils.setInt(node, JSON_KEY_ID, id);
         JsonUtils.setText(node, JSON_KEY_NAME, name);
-        JsonUtils.set(node, JSON_KEY_FILTER, filter != null ? filter.toJson() : null);
+        JsonUtils.set(node, JSON_KEY_FILTER, filter != null ? filter.toJson() : filterJsonNode);
         JsonUtils.setText(node, JSON_KEY_MARKER_ID, markerId);
         JsonUtils.setBoolean(node, JSON_KEY_CONDITIONAL_MARKER_ACTIVE, conditionalMarkerActive);
         JsonUtils.setInt(node, JSON_KEY_CONDITIONAL_MARKER_PRIORITY, conditionalMarkerPriority);
@@ -200,35 +205,19 @@ public class NamedFilter {
     private static NamedFilter createFromJsonNode(@NonNull final JsonNode node) {
         final int id = JsonUtils.getInt(node, JSON_KEY_ID, 0);
         final String name = JsonUtils.getText(node, JSON_KEY_NAME, "");
-        final GeocacheFilter filter = GeocacheFilter.createFromJson(JsonUtils.get(node, JSON_KEY_FILTER));
         final String markerId = JsonUtils.getText(node, JSON_KEY_MARKER_ID, EmojiUtils.NO_EMOJI);
         final boolean conditionalMarkerActive = JsonUtils.getBoolean(node, JSON_KEY_CONDITIONAL_MARKER_ACTIVE, false);
         final int conditionalMarkerPriority = JsonUtils.getInt(node, JSON_KEY_CONDITIONAL_MARKER_PRIORITY, DEFAULT_PRIORITY);
-        return new NamedFilter(name != null ? name : "", filter, markerId, conditionalMarkerActive, conditionalMarkerPriority).setId(id);
-    }
-
-    public static List<NamedFilter> createFromListConfig(final String config) {
-        final List<NamedFilter> result = new ArrayList<>();
-        final JsonNode array = JsonUtils.stringToNode(config);
-        for (final JsonNode node : array) {
-            result.add(createFromJsonNode(node));
-        }
+        // filter tree is lazily initialized.
+        final NamedFilter result = new NamedFilter(name != null ? name : "", null, markerId, conditionalMarkerActive, conditionalMarkerPriority).setId(id);
+        result.filterJsonNode = JsonUtils.get(node, JSON_KEY_FILTER);
         return result;
-    }
-
-    public static String toListConfig(final Collection<NamedFilter> filters) {
-        final ArrayNode array = JsonUtils.createArrayNode();
-        for (final NamedFilter nf : filters) {
-            array.add(nf.toJsonNode());
-        }
-        return JsonUtils.nodeToString(array);
     }
 
     // -------------------------------------------------------------------------
     // Static management
     // -------------------------------------------------------------------------
 
-    /** Lazily loads cache. */
     private static void ensureCache() {
         if (!cacheLoaded) {
             initializeCacheFrom(loadFunction.get());
@@ -298,7 +287,7 @@ public class NamedFilter {
     @Nullable
     public static synchronized GeocacheFilter getFilterbyId(final int id) {
         final NamedFilter nf = getById(id);
-        return nf != null ? nf.filter : null;
+        return nf != null ? nf.getFilter() : null;
     }
 
     /** Find any filter by its name; returns null if not found; returns any filter if multiple exists with that name */
@@ -326,7 +315,7 @@ public class NamedFilter {
     public static synchronized NamedFilter filterConfigExists(@Nullable final GeocacheFilter filter) {
         ensureCache();
         for (final NamedFilter nf : namedFiltersSortedByName) {
-            if (GeocacheFilter.filtersSame(nf.filter, filter)) {
+            if (GeocacheFilter.filtersSame(nf.getFilter(), filter)) {
                 return nf;
             }
         }
@@ -452,9 +441,10 @@ public class NamedFilter {
     // -------------------------------------------------------------------------
 
     private static boolean filterMatches(@NonNull final NamedFilter nf, @NonNull final Geocache cache) {
-        if (nf.filter == null || !nf.filter.isFiltering()) {
+        final GeocacheFilter nfFilter = nf.getFilter();
+        if (nfFilter == null || !nfFilter.isFiltering()) {
             return true; // null/empty filter matches all caches
         }
-        return nf.filter.filter(cache);
+        return nfFilter.filter(cache);
     }
 }
