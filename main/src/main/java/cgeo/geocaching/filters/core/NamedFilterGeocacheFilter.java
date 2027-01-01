@@ -11,8 +11,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -21,24 +23,18 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 
 public class NamedFilterGeocacheFilter extends BaseGeocacheFilter {
 
-    private final Set<Integer> namedFilterIds = new HashSet<>();
+    private final Set<NamedFilter> namedFilters = new HashSet<>();
+    private final Set<NamedFilter> namedFiltersReadOnly = Collections.unmodifiableSet(namedFilters);
 
     private static final ThreadLocal<Set<Integer>> nestingTracker = new ThreadLocal<>();
 
     public Set<NamedFilter> getNamedFilters() {
-        final Set<NamedFilter> filterLists = new HashSet<>();
-        forEachSelectedNamedFilter(nf -> {
-            filterLists.add(nf);
-            return null;
-        });
-        return filterLists;
+        return namedFiltersReadOnly;
     }
 
     public void setNamedFilters(final Collection<NamedFilter> filters) {
-        namedFilterIds.clear();
-        for (NamedFilter filter : filters) {
-            namedFilterIds.add(filter.getId());
-        }
+        namedFilters.clear();
+        namedFilters.addAll(filters);
     }
 
     @Override
@@ -71,7 +67,7 @@ public class NamedFilterGeocacheFilter extends BaseGeocacheFilter {
 
     @Override
     public void addToSql(final SqlBuilder sqlBuilder) {
-        if (namedFilterIds.isEmpty()) {
+        if (namedFilters.isEmpty()) {
             sqlBuilder.addWhereTrue();
             return;
         }
@@ -91,18 +87,25 @@ public class NamedFilterGeocacheFilter extends BaseGeocacheFilter {
     @Override
     public ObjectNode getJsonConfig() {
         final ObjectNode node = JsonUtils.createObjectNode();
-        JsonUtils.setCollection(node, "ids", namedFilterIds, JsonUtils::fromInt);
+        final Set<Integer> ids = namedFilters.stream().map(NamedFilter::getId).collect(Collectors.toSet());
+        JsonUtils.setCollection(node, "ids", ids, JsonUtils::fromInt);
         return node;
     }
 
     @Override
     public void setJsonConfig(@NonNull final ObjectNode node) {
-        this.namedFilterIds.clear();
-        this.namedFilterIds.addAll(JsonUtils.getList(node, "ids", n -> JsonUtils.toInt(n, -1))
-            .stream().filter(i -> i != -1).collect(Collectors.toList()));
+        this.namedFilters.clear();
+        JsonUtils.getList(node, "ids", n -> JsonUtils.toInt(n, -1)).stream()
+            .filter(i -> i != -1)
+            .map(NamedFilter::getById)
+            .filter(Objects::nonNull)
+            .forEach(this.namedFilters::add);
         final int idList = JsonUtils.getInt(node, "id", -1);
         if (idList >= 0) {
-            this.namedFilterIds.add(idList);
+            final NamedFilter nf = NamedFilter.getById(idList);
+            if (nf != null) {
+                this.namedFilters.add(nf);
+            }
         }
     }
 
@@ -120,11 +123,7 @@ public class NamedFilterGeocacheFilter extends BaseGeocacheFilter {
     }
 
     private <T> T forEachSelectedNamedFilter(final Function<NamedFilter, T> function) {
-        for (Integer listId : namedFilterIds) {
-            final NamedFilter nf = NamedFilter.getById(listId);
-            if (nf == null) {
-                continue;
-            }
+        for (final NamedFilter nf : namedFilters) {
             try {
                 if (startNested(nf.getId())) {
                     continue;
@@ -175,7 +174,7 @@ public class NamedFilterGeocacheFilter extends BaseGeocacheFilter {
         }
         final List<IGeocacheFilter> namedFilterList =
             getNamedFilters().stream().filter(nf -> nf.getFilter() != null && nf.getFilter().getTree() != null)
-                    .map(nf -> nf.getFilter().getTree()).collect(Collectors.toList());
+                    .map(nf -> nf.getFilter().getTree()).toList();
         if (namedFilterList.isEmpty()) {
             return ConstantGeocacheFilter.ALWAYS_TRUE;
         }
