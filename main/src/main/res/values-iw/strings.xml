@@ -405,6 +405,7 @@
     <string name="waypointcalc_notes_prompt">Enter notes here&#8230;</string>
     <string name="waypoint_coordinate_formats_plain">פשוט</string>
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">מרחק</string>
     <!-- Variables -->
     <!-- Calculated coordinates -->
     <!-- Formula -->

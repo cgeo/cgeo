@@ -1142,6 +1142,7 @@
     <string name="from_clipboard">Fra udklipsholder</string>
     <string name="copy_to_clipboard">Kopiér til upklipsholder</string>
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">Afstand</string>
     <!-- Variables -->
     <string name="variables_titletext">Brug denne side til at notere værdier og foretage beregninger for denne cache.</string>
     <string name="variables_scanlisting">Find i cachebeskr.</string>

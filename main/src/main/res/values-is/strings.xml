@@ -477,6 +477,7 @@
     <string name="waypoint_done">Lokið</string>
     <string name="waypoint_copy_of">Afrit af</string>
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">Fjarlægð</string>
     <!-- Variables -->
     <!-- Calculated coordinates -->
     <!-- Formula -->

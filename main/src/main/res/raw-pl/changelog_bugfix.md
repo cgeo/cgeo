@@ -96,6 +96,15 @@
 - Naprawiono: Ważne pliki cookie autoryzacji nie są już odrzucane (#18664)
 - Naprawiono: Okno śladów było wielokrotnie przebudowywane przy jednoczesnym wczytywaniu wielu śladów (#19027)
 - Naprawiono: Tekst nakładał się na obrazy etapów przygód (#19020)
-- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
-- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
-- Fix: Memory leak (#19011)
+- Naprawiono: Nakładanie się kilku filtrów słów kluczowych podczas wyszukiwania na geocaching.com (#19061)
+- Naprawiono: Projekcja nie była uwzględniana przy wykrywaniu zduplikowanych obliczonych punktów nawigacji (#19066)
+- Naprawiono: Wyciek pamięci (#19011)
+
+##
+- Naprawiono: Długie wpisy powodowały przeskakiwanie listy wpisów (#19031)
+- Naprawiono: Po otwarciu pliku GPX z listy plików pobranych w przeglądarce nazwa nowej listy do importu pozostawała pusta (#19056)
+- Naprawiono: Trasy / ślady: Wczytany ślad był wyświetlany na liście pod nazwą pliku zamiast pod własną nazwą (#19057)
+- Naprawiono: Wyciek pamięci (#19096)
+- Naprawiono: Filtry dat mogły dawać wyniki przesunięte o jeden dzień w zależności od strefy czasowej (#19084)
+- Naprawiono: Błędy „aplikacja nie odpowiada” (#18867) (#18869) (#18870)
+- Naprawiono niektóre awarie (#19089) (#19091) (#19093)

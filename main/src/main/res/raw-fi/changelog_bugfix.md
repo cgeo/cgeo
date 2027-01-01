@@ -99,3 +99,12 @@
 - Fix: Multiple keyword search filter applied for geocaching.com (#19061)
 - Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
 - Fix: Memory leak (#19011)
+
+##
+- Fix: Long log entries cause jumping log list (#19031)
+- Fix: Opening a GPX file from the browser's downloads leaves name of new import list empty (#19056)
+- Fix: Routes / Tracks: Loaded track is listed under its file name instead of its own name (#19057)
+- Fix: Memory leak (#19096)
+- Fix: Date filters may be off by one day depending on timezone (#19084)
+- Fix: "App not responding" errors (#18867) (#18869) (#18870)
+- Fix some crashes (#19089) (#19091) (#19093)

@@ -493,6 +493,7 @@
     <!-- popup -->
     <!-- waypoint -->
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">Distanz</string>
     <!-- Variables -->
     <!-- Calculated coordinates -->
     <!-- Formula -->

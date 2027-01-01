@@ -847,6 +847,7 @@
     <string name="from_clipboard">A vágólapról</string>
     <string name="copy_to_clipboard">Másolás a vágólapra</string>
     <!-- Projection -->
+    <string name="projection_type_bearing_hint_distance">Távolság</string>
     <!-- Variables -->
     <!-- Calculated coordinates -->
     <!-- Formula -->

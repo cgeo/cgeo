@@ -96,6 +96,15 @@
 - Correcció: No descartar les galetes d'autorització vàlides (#18664)
 - Correcció: El diàleg de Track es reconstruïa diverses vegades en carregar múltiples pistes alhora (#19027)
 - Correcció: Text a sobre de les imatges de les etapes d'aventura (#19020)
-- Fix: Multiple keyword search filter applied for geocaching.com (#19061)
-- Fix: Projection not considered when detecting duplicate calculated waypoints (#19066)
-- Fix: Memory leak (#19011)
+- Correcció: S'ha aplicat un filtre de cerca per paraules clau múltiples per a geocaching.com (#19061)
+- Correcció: No es tenia en compte la projecció en detectar punts de pas calculats duplicats (#19066)
+- Correcció: Fuga de memòria (#19011)
+
+##
+- Correcció: Les entrades llargues al registre provoquen salts a la llista de registres (#19031)
+- Correcció: En obrir un fitxer GPX des de les baixades del navegador, el nom de la nova llista importada queda buit (#19056)
+- Correcció: Rutes / Trajectes: El trajecte carregat apareix llistat amb el nom del fitxer en lloc del seu propi nom (#19057)
+- Correcció: Fuga de memòria (#19096)
+- Correcció: Els filtres de data poden variar un dia segons la zona horària (#19084)
+- Correcció: errors de «L'aplicació no respon» (#18867) (#18869) (#18870)
+- Es corregeixen alguns bloquejos (#19089) (#19091) (#19093)

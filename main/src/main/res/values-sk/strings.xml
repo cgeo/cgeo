@@ -1789,7 +1789,7 @@
     <string name="projection_type_bearing">Azimut</string>
     <string name="projection_type_bearing_info">Azimut %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Azimut v °</string>
-    <string name="projection_type_bearing_hint_distance">Vzdialenosť</string>
+    <string name="projection_type_bearing_hint_distance">vzdialenosti</string>
     <string name="projection_type_offset">Posun</string>
     <string name="projection_type_offset_info">Posun šírka %1$s mm, dĺžka %2$s mm</string>
     <string name="projection_type_offset_hint_latitude">Posun zemepisnej šírky v mikrominútach</string>

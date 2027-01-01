@@ -1853,7 +1853,7 @@
     <string name="projection_type_none">Brak projekcji</string>
     <string name="projection_type_bearing">Azymut</string>
     <string name="projection_type_bearing_info">Azymut %1$s%3$s, %2$s°</string>
-    <string name="projection_type_bearing_hint_angle">Kierunek w stopniach</string>
+    <string name="projection_type_bearing_hint_angle">Azymut w stopniach</string>
     <string name="projection_type_bearing_hint_distance">Odległość</string>
     <string name="projection_type_offset">Przesunięcie</string>
     <string name="projection_type_offset_info">Przesunięcie szer. %1$s mm, dł. %2$s mm</string>
