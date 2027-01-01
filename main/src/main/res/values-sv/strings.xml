@@ -179,6 +179,18 @@
     <string name="log_announcement">Kungörelse</string>
     <string name="log_today">Idag</string>
     <string name="log_yesterday">Igår</string>
+    <string name="log_formatting">Formatering</string>
+    <string name="log_format_header_1">Rubriknivå 1</string>
+    <string name="log_format_header_2">Rubriknivå 2</string>
+    <string name="log_format_header_3">Rubriknivå 3</string>
+    <string name="log_format_italic">Kursiv</string>
+    <string name="log_format_bold">Fetstil</string>
+    <string name="log_format_quote">Citat</string>
+    <string name="log_format_link">Hyperlänk</string>
+    <string name="log_format_link_title">Titel</string>
+    <string name="log_format_rule">Horisontell linje</string>
+    <string name="log_format_unordered_list">Osorterad lista</string>
+    <string name="log_format_ordered_list">Sorterad lista</string>
     <string name="log_smilies">Smileys</string>
     <string name="log_image">Bild</string>
     <string name="log_images">Bilder</string>
@@ -373,6 +385,12 @@
     <string name="translator_model_download_notification">Nedladdning av översättningsmodell startad</string>
     <string name="translator_model_download_success">Översättningsmodell för %s nedladdad</string>
     <string name="translator_model_download_error">Det gick inte att ladda ner översättningsmodell %1$s: %2$s</string>
+    <string name="translator_model_download_progress_title">Laddar ner översättningsmodell %s</string>
+    <plurals name="translator_model_download_progress_remaining">
+        <item quantity="one">%1$d av %2$d återstående fil</item>
+        <item quantity="other">%1$d av %2$d återstående filer</item>
+    </plurals>
+    <string name="translator_model_download_error_no_network">Ingen internetanslutning</string>
     <string name="translator_model">Översättningsmodell</string>
     <string name="translator_tooltip">Översätt offline</string>
     <string name="translator_language_select">Välj källspråk</string>
@@ -422,6 +440,11 @@
     <string name="any_button">Gå till</string>
     <string name="unknown_scan">Hittade inte någon geokod i scanningen.</string>
     <!-- Store waypoints -->
+    <string name="cache_menu_personal_note_artefacts">Lagra vägpunkter i personlig anteckning</string>
+    <string name="caches_personal_note_store_artefacts_all">Spara vägpunkter i personlig anteckning för alla cacher</string>
+    <string name="caches_personal_note_store_artefacts_selected">Spara vägpunkter i personlig anteckning för valda cacher</string>
+    <string name="command_personal_note_store_artefact_progress">Lagrar vägpunkter i personliga anteckningar…</string>
+    <string name="command_personal_note_store_artefact_result">Personliga anteckningar uppdaterade: %1$d </string>
     <!-- caches -->
     <string name="caches_no_cache">Det finns ingen cache</string>
     <string name="caches_more_caches">Ladda fler cacher</string>
@@ -496,6 +519,20 @@
     <string name="caches_watch_selected">Lägg till valda i bevakningslistan</string>
     <string name="caches_unwatch_selected">Ta bort markerad från bevakningslistan</string>
     <string name="watchlist_background_started">Uppdatering av bevakningslistan startad i bakgrunden</string>
+    <string name="watchlist_add_background_title">Lägger till i bevakningslistan</string>
+    <string name="watchlist_add_background_canceled" tools:ignore="PluralsCandidate">Lägga till i bevakningslistan avbruten: %1$d/%2$d klart</string>
+    <string name="watchlist_add_background_failed" tools:ignore="PluralsCandidate">Det gick inte att lägga till bevakningslistan: %1$d/%2$d klart</string>
+    <plurals name="watchlist_add_background_result">
+        <item quantity="one">%d cache lades till i bevakningslistan</item>
+        <item quantity="other">%d cacher lades till i bevakningslistan</item>
+    </plurals>
+    <string name="watchlist_remove_background_title">Borttagen från bevakningslistan</string>
+    <string name="watchlist_remove_background_canceled" tools:ignore="PluralsCandidate">Borttagning från bevakningslistan avbruten: %1$d/%2$d klart</string>
+    <string name="watchlist_remove_background_failed" tools:ignore="PluralsCandidate">Borttagning från bevakningslistan misslyckades: %1$d/%2$d klart</string>
+    <plurals name="watchlist_remove_background_result">
+        <item quantity="one">%d cache borttagen från bevakningslistan</item>
+        <item quantity="other">%d cacher borttagna från bevakningslistan</item>
+    </plurals>
     <string name="caches_upload_modifiedcoords">Ladda upp modifierade koordinater</string>
     <string name="caches_upload_modifiedcoords_warning">Vill du ladda upp modifierade koordinater för alla (markerade) cacher och skriva över befintliga koordinater på servern? Detta kan inte ångras.</string>
     <string name="caches_upload_allcoords">Ladda upp koordinater för alla cacher</string>
@@ -534,13 +571,18 @@
     <string name="caches_set_cache_icon">Ange cache-ikon</string>
     <string name="caches_set_cache_icon_all">Ställ in cache-ikon för alla cacher</string>
     <string name="caches_set_cache_icon_selected">Ställ in cache-ikon för valda cacher</string>
+    <string name="caches_set_final_wp_as_corrected_coords_all">Sätt finalen som koordinater</string>
+    <string name="caches_set_final_wp_as_corrected_coords_selected">Ange finalen som koordinater (markerad)</string>
     <plurals name="caches_set_final_wp_as_corrected_coords_info">
         <item quantity="one">Använd finalens vägpunkt som korrigerade koordinater på %1$d cache.</item>
         <item quantity="other">Använd finalens vägpunkt som korrigerade koordinater på %1$d cacher.</item>
     </plurals>
+    <string name="caches_set_final_wp_as_corrected_coords_none_found">Inga cacher med slutlig vägpunkt hittade.</string>
     <string name="caches_reset_cache_icons_title">Återställ cache-ikon</string>
     <string name="caches_make_list_unique">Gör listan unik</string>
     <string name="caches_set_listmarker">Ange listmarkör</string>
+    <string name="caches_recalculate_health_score_all">Räkna om cache-hälsopoäng för alla cacher</string>
+    <string name="caches_recalculate_health_score_selected">Räkna om cache-hälsopoäng för valda cacher</string>
     <string name="caches_askdeletion">Fråga om borttagning om tom</string>
     <string name="select_icon">Välj ikon</string>
     <string name="onetime_missing_unicode_info">Din Android-version stöder inte automatisk detektering av ikoner - vissa tecken kan saknas</string>
@@ -1021,6 +1063,12 @@
     <string name="init_signature_template_tblocation_geocache_name">Spårbar - Geocache-namn</string>
     <string name="init_signature_template_tblocation_user">Spårbar - Användare</string>
     <string name="init_summary_bettercacher">Ladda cache-nivåer och kategorier från BetterCacher.org</string>
+    <string name="init_friend_logs_wanted">Ladda vänners loggar</string>
+    <string name="init_summary_friend_logs_wanted">Dessutom ladda loggarna för dina vänner</string>
+    <string name="init_load_owner_logs">Ladda ägarens loggar</string>
+    <string name="init_summary_load_owner_logs">Dessutom ladda loggarna för cacheägaren, inklusive äldre</string>
+    <string name="init_friendlogs_separate_tab">Separat flik för vänners/egna loggar</string>
+    <string name="init_summary_friendlogs_separate_tab">Visa vänners, egna och ägares loggar på en extra loggbok-sida istället för att filtrera dem i loggboken</string>
     <string name="init_openlastdetailspage">Visning av cachedetaljer</string>
     <string name="init_summary_openlastdetailspage">Visa senaste använda delsidan när detaljer öppnas</string>
     <string name="init_address">Adress/koordinater</string>
@@ -1573,6 +1621,8 @@
     <string name="cache_hint_not_available">Ingen ledtråd tillgänglig</string>
     <string name="cache_logs">Loggbok</string>
     <string name="cache_logs_friends">Vänner</string>
+    <string name="cache_logs_own">Egna</string>
+    <string name="cache_logs_owner">Ägare</string>
     <string name="cache_latest_logs">Senaste loggarna</string>
     <string name="cache_logs_friends_and_own">Vänners/egna loggar</string>
     <string name="cache_dialog_loading_details">Laddar detaljer om cachen…</string>
@@ -1625,6 +1675,7 @@
     <string name="cache_menu_set_DNF">Ange som inte hittad</string>
     <string name="cache_menu_reset_foundstate">Återställ hittad-status</string>
     <string name="cache_foundstate_updated">Hittad-status uppdaterad</string>
+    <string name="cache_menu_set_cache_icon">Ange anpassad ikon</string>
     <string name="cache_menu_change_description_style">Ändra beskrivningsstil</string>
     <string name="cache_icon_updated">Cache-ikonen uppdaterad</string>
     <string name="cache_menu_details">Detaljer</string>
@@ -1857,9 +1908,14 @@
     <string name="copied_to_clipboard">Kopierat till urklipp</string>
     <!-- Projection -->
     <string name="projection_type_none">Ingen projektion</string>
+    <string name="projection_type_bearing">Projektion: Bäring</string>
     <string name="projection_type_bearing_info">Bäring %1$s%3$s, %2$s°</string>
     <string name="projection_type_bearing_hint_angle">Bäring i °</string>
+    <string name="projection_type_bearing_hint_distance">Avstånd i m</string>
+    <string name="projection_type_offset">Projektion: Förskjutning</string>
     <string name="projection_type_offset_info">Förskjutning lat %1$s mm, lon %2$s mm</string>
+    <string name="projection_type_offset_hint_latitude">Latitud-förskjutning i milli-minuter</string>
+    <string name="projection_type_offset_hint_longitude">Longitud-förskjutning i milli-minuter</string>
     <!-- Variables -->
     <string name="variables_titletext">Använd denna sida för att notera värden och göra beräkningar som krävs för denna cache.</string>
     <string name="variables_titletext_short">Värden och beräkningar</string>
@@ -1926,12 +1982,18 @@
     <string name="formula_function_max">Max</string>
     <string name="formula_function_count">Antal</string>
     <string name="formula_function_average">Medel</string>
+    <string name="formula_function_coordinate">Koordinat</string>
+    <string name="formula_function_latitude">Latitud</string>
+    <string name="formula_function_longitude">Longitud</string>
+    <string name="formula_function_projection">Projektion</string>
+    <string name="formula_function_distance">Avstånd</string>
     <string name="formula_function_bearing">Bäring</string>
     <string name="formula_function_group_simplenumeric">Enkel numerisk</string>
     <string name="formula_function_group_complexnumeric">Komplext tal</string>
     <string name="formula_function_group_aggregatenumeric">Aggregera numeriskt</string>
     <string name="formula_function_group_simplestring">Enkel sträng</string>
     <string name="formula_function_group_complexstring">Komplex sträng</string>
+    <string name="formula_function_group_coordinate">Koordinater</string>
     <string name="formula_error_unexpectedtoken">Förväntade \'%1$s\'</string>
     <string name="formula_error_wrongparamcount">Fel antal parametrar, förväntade %1$s-%2$s, fick %3$s</string>
     <string name="formula_error_wrongtype">Fel typ, förväntade \'%1$s\', fick \'%2$s\' av typen \'%3$s\'</string>
@@ -2124,6 +2186,9 @@
     <string name="fieldnotes">Fältanteckningar</string>
     <string name="export_fieldnotes_info">Field Notes kommer att exporteras till /sdcard/field-notes med aktuellt datum och tid som filnamn.</string>
     <string name="export_fieldnotes_uploading">Laddar upp…</string>
+    <string name="export_fieldnotes_upload_websites">Ladda upp till webbplatser</string>
+    <string name="export_fieldnotes_upload_to_success">Uppladdning till %s lyckades</string>
+    <string name="export_fieldnotes_upload_to_failed">Uppladdning till %s misslyckades</string>
     <string name="export_fieldnotes_onlynew">Bara sedan senaste exporteringen</string>
     <string name="export_fieldnotes_creating">Skapar Field Notes…</string>
     <string name="export_gpx_info">GPX filen kommer att exporteras till %1$s med datum och tid i filnamnet.</string>
@@ -2131,6 +2196,8 @@
     <string name="export_confirm_message">Till katalog: %1$s\nFilnamn: %2$s</string>
     <string name="export_persnotes">Ladda upp personliga anteckningar</string>
     <string name="export_persnotes_uploading">Laddar upp personlig anteckning %1$d</string>
+    <string name="export_persnotes_background_canceled" tools:ignore="PluralsCandidate">Uppladdning avbruten: %1$d/%2$d anteckningar uppladdade</string>
+    <string name="export_persnotes_background_failed" tools:ignore="PluralsCandidate">Uppladdningen misslyckades: %1$d/%2$d anteckningar uppladdade</string>
     <plurals name="export_persnotes_upload_success">
         <item quantity="one">Överförde %1$d anteckning</item>
         <item quantity="other">Överförde %1$d anteckningar</item>
@@ -2140,6 +2207,12 @@
     <string name="export_modifiedcoords_success">Uppladdning slutförd</string>
     <string name="export_modifiedcoords_result" tools:ignore="PluralsCandidate">Uppladdningen slutförd: %1$d misslyckades / %2$d ok</string>
     <string name="export_modifiedcoords_error">Uppladdning misslyckades</string>
+    <string name="export_modifiedcoords_background_canceled" tools:ignore="PluralsCandidate">Uppladdning avbruten: %1$d/%2$d klar</string>
+    <string name="export_modifiedcoords_background_failed" tools:ignore="PluralsCandidate">Uppladdningen misslyckades: %1$d/%2$d klar</string>
+    <plurals name="export_modifiedcoords_background_result">
+        <item quantity="one">%d koordinat uppladdad</item>
+        <item quantity="other">%d koordinater uppladdade</item>
+    </plurals>
     <string name="filename_without_extension">Filnamn (utan ändelse)</string>
     <!-- GC attributes -->
     <string name="attribute_dogs_yes">Hundar tillåtna</string>
@@ -2496,6 +2569,7 @@
     <string name="live_map_status_http429">Sakta ner litegrann, för många förfrågningar till %s</string>
     <string name="live_map_status_error">Fel vid inläsning av kartdata: %s</string>
     <string name="live_map_status_partial">Partiellt resultat (zooma in för att minska antalet cacher att ladda): %s</string>
+    <string name="live_map_status_map_limit">Vissa cacher från listan har utelämnats eftersom gränsen för konfigurerade kartcacher har uppnåtts.</string>
     <string name="live_map_status_normal">Laddar data utan problem: %s</string>
     <string name="list_list_headline">Listor:</string>
     <string name="filters_list_headline">Filter:</string>
@@ -2550,6 +2624,8 @@
     <string name="notification_channel_cache_download_description">resultatnotifieringar för cachers bakgrunds-nedladdningar</string>
     <string name="notification_channel_log_name">logg inlägg</string>
     <string name="notification_channel_log_description">framsteg och felmeddelanden för att posta cache-loggar</string>
+    <string name="notification_channel_translation_model_name">nedladdning av översättningsmodell</string>
+    <string name="notification_channel_translation_model_description">framsteg och resultat av nedladdning av offline översättningsmodeller</string>
     <string name="notification_download_receiver_title">Importerar nedladdning</string>
     <!-- individual routes -->
     <string name="individual_route">Individuell rutt</string>
@@ -2664,6 +2740,7 @@
     <!-- Download map preference and menu entry -->
     <string name="downloadmap_title">Ladda ner kartor för användning offline</string>
     <string name="downloadbackground_title">Ladda ner bakgrundskarta</string>
+    <string name="error_opening_backgroundmap">Fel vid öppning av bakgrundskarta</string>
     <string name="download_title">Ladda ned fil</string>
     <string name="downloadmap_info">Välj en kartfil för din region genom att trycka på \"Spara\"-ikonen.\n\nNedladdningen sker i bakgrunden. När överföringen är klar kopieras filen till mappen c:geo och anges som den aktuella kartan.\n\nVar försiktig: Att ladda ner en karta kan orsaka hög nätverkstrafik!</string>
     <string name="downloadmap_filename">Laddar ner %s</string>
@@ -2927,6 +3004,7 @@
     <string name="dbi_select_table">Välj tabell</string>
     <string name="dbi_pageNumOfNum">%1$d / %2$d</string>
     <string name="dbi_read_only">%1$s vid #%2$d är skrivskyddad</string>
+    <string name="dbi_edit_title">Redigera \"%1$s\" vid #%2$d\"</string>
     <string name="dbi_delete_row_title">Ta bort rad</string>
     <string name="dbi_delete_row_question">Ta bort raden #%1$d (%2$s) för gott?</string>
     <string name="dbi_delete_success">Rad raderad: %1$s</string>
@@ -2936,7 +3014,20 @@
     <string name="dbi_sqleditor_no_snippets">Ingen sats sparad ännu</string>
     <string name="dbi_sqleditor_warning">SQL-redigerare är en experimentell funktion. Dataförlust kan förekomma. Använd på egen risk!</string>
     <!-- logfile viewer -->
+    <string name="view_logfile">Visa loggfil</string>
+    <string name="logview_select_file">Välj loggfil</string>
+    <string name="logview_loading">Laddar %1$s…</string>
+    <string name="logview_error_reading">Fel vid läsning av loggfil %1$s</string>
+    <string name="logview_cell_title">%1$s på rad %2$d</string>
     <!-- logfile viewer, overriding column titles of "grid" (LogcatGrid) to support translation -->
+    <string name="grid_logcat_date">Datum</string>
+    <string name="grid_logcat_time">Tid</string>
+    <string name="grid_logcat_pid">PID</string>
+    <string name="grid_logcat_tid">TID</string>
+    <string name="grid_logcat_level">Nivå</string>
+    <string name="grid_logcat_tag">Tagg</string>
+    <string name="grid_logcat_message">Meddelande</string>
+    <string name="grid_logcat_extra">Extra %1$d</string>
     <!-- db inspection, overriding values of "grid" to support translation -->
     <string name="grid_search_title">Sök</string>
     <string name="grid_search_reset">Återställ</string>
