@@ -145,7 +145,12 @@ public class CalculatedCoordinate implements Parcelable {
     public Geopoint calculateGeopoint(final Function<String, Value> varMap) {
         final ImmutableTriple<Double, CharSequence, Boolean> latData = calculateLatitudeData(varMap);
         final ImmutableTriple<Double, CharSequence, Boolean> lonData = calculateLongitudeData(varMap);
-        return latData.left == null || lonData.left == null ? null : new Geopoint(latData.left, lonData.left);
+        if (latData.left == null || lonData.left == null) {
+            return null;
+        }
+        // each coordinate part is range-checked on its own, but their sum may still exceed the valid range
+        final Geopoint gp = new Geopoint(latData.left, lonData.left);
+        return gp.isValid() ? gp : null;
     }
 
     @NonNull

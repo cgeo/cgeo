@@ -51,4 +51,29 @@ public class CalculatedCoordinateTest {
         assertThat(cc.calculateGeopoint(null).getLatitude()).isEqualTo(-48.123);
         assertThat(cc.calculateGeopoint(null).getLongitude()).isEqualTo(13.456);
     }
+
+    @Test
+    public void coordinatesOutOfRangeAreNotCalculated() {
+        // each part is within its range, but the sum exceeds the valid range (#9738)
+        assertThat(CalculatedCoordinate.createFromConfig("{CC|N90° 30.000|E011° 00.000}").calculateGeopoint(null)).isNull();
+        assertThat(CalculatedCoordinate.createFromConfig("{CC|S90° 00.001|E011° 00.000}").calculateGeopoint(null)).isNull();
+        assertThat(CalculatedCoordinate.createFromConfig("{CC|N48° 00.000|E180° 30.000}").calculateGeopoint(null)).isNull();
+        assertThat(CalculatedCoordinate.createFromConfig("{CC|N48° 00.000|W180° 59' 59\"}").calculateGeopoint(null)).isNull();
+        assertThat(CalculatedCoordinate.createFromConfig("{CC|-90° 30'|-123° 30'}").calculateGeopoint(null)).isNull();
+    }
+
+    @Test
+    public void coordinatesAtRangeBoundaryAreCalculated() {
+        final Geopoint gp = CalculatedCoordinate.createFromConfig("{CC|S90° 00.000|W180° 00.000}").calculateGeopoint(null);
+        assertThat(gp).isNotNull();
+        assertThat(gp.getLatitude()).isEqualTo(-90d);
+        assertThat(gp.getLongitude()).isEqualTo(-180d);
+    }
+
+    @Test
+    public void coordinatesOutOfRangeDependOnVariableValues() {
+        final CalculatedCoordinate cc = CalculatedCoordinate.createFromConfig("{CC|N90° A.000|E011° 00.000}");
+        assertThat(cc.calculateGeopoint(x -> Value.of(0))).isEqualTo(new Geopoint(90d, 11d));
+        assertThat(cc.calculateGeopoint(x -> Value.of(30))).isNull();
+    }
 }
