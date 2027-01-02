@@ -6,7 +6,7 @@ import cgeo.geocaching.apps.navi.NavigationAppFactory;
 import cgeo.geocaching.databinding.PopupBinding;
 import cgeo.geocaching.enumerations.CacheListType;
 import cgeo.geocaching.enumerations.LoadFlags;
-import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.service.CacheDownloaderService;
@@ -269,7 +269,7 @@ public class CachePopupFragment extends AbstractDialogFragmentWithProximityNotif
         private void selectListsAndStore(final boolean fastStoreOnLastSelection) {
             if (cache.isOffline()) {
                 // just update list selection
-                new StoredList.UserInterface(requireActivity()).promptForMultiListSelection(R.string.lists_title,
+                new StoredListUserInterface(requireActivity()).promptForMultiListSelection(R.string.lists_title,
                         CachePopupFragment.this::doStoreCacheOnLists, true, cache.getLists(), fastStoreOnLastSelection);
             } else {
                 if (!Network.isConnected()) {
@@ -301,7 +301,7 @@ public class CachePopupFragment extends AbstractDialogFragmentWithProximityNotif
                 return false;
             }
 
-            new StoredList.UserInterface(requireActivity()).promptForListSelection(R.string.cache_menu_move_list,
+            new StoredListUserInterface(requireActivity()).promptForListSelection(R.string.cache_menu_move_list,
                     this::moveCacheToList, true, -1);
 
             return true;

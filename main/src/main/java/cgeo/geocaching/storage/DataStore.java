@@ -22,6 +22,7 @@ import cgeo.geocaching.filters.NamedFilter;
 import cgeo.geocaching.filters.core.GeocacheFilter;
 import cgeo.geocaching.filters.core.ListIdGeocacheFilter;
 import cgeo.geocaching.list.AbstractList;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.location.DistanceUnit;
@@ -71,7 +72,7 @@ import cgeo.geocaching.utils.Version;
 import cgeo.geocaching.utils.formulas.VariableList;
 import cgeo.geocaching.utils.functions.Func1;
 import static cgeo.geocaching.Intents.ACTION_INDIVIDUALROUTE_CHANGED;
-import static cgeo.geocaching.list.StoredList.UserInterface.GROUP_SEPARATOR;
+import static cgeo.geocaching.list.StoredListUserInterface.GROUP_SEPARATOR;
 import static cgeo.geocaching.settings.Settings.getMaximumMapTrailLength;
 import static cgeo.geocaching.storage.DataStore.DBExtensionType.DBEXTENSION_INVALID;
 
@@ -79,7 +80,6 @@ import android.app.ProgressDialog;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.ContextWrapper;
-import android.content.res.Resources;
 import android.database.Cursor;
 import android.database.DatabaseUtils;
 import android.database.MatrixCursor;
@@ -121,6 +121,7 @@ import java.util.Set;
 import java.util.TimeZone;
 import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -1157,7 +1158,11 @@ public class DataStore {
     }
 
     public static String restoreDatabaseInternal(final Context context, final Uri databaseUri) {
-        return withChangeLock(() -> {
+        // Whether the on-disk DB file was actually replaced (successfully or not) by this call. Tracked here
+        // (rather than invalidating ListCache inside withChangeLock below) because ListCache must never be called
+        // while holding a DataStore lock -- see ListCache's class-level lock-ordering comment.
+        final AtomicBoolean dbReplaced = new AtomicBoolean(false);
+        final String message = withChangeLock(() -> {
             final File tmpFile = ContentStorage.get().writeUriToTempFile(databaseUri, "backup_db.tmp");
             DBRestoreResult result = DBRestoreResult.RESTORE_FAILED_GENERAL;
             try {
@@ -1168,6 +1173,7 @@ public class DataStore {
                     return LocalizationUtils.getString(R.string.init_restore_version_error, expectedDbVersion, backupDbVersion);
                 }
                 closeDb();
+                dbReplaced.set(true);
                 result = FileUtils.copy(tmpFile, databasePath()) ? DBRestoreResult.RESTORE_SUCCESSFUL : DBRestoreResult.RESTORE_FAILED_GENERAL;
                 init();
                 if (newlyCreatedDatabase) {
@@ -1186,6 +1192,12 @@ public class DataStore {
             }
             return LocalizationUtils.getString(result.res);
         });
+        if (dbReplaced.get()) {
+            // the restored/recreated DB may contain different list data than what ListCache has cached; it is not
+            // updated "for free" by any DataStore list method, since the file was replaced wholesale
+            ListCache.invalidate();
+        }
+        return message;
     }
 
     private static class DBContext extends ContextWrapper {
@@ -3324,9 +3336,12 @@ public class DataStore {
         }
     }
 
-    /** returns names of parent lists only (without ending colons), sorted alphabetically */
+    /**
+     * returns names of parent lists only (without ending colons), sorted alphabetically.
+     * Internal — must only be called from {@code cgeo.geocaching.list.ListCache}.
+     */
     @NonNull
-    public static List<String> getListHierarchy() {
+    public static List<String> dbGetListHierarchy() {
         return withAccessLock(() -> {
             final Cursor c = database.rawQuery("SELECT DISTINCT RTRIM(title, REPLACE(title, ':', '')) FROM " + dbTableLists + " ORDER BY title COLLATE NOCASE ASC", new String[]{});
             final Set<String> result = new HashSet<>();
@@ -3365,7 +3380,8 @@ public class DataStore {
         });
     }
 
-    public static void renameListPrefix(final String from, final String to) {
+    /** Internal — must only be called from {@code cgeo.geocaching.list.ListCache}. */
+    public static void dbRenameListPrefix(final String from, final String to) {
         if (StringUtils.isEmpty(from)) {
             return;
         }
@@ -5139,12 +5155,30 @@ public class DataStore {
         });
     }
 
-    @NonNull
-    public static List<StoredList> getLists() {
-        return getStoredLists(null);
+    /** Raw data for a list row. Internal DTO — must only be consumed by {@code cgeo.geocaching.list.ListCache}. */
+    public static final class ListRecord {
+        public final int id;
+        @NonNull public final String title;
+        @Nullable public final String emojiMarker;
+        public final boolean preventAskForDeletion;
+        public final int count;
+
+        public ListRecord(final int id, @NonNull final String title, @Nullable final String emojiMarker, final boolean preventAskForDeletion, final int count) {
+            this.id = id;
+            this.title = title;
+            this.emojiMarker = emojiMarker;
+            this.preventAskForDeletion = preventAskForDeletion;
+            this.count = count;
+        }
     }
 
-    private static List<StoredList> getStoredLists(@Nullable final Integer listId) {
+    /** Internal — must only be called from {@code cgeo.geocaching.list.ListCache}. */
+    @NonNull
+    public static List<ListRecord> fetchAllListRecords() {
+        return fetchStoredListRecords(null);
+    }
+
+    private static List<ListRecord> fetchStoredListRecords(@Nullable final Integer listId) {
 
         return withAccessLock(() -> {
 
@@ -5152,9 +5186,9 @@ public class DataStore {
                 return Collections.emptyList();
             }
 
-            final List<StoredList> lists = new ArrayList<>();
+            final List<ListRecord> lists = new ArrayList<>();
             if (listId == null) {
-                lists.add(new StoredList(StoredList.STANDARD_LIST_ID, LocalizationUtils.getString(R.string.list_inbox), null, false, (int) PreparedStatement.COUNT_CACHES_ON_STANDARD_LIST.simpleQueryForLong()));
+                lists.add(new ListRecord(StoredList.STANDARD_LIST_ID, LocalizationUtils.getString(R.string.list_inbox), null, false, (int) PreparedStatement.COUNT_CACHES_ON_STANDARD_LIST.simpleQueryForLong()));
             }
 
             try {
@@ -5167,7 +5201,7 @@ public class DataStore {
                         " GROUP BY l._id" +
                         " ORDER BY l.title COLLATE NOCASE ASC";
 
-                lists.addAll(getListsFromCursor(database.rawQuery(query, null)));
+                lists.addAll(listRecordsFromCursor(database.rawQuery(query, null)));
             } catch (final Exception e) {
                 Log.e("DataStore.readLists", e);
             }
@@ -5176,7 +5210,7 @@ public class DataStore {
     }
 
     @NonNull
-    private static List<StoredList> getListsFromCursor(final Cursor cursor) {
+    private static List<ListRecord> listRecordsFromCursor(final Cursor cursor) {
         final int indexId = cursor.getColumnIndex("_id");
         final int indexTitle = cursor.getColumnIndex("title");
         final int indexEmojiString = cursor.getColumnIndex("emojiString");
@@ -5184,29 +5218,51 @@ public class DataStore {
         final int indexPreventAskForDeletion = cursor.getColumnIndex(FIELD_LISTS_PREVENTASKFORDELETION);
         return cursorToColl(cursor, new ArrayList<>(), cursor1 -> {
             final int count = indexCount != -1 ? cursor1.getInt(indexCount) : 0;
-            return new StoredList(cursor1.getInt(indexId) + customListIdOffset, cursor1.getString(indexTitle), cursor1.getString(indexEmojiString), indexPreventAskForDeletion >= 0 && cursor1.getInt(indexPreventAskForDeletion) != 0, count);
+            return new ListRecord(cursor1.getInt(indexId) + customListIdOffset, cursor1.getString(indexTitle), cursor1.getString(indexEmojiString), indexPreventAskForDeletion >= 0 && cursor1.getInt(indexPreventAskForDeletion) != 0, count);
         });
     }
 
+    /** Internal — must only be called from {@code cgeo.geocaching.list.ListCache}. */
     @NonNull
-    public static StoredList getList(final int id) {
+    public static ListRecord fetchListRecord(final int id) {
         return withAccessLock(() -> {
 
             init();
             if (id >= customListIdOffset) {
-                final List<StoredList> lists = getStoredLists(id);
+                final List<ListRecord> lists = fetchStoredListRecords(id);
                 if (!lists.isEmpty()) {
                     return lists.get(0);
                 }
             }
 
-            final Resources res = CgeoApplication.getInstance().getResources();
             if (id == PseudoList.ALL_LIST.id) {
-                return new StoredList(PseudoList.ALL_LIST.id, LocalizationUtils.getString(R.string.list_all_lists), null, true, getAllCachesCount());
+                return new ListRecord(PseudoList.ALL_LIST.id, LocalizationUtils.getString(R.string.list_all_lists), null, true, getAllCachesCount());
             }
 
             // fall back to standard list in case of invalid list id
-            return new StoredList(StoredList.STANDARD_LIST_ID, LocalizationUtils.getString(R.string.list_inbox), null, false, (int) PreparedStatement.COUNT_CACHES_ON_STANDARD_LIST.simpleQueryForLong());
+            return new ListRecord(StoredList.STANDARD_LIST_ID, LocalizationUtils.getString(R.string.list_inbox), null, false, (int) PreparedStatement.COUNT_CACHES_ON_STANDARD_LIST.simpleQueryForLong());
+        });
+    }
+
+    /** Internal — must only be called from {@code cgeo.geocaching.list.ListCache}. Lightweight single-list cache count. */
+    public static int dbCountCachesInList(final int id) {
+        return withAccessLock(() -> {
+            init();
+            if (id < customListIdOffset) {
+                if (id == StoredList.STANDARD_LIST_ID) {
+                    return (int) PreparedStatement.COUNT_CACHES_ON_STANDARD_LIST.simpleQueryForLong();
+                }
+                if (id == PseudoList.ALL_LIST.id) {
+                    return getAllCachesCount();
+                }
+                return 0;
+            }
+            final Cursor c = database.rawQuery("SELECT COUNT(geocode) FROM " + dbTableCachesLists + " WHERE list_id = " + id, null);
+            try {
+                return c.moveToFirst() ? c.getInt(0) : 0;
+            } finally {
+                c.close();
+            }
         });
     }
 
@@ -5224,12 +5280,13 @@ public class DataStore {
     }
 
     /**
-     * Create a new list
+     * Create a new list.
+     * Internal — must only be called from {@code cgeo.geocaching.list.ListCache}.
      *
      * @param name Name
      * @return new listId
      */
-    public static int createList(final String name) {
+    public static int dbCreateList(final String name) {
         return withAccessLock(() -> {
             int id = -1;
             if (StringUtils.isBlank(name)) {
@@ -5258,11 +5315,13 @@ public class DataStore {
     }
 
     /**
+     * Internal — must only be called from {@code cgeo.geocaching.list.ListCache}.
+     *
      * @param listId List to change
      * @param name   New name of list
      * @return Number of lists changed
      */
-    public static int renameList(final int listId, final String name) {
+    public static int dbRenameList(final int listId, final String name) {
         if (StringUtils.isBlank(name) || listId == StoredList.STANDARD_LIST_ID) {
             return 0;
         }
@@ -5290,10 +5349,11 @@ public class DataStore {
 
     /**
      * Remove a list. Caches in the list are moved to the standard list.
+     * Internal — must only be called from {@code cgeo.geocaching.list.ListCache}.
      *
      * @return true if the list got deleted, false else
      */
-    public static boolean removeList(final int listId) {
+    public static boolean dbRemoveList(final int listId) {
         if (listId < customListIdOffset) {
             return false;
         }
@@ -5330,11 +5390,13 @@ public class DataStore {
     }
 
     /**
+     * Internal — must only be called from {@code cgeo.geocaching.list.ListCache}.
+     *
      * @param listId   List to change
      * @param useEmoji new emoji (or null/empty for none)
      * @return Number of lists changed
      */
-    public static int setListEmoji(final int listId, @Nullable final String useEmoji) {
+    public static int dbSetListEmoji(final int listId, @Nullable final String useEmoji) {
         if (listId == StoredList.STANDARD_LIST_ID) {
             return 0;
         }
@@ -5361,11 +5423,13 @@ public class DataStore {
     }
 
     /**
+     * Internal — must only be called from {@code cgeo.geocaching.list.ListCache}.
+     *
      * @param listId  List to change
      * @param prevent value
      * @return Number of lists changed
      */
-    public static int setListPreventAskForDeletion(final int listId, final boolean prevent) {
+    public static int dbSetListPreventAskForDeletion(final int listId, final boolean prevent) {
         if (listId == StoredList.STANDARD_LIST_ID) {
             return 0;
         }
@@ -5490,6 +5554,14 @@ public class DataStore {
         if (caches.isEmpty()) {
             return;
         }
+        // validate all list ids before acquiring the DataStore lock: AbstractList.getListById() indirectly
+        // takes the ListCache lock, and ListCache lock -> DataStore lock is the only allowed lock order
+        for (final Integer listId : listIds) {
+            final AbstractList list = AbstractList.getListById(listId);
+            if (list == null || !list.isConcrete()) {
+                return;
+            }
+        }
         withAccessLock(() -> {
 
             init();
@@ -5505,13 +5577,6 @@ public class DataStore {
                     cache.getLists().clear();
 
                     for (final Integer listId : listIds) {
-                        final AbstractList list = AbstractList.getListById(listId);
-                        if (list == null) {
-                            return;
-                        }
-                        if (!list.isConcrete()) {
-                            return;
-                        }
                         add.bindLong(1, listId);
                         add.bindString(2, cache.getGeocode());
                         add.execute();

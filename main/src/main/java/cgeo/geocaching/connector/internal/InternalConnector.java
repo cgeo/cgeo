@@ -12,6 +12,7 @@ import cgeo.geocaching.enumerations.CacheListType;
 import cgeo.geocaching.enumerations.CacheType;
 import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.enumerations.StatusCode;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.models.Geocache;
@@ -205,13 +206,13 @@ public class InternalConnector extends AbstractConnector implements ISearchByGeo
 
     /* creates user-defined cache list if requested */
     protected static int getUdcListId(final Context context) {
-        for (StoredList list : DataStore.getLists()) {
+        for (StoredList list : ListCache.getAll()) {
             if (list.getTitle().trim().equals(LocalizationUtils.getString(R.string.goto_targets_list).trim())) {
                 return list.id;
             }
         }
 
-        int newListId = DataStore.createList(LocalizationUtils.getString(R.string.goto_targets_list));
+        int newListId = ListCache.create(LocalizationUtils.getString(R.string.goto_targets_list));
         if (newListId == -1) {
             // fallback for errors during new list creation
             newListId = StoredList.STANDARD_LIST_ID;

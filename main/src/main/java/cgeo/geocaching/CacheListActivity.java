@@ -43,9 +43,12 @@ import cgeo.geocaching.filters.core.GeocacheFilterType;
 import cgeo.geocaching.filters.core.IGeocacheFilter;
 import cgeo.geocaching.filters.core.OriginGeocacheFilter;
 import cgeo.geocaching.filters.gui.GeocacheFilterActivity;
+import cgeo.geocaching.list.AbstractList;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.ListNameMemento;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.loaders.AbstractSearchLoader;
 import cgeo.geocaching.loaders.CoordsGeocacheListLoader;
 import cgeo.geocaching.loaders.FinderGeocacheListLoader;
@@ -513,7 +516,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
     }
 
     private void importGpxAttachement() {
-        new StoredList.UserInterface(this).promptForListSelection(R.string.gpx_import_select_list_title, listId -> {
+        new StoredListUserInterface(this).promptForListSelection(R.string.gpx_import_select_list_title, listId -> {
             new GPXImporter(CacheListActivity.this, listId, importGpxAttachementFinishedHandler).importGPX();
             switchListById(listId);
         }, true, Collections.singleton(0), -1, listNameMemento);
@@ -674,7 +677,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             MenuUtils.setVisible(menu, R.id.menu_rename_list, isNonDefaultList);
             MenuUtils.setVisibleEnabled(menu, R.id.menu_make_list_unique, listId != PseudoList.ALL_LIST.id, !isEmpty);
             MenuUtils.setVisible(menu, R.id.menu_set_listmarker, isNonDefaultList);
-            final List<String> hierarchies = DataStore.getListHierarchy();
+            final List<String> hierarchies = ListCache.getHierarchy();
             MenuUtils.setVisible(menu, R.id.menu_rename_parent_lists, !hierarchies.isEmpty());
             MenuUtils.setVisibleEnabled(menu, R.id.menu_set_askfordeletion, isNonDefaultList, preventAskForDeletion);
 
@@ -745,7 +748,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
     }
 
     private void setListMarker(final String newListMarker) {
-        DataStore.setListEmoji(listId, newListMarker);
+        ListCache.setEmoji(listId, newListMarker);
         markerId = newListMarker;
         MapMarkerUtils.resetLists();
         adapter.notifyDataSetChanged();
@@ -754,7 +757,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
     }
 
     private void setPreventAskForDeletion(final boolean prevent) {
-        DataStore.setListPreventAskForDeletion(listId, prevent);
+        ListCache.setPreventAskForDeletion(listId, prevent);
         preventAskForDeletion = prevent;
         invalidateOptionsMenuCompatible();
     }
@@ -850,7 +853,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             importGpxSelectFiles();
             invalidateOptionsMenuCompatible();
         } else if (menuItem == R.id.menu_create_list) {
-            new StoredList.UserInterface(this).promptForListCreation(getListSwitchingRunnable(), StringUtils.EMPTY);
+            new StoredListUserInterface(this).promptForListCreation(getListSwitchingRunnable(), StringUtils.EMPTY);
             refreshActionBarTitle();
             invalidateOptionsMenuCompatible();
         } else if (menuItem == R.id.menu_drop_list) {
@@ -859,7 +862,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         } else if (menuItem == R.id.menu_rename_list) {
             renameList();
         } else if (menuItem == R.id.menu_rename_parent_lists) {
-            new StoredList.UserInterface(this).promptForParentListRename(listId, () -> {
+            new StoredListUserInterface(this).promptForParentListRename(listId, () -> {
                 refreshCurrentList();
                 invalidateOptionsMenuCompatible();
             });
@@ -1219,7 +1222,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
 
         adapter = new CacheListAdapter(this, adapter == null ? new ArrayList<>() : adapter.getList(), type, sortContext);
         final CacheListAdapter adapterForStoredLists = adapter;
-        AndroidRxUtils.andThenOnUi(AndroidRxUtils.computationScheduler, () -> StoredList.UserInterface.getMenuLists(true, PseudoList.NEW_LIST.id), (storedLists) -> {
+        AndroidRxUtils.andThenOnUi(AndroidRxUtils.computationScheduler, () -> StoredListUserInterface.getMenuLists(true, PseudoList.NEW_LIST.id), (storedLists) -> {
             // only apply if this adapter is still the active one (initAdapter() may have been called again meanwhile)
             if (adapter == adapterForStoredLists) {
                 adapterForStoredLists.setStoredLists(storedLists);
@@ -1523,6 +1526,21 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
         switchListById(id);
     }
 
+    /**
+     * Resolves a list id to its {@link StoredList}, falling back to the standard list if the id is invalid
+     * (e.g. the list has meanwhile been deleted).
+     */
+    private StoredList resolveStoredListOrFallback(final int id, final boolean notifyOnFallback) {
+        final AbstractList list = AbstractList.getListById(id);
+        if (list instanceof StoredList) {
+            return (StoredList) list;
+        }
+        if (notifyOnFallback) {
+            showToast(LocalizationUtils.getString(R.string.list_not_available));
+        }
+        return (StoredList) AbstractList.getListById(StoredList.STANDARD_LIST_ID);
+    }
+
     private void switchListById(final int id) {
         switchListById(id, AfterLoadAction.NO_ACTION);
     }
@@ -1552,7 +1570,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
                 markerId = EmojiUtils.NO_EMOJI;
                 preventAskForDeletion = true;
             } else {
-                final StoredList list = DataStore.getList(id);
+                final StoredList list = resolveStoredListOrFallback(id, false);
                 listId = list.id;
                 title = list.title;
                 markerId = list.emojiMarker;
@@ -1598,7 +1616,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
 
             @Override
             protected boolean canExecute() {
-                oldListName = DataStore.getList(listId).getTitle();
+                oldListName = resolveStoredListOrFallback(listId, false).getTitle();
                 return super.canExecute();
             }
 
@@ -1611,10 +1629,9 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
             @Override
             protected void onFinishedUndo() {
                 refreshActionBarTitle();
-                for (final StoredList list : DataStore.getLists()) {
-                    if (oldListName.equals(list.getTitle())) {
-                        switchListById(list.id);
-                    }
+                final StoredList matchingList = AbstractList.getListByTitle(oldListName);
+                if (matchingList != null) {
+                    switchListById(matchingList.id);
                 }
             }
 
@@ -1873,11 +1890,7 @@ public class CacheListActivity extends AbstractListActivity implements FilteredA
                         title = LocalizationUtils.getString(R.string.stored_caches_button);
                         markerId = EmojiUtils.NO_EMOJI;
                     } else {
-                        final StoredList list = DataStore.getList(listId);
-                        // list.id may be different if listId was not valid
-                        if (list.id != listId) {
-                            showToast(LocalizationUtils.getString(R.string.list_not_available));
-                        }
+                        final StoredList list = resolveStoredListOrFallback(listId, true);
                         listId = list.id;
                         title = list.title;
                         markerId = list.emojiMarker;

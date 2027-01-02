@@ -5,6 +5,7 @@ import cgeo.geocaching.activity.ActivityMixin;
 import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
@@ -98,7 +99,7 @@ public class CacheDownloaderService extends AbstractGeocacheBatchService {
     public static void storeCache(final Activity context, final Geocache cache, final boolean fastStoreOnLastSelection, @Nullable final Runnable onStartCallback) {
         if (Settings.getChooseList() || cache.isOffline()) {
             // let user select list to store cache in
-            new StoredList.UserInterface(context).promptForMultiListSelection(R.string.lists_title, selectedListIds -> downloadCachesInternal(context, Collections.singleton(cache.getGeocode()), selectedListIds, false, true, onStartCallback), true, cache.getLists(), fastStoreOnLastSelection);
+            new StoredListUserInterface(context).promptForMultiListSelection(R.string.lists_title, selectedListIds -> downloadCachesInternal(context, Collections.singleton(cache.getGeocode()), selectedListIds, false, true, onStartCallback), true, cache.getLists(), fastStoreOnLastSelection);
         } else {
             downloadCachesInternal(context, Collections.singleton(cache.getGeocode()), Collections.singleton(StoredList.STANDARD_LIST_ID), false, true, onStartCallback);
         }
@@ -113,7 +114,7 @@ public class CacheDownloaderService extends AbstractGeocacheBatchService {
             downloadCachesInternal(context, geocodes, null, keepExistingLists, forceRedownload, onStartCallback);
         } else if (Settings.getChooseList()) {
             // let user select list to store cache in
-            new StoredList.UserInterface(context).promptForMultiListSelection(keepExistingLists ? R.string.lists_title_new_caches : R.string.lists_title, selectedListIds -> downloadCachesInternal(context, geocodes, selectedListIds, keepExistingLists, forceRedownload, onStartCallback), true, Collections.emptySet(), false);
+            new StoredListUserInterface(context).promptForMultiListSelection(keepExistingLists ? R.string.lists_title_new_caches : R.string.lists_title, selectedListIds -> downloadCachesInternal(context, geocodes, selectedListIds, keepExistingLists, forceRedownload, onStartCallback), true, Collections.emptySet(), false);
         } else {
             downloadCachesInternal(context, geocodes, Collections.singleton(StoredList.STANDARD_LIST_ID), keepExistingLists, forceRedownload, onStartCallback);
         }

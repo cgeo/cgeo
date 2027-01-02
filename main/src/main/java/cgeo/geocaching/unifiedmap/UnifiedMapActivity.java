@@ -20,7 +20,7 @@ import cgeo.geocaching.filters.core.GeocacheFilterContext;
 import cgeo.geocaching.filters.gui.GeocacheFilterActivity;
 import cgeo.geocaching.list.AbstractList;
 import cgeo.geocaching.list.PseudoList;
-import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.Viewport;
 import cgeo.geocaching.location.WaypointDistanceInfo;
@@ -187,7 +187,7 @@ public class UnifiedMapActivity extends AbstractNavigationBarMapActivity impleme
     private Menu toolbarMenu;
 
     private final CacheListActionBarChooser listChooser = new CacheListActionBarChooser(this, this::getSupportActionBar, newListId -> {
-        final Optional<AbstractList> lNew = StoredList.UserInterface.getMenuLists(false, PseudoList.NEW_LIST.id).stream().filter(l2 -> l2.id == newListId).findFirst();
+        final Optional<AbstractList> lNew = StoredListUserInterface.getMenuLists(false, PseudoList.NEW_LIST.id).stream().filter(l2 -> l2.id == newListId).findFirst();
         if (lNew.isPresent()) {
             new UnifiedMapType(newListId).launchMap(this);
             finish();

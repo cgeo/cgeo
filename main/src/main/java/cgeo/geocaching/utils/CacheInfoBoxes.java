@@ -13,13 +13,13 @@ import cgeo.geocaching.enumerations.CacheType;
 import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.filters.FilterUtils;
 import cgeo.geocaching.filters.NamedFilter;
+import cgeo.geocaching.list.AbstractList;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.settings.SettingsActivity;
-import cgeo.geocaching.storage.DataStore;
 import cgeo.geocaching.ui.TextParam;
 import cgeo.geocaching.ui.ViewUtils;
 import cgeo.geocaching.ui.dialog.SimpleDialog;
@@ -314,7 +314,12 @@ public class CacheInfoBoxes {
     }
 
     private static void appendClickableList(final SpannableStringBuilder builder, final View view, final Integer listId, @Nullable final CacheDetailActivity cacheDetailActivity) {
-        final StoredList list = DataStore.getList(listId);
+        AbstractList abstractList = AbstractList.getListById(listId);
+        if (abstractList == null) {
+            // fall back to standard list in case of invalid list id
+            abstractList = AbstractList.getListById(StoredList.STANDARD_LIST_ID);
+        }
+        final StoredList list = (StoredList) abstractList;
         if (StringUtils.isNotBlank(list.emojiMarker)) {
             builder.append(list.emojiMarker).append(" ");
         }

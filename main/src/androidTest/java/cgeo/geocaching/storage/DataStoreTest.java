@@ -3,6 +3,8 @@ package cgeo.geocaching.storage;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.enumerations.LoadFlags.SaveFlag;
+import cgeo.geocaching.list.AbstractList;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.location.Geopoint;
@@ -51,11 +53,11 @@ public class DataStoreTest {
         try {
 
             // create lists
-            listId1 = DataStore.createList("DataStore Test");
+            listId1 = ListCache.create("DataStore Test");
             assertThat(listId1).isGreaterThan(StoredList.STANDARD_LIST_ID);
-            listId2 = DataStore.createList("DataStoreTest");
+            listId2 = ListCache.create("DataStoreTest");
             assertThat(listId2).isGreaterThan(StoredList.STANDARD_LIST_ID);
-            assertThat(DataStore.getLists().size()).isGreaterThanOrEqualTo(2);
+            assertThat(ListCache.getAll().size()).isGreaterThanOrEqualTo(2);
 
             cache1.setDetailed(true);
             cache1.getLists().add(listId1);
@@ -68,11 +70,11 @@ public class DataStoreTest {
             assertThat(DataStore.getAllCachesCount()).isGreaterThanOrEqualTo(2);
 
             // move list (cache1=listId1, cache2=listId1)
-            assertThat(DataStore.renameList(listId1, "DataStore Test (renamed)")).isEqualTo(1);
+            assertThat(ListCache.rename(listId1, "DataStore Test (renamed)")).isTrue();
 
             // get list
-            final StoredList list1 = DataStore.getList(listId1);
-            final List<StoredList> lists = DataStore.getLists();
+            final StoredList list1 = (StoredList) AbstractList.getListById(listId1);
+            final List<StoredList> lists = ListCache.getAll();
             assertThat(list1).isNotNull();
             assertThat(list1.title).isEqualTo("DataStore Test (renamed)");
 
@@ -81,7 +83,7 @@ public class DataStoreTest {
             assertThat(DataStore.getAllStoredCachesCount(listId2)).isEqualTo(1);
 
             // remove list (cache1=listId2, cache2=listId2)
-            assertThat(DataStore.removeList(listId1)).isTrue();
+            assertThat(ListCache.remove(listId1)).isTrue();
 
             // mark dropped (cache1=1, cache2=0)
             DataStore.markDropped(Collections.singletonList(cache2));
@@ -91,7 +93,7 @@ public class DataStoreTest {
             assertThat(DataStore.getAllStoredCachesCount(listId2)).isEqualTo(2);
 
             // drop stored (cache1=0, cache2=0)
-            DataStore.removeList(listId2);
+            ListCache.remove(listId2);
 
         } finally {
 
@@ -102,8 +104,8 @@ public class DataStoreTest {
             DataStore.removeCaches(geocodes, REMOVE_ALL);
 
             // remove list
-            DataStore.removeList(listId1);
-            DataStore.removeList(listId2);
+            ListCache.remove(listId1);
+            ListCache.remove(listId2);
         }
     }
 

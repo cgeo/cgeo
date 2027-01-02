@@ -1,7 +1,5 @@
 package cgeo.geocaching.list;
 
-import cgeo.geocaching.storage.DataStore;
-
 import org.junit.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -14,7 +12,7 @@ public class StoredListTest {
     }
 
     private static StoredList getStandardList() {
-        return DataStore.getList(StoredList.STANDARD_LIST_ID);
+        return (StoredList) AbstractList.getListById(StoredList.STANDARD_LIST_ID);
     }
 
     @Test
