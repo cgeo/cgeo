@@ -2,8 +2,7 @@ package cgeo.geocaching.apps.navi;
 
 import cgeo.geocaching.R;
 import cgeo.geocaching.location.Geopoint;
-import cgeo.geocaching.sensors.GeoData;
-import cgeo.geocaching.sensors.LocationDataProvider;
+import cgeo.geocaching.location.GeopointFormatter;
 import cgeo.geocaching.unifiedmap.googlemaps.GoogleMapsUtils;
 import cgeo.geocaching.utils.Log;
 
@@ -13,7 +12,15 @@ import android.net.Uri;
 
 import androidx.annotation.NonNull;
 
+/**
+ * Shows the route to a point in Google Maps, using the "directions" action of the Google Maps URLs API.
+ * No origin is given, so Google Maps starts at the current device location.
+ *
+ * @see <a href="https://developers.google.com/maps/documentation/urls/get-started#directions-action">Google Maps URLs: Directions</a>
+ */
 class GoogleMapsDirectionApp extends AbstractPointNavigationApp {
+
+    private static final String DIRECTIONS_URL = "https://www.google.com/maps/dir/?api=1";
 
     protected GoogleMapsDirectionApp() {
         super(R.string.cache_menu_maps_directions, null);
@@ -27,12 +34,10 @@ class GoogleMapsDirectionApp extends AbstractPointNavigationApp {
     @Override
     public void navigate(@NonNull final Context context, @NonNull final Geopoint coords) {
         try {
-            final GeoData geo = LocationDataProvider.getInstance().currentGeo();
-            context.startActivity(new Intent(Intent.ACTION_VIEW, Uri
-                    .parse("https://maps.google.com/maps?f=d&saddr="
-                            + geo.getCoords().getLatitude() + "," + geo.getCoords().getLongitude() + "&daddr="
-                            + coords.getLatitude() + "," + coords.getLongitude())));
-
+            final Uri uri = Uri.parse(DIRECTIONS_URL).buildUpon()
+                    .appendQueryParameter("destination", GeopointFormatter.format(GeopointFormatter.Format.LAT_LON_DECDEGREE_COMMA, coords))
+                    .build();
+            context.startActivity(new Intent(Intent.ACTION_VIEW, uri));
         } catch (final Exception e) {
             Log.i("GoogleMapsDirectionApp: application not available.", e);
         }
