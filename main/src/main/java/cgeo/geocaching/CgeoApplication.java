@@ -1,5 +1,6 @@
 package cgeo.geocaching;
 
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.network.Cookies;
 import cgeo.geocaching.settings.Settings;
 import cgeo.geocaching.storage.DataStore;
@@ -171,7 +172,7 @@ public class CgeoApplication extends Application {
                 NotificationChannels.createNotificationChannels(this);
 
                 // ensure initialization of lists
-                DataStore.getLists();
+                ListCache.getAll();
 
                 // Restore cookies
                 Cookies.restoreCookies();

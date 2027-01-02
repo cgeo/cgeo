@@ -34,11 +34,11 @@ import cgeo.geocaching.filters.core.StoredSinceGeocacheFilter;
 import cgeo.geocaching.filters.core.StringFilter;
 import cgeo.geocaching.filters.core.TierGeocacheFilter;
 import cgeo.geocaching.filters.core.TypeGeocacheFilter;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.log.LogType;
 import cgeo.geocaching.models.bettercacher.Category;
 import cgeo.geocaching.models.bettercacher.Tier;
-import cgeo.geocaching.storage.DataStore;
 
 import java.text.ParseException;
 import java.util.Arrays;
@@ -213,7 +213,7 @@ public class GeocacheFilterTest {
                 ((LocationGeocacheFilter) filter).getStringFilter().setTextValue("abc");
                 break;
             case STORED_LISTS:
-                ((StoredListGeocacheFilter) filter).setFilterLists(Collections.singletonList(DataStore.getLists().get(0)));
+                ((StoredListGeocacheFilter) filter).setFilterLists(Collections.singletonList(ListCache.getAll().get(0)));
                 break;
             case ORIGIN:
                 ((OriginGeocacheFilter) filter).setValues(Collections.singletonList(GCConnector.getInstance()));

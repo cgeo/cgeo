@@ -3,6 +3,8 @@ package cgeo.geocaching.command;
 import cgeo.geocaching.R;
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.enumerations.LoadFlags;
+import cgeo.geocaching.list.AbstractList;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.storage.DataStore;
@@ -33,21 +35,21 @@ public abstract class DeleteListCommand extends AbstractCommand {
         final SearchResult caches = DataStore.getBatchOfStoredCaches(null, listId);
         geocodes = caches.getGeocodes();
         // remember list details, as we have to create a new list eventually
-        final StoredList list = DataStore.getList(listId);
+        final StoredList list = (StoredList) AbstractList.getListById(listId);
         listName = list.getTitle();
         markerId = list.emojiMarker;
         preventAskForDeletion = list.preventAskForDeletion;
-        DataStore.removeList(listId);
+        ListCache.remove(listId);
     }
 
     @Override
     @SuppressWarnings("unused")
     protected void undoCommand() {
         // attention, this is not necessarily the same ID anymore
-        final int newListId = DataStore.createList(listName);
-
-        // update the list cache
-        new StoredList(newListId, listName, markerId, preventAskForDeletion, 0);
+        final int newListId = ListCache.create(listName, markerId);
+        if (preventAskForDeletion) {
+            ListCache.setPreventAskForDeletion(newListId, true);
+        }
 
         final Set<Geocache> caches = DataStore.loadCaches(geocodes, LoadFlags.LOAD_CACHE_OR_DB);
         DataStore.addToList(caches, newListId);

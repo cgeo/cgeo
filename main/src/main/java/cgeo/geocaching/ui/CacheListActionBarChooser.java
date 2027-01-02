@@ -4,7 +4,7 @@ import cgeo.geocaching.R;
 import cgeo.geocaching.filters.NamedFilter;
 import cgeo.geocaching.list.AbstractList;
 import cgeo.geocaching.list.PseudoList;
-import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.utils.AndroidRxUtils;
 import cgeo.geocaching.utils.ColorUtils;
 import cgeo.geocaching.utils.LocalizationUtils;
@@ -99,7 +99,7 @@ public class CacheListActionBarChooser {
             actionBar.setCustomView(resultView);
             actionBar.setDisplayShowTitleEnabled(false);
             actionBar.setDisplayShowCustomEnabled(true);
-            actionBar.getCustomView().setOnClickListener(v -> new StoredList.UserInterface(context).promptForListSelection(R.string.list_title, selectedListId -> {
+            actionBar.getCustomView().setOnClickListener(v -> new StoredListUserInterface(context).promptForListSelection(R.string.list_title, selectedListId -> {
                 if (selectedListId != listId || namedFilterId > 0) {
                     this.onSelectAction.call(selectedListId);
                     this.listId = selectedListId;
@@ -113,7 +113,7 @@ public class CacheListActionBarChooser {
 
         final AbstractList list = AbstractList.getListById(listId);
         if (list != null) {
-            final ImageParam ip = StoredList.UserInterface.getImageForList(list, false);
+            final ImageParam ip = StoredListUserInterface.getImageForList(list, false);
             final NamedFilter namedFilter = NamedFilter.getById(namedFilterId);
             if (namedFilter != null) {
                 TextParam.text(namedFilter.getNameAndMarker()).applyTo(titleTv);

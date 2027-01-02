@@ -7,6 +7,7 @@ import cgeo.geocaching.enumerations.CacheType;
 import cgeo.geocaching.enumerations.LoadFlags;
 import cgeo.geocaching.enumerations.WaypointType;
 import cgeo.geocaching.filters.NamedFilter;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.log.LogEntry;
 import cgeo.geocaching.log.LogType;
@@ -696,7 +697,7 @@ public final class MapMarkerUtils {
     private static void readLists() {
         if (!listsRead) {
             list2marker.clear();
-            final List<StoredList> lists = DataStore.getLists();
+            final List<StoredList> lists = ListCache.getAll();
             for (final StoredList temp : lists) {
                 if (StringUtils.isNotBlank(temp.emojiMarker)) {
                     list2marker.put(temp.id, temp.emojiMarker);

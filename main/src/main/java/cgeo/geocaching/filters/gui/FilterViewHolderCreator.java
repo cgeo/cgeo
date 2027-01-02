@@ -18,6 +18,7 @@ import cgeo.geocaching.filters.core.SizeGeocacheFilter;
 import cgeo.geocaching.filters.core.StoredListGeocacheFilter;
 import cgeo.geocaching.filters.core.TierGeocacheFilter;
 import cgeo.geocaching.filters.core.TypeGeocacheFilter;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.models.bettercacher.Category;
@@ -258,7 +259,7 @@ public class FilterViewHolderCreator {
 
     private static IFilterViewHolder<?> createStoredListFilterViewHolder() {
 
-        final List<StoredList> allLists = DataStore.getLists();
+        final List<StoredList> allLists = ListCache.getAll();
         final Map<Integer, StoredList> allListsById = new HashMap<>();
         for (StoredList list : allLists) {
             allListsById.put(list.id, list);

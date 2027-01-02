@@ -2,6 +2,7 @@ package cgeo.geocaching.test;
 
 import cgeo.geocaching.SearchResult;
 import cgeo.geocaching.enumerations.LoadFlags;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.storage.DataStore;
 
@@ -36,7 +37,7 @@ public class CgeoTemporaryListRule implements TestRule {
     }
 
     private void createList() {
-        temporaryListId = DataStore.createList("Temporary unit testing");
+        temporaryListId = ListCache.create("Temporary unit testing");
         assertThat(temporaryListId).isNotEqualTo(StoredList.TEMPORARY_LIST.id);
         assertThat(temporaryListId).isNotEqualTo(StoredList.STANDARD_LIST_ID);
     }
@@ -48,7 +49,7 @@ public class CgeoTemporaryListRule implements TestRule {
         final SearchResult search = DataStore.getBatchOfStoredCaches(null, temporaryListId);
         assertThat(search).isNotNull();
         DataStore.removeCaches(search.getGeocodes(), LoadFlags.REMOVE_ALL);
-        DataStore.removeList(temporaryListId);
+        ListCache.remove(temporaryListId);
     }
 
 

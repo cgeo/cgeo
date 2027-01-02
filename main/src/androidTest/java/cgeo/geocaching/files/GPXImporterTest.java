@@ -5,6 +5,7 @@ import cgeo.geocaching.connector.ConnectorFactory;
 import cgeo.geocaching.connector.gc.GCConnector;
 import cgeo.geocaching.connector.gc.GCUtils;
 import cgeo.geocaching.enumerations.LoadFlags;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.PseudoList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.models.Waypoint;
@@ -417,7 +418,7 @@ public class GPXImporterTest {
         assertThat(tempDir).overridingErrorMessage("Could not create directory %s", tempDir.getPath()).exists();
         // workaround to get storage initialized
         DataStore.getAllStoredCachesCount(PseudoList.HISTORY_LIST.id);
-        listId = DataStore.createList("cgeogpxesTest");
+        listId = ListCache.create("cgeogpxesTest");
     }
 
     @After
@@ -425,7 +426,7 @@ public class GPXImporterTest {
         final SearchResult search = DataStore.getBatchOfStoredCaches(null, listId);
         final List<Geocache> cachesInList = new ArrayList<>(search.getCachesFromSearchResult(LoadFlags.LOAD_CACHE_OR_DB));
         DataStore.markDropped(cachesInList);
-        DataStore.removeList(listId);
+        ListCache.remove(listId);
         FileUtils.deleteDirectory(tempDir);
         serviceThread.quit();
     }

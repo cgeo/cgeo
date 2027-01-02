@@ -4,6 +4,7 @@ import cgeo.geocaching.R;
 import cgeo.geocaching.filters.core.IGeocacheFilter;
 import cgeo.geocaching.list.ListNameMemento;
 import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 
 import android.view.View;
 
@@ -22,7 +23,7 @@ public class StoredListsFilterViewHolder<F extends IGeocacheFilter> extends Chec
             final Set<Integer> exceptListIds = visibleValues.stream()
                     .map(item -> item.id).collect(Collectors.toSet());
 
-            new StoredList.UserInterface(getActivity()).promptForMultiListSelection(R.string.lists_title,
+            new StoredListUserInterface(getActivity()).promptForMultiListSelection(R.string.lists_title,
         s -> {
             final Set<StoredList> selectableValues = filterAccessor.getSelectableValues().stream()
                     .filter(list -> s.contains(list.id)).collect(Collectors.toSet());

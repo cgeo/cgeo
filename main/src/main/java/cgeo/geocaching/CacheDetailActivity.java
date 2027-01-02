@@ -40,6 +40,7 @@ import cgeo.geocaching.export.GpxExport;
 import cgeo.geocaching.export.GpxExportTask;
 import cgeo.geocaching.export.PersonalNoteExport;
 import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.location.Geopoint;
 import cgeo.geocaching.location.GeopointFormatter;
 import cgeo.geocaching.location.Units;
@@ -1292,7 +1293,7 @@ public class CacheDetailActivity extends TabbedViewPagerActivity
 
         if (Settings.getChooseList() || cache.isOffline()) {
             // let user select list to store cache in
-            new StoredList.UserInterface(this).promptForMultiListSelection(R.string.lists_title,
+            new StoredListUserInterface(this).promptForMultiListSelection(R.string.lists_title,
                     this::storeCacheInLists, true, cache.getLists(), fastStoreOnLastSelection);
         } else {
             storeCacheInLists(Collections.singleton(StoredList.STANDARD_LIST_ID));

@@ -2,6 +2,7 @@ package cgeo.geocaching.command;
 
 import cgeo.geocaching.R;
 import cgeo.geocaching.enumerations.LoadFlags;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.StoredList;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.storage.DataStore;
@@ -48,7 +49,7 @@ public abstract class MakeListUniqueCommand extends AbstractCommand {
             oldLists.put(geocode, backupOfLists);
         }
 
-        final List<StoredList> lists = DataStore.getLists();
+        final List<StoredList> lists = ListCache.getAll();
         for (final StoredList list : lists) {
             if (list.id == listId) {
                 continue;

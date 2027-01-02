@@ -1,7 +1,5 @@
 package cgeo.geocaching.list;
 
-import android.util.SparseArray;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
@@ -14,8 +12,6 @@ public abstract class AbstractList {
     @StringRes
     protected final int titleResourceId;
 
-    private static final SparseArray<AbstractList> LISTS = new SparseArray<>();
-
     public AbstractList(final int id, @NonNull final String title) {
         this(id, title, 0);
     }
@@ -24,7 +20,6 @@ public abstract class AbstractList {
         this.id = id;
         this.title = title;
         this.titleResourceId = titleResourceId;
-        LISTS.put(id, this);
     }
 
     public abstract String getTitleAndCount();
@@ -41,7 +36,22 @@ public abstract class AbstractList {
 
     @Nullable
     public static AbstractList getListById(final int listId) {
-        return LISTS.get(listId);
+        return ListCache.getById(listId);
+    }
+
+    @Nullable
+    public static StoredList getListByTitle(@NonNull final String title) {
+        return ListCache.getByTitle(title);
+    }
+
+    /**
+     * Return the given list, if it is a concrete list. Return the default list otherwise.
+     */
+    public static int getConcreteList(final int listId) {
+        if (listId == PseudoList.ALL_LIST.id || listId == StoredList.TEMPORARY_LIST.id || listId == PseudoList.HISTORY_LIST.id || listId == PseudoList.NEW_LIST.id) {
+            return StoredList.STANDARD_LIST_ID;
+        }
+        return listId;
     }
 
     @NonNull

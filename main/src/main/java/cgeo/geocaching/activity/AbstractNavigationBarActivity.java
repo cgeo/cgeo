@@ -15,7 +15,7 @@ import cgeo.geocaching.databinding.ActivityNavigationbarBinding;
 import cgeo.geocaching.downloader.DownloaderUtils;
 import cgeo.geocaching.enumerations.QuickLaunchItem;
 import cgeo.geocaching.list.PseudoList;
-import cgeo.geocaching.list.StoredList;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.models.Geocache;
 import cgeo.geocaching.network.Network;
 import cgeo.geocaching.sensors.LocationDataProvider;
@@ -146,7 +146,7 @@ public abstract class AbstractNavigationBarActivity extends AbstractActionBarAct
     }
 
     private boolean onListsLongClicked() {
-        new StoredList.UserInterface(this).promptForListSelection(R.string.list_title, selectedListId -> {
+        new StoredListUserInterface(this).promptForListSelection(R.string.list_title, selectedListId -> {
             if (selectedListId == PseudoList.HISTORY_LIST.id) {
                 startActivity(CacheListActivity.getHistoryIntent(this));
             } else {
@@ -161,7 +161,7 @@ public abstract class AbstractNavigationBarActivity extends AbstractActionBarAct
     }
 
     private boolean onMapLongClicked() {
-        new StoredList.UserInterface(this).promptForListSelection(R.string.list_title, selectedListId -> {
+        new StoredListUserInterface(this).promptForListSelection(R.string.list_title, selectedListId -> {
             DefaultMap.startActivityList(this, selectedListId, -1, null);
             // like a tap on the bottom navigation, see onNavigationItemSelectedDefaultBehaviour()
             clearBackStack();

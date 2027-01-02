@@ -1,8 +1,10 @@
 package cgeo.geocaching.command;
 
 import cgeo.geocaching.R;
+import cgeo.geocaching.list.AbstractList;
+import cgeo.geocaching.list.ListCache;
 import cgeo.geocaching.list.StoredList;
-import cgeo.geocaching.storage.DataStore;
+import cgeo.geocaching.list.StoredListUserInterface;
 import cgeo.geocaching.utils.LocalizationUtils;
 
 import android.app.Activity;
@@ -22,9 +24,9 @@ public abstract class RenameListCommand extends AbstractCommand {
 
     @Override
     public void execute() {
-        final StoredList list = DataStore.getList(listId);
+        final StoredList list = (StoredList) AbstractList.getListById(listId);
         oldName = list.getTitle();
-        new StoredList.UserInterface(getContext()).promptForListRename(listId, RenameListCommand.super::execute);
+        new StoredListUserInterface(getContext()).promptForListRename(listId, RenameListCommand.super::execute);
     }
 
     @Override
@@ -34,7 +36,7 @@ public abstract class RenameListCommand extends AbstractCommand {
 
     @Override
     protected void undoCommand() {
-        DataStore.renameList(listId, oldName);
+        ListCache.rename(listId, oldName);
     }
 
     @Override
